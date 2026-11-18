@@ -1,0 +1,709 @@
+{
+ "schema": "rigid_contract.v2",
+ "step_sha256": "1f73326371a246108f0d07d598f028ee200fc7a2baf2604ea1d0bd61fb66b7da",
+ "up_axis": {
+  "axis": "+Z",
+  "status": "confirmed",
+  "evidence": [
+   {
+    "kind": "geometry",
+    "ref": "TB-51-2570/TB-51-1560/HFS170-42 (4x)",
+    "text": "four round feet (r 15 mm, 12 mm high) at the corners sit below the bottom plate detail_D5, at z -12..0 mm"
+   },
+   {
+    "kind": "geometry",
+    "ref": "TB-51-4520 (2x)",
+    "text": "the two drawers are stacked along Z; each has its bottom plate at its lowest Z and is open toward +Z"
+   },
+   {
+    "kind": "geometry",
+    "ref": "TB-51-6460 (4x)",
+    "text": "each vial (cap_13) stands on the rack plate with its cap TB-51-044 on top, at its highest Z"
+   },
+   {
+    "kind": "interview",
+    "ref": "up_axis",
+    "text": "+Z"
+   }
+  ]
+ },
+ "default_body": "base",
+ "bodies": [
+  {
+   "name": "base",
+   "select": [],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "TB-51-2570/TB-51-1560",
+     "text": "cabinet frame: bottom, side, top, back and shelf plates, feet, top part XG213-10 and screws"
+    },
+    {
+     "kind": "geometry",
+     "ref": "TB-51-1490/TB-51-019, TB-51-6510/part_F3",
+     "text": "outer slide members lie against the inner faces of the side plates (x 10..24 mm and 336..350 mm) and stay with the cabinet"
+    },
+    {
+     "kind": "interview",
+     "ref": "default_body",
+     "text": "yes"
+    }
+   ]
+  },
+  {
+   "name": "drawer_upper",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:6"
+    },
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:2/0:1:1:12:2"
+    },
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:3/0:1:1:15:2"
+    }
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "TB-51-2570/TB-51-4520#1",
+     "text": "drawer sub-assembly: bottom, four walls, front panel TB-51-031, handle TB-51-6450 and screws, in the upper bay (z 136..247 mm)"
+    },
+    {
+     "kind": "geometry",
+     "ref": "TB-51-1490#1/TB-51-025, TB-51-6510#1/TB-51-025",
+     "text": "the inner slide members (TB-51-025) touch the drawer side walls and the drawer's side screws (x 18..32.5 mm and 327.5..342 mm) pass through them, so they move with the drawer"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[drawer_upper+1].status",
+     "text": "Each drawer (front panel, handle, screws, inner rail) slides out as one piece; only the drawer as a whole moves relative to the cabinet."
+    }
+   ]
+  },
+  {
+   "name": "drawer_lower",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:7"
+    },
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:4/0:1:1:12:2"
+    },
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:5/0:1:1:15:2"
+    }
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "TB-51-2570/TB-51-4520#2",
+     "text": "drawer sub-assembly: bottom, four walls, front panel TB-51-031, handle TB-51-6450 and screws, in the lower bay (z 13..124 mm)"
+    },
+    {
+     "kind": "geometry",
+     "ref": "TB-51-1490#2/TB-51-025, TB-51-6510#2/TB-51-025",
+     "text": "the inner slide members (TB-51-025) touch the drawer side walls and the drawer's side screws pass through them, so they move with the drawer"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[drawer_upper+1].status",
+     "text": "Each drawer (front panel, handle, screws, inner rail) slides out as one piece; only the drawer as a whole moves relative to the cabinet."
+    }
+   ]
+  },
+  {
+   "name": "rack",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:8"
+    }
+   ],
+   "detachable": true,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "TB-51-2570/detail_F3",
+     "text": "a top-level part, not in the drawer sub-assembly, with no screw through it"
+    },
+    {
+     "kind": "geometry",
+     "ref": "detail_F3",
+     "text": "a 280 x 160 mm tray (3 mm plate with three 3 mm x 40 mm divider fins) lying loose on the lower drawer bottom (z 23 mm), holding the four vials"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[rack].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[rack].detachable",
+     "text": "yes"
+    }
+   ],
+   "collision": {
+    "method": "primitives",
+    "primitives": [
+     {
+      "shape": "box",
+      "min_m": [
+       0.04,
+       0.02,
+       0.023
+      ],
+      "max_m": [
+       0.32,
+       0.18,
+       0.026
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.1085,
+       0.02,
+       0.026
+      ],
+      "max_m": [
+       0.1115,
+       0.18,
+       0.066
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.1785,
+       0.02,
+       0.026
+      ],
+      "max_m": [
+       0.1815,
+       0.18,
+       0.066
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.2485,
+       0.02,
+       0.026
+      ],
+      "max_m": [
+       0.2515,
+       0.18,
+       0.066
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "vial_1",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:9"
+    }
+   ],
+   "detachable": true,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "TB-51-2570/TB-51-6460#1",
+     "text": "vial sub-assembly: vial cap_13 (r 13.75 mm, 52 mm) with cap TB-51-044 on top, standing free in the first rack lane"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[vial_1+3].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[vial_1+3].detachable",
+     "text": "yes"
+    }
+   ]
+  },
+  {
+   "name": "vial_2",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:10"
+    }
+   ],
+   "detachable": true,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "TB-51-2570/TB-51-6460#2",
+     "text": "vial sub-assembly: vial cap_13 (r 13.75 mm, 52 mm) with cap TB-51-044 on top, standing free in the second rack lane"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[vial_1+3].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[vial_1+3].detachable",
+     "text": "yes"
+    }
+   ]
+  },
+  {
+   "name": "vial_3",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:11"
+    }
+   ],
+   "detachable": true,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "TB-51-2570/TB-51-6460#3",
+     "text": "vial sub-assembly: vial cap_13 (r 13.75 mm, 52 mm) with cap TB-51-044 on top, standing free in the third rack lane"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[vial_1+3].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[vial_1+3].detachable",
+     "text": "yes"
+    }
+   ]
+  },
+  {
+   "name": "vial_4",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:12"
+    }
+   ],
+   "detachable": true,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "TB-51-2570/TB-51-6460#4",
+     "text": "vial sub-assembly: vial cap_13 (r 13.75 mm, 52 mm) with cap TB-51-044 on top, standing free in the fourth rack lane"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[vial_1+3].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[vial_1+3].detachable",
+     "text": "yes"
+    }
+   ]
+  }
+ ],
+ "excluded": [],
+ "joints": [
+  {
+   "name": "drawer_upper_slide",
+   "type": "prismatic",
+   "parent": "base",
+   "child": "drawer_upper",
+   "origin_m": [
+    0.18,
+    0.13,
+    0.19
+   ],
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "limits": {
+    "lower": 0,
+    "upper": 0.2,
+    "effort": null,
+    "velocity": null
+   },
+   "home": 0,
+   "actuated": null,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "interview",
+     "ref": "joints[drawer_upper_slide+1].limits",
+     "text": "[0,0.2]"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[drawer_upper_slide+1].home",
+     "text": "0"
+    },
+    {
+     "kind": "geometry",
+     "ref": "TB-51-1490#1, TB-51-6510#1",
+     "text": "a pair of 250 mm slide rails along Y at z 175..210 mm guide the drawer; the cabinet is open at y = 0 and the drawer front and handle are at y < 0, so the drawer pulls out toward -Y"
+    },
+    {
+     "kind": "geometry",
+     "ref": "TB-51-4520#1/TB-51-031",
+     "text": "in the CAD pose the drawer front rests against the cabinet front edge (y = 0): the drawer is shown closed"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[drawer_upper_slide+1].status",
+     "text": "yes"
+    }
+   ]
+  },
+  {
+   "name": "drawer_lower_slide",
+   "type": "prismatic",
+   "parent": "base",
+   "child": "drawer_lower",
+   "origin_m": [
+    0.18,
+    0.13,
+    0.068
+   ],
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "limits": {
+    "lower": 0,
+    "upper": 0.2,
+    "effort": null,
+    "velocity": null
+   },
+   "home": 0,
+   "actuated": null,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "interview",
+     "ref": "joints[drawer_upper_slide+1].limits",
+     "text": "[0,0.2]"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[drawer_upper_slide+1].home",
+     "text": "0"
+    },
+    {
+     "kind": "geometry",
+     "ref": "TB-51-1490#2, TB-51-6510#2",
+     "text": "a pair of 250 mm slide rails along Y at z 52..87 mm guide the drawer; the cabinet is open at y = 0 and the drawer front and handle are at y < 0, so the drawer pulls out toward -Y"
+    },
+    {
+     "kind": "geometry",
+     "ref": "TB-51-4520#2/TB-51-031",
+     "text": "in the CAD pose the drawer front rests against the cabinet front edge (y = 0): the drawer is shown closed"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[drawer_upper_slide+1].status",
+     "text": "yes"
+    }
+   ]
+  }
+ ],
+ "functional_spaces": [
+  {
+   "name": "bay_upper",
+   "body": "base",
+   "kind": "void",
+   "shape": {
+    "shape": "box",
+    "min_m": [
+     0.025,
+     0.001,
+     0.134
+    ],
+    "max_m": [
+     0.335,
+     0.289,
+     0.249
+    ]
+   },
+   "basis": "the upper drawer slides into this bay between the slide rails; the cabinet's collision must leave it open"
+  },
+  {
+   "name": "bay_lower",
+   "body": "base",
+   "kind": "void",
+   "shape": {
+    "shape": "box",
+    "min_m": [
+     0.025,
+     0.001,
+     0.011
+    ],
+    "max_m": [
+     0.335,
+     0.289,
+     0.124
+    ]
+   },
+   "basis": "the lower drawer slides into this bay between the slide rails; the cabinet's collision must leave it open"
+  },
+  {
+   "name": "drawer_upper_interior",
+   "body": "drawer_upper",
+   "kind": "void",
+   "shape": {
+    "shape": "box",
+    "min_m": [
+     0.033,
+     0.014,
+     0.147
+    ],
+    "max_m": [
+     0.327,
+     0.258,
+     0.215
+    ]
+   },
+   "basis": "the storage space inside the upper drawer (above its bottom, between its walls and screw heads) must stay open for objects"
+  },
+  {
+   "name": "drawer_lower_interior",
+   "body": "drawer_lower",
+   "kind": "void",
+   "shape": {
+    "shape": "box",
+    "min_m": [
+     0.033,
+     0.014,
+     0.024
+    ],
+    "max_m": [
+     0.327,
+     0.258,
+     0.092
+    ]
+   },
+   "basis": "the storage space inside the lower drawer holds the rack and vials and must stay open"
+  },
+  {
+   "name": "drawer_upper_handle_grip",
+   "body": "drawer_upper",
+   "kind": "void",
+   "shape": {
+    "shape": "box",
+    "min_m": [
+     0.137,
+     -0.046,
+     0.186
+    ],
+    "max_m": [
+     0.223,
+     -0.013,
+     0.197
+    ]
+   },
+   "basis": "fingers or a gripper enter the gap between the handle bar and the drawer front to pull the drawer"
+  },
+  {
+   "name": "drawer_lower_handle_grip",
+   "body": "drawer_lower",
+   "kind": "void",
+   "shape": {
+    "shape": "box",
+    "min_m": [
+     0.137,
+     -0.046,
+     0.063
+    ],
+    "max_m": [
+     0.223,
+     -0.013,
+     0.074
+    ]
+   },
+   "basis": "fingers or a gripper enter the gap between the handle bar and the drawer front to pull the drawer"
+  },
+  {
+   "name": "rack_lane_1",
+   "body": "rack",
+   "kind": "void",
+   "shape": {
+    "shape": "box",
+    "min_m": [
+     0.041,
+     0.021,
+     0.027
+    ],
+    "max_m": [
+     0.1075,
+     0.179,
+     0.065
+    ]
+   },
+   "basis": "vial_1 stands in this lane between the rack's divider fins"
+  },
+  {
+   "name": "rack_lane_2",
+   "body": "rack",
+   "kind": "void",
+   "shape": {
+    "shape": "box",
+    "min_m": [
+     0.1125,
+     0.021,
+     0.027
+    ],
+    "max_m": [
+     0.1775,
+     0.179,
+     0.065
+    ]
+   },
+   "basis": "vial_2 stands in this lane between the rack's divider fins"
+  },
+  {
+   "name": "rack_lane_3",
+   "body": "rack",
+   "kind": "void",
+   "shape": {
+    "shape": "box",
+    "min_m": [
+     0.1825,
+     0.021,
+     0.027
+    ],
+    "max_m": [
+     0.2475,
+     0.179,
+     0.065
+    ]
+   },
+   "basis": "vial_3 stands in this lane between the rack's divider fins"
+  },
+  {
+   "name": "rack_lane_4",
+   "body": "rack",
+   "kind": "void",
+   "shape": {
+    "shape": "box",
+    "min_m": [
+     0.2525,
+     0.021,
+     0.027
+    ],
+    "max_m": [
+     0.319,
+     0.179,
+     0.065
+    ]
+   },
+   "basis": "vial_4 stands in this lane between the rack's divider fins"
+  }
+ ],
+ "collision": {
+  "default": "convex_decomposition",
+  "omit_select": [],
+  "omit_below_extent_m": null,
+  "max_hull_vertices": 64
+ },
+ "defaults": {
+  "density_kg_m3": null
+ },
+ "visual": {
+  "linear_deflection_m": 0.0002,
+  "relative_deflection": 0.002,
+  "angular_deflection_rad": 0.35
+ },
+ "budget": {
+  "max_collision_elements": null
+ },
+ "draft_notes": {
+  "leaf_occurrences": 116,
+  "structure": "assembly",
+  "top_level": [
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1",
+    "name": "TB-51-1560",
+    "leaves": 49
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:2",
+    "name": "TB-51-1490",
+    "leaves": 2
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:3",
+    "name": "TB-51-6510",
+    "leaves": 2
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:4",
+    "name": "TB-51-1490",
+    "leaves": 2
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:5",
+    "name": "TB-51-6510",
+    "leaves": 2
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:6",
+    "name": "TB-51-4520",
+    "leaves": 25
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:7",
+    "name": "TB-51-4520",
+    "leaves": 25
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:8",
+    "name": "detail_F3",
+    "leaves": 1
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:9",
+    "name": "TB-51-6460",
+    "leaves": 2
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:10",
+    "name": "TB-51-6460",
+    "leaves": 2
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:11",
+    "name": "TB-51-6460",
+    "leaves": 2
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:12",
+    "name": "TB-51-6460",
+    "leaves": 2
+   }
+  ],
+  "units": [
+   "millimetre"
+  ]
+ },
+ "interview": [
+  {
+   "question_id": "agent.vial_caps_separate",
+   "question": "Each vial is modelled as one rigid body: the vial (cap_13) together with the cap on top of it (TB-51-044). Is the cap taken off the vial in the tasks you want to simulate, so that each cap should be its own free object? (yes: 4 separate cap bodies are made; no: vial and cap stay one body)",
+   "answer": "no",
+   "text": "no"
+  }
+ ]
+}

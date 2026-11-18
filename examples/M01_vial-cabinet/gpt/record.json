@@ -1,0 +1,65 @@
+{
+ "module": "M01",
+ "model": "gpt",
+ "model_id": "gpt-6.1-sol",
+ "client": "Codex CLI 0.164.0",
+ "effort": "high",
+ "sessions": [
+  {
+   "round": 0,
+   "minutes": 7.8,
+   "cost_usd": 0.4741,
+   "turns": 1,
+   "prepared_ahead": true
+  },
+  {
+   "round": 1,
+   "minutes": 1.8,
+   "cost_usd": 0.3033,
+   "turns": 1,
+   "prepared_ahead": false
+  }
+ ],
+ "cost_usd_total": 0.7774,
+ "cost_basis": "API prices: Claude Code's own cost; GPT from per-request Codex tokens at OpenAI's published gpt-6.1-sol prices (2026-10-28)",
+ "questions": {
+  "round0": {
+   "kinematics": 12,
+   "from_mcp": 10,
+   "from_agent": 2,
+   "dynamics": 6
+  }
+ },
+ "answers": {
+  "inferred_confirmed": 8,
+  "inferred_changed": 0,
+  "pending_filled": 2,
+  "pending_unknown": 0,
+  "agent_questions": 2
+ },
+ "answer_seconds": 373.2,
+ "answer_seconds_note": "terminal timestamps, one question counted at most 300 s",
+ "package": {
+  "bodies": 8,
+  "moving_joints": 2,
+  "visual_triangles": 23280,
+  "collision_pieces": 155,
+  "collision_triangles": 3720,
+  "functional_spaces": 22,
+  "checks_failed": []
+ },
+ "isaac_rest": {
+  "simulator": "Isaac Sim 6.1, CPU PhysX 120 Hz, 2 s at rest, joints free",
+  "max_body_move_mm": 0.037,
+  "unstable": false
+ },
+ "against_truth": {
+  "pair_f1": 1.0,
+  "bodies": "8/8",
+  "joints_found": "2/2",
+  "detachable_found": "5/5",
+  "made_up_values": 0,
+  "open_spaces": "13/13",
+  "blocked_spaces": []
+ }
+}

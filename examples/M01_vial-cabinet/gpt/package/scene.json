@@ -1,0 +1,257 @@
+{
+ "schema": "scene.v1",
+ "frame": "package frame: the STEP world frame turned so that up_axis is +Z, metres",
+ "up_axis": {
+  "axis": "+Z",
+  "assumed": false,
+  "rotation": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "articulations": [
+  {
+   "name": "base",
+   "urdf": "base.urdf",
+   "fixed_base": true,
+   "pose_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "bodies": [
+    "base",
+    "drawer_upper",
+    "drawer_lower"
+   ],
+   "joints": [
+    "drawer_upper_slide",
+    "drawer_lower_slide"
+   ],
+   "locked_pending": []
+  },
+  {
+   "name": "rack",
+   "urdf": "rack.urdf",
+   "fixed_base": false,
+   "pose_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "bodies": [
+    "rack"
+   ],
+   "joints": [],
+   "locked_pending": []
+  },
+  {
+   "name": "vial_1",
+   "urdf": "vial_1.urdf",
+   "fixed_base": false,
+   "pose_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "bodies": [
+    "vial_1"
+   ],
+   "joints": [],
+   "locked_pending": []
+  },
+  {
+   "name": "vial_2",
+   "urdf": "vial_2.urdf",
+   "fixed_base": false,
+   "pose_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "bodies": [
+    "vial_2"
+   ],
+   "joints": [],
+   "locked_pending": []
+  },
+  {
+   "name": "vial_3",
+   "urdf": "vial_3.urdf",
+   "fixed_base": false,
+   "pose_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "bodies": [
+    "vial_3"
+   ],
+   "joints": [],
+   "locked_pending": []
+  },
+  {
+   "name": "vial_4",
+   "urdf": "vial_4.urdf",
+   "fixed_base": false,
+   "pose_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "bodies": [
+    "vial_4"
+   ],
+   "joints": [],
+   "locked_pending": []
+  }
+ ]
+}

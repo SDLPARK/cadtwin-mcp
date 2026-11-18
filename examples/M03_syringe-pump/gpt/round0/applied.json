@@ -1,0 +1,1194 @@
+{
+ "schema": "rigid_applied.v2",
+ "round": 0,
+ "contract_path": "work\\contract.json",
+ "version": 3,
+ "new_version": true,
+ "answers": [
+  {
+   "question_id": "up_axis",
+   "part": "kinematics",
+   "kind": "choice",
+   "answer": "+Z",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/up_axis/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "SK-17-4570/PN502-37 and four SK-17-052 occurrences",
+       "text": "The 300 x 80 x 10 mm plate occupies z=0..10 mm. Four cylindrical feet at (x,y)=(25,20),(25,60),(275,20),(275,60) mm extend down to z=-12 mm, while motor, rails, syringe cradle and carriage are above the plate. This supports +Z as the operating up direction; expert confirmation is required."
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "SK-17-4570/PN502-37 and four SK-17-052 occurrences",
+       "text": "The 300 x 80 x 10 mm plate occupies z=0..10 mm. Four cylindrical feet at (x,y)=(25,20),(25,60),(275,20),(275,60) mm extend down to z=-12 mm, while motor, rails, syringe cradle and carriage are above the plate. This supports +Z as the operating up direction; expert confirmation is required."
+      },
+      {
+       "kind": "interview",
+       "ref": "up_axis",
+       "text": "+Z"
+      }
+     ]
+    },
+    {
+     "path": "/up_axis/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "bodies[drive_shaft].status",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/bodies/1/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "SK-17-4570/part_07 and item_26; work/geometry.json",
+       "text": "Coupling outer radius 10 mm spans x=61..80 mm; the center shaft radius 4 mm spans x=80..268 mm. Both are coaxial with the motor stub at y=40,z=31 mm and meet at x=80 mm. They are inferred to rotate together. Thread lead, handedness, and any slip/compliance are absent from the geometry."
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "SK-17-4570/part_07 and item_26; work/geometry.json",
+       "text": "Coupling outer radius 10 mm spans x=61..80 mm; the center shaft radius 4 mm spans x=80..268 mm. Both are coaxial with the motor stub at y=40,z=31 mm and meet at x=80 mm. They are inferred to rotate together. Thread lead, handedness, and any slip/compliance are absent from the geometry."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[drive_shaft].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/1/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "bodies[carriage].status",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/bodies/2/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "SK-17-5710/SK-17-4620",
+       "text": "Four-leaf subassembly contains SK-17-041, SBX366-67 and two DIN912-M4x8 screws. The upright is mounted to the crosshead by those screws; these four parts are one translating body."
+      },
+      {
+       "kind": "geometry",
+       "ref": "SK-17-041; SK-17-026; SK-17-033",
+       "text": "Three through bores in the crosshead have radius 4.2 mm along X at (y,z)=(20,31),(40,31),(60,31) mm. Outer bores mate with two fixed radius 4 mm X guide rods; their spacing prevents crosshead rotation."
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "SK-17-5710/SK-17-4620",
+       "text": "Four-leaf subassembly contains SK-17-041, SBX366-67 and two DIN912-M4x8 screws. The upright is mounted to the crosshead by those screws; these four parts are one translating body."
+      },
+      {
+       "kind": "geometry",
+       "ref": "SK-17-041; SK-17-026; SK-17-033",
+       "text": "Three through bores in the crosshead have radius 4.2 mm along X at (y,z)=(20,31),(40,31),(60,31) mm. Outer bores mate with two fixed radius 4 mm X guide rods; their spacing prevents crosshead rotation."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[carriage].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/2/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "bodies[syringe_clamp].status",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/bodies/3/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "SK-17-6640/unit_E8 and SK-17-4570/detail_C8",
+       "text": "Clamp arm unit_E8 has a radius 2.1 mm through bore along X at y=66,z=106 mm, coaxial with fixed radius 2 mm pin detail_C8. The arm crosses above the syringe saddle. This is consistent with a hinged retaining arm, not an independent floating plate."
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "SK-17-6640/unit_E8 and SK-17-4570/detail_C8",
+       "text": "Clamp arm unit_E8 has a radius 2.1 mm through bore along X at y=66,z=106 mm, coaxial with fixed radius 2 mm pin detail_C8. The arm crosses above the syringe saddle. This is consistent with a hinged retaining arm, not an independent floating plate."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[syringe_clamp].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/3/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "bodies[syringe_barrel].status",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/bodies/4/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "SK-17-1680/SK-17-043 and SK-17-4570/SK-17-037",
+       "text": "Hollow barrel outer radius 7.5 mm and bore radius 6.2 mm share the X axis y=40,z=95 mm. It rests in a matching radius 7.6 mm saddle with an opening arm above. A flange at x=185.5..188 mm and lack of a bolted attachment support removal of the syringe after opening the clamp. Retention while clamped is pending expert description."
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "SK-17-1680/SK-17-043 and SK-17-4570/SK-17-037",
+       "text": "Hollow barrel outer radius 7.5 mm and bore radius 6.2 mm share the X axis y=40,z=95 mm. It rests in a matching radius 7.6 mm saddle with an opening arm above. A flange at x=185.5..188 mm and lack of a bolted attachment support removal of the syringe after opening the clamp. Retention while clamped is pending expert description."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[syringe_barrel].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/4/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "bodies[syringe_barrel].detachable",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/bodies/4/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "SK-17-1680/SK-17-043 and SK-17-4570/SK-17-037",
+       "text": "Hollow barrel outer radius 7.5 mm and bore radius 6.2 mm share the X axis y=40,z=95 mm. It rests in a matching radius 7.6 mm saddle with an opening arm above. A flange at x=185.5..188 mm and lack of a bolted attachment support removal of the syringe after opening the clamp. Retention while clamped is pending expert description."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[syringe_barrel].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "SK-17-1680/SK-17-043 and SK-17-4570/SK-17-037",
+       "text": "Hollow barrel outer radius 7.5 mm and bore radius 6.2 mm share the X axis y=40,z=95 mm. It rests in a matching radius 7.6 mm saddle with an opening arm above. A flange at x=185.5..188 mm and lack of a bolted attachment support removal of the syringe after opening the clamp. Retention while clamped is pending expert description."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[syringe_barrel].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[syringe_barrel].detachable",
+       "text": "yes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "bodies[syringe_plunger].status",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/bodies/5/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "SK-17-1680/SK-17-049",
+       "text": "Separate CAD leaf has a radius 6 mm piston at x=196..199 mm inside the radius 6.2 mm barrel bore, a radius 2 mm rod at x=139..196 mm, and a radius 8 mm thumb pad at x=136..139 mm. It must translate relative to the barrel, so the two leaves of SK-17-1680 cannot form one rigid body. The thumb pad merely meets the carriage upright at x=136 mm; no rigid attachment to the carriage is shown."
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "SK-17-1680/SK-17-049",
+       "text": "Separate CAD leaf has a radius 6 mm piston at x=196..199 mm inside the radius 6.2 mm barrel bore, a radius 2 mm rod at x=139..196 mm, and a radius 8 mm thumb pad at x=136..139 mm. It must translate relative to the barrel, so the two leaves of SK-17-1680 cannot form one rigid body. The thumb pad merely meets the carriage upright at x=136 mm; no rigid attachment to the carriage is shown."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[syringe_plunger].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/5/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "default_body",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/bodies/0/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "SK-17-4570 except part_07 and item_26",
+       "text": "Plate, four feet, motor housing, end supports, two guide rods, syringe saddle, hinge post/pin and their six mounting screws form the stationary structure. Only the coaxial coupling and long center shaft are separated from this CAD subassembly. Fixed structure is inferred, not expert-confirmed."
+      },
+      {
+       "kind": "geometry",
+       "ref": "piece_10",
+       "text": "One CAD solid combines the 40 x 42 x 42 mm motor housing at x=1..41 mm and the radius 2.5 mm shaft stub at x=41..61 mm. The leaf cannot be selected as separate housing and rotor through the contract. Retain it in base; axial rotation of its symmetric stub has no visible effect. It is not evidence that the external drive shaft is fixed."
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "SK-17-4570 except part_07 and item_26",
+       "text": "Plate, four feet, motor housing, end supports, two guide rods, syringe saddle, hinge post/pin and their six mounting screws form the stationary structure. Only the coaxial coupling and long center shaft are separated from this CAD subassembly. Fixed structure is inferred, not expert-confirmed."
+      },
+      {
+       "kind": "geometry",
+       "ref": "piece_10",
+       "text": "One CAD solid combines the 40 x 42 x 42 mm motor housing at x=1..41 mm and the radius 2.5 mm shaft stub at x=41..61 mm. The leaf cannot be selected as separate housing and rotor through the contract. Retain it in base; axial rotation of its symmetric stub has no visible effect. It is not evidence that the external drive shaft is fixed."
+      },
+      {
+       "kind": "interview",
+       "ref": "default_body",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/0/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "joints[drive_rotation].status",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/joints/0/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "part_07 / item_26 / piece_10 / SBX520-16",
+       "text": "All drive cylinders and the radius 4.5 mm bearing-support hole share the X axis y=40,z=31 mm. Axial rotation is inferred. Continuous is a proposal based on motor/shaft geometry; absence of a modeled stop does not establish actual travel restrictions. Expert must confirm the type. +X is a coordinate sign convention, not an inferred motor command direction."
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "part_07 / item_26 / piece_10 / SBX520-16",
+       "text": "All drive cylinders and the radius 4.5 mm bearing-support hole share the X axis y=40,z=31 mm. Axial rotation is inferred. Continuous is a proposal based on motor/shaft geometry; absence of a modeled stop does not establish actual travel restrictions. Expert must confirm the type. +X is a coordinate sign convention, not an inferred motor command direction."
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[drive_rotation].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/joints/0/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "joints[drive_rotation].home",
+   "part": "kinematics",
+   "kind": "number",
+   "answer": 0,
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/joints/0/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "part_07 / item_26 / piece_10 / SBX520-16",
+       "text": "All drive cylinders and the radius 4.5 mm bearing-support hole share the X axis y=40,z=31 mm. Axial rotation is inferred. Continuous is a proposal based on motor/shaft geometry; absence of a modeled stop does not establish actual travel restrictions. Expert must confirm the type. +X is a coordinate sign convention, not an inferred motor command direction."
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[drive_rotation].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "part_07 / item_26 / piece_10 / SBX520-16",
+       "text": "All drive cylinders and the radius 4.5 mm bearing-support hole share the X axis y=40,z=31 mm. Axial rotation is inferred. Continuous is a proposal based on motor/shaft geometry; absence of a modeled stop does not establish actual travel restrictions. Expert must confirm the type. +X is a coordinate sign convention, not an inferred motor command direction."
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[drive_rotation].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[drive_rotation].home",
+       "text": "0"
+      }
+     ]
+    },
+    {
+     "path": "/joints/0/home",
+     "before": null,
+     "after": 0.0
+    }
+   ]
+  },
+  {
+   "question_id": "joints[carriage_slide].status",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/joints/1/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "SK-17-041 through bores and SK-17-026 / SK-17-033",
+       "text": "Two parallel fixed X guide rods constrain carriage motion to translation along X. The drive-shaft/carriage transmission is not specified by a smooth cylindrical shaft model. This joint is an independent DOF until the expert identifies any mechanical coupling; no pitch, coupling ratio, drive or travel range is invented."
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "SK-17-041 through bores and SK-17-026 / SK-17-033",
+       "text": "Two parallel fixed X guide rods constrain carriage motion to translation along X. The drive-shaft/carriage transmission is not specified by a smooth cylindrical shaft model. This joint is an independent DOF until the expert identifies any mechanical coupling; no pitch, coupling ratio, drive or travel range is invented."
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[carriage_slide].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/joints/1/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "joints[carriage_slide].limits",
+   "part": "kinematics",
+   "kind": "numbers",
+   "answer": "unknown",
+   "text": "",
+   "answered_by": "user",
+   "status": "unknown"
+  },
+  {
+   "question_id": "joints[carriage_slide].home",
+   "part": "kinematics",
+   "kind": "number",
+   "answer": 0,
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/joints/1/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "SK-17-041 through bores and SK-17-026 / SK-17-033",
+       "text": "Two parallel fixed X guide rods constrain carriage motion to translation along X. The drive-shaft/carriage transmission is not specified by a smooth cylindrical shaft model. This joint is an independent DOF until the expert identifies any mechanical coupling; no pitch, coupling ratio, drive or travel range is invented."
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[carriage_slide].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "SK-17-041 through bores and SK-17-026 / SK-17-033",
+       "text": "Two parallel fixed X guide rods constrain carriage motion to translation along X. The drive-shaft/carriage transmission is not specified by a smooth cylindrical shaft model. This joint is an independent DOF until the expert identifies any mechanical coupling; no pitch, coupling ratio, drive or travel range is invented."
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[carriage_slide].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[carriage_slide].home",
+       "text": "0"
+      }
+     ]
+    },
+    {
+     "path": "/joints/1/home",
+     "before": null,
+     "after": 0.0
+    }
+   ]
+  },
+  {
+   "question_id": "joints[clamp_hinge].status",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/joints/2/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "detail_C8 and unit_E8 cylindrical surfaces",
+       "text": "Fixed radius 2 mm pin spans x=214..236 mm and matching radius 2.1 mm clamp bore spans x=216..234 mm on y=66,z=106 mm. Rotational axis and a point on it are measured directly. Opening range and home angle are unknown."
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "detail_C8 and unit_E8 cylindrical surfaces",
+       "text": "Fixed radius 2 mm pin spans x=214..236 mm and matching radius 2.1 mm clamp bore spans x=216..234 mm on y=66,z=106 mm. Rotational axis and a point on it are measured directly. Opening range and home angle are unknown."
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[clamp_hinge].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/joints/2/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "joints[clamp_hinge].limits",
+   "part": "kinematics",
+   "kind": "numbers",
+   "answer": "unknown",
+   "text": "",
+   "answered_by": "user",
+   "status": "unknown"
+  },
+  {
+   "question_id": "joints[clamp_hinge].home",
+   "part": "kinematics",
+   "kind": "number",
+   "answer": 0,
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/joints/2/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "detail_C8 and unit_E8 cylindrical surfaces",
+       "text": "Fixed radius 2 mm pin spans x=214..236 mm and matching radius 2.1 mm clamp bore spans x=216..234 mm on y=66,z=106 mm. Rotational axis and a point on it are measured directly. Opening range and home angle are unknown."
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[clamp_hinge].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "detail_C8 and unit_E8 cylindrical surfaces",
+       "text": "Fixed radius 2 mm pin spans x=214..236 mm and matching radius 2.1 mm clamp bore spans x=216..234 mm on y=66,z=106 mm. Rotational axis and a point on it are measured directly. Opening range and home angle are unknown."
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[clamp_hinge].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[clamp_hinge].home",
+       "text": "0"
+      }
+     ]
+    },
+    {
+     "path": "/joints/2/home",
+     "before": null,
+     "after": 0.0
+    }
+   ]
+  },
+  {
+   "question_id": "joints[plunger_slide].status",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/joints/3/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "SK-17-043 / SK-17-049 coaxial barrel and piston surfaces",
+       "text": "Coaxial piston and barrel imply axial X translation. Barrel is the detachable articulation root; plunger remains a separate child, not welded to carriage. Possible free spin or complete plunger withdrawal and the contact/retention policy need expert input. The proposed prismatic reduction does not assert that an unkeyed piston cannot spin."
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "SK-17-043 / SK-17-049 coaxial barrel and piston surfaces",
+       "text": "Coaxial piston and barrel imply axial X translation. Barrel is the detachable articulation root; plunger remains a separate child, not welded to carriage. Possible free spin or complete plunger withdrawal and the contact/retention policy need expert input. The proposed prismatic reduction does not assert that an unkeyed piston cannot spin."
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[plunger_slide].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/joints/3/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "joints[plunger_slide].limits",
+   "part": "kinematics",
+   "kind": "numbers",
+   "answer": "unknown",
+   "text": "",
+   "answered_by": "user",
+   "status": "unknown"
+  },
+  {
+   "question_id": "joints[plunger_slide].home",
+   "part": "kinematics",
+   "kind": "number",
+   "answer": 0,
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/joints/3/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "SK-17-043 / SK-17-049 coaxial barrel and piston surfaces",
+       "text": "Coaxial piston and barrel imply axial X translation. Barrel is the detachable articulation root; plunger remains a separate child, not welded to carriage. Possible free spin or complete plunger withdrawal and the contact/retention policy need expert input. The proposed prismatic reduction does not assert that an unkeyed piston cannot spin."
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[plunger_slide].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "SK-17-043 / SK-17-049 coaxial barrel and piston surfaces",
+       "text": "Coaxial piston and barrel imply axial X translation. Barrel is the detachable articulation root; plunger remains a separate child, not welded to carriage. Possible free spin or complete plunger withdrawal and the contact/retention policy need expert input. The proposed prismatic reduction does not assert that an unkeyed piston cannot spin."
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[plunger_slide].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[plunger_slide].home",
+       "text": "0"
+      }
+     ]
+    },
+    {
+     "path": "/joints/3/home",
+     "before": null,
+     "after": 0.0
+    }
+   ]
+  },
+  {
+   "question_id": "agent.drive_transmission",
+   "part": "kinematics",
+   "kind": "text",
+   "answer": "coupling: yes, a lead screw (the shaft turns inside a nut in the carriage crosshead). signed travel per revolution: unknown. rotational stops: none.",
+   "text": "coupling: yes, a lead screw (the shaft turns inside a nut in the carriage crosshead). signed travel per revolution: unknown. rotational stops: none.",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/expert_input/drive_transmission",
+     "before": null,
+     "after": "coupling: yes, a lead screw (the shaft turns inside a nut in the carriage crosshead). signed travel per revolution: unknown. rotational stops: none."
+    },
+    {
+     "path": "/interview",
+     "before": [
+      {
+       "question_id": "joints[carriage_slide].limits",
+       "answer": "unknown",
+       "question": "What are the lower and upper limits of joint 'carriage_slide', measured from the CAD pose? Positive slides along axis [1, 0, 0].",
+       "text": "unknown"
+      },
+      {
+       "question_id": "joints[clamp_hinge].limits",
+       "answer": "unknown",
+       "question": "What are the lower and upper limits of joint 'clamp_hinge', measured from the CAD pose? Positive turns right-handed about axis [1, 0, 0] (thumb along the axis).",
+       "text": "unknown"
+      },
+      {
+       "question_id": "joints[plunger_slide].limits",
+       "answer": "unknown",
+       "question": "What are the lower and upper limits of joint 'plunger_slide', measured from the CAD pose? Positive slides along axis [1, 0, 0].",
+       "text": "unknown"
+      }
+     ],
+     "after": [
+      {
+       "question_id": "joints[carriage_slide].limits",
+       "answer": "unknown",
+       "question": "What are the lower and upper limits of joint 'carriage_slide', measured from the CAD pose? Positive slides along axis [1, 0, 0].",
+       "text": "unknown"
+      },
+      {
+       "question_id": "joints[clamp_hinge].limits",
+       "answer": "unknown",
+       "question": "What are the lower and upper limits of joint 'clamp_hinge', measured from the CAD pose? Positive turns right-handed about axis [1, 0, 0] (thumb along the axis).",
+       "text": "unknown"
+      },
+      {
+       "question_id": "joints[plunger_slide].limits",
+       "answer": "unknown",
+       "question": "What are the lower and upper limits of joint 'plunger_slide', measured from the CAD pose? Positive slides along axis [1, 0, 0].",
+       "text": "unknown"
+      },
+      {
+       "question_id": "agent.drive_transmission",
+       "question": "Does the center shaft item_26 drive carriage SK-17-4620 through a screw or another mechanical coupling? If yes, describe the coupling and give the signed carriage travel in metres for one right-handed revolution of the shaft about STEP +X, if known. If the shaft has rotational stops, describe them. The smooth CAD cylinder does not show thread lead or handedness.",
+       "answer": "coupling: yes, a lead screw (the shaft turns inside a nut in the carriage crosshead). signed travel per revolution: unknown. rotational stops: none.",
+       "text": "coupling: yes, a lead screw (the shaft turns inside a nut in the carriage crosshead). signed travel per revolution: unknown. rotational stops: none."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "agent.syringe_retention",
+   "part": "kinematics",
+   "kind": "text",
+   "answer": "- barrel_retention: the saddle supports it from below and the closed clamp holds it down; the flange also locates it along X. - plunger_push_or_capture: the upright only pushes the thumb pad. - plunger_spin_and_withdrawal: it does not spin, and it stays inside the barrel. - release_sequence: open the clamp upward, then lift the syringe out of the saddle.",
+   "text": "- barrel_retention: the saddle supports it from below and the closed clamp holds it down; the flange also locates it along X. - plunger_push_or_capture: the upright only pushes the thumb pad. - plunger_spin_and_withdrawal: it does not spin, and it stays inside the barrel. - release_sequence: open the clamp upward, then lift the syringe out of the saddle.",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/expert_input/syringe_retention",
+     "before": null,
+     "after": "- barrel_retention: the saddle supports it from below and the closed clamp holds it down; the flange also locates it along X. - plunger_push_or_capture: the upright only pushes the thumb pad. - plunger_spin_and_withdrawal: it does not spin, and it stays inside the barrel. - release_sequence: open the clamp upward, then lift the syringe out of the saddle."
+    },
+    {
+     "path": "/interview",
+     "before": [
+      {
+       "question_id": "joints[carriage_slide].limits",
+       "answer": "unknown",
+       "question": "What are the lower and upper limits of joint 'carriage_slide', measured from the CAD pose? Positive slides along axis [1, 0, 0].",
+       "text": "unknown"
+      },
+      {
+       "question_id": "joints[clamp_hinge].limits",
+       "answer": "unknown",
+       "question": "What are the lower and upper limits of joint 'clamp_hinge', measured from the CAD pose? Positive turns right-handed about axis [1, 0, 0] (thumb along the axis).",
+       "text": "unknown"
+      },
+      {
+       "question_id": "joints[plunger_slide].limits",
+       "answer": "unknown",
+       "question": "What are the lower and upper limits of joint 'plunger_slide', measured from the CAD pose? Positive slides along axis [1, 0, 0].",
+       "text": "unknown"
+      },
+      {
+       "question_id": "agent.drive_transmission",
+       "question": "Does the center shaft item_26 drive carriage SK-17-4620 through a screw or another mechanical coupling? If yes, describe the coupling and give the signed carriage travel in metres for one right-handed revolution of the shaft about STEP +X, if known. If the shaft has rotational stops, describe them. The smooth CAD cylinder does not show thread lead or handedness.",
+       "answer": "coupling: yes, a lead screw (the shaft turns inside a nut in the carriage crosshead). signed travel per revolution: unknown. rotational stops: none.",
+       "text": "coupling: yes, a lead screw (the shaft turns inside a nut in the carriage crosshead). signed travel per revolution: unknown. rotational stops: none."
+      }
+     ],
+     "after": [
+      {
+       "question_id": "joints[carriage_slide].limits",
+       "answer": "unknown",
+       "question": "What are the lower and upper limits of joint 'carriage_slide', measured from the CAD pose? Positive slides along axis [1, 0, 0].",
+       "text": "unknown"
+      },
+      {
+       "question_id": "joints[clamp_hinge].limits",
+       "answer": "unknown",
+       "question": "What are the lower and upper limits of joint 'clamp_hinge', measured from the CAD pose? Positive turns right-handed about axis [1, 0, 0] (thumb along the axis).",
+       "text": "unknown"
+      },
+      {
+       "question_id": "joints[plunger_slide].limits",
+       "answer": "unknown",
+       "question": "What are the lower and upper limits of joint 'plunger_slide', measured from the CAD pose? Positive slides along axis [1, 0, 0].",
+       "text": "unknown"
+      },
+      {
+       "question_id": "agent.drive_transmission",
+       "question": "Does the center shaft item_26 drive carriage SK-17-4620 through a screw or another mechanical coupling? If yes, describe the coupling and give the signed carriage travel in metres for one right-handed revolution of the shaft about STEP +X, if known. If the shaft has rotational stops, describe them. The smooth CAD cylinder does not show thread lead or handedness.",
+       "answer": "coupling: yes, a lead screw (the shaft turns inside a nut in the carriage crosshead). signed travel per revolution: unknown. rotational stops: none.",
+       "text": "coupling: yes, a lead screw (the shaft turns inside a nut in the carriage crosshead). signed travel per revolution: unknown. rotational stops: none."
+      },
+      {
+       "question_id": "agent.syringe_retention",
+       "question": "With clamp unit_E8 closed, what holds syringe barrel SK-17-043 in place, and does carriage upright SBX366-67 only push plunger SK-17-049 or also capture it for pulling? Also state whether the plunger can freely spin or be pulled completely out of the barrel during the operation to be simulated. Describe how the syringe is released for removal.",
+       "answer": "- barrel_retention: the saddle supports it from below and the closed clamp holds it down; the flange also locates it along X. - plunger_push_or_capture: the upright only pushes the thumb pad. - plunger_spin_and_withdrawal: it does not spin, and it stays inside the barrel. - release_sequence: open the clamp upward, then lift the syringe out of the saddle.",
+       "text": "- barrel_retention: the saddle supports it from below and the closed clamp holds it down; the flange also locates it along X. - plunger_push_or_capture: the upright only pushes the thumb pad. - plunger_spin_and_withdrawal: it does not spin, and it stays inside the barrel. - release_sequence: open the clamp upward, then lift the syringe out of the saddle."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "agent.other_motion_or_removal",
+   "part": "kinematics",
+   "kind": "text",
+   "answer": "none",
+   "text": "none",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/expert_input/other_motion_or_removal",
+     "before": null,
+     "after": "none"
+    },
+    {
+     "path": "/interview",
+     "before": [
+      {
+       "question_id": "joints[carriage_slide].limits",
+       "answer": "unknown",
+       "question": "What are the lower and upper limits of joint 'carriage_slide', measured from the CAD pose? Positive slides along axis [1, 0, 0].",
+       "text": "unknown"
+      },
+      {
+       "question_id": "joints[clamp_hinge].limits",
+       "answer": "unknown",
+       "question": "What are the lower and upper limits of joint 'clamp_hinge', measured from the CAD pose? Positive turns right-handed about axis [1, 0, 0] (thumb along the axis).",
+       "text": "unknown"
+      },
+      {
+       "question_id": "joints[plunger_slide].limits",
+       "answer": "unknown",
+       "question": "What are the lower and upper limits of joint 'plunger_slide', measured from the CAD pose? Positive slides along axis [1, 0, 0].",
+       "text": "unknown"
+      },
+      {
+       "question_id": "agent.drive_transmission",
+       "question": "Does the center shaft item_26 drive carriage SK-17-4620 through a screw or another mechanical coupling? If yes, describe the coupling and give the signed carriage travel in metres for one right-handed revolution of the shaft about STEP +X, if known. If the shaft has rotational stops, describe them. The smooth CAD cylinder does not show thread lead or handedness.",
+       "answer": "coupling: yes, a lead screw (the shaft turns inside a nut in the carriage crosshead). signed travel per revolution: unknown. rotational stops: none.",
+       "text": "coupling: yes, a lead screw (the shaft turns inside a nut in the carriage crosshead). signed travel per revolution: unknown. rotational stops: none."
+      },
+      {
+       "question_id": "agent.syringe_retention",
+       "question": "With clamp unit_E8 closed, what holds syringe barrel SK-17-043 in place, and does carriage upright SBX366-67 only push plunger SK-17-049 or also capture it for pulling? Also state whether the plunger can freely spin or be pulled completely out of the barrel during the operation to be simulated. Describe how the syringe is released for removal.",
+       "answer": "- barrel_retention: the saddle supports it from below and the closed clamp holds it down; the flange also locates it along X. - plunger_push_or_capture: the upright only pushes the thumb pad. - plunger_spin_and_withdrawal: it does not spin, and it stays inside the barrel. - release_sequence: open the clamp upward, then lift the syringe out of the saddle.",
+       "text": "- barrel_retention: the saddle supports it from below and the closed clamp holds it down; the flange also locates it along X. - plunger_push_or_capture: the upright only pushes the thumb pad. - plunger_spin_and_withdrawal: it does not spin, and it stays inside the barrel. - release_sequence: open the clamp upward, then lift the syringe out of the saddle."
+      }
+     ],
+     "after": [
+      {
+       "question_id": "joints[carriage_slide].limits",
+       "answer": "unknown",
+       "question": "What are the lower and upper limits of joint 'carriage_slide', measured from the CAD pose? Positive slides along axis [1, 0, 0].",
+       "text": "unknown"
+      },
+      {
+       "question_id": "joints[clamp_hinge].limits",
+       "answer": "unknown",
+       "question": "What are the lower and upper limits of joint 'clamp_hinge', measured from the CAD pose? Positive turns right-handed about axis [1, 0, 0] (thumb along the axis).",
+       "text": "unknown"
+      },
+      {
+       "question_id": "joints[plunger_slide].limits",
+       "answer": "unknown",
+       "question": "What are the lower and upper limits of joint 'plunger_slide', measured from the CAD pose? Positive slides along axis [1, 0, 0].",
+       "text": "unknown"
+      },
+      {
+       "question_id": "agent.drive_transmission",
+       "question": "Does the center shaft item_26 drive carriage SK-17-4620 through a screw or another mechanical coupling? If yes, describe the coupling and give the signed carriage travel in metres for one right-handed revolution of the shaft about STEP +X, if known. If the shaft has rotational stops, describe them. The smooth CAD cylinder does not show thread lead or handedness.",
+       "answer": "coupling: yes, a lead screw (the shaft turns inside a nut in the carriage crosshead). signed travel per revolution: unknown. rotational stops: none.",
+       "text": "coupling: yes, a lead screw (the shaft turns inside a nut in the carriage crosshead). signed travel per revolution: unknown. rotational stops: none."
+      },
+      {
+       "question_id": "agent.syringe_retention",
+       "question": "With clamp unit_E8 closed, what holds syringe barrel SK-17-043 in place, and does carriage upright SBX366-67 only push plunger SK-17-049 or also capture it for pulling? Also state whether the plunger can freely spin or be pulled completely out of the barrel during the operation to be simulated. Describe how the syringe is released for removal.",
+       "answer": "- barrel_retention: the saddle supports it from below and the closed clamp holds it down; the flange also locates it along X. - plunger_push_or_capture: the upright only pushes the thumb pad. - plunger_spin_and_withdrawal: it does not spin, and it stays inside the barrel. - release_sequence: open the clamp upward, then lift the syringe out of the saddle.",
+       "text": "- barrel_retention: the saddle supports it from below and the closed clamp holds it down; the flange also locates it along X. - plunger_push_or_capture: the upright only pushes the thumb pad. - plunger_spin_and_withdrawal: it does not spin, and it stays inside the barrel. - release_sequence: open the clamp upward, then lift the syringe out of the saddle."
+      },
+      {
+       "question_id": "agent.other_motion_or_removal",
+       "question": "Beyond the proposed rotating coupling/shaft, sliding carriage, hinged clamp and sliding syringe plunger, does any other part move or come out during normal use? Include any syringe/barrel rotation that matters, adjustable feet, removable inserts, tubing or sample objects missing from this STEP. Give the CAD part name when available and describe the motion or removal; answer 'none' if the list is complete.",
+       "answer": "none",
+       "text": "none"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "agent.functional_spaces",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/expert_input/functional_spaces",
+     "before": null,
+     "after": "yes"
+    },
+    {
+     "path": "/interview",
+     "before": [
+      {
+       "question_id": "joints[carriage_slide].limits",
+       "answer": "unknown",
+       "question": "What are the lower and upper limits of joint 'carriage_slide', measured from the CAD pose? Positive slides along axis [1, 0, 0].",
+       "text": "unknown"
+      },
+      {
+       "question_id": "joints[clamp_hinge].limits",
+       "answer": "unknown",
+       "question": "What are the lower and upper limits of joint 'clamp_hinge', measured from the CAD pose? Positive turns right-handed about axis [1, 0, 0] (thumb along the axis).",
+       "text": "unknown"
+      },
+      {
+       "question_id": "joints[plunger_slide].limits",
+       "answer": "unknown",
+       "question": "What are the lower and upper limits of joint 'plunger_slide', measured from the CAD pose? Positive slides along axis [1, 0, 0].",
+       "text": "unknown"
+      },
+      {
+       "question_id": "agent.drive_transmission",
+       "question": "Does the center shaft item_26 drive carriage SK-17-4620 through a screw or another mechanical coupling? If yes, describe the coupling and give the signed carriage travel in metres for one right-handed revolution of the shaft about STEP +X, if known. If the shaft has rotational stops, describe them. The smooth CAD cylinder does not show thread lead or handedness.",
+       "answer": "coupling: yes, a lead screw (the shaft turns inside a nut in the carriage crosshead). signed travel per revolution: unknown. rotational stops: none.",
+       "text": "coupling: yes, a lead screw (the shaft turns inside a nut in the carriage crosshead). signed travel per revolution: unknown. rotational stops: none."
+      },
+      {
+       "question_id": "agent.syringe_retention",
+       "question": "With clamp unit_E8 closed, what holds syringe barrel SK-17-043 in place, and does carriage upright SBX366-67 only push plunger SK-17-049 or also capture it for pulling? Also state whether the plunger can freely spin or be pulled completely out of the barrel during the operation to be simulated. Describe how the syringe is released for removal.",
+       "answer": "- barrel_retention: the saddle supports it from below and the closed clamp holds it down; the flange also locates it along X. - plunger_push_or_capture: the upright only pushes the thumb pad. - plunger_spin_and_withdrawal: it does not spin, and it stays inside the barrel. - release_sequence: open the clamp upward, then lift the syringe out of the saddle.",
+       "text": "- barrel_retention: the saddle supports it from below and the closed clamp holds it down; the flange also locates it along X. - plunger_push_or_capture: the upright only pushes the thumb pad. - plunger_spin_and_withdrawal: it does not spin, and it stays inside the barrel. - release_sequence: open the clamp upward, then lift the syringe out of the saddle."
+      },
+      {
+       "question_id": "agent.other_motion_or_removal",
+       "question": "Beyond the proposed rotating coupling/shaft, sliding carriage, hinged clamp and sliding syringe plunger, does any other part move or come out during normal use? Include any syringe/barrel rotation that matters, adjustable feet, removable inserts, tubing or sample objects missing from this STEP. Give the CAD part name when available and describe the motion or removal; answer 'none' if the list is complete.",
+       "answer": "none",
+       "text": "none"
+      }
+     ],
+     "after": [
+      {
+       "question_id": "joints[carriage_slide].limits",
+       "answer": "unknown",
+       "question": "What are the lower and upper limits of joint 'carriage_slide', measured from the CAD pose? Positive slides along axis [1, 0, 0].",
+       "text": "unknown"
+      },
+      {
+       "question_id": "joints[clamp_hinge].limits",
+       "answer": "unknown",
+       "question": "What are the lower and upper limits of joint 'clamp_hinge', measured from the CAD pose? Positive turns right-handed about axis [1, 0, 0] (thumb along the axis).",
+       "text": "unknown"
+      },
+      {
+       "question_id": "joints[plunger_slide].limits",
+       "answer": "unknown",
+       "question": "What are the lower and upper limits of joint 'plunger_slide', measured from the CAD pose? Positive slides along axis [1, 0, 0].",
+       "text": "unknown"
+      },
+      {
+       "question_id": "agent.drive_transmission",
+       "question": "Does the center shaft item_26 drive carriage SK-17-4620 through a screw or another mechanical coupling? If yes, describe the coupling and give the signed carriage travel in metres for one right-handed revolution of the shaft about STEP +X, if known. If the shaft has rotational stops, describe them. The smooth CAD cylinder does not show thread lead or handedness.",
+       "answer": "coupling: yes, a lead screw (the shaft turns inside a nut in the carriage crosshead). signed travel per revolution: unknown. rotational stops: none.",
+       "text": "coupling: yes, a lead screw (the shaft turns inside a nut in the carriage crosshead). signed travel per revolution: unknown. rotational stops: none."
+      },
+      {
+       "question_id": "agent.syringe_retention",
+       "question": "With clamp unit_E8 closed, what holds syringe barrel SK-17-043 in place, and does carriage upright SBX366-67 only push plunger SK-17-049 or also capture it for pulling? Also state whether the plunger can freely spin or be pulled completely out of the barrel during the operation to be simulated. Describe how the syringe is released for removal.",
+       "answer": "- barrel_retention: the saddle supports it from below and the closed clamp holds it down; the flange also locates it along X. - plunger_push_or_capture: the upright only pushes the thumb pad. - plunger_spin_and_withdrawal: it does not spin, and it stays inside the barrel. - release_sequence: open the clamp upward, then lift the syringe out of the saddle.",
+       "text": "- barrel_retention: the saddle supports it from below and the closed clamp holds it down; the flange also locates it along X. - plunger_push_or_capture: the upright only pushes the thumb pad. - plunger_spin_and_withdrawal: it does not spin, and it stays inside the barrel. - release_sequence: open the clamp upward, then lift the syringe out of the saddle."
+      },
+      {
+       "question_id": "agent.other_motion_or_removal",
+       "question": "Beyond the proposed rotating coupling/shaft, sliding carriage, hinged clamp and sliding syringe plunger, does any other part move or come out during normal use? Include any syringe/barrel rotation that matters, adjustable feet, removable inserts, tubing or sample objects missing from this STEP. Give the CAD part name when available and describe the motion or removal; answer 'none' if the list is complete.",
+       "answer": "none",
+       "text": "none"
+      },
+      {
+       "question_id": "agent.functional_spaces",
+       "question": "Must collision shapes leave these CAD spaces open: the coupling's motor-shaft bore; the center-shaft bores in SBX520-16 and syringe saddle SK-17-037; all three carriage SK-17-041 bores; the open syringe saddle channel; clamp unit_E8's hinge-pin bore; and the full syringe barrel lumen including its flange opening? Answer yes if all are required. If no, explain in text which to change; also name any missing opening or insertion path.",
+       "answer": "yes",
+       "text": "yes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "bodies[drive_shaft].mass_kg",
+   "part": "dynamics",
+   "kind": "number",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "bodies[carriage].mass_kg",
+   "part": "dynamics",
+   "kind": "number",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "bodies[syringe_clamp].mass_kg",
+   "part": "dynamics",
+   "kind": "number",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "bodies[syringe_barrel].mass_kg",
+   "part": "dynamics",
+   "kind": "number",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "bodies[syringe_plunger].mass_kg",
+   "part": "dynamics",
+   "kind": "number",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "joints[drive_rotation].actuated",
+   "part": "dynamics",
+   "kind": "choice",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "joints[drive_rotation].effort_velocity",
+   "part": "dynamics",
+   "kind": "numbers",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "joints[carriage_slide].actuated",
+   "part": "dynamics",
+   "kind": "choice",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "joints[carriage_slide].effort_velocity",
+   "part": "dynamics",
+   "kind": "numbers",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "joints[clamp_hinge].actuated",
+   "part": "dynamics",
+   "kind": "choice",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "joints[clamp_hinge].effort_velocity",
+   "part": "dynamics",
+   "kind": "numbers",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "joints[plunger_slide].actuated",
+   "part": "dynamics",
+   "kind": "choice",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "joints[plunger_slide].effort_velocity",
+   "part": "dynamics",
+   "kind": "numbers",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "defaults.density_kg_m3",
+   "part": "dynamics",
+   "kind": "number",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "agent.syringe_contents",
+   "part": "dynamics",
+   "kind": "text",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  }
+ ],
+ "follow_up": [],
+ "names": {
+  "bodies": [
+   "base",
+   "drive_shaft",
+   "carriage",
+   "syringe_clamp",
+   "syringe_barrel",
+   "syringe_plunger"
+  ],
+  "joints": [
+   "drive_rotation",
+   "carriage_slide",
+   "clamp_hinge",
+   "plunger_slide"
+  ]
+ },
+ "contract_errors": []
+}

@@ -1,0 +1,593 @@
+{
+ "schema": "rigid_interview.v1",
+ "part": "kinematics",
+ "round": 0,
+ "contract_path": "work\\contract.json",
+ "contract_sha256": "58ac3f7b23352a0b805d06961b28c9280d0d55a4cfb179092bcc8ad2421ad380",
+ "note": "For each question write the value in `answer`; `text` is your own words, optional but recommended (kept as evidence). choice: one of `options`; confirm: \"yes\" or \"no\"; number: one number in `unit`; numbers: a list in the order of `fields`; text: free text (`text` alone is enough). \"unknown\" leaves the value unknown and it is not asked again. Leave `answer` and `text` empty to skip. Return kinematics.json and dynamics.json together.",
+ "questions": [
+  {
+   "id": "up_axis",
+   "rule": "up_axis",
+   "part": "kinematics",
+   "path": "/up_axis",
+   "kind": "choice",
+   "question": "Which axis of the CAD model points up (against gravity)?",
+   "options": [
+    "+Z",
+    "-Z",
+    "+Y",
+    "-Y",
+    "+X",
+    "-X"
+   ],
+   "current": {
+    "value": "+Z",
+    "status": "inferred"
+   },
+   "context": {
+    "model": {
+     "leaves": 28,
+     "leaf_names": [
+      "DIN912-M4x12",
+      "DIN912-M4x8",
+      "PN502-37",
+      "SBX366-67",
+      "SBX520-16",
+      "SK-17-026",
+      "SK-17-033",
+      "SK-17-037",
+      "SK-17-041",
+      "SK-17-043",
+      "SK-17-049",
+      "SK-17-052"
+     ],
+     "bbox_size_m": [
+      0.3,
+      0.08,
+      0.121
+     ]
+    }
+   },
+   "why": "The package is turned so that this axis becomes +Z, the simulator's up; without an answer +Z is assumed.",
+   "target": null,
+   "asked_by": "mcp",
+   "answer": "+Z",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "bodies[leadscrew].status",
+   "rule": "body",
+   "part": "kinematics",
+   "path": "/bodies/1/status",
+   "kind": "confirm",
+   "question": "Do these parts move together as one rigid body 'leadscrew'?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "current": {
+    "value": "inferred",
+    "status": "inferred"
+   },
+   "context": {
+    "leaves": 2,
+    "leaf_names": [
+     "item_26",
+     "part_07"
+    ],
+    "bbox_size_m": [
+     0.207,
+     0.02,
+     0.02
+    ]
+   },
+   "why": "Yes confirms the body; no marks it pending, and the agent must regroup its parts.",
+   "target": "leadscrew",
+   "asked_by": "mcp",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "bodies[carriage].status",
+   "rule": "body",
+   "part": "kinematics",
+   "path": "/bodies/2/status",
+   "kind": "confirm",
+   "question": "Do these parts move together as one rigid body 'carriage'?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "current": {
+    "value": "inferred",
+    "status": "inferred"
+   },
+   "context": {
+    "leaves": 5,
+    "leaf_names": [
+     "DIN912-M4x8",
+     "SBX366-67",
+     "SK-17-041",
+     "SK-17-049"
+    ],
+    "bbox_size_m": [
+     0.083,
+     0.06,
+     0.087
+    ]
+   },
+   "why": "Yes confirms the body; no marks it pending, and the agent must regroup its parts.",
+   "target": "carriage",
+   "asked_by": "mcp",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "bodies[syringe].status",
+   "rule": "body",
+   "part": "kinematics",
+   "path": "/bodies/3/status",
+   "kind": "confirm",
+   "question": "Do these parts move together as one rigid body 'syringe'?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "current": {
+    "value": "inferred",
+    "status": "inferred"
+   },
+   "context": {
+    "leaves": 1,
+    "leaf_names": [
+     "SK-17-043"
+    ],
+    "bbox_size_m": [
+     0.0805,
+     0.023,
+     0.023
+    ]
+   },
+   "why": "Yes confirms the body; no marks it pending, and the agent must regroup its parts.",
+   "target": "syringe",
+   "asked_by": "mcp",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "bodies[syringe].detachable",
+   "rule": "detachable",
+   "part": "kinematics",
+   "path": "/bodies/3/detachable",
+   "kind": "confirm",
+   "question": "Is 'syringe' taken out or lifted off in use (a free object)?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "current": {
+    "value": true,
+    "status": "inferred"
+   },
+   "context": {
+    "leaves": 1,
+    "leaf_names": [
+     "SK-17-043"
+    ],
+    "bbox_size_m": [
+     0.0805,
+     0.023,
+     0.023
+    ]
+   },
+   "why": "A detachable body is a free object in the simulation; otherwise it stays attached.",
+   "target": "syringe",
+   "asked_by": "mcp",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "bodies[clamp].status",
+   "rule": "body",
+   "part": "kinematics",
+   "path": "/bodies/4/status",
+   "kind": "confirm",
+   "question": "Do these parts move together as one rigid body 'clamp'?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "current": {
+    "value": "inferred",
+    "status": "inferred"
+   },
+   "context": {
+    "leaves": 1,
+    "leaf_names": [
+     "unit_E8"
+    ],
+    "bbox_size_m": [
+     0.018,
+     0.047,
+     0.006
+    ]
+   },
+   "why": "Yes confirms the body; no marks it pending, and the agent must regroup its parts.",
+   "target": "clamp",
+   "asked_by": "mcp",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "default_body",
+   "rule": "default_body",
+   "part": "kinematics",
+   "path": "/bodies/0/status",
+   "kind": "confirm",
+   "question": "Do all remaining parts stay fixed together as 'base' (none of them moves on its own)?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "current": {
+    "value": "inferred",
+    "status": "inferred"
+   },
+   "context": {
+    "leaves": 19,
+    "leaf_names": [
+     "DIN912-M4x12",
+     "PN502-37",
+     "SBX520-16",
+     "SK-17-026",
+     "SK-17-033",
+     "SK-17-037",
+     "SK-17-052",
+     "body_A2",
+     "detail_C8",
+     "holder_05",
+     "piece_10"
+    ],
+    "bbox_size_m": [
+     0.3,
+     0.08,
+     0.12
+    ]
+   },
+   "why": "Yes confirms the fixed default body; no marks it pending, and the agent must split out what moves.",
+   "target": "base",
+   "asked_by": "mcp",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "joints[leadscrew_spin].status",
+   "rule": "joint",
+   "part": "kinematics",
+   "path": "/joints/0/status",
+   "kind": "confirm",
+   "question": "Is joint 'leadscrew_spin' right: 'leadscrew' turns on 'base' (continuous) along/about axis [1, 0, 0] through [0.08, 0.04, 0.031] m?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "current": {
+    "value": "inferred",
+    "status": "inferred"
+   },
+   "context": {
+    "type": "continuous",
+    "parent": "base",
+    "child": "leadscrew",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "origin_m": [
+     0.08,
+     0.04,
+     0.031
+    ]
+   },
+   "why": "Yes confirms the joint; no marks it pending, and the agent must correct it.",
+   "target": "leadscrew_spin",
+   "asked_by": "mcp",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "joints[leadscrew_spin].home",
+   "rule": "home",
+   "part": "kinematics",
+   "path": "/joints/0/home",
+   "kind": "number",
+   "question": "Where does joint 'leadscrew_spin' rest at the start (0 = as drawn in the CAD)? Positive turns right-handed about axis [1, 0, 0] (thumb along the axis).",
+   "unit": "rad",
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "type": "continuous",
+    "parent": "base",
+    "child": "leadscrew",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "origin_m": [
+     0.08,
+     0.04,
+     0.031
+    ]
+   },
+   "why": "The simulation starts the joint there; unknown means the CAD pose.",
+   "target": "leadscrew_spin",
+   "asked_by": "mcp",
+   "answer": 0,
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "joints[carriage_slide].status",
+   "rule": "joint",
+   "part": "kinematics",
+   "path": "/joints/1/status",
+   "kind": "confirm",
+   "question": "Is joint 'carriage_slide' right: 'carriage' slides on 'base' (prismatic) along/about axis [1, 0, 0] through [0.131, 0.04, 0.031] m?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "current": {
+    "value": "inferred",
+    "status": "inferred"
+   },
+   "context": {
+    "type": "prismatic",
+    "parent": "base",
+    "child": "carriage",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "origin_m": [
+     0.131,
+     0.04,
+     0.031
+    ]
+   },
+   "why": "Yes confirms the joint; no marks it pending, and the agent must correct it.",
+   "target": "carriage_slide",
+   "asked_by": "mcp",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "joints[carriage_slide].limits",
+   "rule": "limits",
+   "part": "kinematics",
+   "path": "/joints/1/limits",
+   "kind": "numbers",
+   "question": "What are the lower and upper limits of joint 'carriage_slide', measured from the CAD pose? Positive slides along axis [1, 0, 0].",
+   "fields": [
+    "lower",
+    "upper"
+   ],
+   "unit": "m",
+   "current": {
+    "value": [
+     null,
+     null
+    ],
+    "status": "pending"
+   },
+   "context": {
+    "type": "prismatic",
+    "parent": "base",
+    "child": "carriage",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "origin_m": [
+     0.131,
+     0.04,
+     0.031
+    ]
+   },
+   "why": "Until both are known the joint is written as a fixed (locked) joint; with them it moves in that range.",
+   "target": "carriage_slide",
+   "asked_by": "mcp",
+   "answer": "unknown",
+   "text": "0",
+   "answered_by": "user"
+  },
+  {
+   "id": "joints[carriage_slide].home",
+   "rule": "home",
+   "part": "kinematics",
+   "path": "/joints/1/home",
+   "kind": "number",
+   "question": "Where does joint 'carriage_slide' rest at the start (0 = as drawn in the CAD)? Positive slides along axis [1, 0, 0].",
+   "unit": "m",
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "type": "prismatic",
+    "parent": "base",
+    "child": "carriage",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "origin_m": [
+     0.131,
+     0.04,
+     0.031
+    ]
+   },
+   "why": "The simulation starts the joint there; unknown means the CAD pose.",
+   "target": "carriage_slide",
+   "asked_by": "mcp",
+   "answer": 0,
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "joints[clamp_hinge].status",
+   "rule": "joint",
+   "part": "kinematics",
+   "path": "/joints/2/status",
+   "kind": "confirm",
+   "question": "Is joint 'clamp_hinge' right: 'clamp' turns on 'base' (revolute) along/about axis [1, 0, 0] through [0.225, 0.066, 0.106] m?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "current": {
+    "value": "inferred",
+    "status": "inferred"
+   },
+   "context": {
+    "type": "revolute",
+    "parent": "base",
+    "child": "clamp",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "origin_m": [
+     0.225,
+     0.066,
+     0.106
+    ]
+   },
+   "why": "Yes confirms the joint; no marks it pending, and the agent must correct it.",
+   "target": "clamp_hinge",
+   "asked_by": "mcp",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "joints[clamp_hinge].limits",
+   "rule": "limits",
+   "part": "kinematics",
+   "path": "/joints/2/limits",
+   "kind": "numbers",
+   "question": "What are the lower and upper limits of joint 'clamp_hinge', measured from the CAD pose? Positive turns right-handed about axis [1, 0, 0] (thumb along the axis).",
+   "fields": [
+    "lower",
+    "upper"
+   ],
+   "unit": "rad",
+   "current": {
+    "value": [
+     null,
+     null
+    ],
+    "status": "pending"
+   },
+   "context": {
+    "type": "revolute",
+    "parent": "base",
+    "child": "clamp",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "origin_m": [
+     0.225,
+     0.066,
+     0.106
+    ]
+   },
+   "why": "Until both are known the joint is written as a fixed (locked) joint; with them it moves in that range.",
+   "target": "clamp_hinge",
+   "asked_by": "mcp",
+   "answer": [
+    -1.57,
+    0
+   ],
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "joints[clamp_hinge].home",
+   "rule": "home",
+   "part": "kinematics",
+   "path": "/joints/2/home",
+   "kind": "number",
+   "question": "Where does joint 'clamp_hinge' rest at the start (0 = as drawn in the CAD)? Positive turns right-handed about axis [1, 0, 0] (thumb along the axis).",
+   "unit": "rad",
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "type": "revolute",
+    "parent": "base",
+    "child": "clamp",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "origin_m": [
+     0.225,
+     0.066,
+     0.106
+    ]
+   },
+   "why": "The simulation starts the joint there; unknown means the CAD pose.",
+   "target": "clamp_hinge",
+   "asked_by": "mcp",
+   "answer": 0,
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "agent.plunger_with_carriage",
+   "asked_by": "agent",
+   "part": "kinematics",
+   "kind": "confirm",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "question": "The plunger SK-17-049 (thumb plate against the pusher block SBX366-67 at x=136 mm) is grouped with the carriage so that it moves with the carriage along X and pushes into the syringe barrel. Is that right, i.e. the plunger stays with the carriage when the syringe barrel is taken out? Answer 'no' if the plunger is a free part that is removed together with the syringe (say so in text).",
+   "why": "Decides whether the plunger is part of the moving carriage or of the detachable syringe.",
+   "target": "carriage",
+   "patch": [
+    {
+     "op": "set",
+     "path": "/bodies/2/status",
+     "value": "confirmed"
+    }
+   ],
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user"
+  }
+ ]
+}

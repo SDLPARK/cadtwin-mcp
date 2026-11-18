@@ -1,0 +1,2378 @@
+{
+ "schema": "rigid_contract.v2",
+ "step_sha256": "1f73326371a246108f0d07d598f028ee200fc7a2baf2604ea1d0bd61fb66b7da",
+ "up_axis": {
+  "axis": "+Z",
+  "status": "confirmed",
+  "evidence": [
+   {
+    "kind": "geometry",
+    "ref": "TB-51-1560/HFS170-42; detail_F3; XG213-10",
+    "text": "Four feet sit below the cabinet bottom, at Z=-12..0 mm; cabinet bottom is Z=0..10 mm. Drawer floors and rack support upright vials whose axes are parallel to Z, and the three blind wells open at the maximum Z surface. These jointly indicate +Z against gravity; interview confirmation remains required."
+   },
+   {
+    "kind": "interview",
+    "ref": "up_axis",
+    "text": "+Z"
+   }
+  ]
+ },
+ "default_body": "base",
+ "bodies": [
+  {
+   "name": "base",
+   "select": [],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "occ:0:1:1:1/0:1:1:1:1",
+     "text": "TB-51-1560 groups the cabinet panels, shelf, four feet and cabinet screws. The outer C channels of all four slide assemblies remain on the cabinet."
+    },
+    {
+     "kind": "geometry",
+     "ref": "work/inspect_geometry.py; work/overview.png",
+     "text": "Six cabinet panels bound two forward-open compartments. Outer guide channels align with the cabinet side screws; the separate inner bars align with drawer side screws. The top three-well holder is provisionally included; its attachment is not established by CAD and is asked separately."
+    },
+    {
+     "kind": "interview",
+     "ref": "default_body",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.top_holder_removable",
+     "text": "The three-hole holder is fixed on top of the cabinet. Only the insert and the four vials are removable."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.additional_motion_or_removal",
+     "text": "None beyond those. Each vial and its cap are one piece; the cap is not removed separately. The drawers stay on their rails (0 to 200 mm travel, 50 mm engagement at the end) and are not taken off. Keep the three holder holes and the four insert cells open for picking and placing the vials."
+    }
+   ],
+   "collision": {
+    "method": "primitives",
+    "primitives": [
+     {
+      "shape": "box",
+      "min_m": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "max_m": [
+       0.36,
+       0.3,
+       0.01
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.0,
+       0.0,
+       0.01
+      ],
+      "max_m": [
+       0.01,
+       0.3,
+       0.25
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.35,
+       0.0,
+       0.01
+      ],
+      "max_m": [
+       0.36,
+       0.3,
+       0.25
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.0,
+       0.0,
+       0.25
+      ],
+      "max_m": [
+       0.36,
+       0.3,
+       0.26
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.01,
+       0.29,
+       0.01
+      ],
+      "max_m": [
+       0.35,
+       0.3,
+       0.25
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.01,
+       0.0,
+       0.125
+      ],
+      "max_m": [
+       0.35,
+       0.29,
+       0.133
+      ]
+     },
+     {
+      "shape": "difference",
+      "stock": {
+       "shape": "box",
+       "min_m": [
+        0.23,
+        0.02,
+        0.26
+       ],
+       "max_m": [
+        0.2725,
+        0.08,
+        0.3
+       ]
+      },
+      "cutter": {
+       "shape": "cylinder",
+       "center_m": [
+        0.255,
+        0.05,
+        0.285
+       ],
+       "axis": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "radius_m": 0.014,
+       "length_m": 0.03
+      }
+     },
+     {
+      "shape": "difference",
+      "stock": {
+       "shape": "box",
+       "min_m": [
+        0.2725,
+        0.02,
+        0.26
+       ],
+       "max_m": [
+        0.3075,
+        0.08,
+        0.3
+       ]
+      },
+      "cutter": {
+       "shape": "cylinder",
+       "center_m": [
+        0.29,
+        0.05,
+        0.285
+       ],
+       "axis": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "radius_m": 0.014,
+       "length_m": 0.03
+      }
+     },
+     {
+      "shape": "difference",
+      "stock": {
+       "shape": "box",
+       "min_m": [
+        0.3075,
+        0.02,
+        0.26
+       ],
+       "max_m": [
+        0.35,
+        0.08,
+        0.3
+       ]
+      },
+      "cutter": {
+       "shape": "cylinder",
+       "center_m": [
+        0.325,
+        0.05,
+        0.285
+       ],
+       "axis": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "radius_m": 0.014,
+       "length_m": 0.03
+      }
+     },
+     {
+      "shape": "cylinder",
+      "center_m": [
+       0.03,
+       0.03,
+       -0.006
+      ],
+      "axis": [
+       0.0,
+       0.0,
+       -1.0
+      ],
+      "radius_m": 0.015,
+      "length_m": 0.012
+     },
+     {
+      "shape": "cylinder",
+      "center_m": [
+       0.03,
+       0.27,
+       -0.006
+      ],
+      "axis": [
+       0.0,
+       0.0,
+       -1.0
+      ],
+      "radius_m": 0.015,
+      "length_m": 0.012
+     },
+     {
+      "shape": "cylinder",
+      "center_m": [
+       0.33,
+       0.03,
+       -0.006
+      ],
+      "axis": [
+       0.0,
+       0.0,
+       -1.0
+      ],
+      "radius_m": 0.015,
+      "length_m": 0.012
+     },
+     {
+      "shape": "cylinder",
+      "center_m": [
+       0.33,
+       0.27,
+       -0.006
+      ],
+      "axis": [
+       0.0,
+       0.0,
+       -1.0
+      ],
+      "radius_m": 0.015,
+      "length_m": 0.012
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.01,
+       0.015,
+       0.175
+      ],
+      "max_m": [
+       0.023,
+       0.265,
+       0.18
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.01,
+       0.015,
+       0.18
+      ],
+      "max_m": [
+       0.017,
+       0.265,
+       0.205
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.01,
+       0.015,
+       0.205
+      ],
+      "max_m": [
+       0.023,
+       0.265,
+       0.21
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.337,
+       0.015,
+       0.175
+      ],
+      "max_m": [
+       0.35,
+       0.265,
+       0.18
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.337,
+       0.015,
+       0.205
+      ],
+      "max_m": [
+       0.35,
+       0.265,
+       0.21
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.343,
+       0.015,
+       0.18
+      ],
+      "max_m": [
+       0.35,
+       0.265,
+       0.205
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.01,
+       0.015,
+       0.052
+      ],
+      "max_m": [
+       0.023,
+       0.265,
+       0.057
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.01,
+       0.015,
+       0.057
+      ],
+      "max_m": [
+       0.017,
+       0.265,
+       0.082
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.01,
+       0.015,
+       0.082
+      ],
+      "max_m": [
+       0.023,
+       0.265,
+       0.087
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.337,
+       0.015,
+       0.052
+      ],
+      "max_m": [
+       0.35,
+       0.265,
+       0.057
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.337,
+       0.015,
+       0.082
+      ],
+      "max_m": [
+       0.35,
+       0.265,
+       0.087
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.343,
+       0.015,
+       0.057
+      ],
+      "max_m": [
+       0.35,
+       0.265,
+       0.082
+      ]
+     }
+    ]
+   },
+   "collision_evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/draft_model.py",
+     "text": "Axis-aligned planar BREPs are partitioned at their CAD face coordinates and merged into exact solid boxes. Cylinders retain their CAD radius and axial extent. Top wells use box-minus-cylinder shapes at CAD dimensions. Cosmetic screw collision is omitted; visuals and mass geometry remain. No enclosing body hull is used."
+    }
+   ],
+   "detachable": false
+  },
+  {
+   "name": "drawer_upper",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:6"
+    },
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:2/0:1:1:12:2"
+    },
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:3/0:1:1:15:2"
+    }
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "occ:0:1:1:1/0:1:1:1:6",
+     "text": "TB-51-4520 contains drawer bottom, walls, front, three-piece pull handle and their fasteners; these are one rigid moving assembly."
+    },
+    {
+     "kind": "geometry",
+     "ref": "occ:0:1:1:1/0:1:1:1:2/0:1:1:12:2; occ:0:1:1:1/0:1:1:1:3/0:1:1:15:2",
+     "text": "Both rectangular TB-51-025 inner guide bars adjoin the drawer sides and drawer-side screw axes; attach them to this drawer, while the enclosing C channels stay with base. Channels run along STEP Y."
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[drawer_upper+1].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.additional_motion_or_removal",
+     "text": "None beyond those. Each vial and its cap are one piece; the cap is not removed separately. The drawers stay on their rails (0 to 200 mm travel, 50 mm engagement at the end) and are not taken off. Keep the three holder holes and the four insert cells open for picking and placing the vials."
+    }
+   ],
+   "collision": {
+    "method": "primitives",
+    "primitives": [
+     {
+      "shape": "box",
+      "min_m": [
+       0.0175,
+       0.015,
+       0.1805
+      ],
+      "max_m": [
+       0.024,
+       0.265,
+       0.2045
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.336,
+       0.015,
+       0.1805
+      ],
+      "max_m": [
+       0.3425,
+       0.265,
+       0.2045
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.024,
+       0.005,
+       0.14
+      ],
+      "max_m": [
+       0.336,
+       0.265,
+       0.146
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.024,
+       0.005,
+       0.146
+      ],
+      "max_m": [
+       0.03,
+       0.265,
+       0.216
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.33,
+       0.005,
+       0.146
+      ],
+      "max_m": [
+       0.336,
+       0.265,
+       0.216
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.03,
+       0.259,
+       0.146
+      ],
+      "max_m": [
+       0.33,
+       0.265,
+       0.216
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.03,
+       0.005,
+       0.146
+      ],
+      "max_m": [
+       0.33,
+       0.011,
+       0.216
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.002,
+       -0.012,
+       0.136
+      ],
+      "max_m": [
+       0.358,
+       0.0,
+       0.247
+      ]
+     },
+     {
+      "shape": "cylinder",
+      "center_m": [
+       0.23,
+       -0.0295,
+       0.1915
+      ],
+      "axis": [
+       -0.0,
+       -1.0,
+       0.0
+      ],
+      "radius_m": 0.005,
+      "length_m": 0.035
+     },
+     {
+      "shape": "cylinder",
+      "center_m": [
+       0.13,
+       -0.0295,
+       0.1915
+      ],
+      "axis": [
+       -0.0,
+       -1.0,
+       0.0
+      ],
+      "radius_m": 0.005,
+      "length_m": 0.035
+     },
+     {
+      "shape": "cylinder",
+      "center_m": [
+       0.18,
+       -0.053,
+       0.1915
+      ],
+      "axis": [
+       1.0,
+       -0.0,
+       0.0
+      ],
+      "radius_m": 0.006,
+      "length_m": 0.13
+     }
+    ]
+   },
+   "collision_evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/draft_model.py",
+     "text": "Axis-aligned planar BREPs are partitioned at their CAD face coordinates and merged into exact solid boxes. Cylinders retain their CAD radius and axial extent. Top wells use box-minus-cylinder shapes at CAD dimensions. Cosmetic screw collision is omitted; visuals and mass geometry remain. No enclosing body hull is used."
+    }
+   ],
+   "detachable": false
+  },
+  {
+   "name": "drawer_lower",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:7"
+    },
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:4/0:1:1:12:2"
+    },
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:5/0:1:1:15:2"
+    }
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "occ:0:1:1:1/0:1:1:1:7",
+     "text": "TB-51-4520 contains drawer bottom, walls, front, three-piece pull handle and their fasteners; these are one rigid moving assembly."
+    },
+    {
+     "kind": "geometry",
+     "ref": "occ:0:1:1:1/0:1:1:1:4/0:1:1:12:2; occ:0:1:1:1/0:1:1:1:5/0:1:1:15:2",
+     "text": "Both rectangular TB-51-025 inner guide bars adjoin the drawer sides and drawer-side screw axes; attach them to this drawer, while the enclosing C channels stay with base. Channels run along STEP Y."
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[drawer_upper+1].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.additional_motion_or_removal",
+     "text": "None beyond those. Each vial and its cap are one piece; the cap is not removed separately. The drawers stay on their rails (0 to 200 mm travel, 50 mm engagement at the end) and are not taken off. Keep the three holder holes and the four insert cells open for picking and placing the vials."
+    }
+   ],
+   "collision": {
+    "method": "primitives",
+    "primitives": [
+     {
+      "shape": "box",
+      "min_m": [
+       0.0175,
+       0.015,
+       0.0575
+      ],
+      "max_m": [
+       0.024,
+       0.265,
+       0.0815
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.336,
+       0.015,
+       0.0575
+      ],
+      "max_m": [
+       0.3425,
+       0.265,
+       0.0815
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.024,
+       0.005,
+       0.017
+      ],
+      "max_m": [
+       0.336,
+       0.265,
+       0.023
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.024,
+       0.005,
+       0.023
+      ],
+      "max_m": [
+       0.03,
+       0.265,
+       0.093
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.33,
+       0.005,
+       0.023
+      ],
+      "max_m": [
+       0.336,
+       0.265,
+       0.093
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.03,
+       0.259,
+       0.023
+      ],
+      "max_m": [
+       0.33,
+       0.265,
+       0.093
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.03,
+       0.005,
+       0.023
+      ],
+      "max_m": [
+       0.33,
+       0.011,
+       0.093
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.002,
+       -0.012,
+       0.013
+      ],
+      "max_m": [
+       0.358,
+       0.0,
+       0.124
+      ]
+     },
+     {
+      "shape": "cylinder",
+      "center_m": [
+       0.23,
+       -0.0295,
+       0.0685
+      ],
+      "axis": [
+       -0.0,
+       -1.0,
+       0.0
+      ],
+      "radius_m": 0.005,
+      "length_m": 0.035
+     },
+     {
+      "shape": "cylinder",
+      "center_m": [
+       0.13,
+       -0.0295,
+       0.0685
+      ],
+      "axis": [
+       -0.0,
+       -1.0,
+       0.0
+      ],
+      "radius_m": 0.005,
+      "length_m": 0.035
+     },
+     {
+      "shape": "cylinder",
+      "center_m": [
+       0.18,
+       -0.053,
+       0.0685
+      ],
+      "axis": [
+       1.0,
+       -0.0,
+       0.0
+      ],
+      "radius_m": 0.006,
+      "length_m": 0.13
+     }
+    ]
+   },
+   "collision_evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/draft_model.py",
+     "text": "Axis-aligned planar BREPs are partitioned at their CAD face coordinates and merged into exact solid boxes. Cylinders retain their CAD radius and axial extent. Top wells use box-minus-cylinder shapes at CAD dimensions. Cosmetic screw collision is omitted; visuals and mass geometry remain. No enclosing body hull is used."
+    }
+   ],
+   "detachable": false
+  },
+  {
+   "name": "rack",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:8"
+    }
+   ],
+   "detachable": true,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "occ:0:1:1:1/0:1:1:1:8",
+     "text": "detail_F3 is a separate one-solid insert: 280 x 160 mm floor, 3 mm thick at Z=23..26 mm, with three 40 mm high parallel dividers. It rests on the lower drawer floor at Z=23 mm and has no modeled fastener to it; infer a lift-out four-lane insert, requiring confirmation."
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[rack].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[rack].detachable",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.top_holder_removable",
+     "text": "The three-hole holder is fixed on top of the cabinet. Only the insert and the four vials are removable."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.additional_motion_or_removal",
+     "text": "None beyond those. Each vial and its cap are one piece; the cap is not removed separately. The drawers stay on their rails (0 to 200 mm travel, 50 mm engagement at the end) and are not taken off. Keep the three holder holes and the four insert cells open for picking and placing the vials."
+    }
+   ],
+   "collision": {
+    "method": "primitives",
+    "primitives": [
+     {
+      "shape": "box",
+      "min_m": [
+       0.04,
+       0.02,
+       0.023
+      ],
+      "max_m": [
+       0.32,
+       0.18,
+       0.026
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.1085,
+       0.02,
+       0.026
+      ],
+      "max_m": [
+       0.1115,
+       0.18,
+       0.066
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.1785,
+       0.02,
+       0.026
+      ],
+      "max_m": [
+       0.1815,
+       0.18,
+       0.066
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.2485,
+       0.02,
+       0.026
+      ],
+      "max_m": [
+       0.2515,
+       0.18,
+       0.066
+      ]
+     }
+    ]
+   },
+   "collision_evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/draft_model.py",
+     "text": "Axis-aligned planar BREPs are partitioned at their CAD face coordinates and merged into exact solid boxes. Cylinders retain their CAD radius and axial extent. Top wells use box-minus-cylinder shapes at CAD dimensions. Cosmetic screw collision is omitted; visuals and mass geometry remain. No enclosing body hull is used."
+    }
+   ]
+  },
+  {
+   "name": "vial_1",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:9"
+    }
+   ],
+   "detachable": true,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "occ:0:1:1:1/0:1:1:1:9",
+     "text": "TB-51-6460 consists of coaxial cap_13 (diameter 27.5 mm, height 52 mm) and TB-51-044 (diameter 24 mm, height 12 mm). Treat the assembled vial and closure as one carried rigid object; independent closure handling is asked in the interview."
+    },
+    {
+     "kind": "geometry",
+     "ref": "occ:0:1:1:1/0:1:1:1:9",
+     "text": "This assembly rests at Z=26 mm on one rack lane, with no modeled fastener or kinematic connection. Infer that it can be lifted out independently. The STEP models both components as filled cylinders and does not encode contents or a cap thread."
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[vial_1+3].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[vial_1+3].detachable",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.top_holder_removable",
+     "text": "The three-hole holder is fixed on top of the cabinet. Only the insert and the four vials are removable."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.additional_motion_or_removal",
+     "text": "None beyond those. Each vial and its cap are one piece; the cap is not removed separately. The drawers stay on their rails (0 to 200 mm travel, 50 mm engagement at the end) and are not taken off. Keep the three holder holes and the four insert cells open for picking and placing the vials."
+    }
+   ],
+   "collision": {
+    "method": "primitives",
+    "primitives": [
+     {
+      "shape": "cylinder",
+      "center_m": [
+       0.07425,
+       0.1,
+       0.052
+      ],
+      "axis": [
+       0.0,
+       0.0,
+       -1.0
+      ],
+      "radius_m": 0.01375,
+      "length_m": 0.052
+     },
+     {
+      "shape": "cylinder",
+      "center_m": [
+       0.07425,
+       0.1,
+       0.084
+      ],
+      "axis": [
+       0.0,
+       0.0,
+       -1.0
+      ],
+      "radius_m": 0.012,
+      "length_m": 0.012
+     }
+    ]
+   },
+   "collision_evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/draft_model.py",
+     "text": "Axis-aligned planar BREPs are partitioned at their CAD face coordinates and merged into exact solid boxes. Cylinders retain their CAD radius and axial extent. Top wells use box-minus-cylinder shapes at CAD dimensions. Cosmetic screw collision is omitted; visuals and mass geometry remain. No enclosing body hull is used."
+    }
+   ]
+  },
+  {
+   "name": "vial_2",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:10"
+    }
+   ],
+   "detachable": true,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "occ:0:1:1:1/0:1:1:1:10",
+     "text": "TB-51-6460 consists of coaxial cap_13 (diameter 27.5 mm, height 52 mm) and TB-51-044 (diameter 24 mm, height 12 mm). Treat the assembled vial and closure as one carried rigid object; independent closure handling is asked in the interview."
+    },
+    {
+     "kind": "geometry",
+     "ref": "occ:0:1:1:1/0:1:1:1:10",
+     "text": "This assembly rests at Z=26 mm on one rack lane, with no modeled fastener or kinematic connection. Infer that it can be lifted out independently. The STEP models both components as filled cylinders and does not encode contents or a cap thread."
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[vial_1+3].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[vial_1+3].detachable",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.top_holder_removable",
+     "text": "The three-hole holder is fixed on top of the cabinet. Only the insert and the four vials are removable."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.additional_motion_or_removal",
+     "text": "None beyond those. Each vial and its cap are one piece; the cap is not removed separately. The drawers stay on their rails (0 to 200 mm travel, 50 mm engagement at the end) and are not taken off. Keep the three holder holes and the four insert cells open for picking and placing the vials."
+    }
+   ],
+   "collision": {
+    "method": "primitives",
+    "primitives": [
+     {
+      "shape": "cylinder",
+      "center_m": [
+       0.145,
+       0.1,
+       0.052
+      ],
+      "axis": [
+       0.0,
+       0.0,
+       -1.0
+      ],
+      "radius_m": 0.01375,
+      "length_m": 0.052
+     },
+     {
+      "shape": "cylinder",
+      "center_m": [
+       0.145,
+       0.1,
+       0.084
+      ],
+      "axis": [
+       0.0,
+       0.0,
+       -1.0
+      ],
+      "radius_m": 0.012,
+      "length_m": 0.012
+     }
+    ]
+   },
+   "collision_evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/draft_model.py",
+     "text": "Axis-aligned planar BREPs are partitioned at their CAD face coordinates and merged into exact solid boxes. Cylinders retain their CAD radius and axial extent. Top wells use box-minus-cylinder shapes at CAD dimensions. Cosmetic screw collision is omitted; visuals and mass geometry remain. No enclosing body hull is used."
+    }
+   ]
+  },
+  {
+   "name": "vial_3",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:11"
+    }
+   ],
+   "detachable": true,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "occ:0:1:1:1/0:1:1:1:11",
+     "text": "TB-51-6460 consists of coaxial cap_13 (diameter 27.5 mm, height 52 mm) and TB-51-044 (diameter 24 mm, height 12 mm). Treat the assembled vial and closure as one carried rigid object; independent closure handling is asked in the interview."
+    },
+    {
+     "kind": "geometry",
+     "ref": "occ:0:1:1:1/0:1:1:1:11",
+     "text": "This assembly rests at Z=26 mm on one rack lane, with no modeled fastener or kinematic connection. Infer that it can be lifted out independently. The STEP models both components as filled cylinders and does not encode contents or a cap thread."
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[vial_1+3].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[vial_1+3].detachable",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.top_holder_removable",
+     "text": "The three-hole holder is fixed on top of the cabinet. Only the insert and the four vials are removable."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.additional_motion_or_removal",
+     "text": "None beyond those. Each vial and its cap are one piece; the cap is not removed separately. The drawers stay on their rails (0 to 200 mm travel, 50 mm engagement at the end) and are not taken off. Keep the three holder holes and the four insert cells open for picking and placing the vials."
+    }
+   ],
+   "collision": {
+    "method": "primitives",
+    "primitives": [
+     {
+      "shape": "cylinder",
+      "center_m": [
+       0.215,
+       0.1,
+       0.052
+      ],
+      "axis": [
+       0.0,
+       0.0,
+       -1.0
+      ],
+      "radius_m": 0.01375,
+      "length_m": 0.052
+     },
+     {
+      "shape": "cylinder",
+      "center_m": [
+       0.215,
+       0.1,
+       0.084
+      ],
+      "axis": [
+       0.0,
+       0.0,
+       -1.0
+      ],
+      "radius_m": 0.012,
+      "length_m": 0.012
+     }
+    ]
+   },
+   "collision_evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/draft_model.py",
+     "text": "Axis-aligned planar BREPs are partitioned at their CAD face coordinates and merged into exact solid boxes. Cylinders retain their CAD radius and axial extent. Top wells use box-minus-cylinder shapes at CAD dimensions. Cosmetic screw collision is omitted; visuals and mass geometry remain. No enclosing body hull is used."
+    }
+   ]
+  },
+  {
+   "name": "vial_4",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:12"
+    }
+   ],
+   "detachable": true,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "occ:0:1:1:1/0:1:1:1:12",
+     "text": "TB-51-6460 consists of coaxial cap_13 (diameter 27.5 mm, height 52 mm) and TB-51-044 (diameter 24 mm, height 12 mm). Treat the assembled vial and closure as one carried rigid object; independent closure handling is asked in the interview."
+    },
+    {
+     "kind": "geometry",
+     "ref": "occ:0:1:1:1/0:1:1:1:12",
+     "text": "This assembly rests at Z=26 mm on one rack lane, with no modeled fastener or kinematic connection. Infer that it can be lifted out independently. The STEP models both components as filled cylinders and does not encode contents or a cap thread."
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[vial_1+3].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[vial_1+3].detachable",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.top_holder_removable",
+     "text": "The three-hole holder is fixed on top of the cabinet. Only the insert and the four vials are removable."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.additional_motion_or_removal",
+     "text": "None beyond those. Each vial and its cap are one piece; the cap is not removed separately. The drawers stay on their rails (0 to 200 mm travel, 50 mm engagement at the end) and are not taken off. Keep the three holder holes and the four insert cells open for picking and placing the vials."
+    }
+   ],
+   "collision": {
+    "method": "primitives",
+    "primitives": [
+     {
+      "shape": "cylinder",
+      "center_m": [
+       0.28575,
+       0.1,
+       0.052
+      ],
+      "axis": [
+       0.0,
+       0.0,
+       -1.0
+      ],
+      "radius_m": 0.01375,
+      "length_m": 0.052
+     },
+     {
+      "shape": "cylinder",
+      "center_m": [
+       0.28575,
+       0.1,
+       0.084
+      ],
+      "axis": [
+       0.0,
+       0.0,
+       -1.0
+      ],
+      "radius_m": 0.012,
+      "length_m": 0.012
+     }
+    ]
+   },
+   "collision_evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/draft_model.py",
+     "text": "Axis-aligned planar BREPs are partitioned at their CAD face coordinates and merged into exact solid boxes. Cylinders retain their CAD radius and axial extent. Top wells use box-minus-cylinder shapes at CAD dimensions. Cosmetic screw collision is omitted; visuals and mass geometry remain. No enclosing body hull is used."
+    }
+   ]
+  }
+ ],
+ "excluded": [],
+ "joints": [
+  {
+   "name": "drawer_upper_slide",
+   "type": "prismatic",
+   "parent": "base",
+   "child": "drawer_upper",
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "origin_m": [
+    0.18,
+    0.14,
+    0.1925
+   ],
+   "limits": {
+    "lower": 0.0,
+    "upper": 0.2,
+    "effort": null,
+    "velocity": null
+   },
+   "home": 0.0,
+   "actuated": null,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "TB-51-019 / part_F3 / TB-51-025; work/inspect_geometry.py",
+     "text": "Opposed 250 mm long C channels contain separate rectangular inner bars, with 0.5 mm cross-section clearances. Their only unconstrained guide direction is STEP Y. Drawer handles project toward negative Y, chosen as positive opening travel. CAD pose is the displacement reference only, not an asserted home or travel stop; limits and actuation are unknown."
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[drawer_upper_slide+1].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[drawer_upper_slide+1].limits",
+     "text": "[0.0, 0.2]"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[drawer_upper_slide+1].home",
+     "text": "0"
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.additional_motion_or_removal",
+     "text": "None beyond those. Each vial and its cap are one piece; the cap is not removed separately. The drawers stay on their rails (0 to 200 mm travel, 50 mm engagement at the end) and are not taken off. Keep the three holder holes and the four insert cells open for picking and placing the vials."
+    }
+   ],
+   "rail_engagement_at_upper_limit_m": 0.05
+  },
+  {
+   "name": "drawer_lower_slide",
+   "type": "prismatic",
+   "parent": "base",
+   "child": "drawer_lower",
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "origin_m": [
+    0.18,
+    0.14,
+    0.0695
+   ],
+   "limits": {
+    "lower": 0.0,
+    "upper": 0.2,
+    "effort": null,
+    "velocity": null
+   },
+   "home": 0.0,
+   "actuated": null,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "TB-51-019 / part_F3 / TB-51-025; work/inspect_geometry.py",
+     "text": "Opposed 250 mm long C channels contain separate rectangular inner bars, with 0.5 mm cross-section clearances. Their only unconstrained guide direction is STEP Y. Drawer handles project toward negative Y, chosen as positive opening travel. CAD pose is the displacement reference only, not an asserted home or travel stop; limits and actuation are unknown."
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[drawer_upper_slide+1].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[drawer_upper_slide+1].limits",
+     "text": "[0.0, 0.2]"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[drawer_upper_slide+1].home",
+     "text": "0"
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.additional_motion_or_removal",
+     "text": "None beyond those. Each vial and its cap are one piece; the cap is not removed separately. The drawers stay on their rails (0 to 200 mm travel, 50 mm engagement at the end) and are not taken off. Keep the three holder holes and the four insert cells open for picking and placing the vials."
+    }
+   ],
+   "rail_engagement_at_upper_limit_m": 0.05
+  }
+ ],
+ "functional_spaces": [
+  {
+   "name": "cabinet_lower_access",
+   "body": "base",
+   "kind": "void",
+   "shape": {
+    "shape": "box",
+    "min_m": [
+     0.0245,
+     -0.02,
+     0.0105
+    ],
+    "max_m": [
+     0.3355,
+     0.2895,
+     0.1245
+    ]
+   },
+   "basis": "Open cabinet compartment and its forward insertion corridor; the shelf/panels and outside slide channels must not be replaced by an enclosing hull. Test against base only, not the drawers inside it.",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/inspect_geometry.py; work/inventory/inventory.json",
+     "text": "Open cabinet compartment and its forward insertion corridor; the shelf/panels and outside slide channels must not be replaced by an enclosing hull. Test against base only, not the drawers inside it."
+    }
+   ]
+  },
+  {
+   "name": "cabinet_upper_access",
+   "body": "base",
+   "kind": "void",
+   "shape": {
+    "shape": "box",
+    "min_m": [
+     0.0245,
+     -0.02,
+     0.1335
+    ],
+    "max_m": [
+     0.3355,
+     0.2895,
+     0.2495
+    ]
+   },
+   "basis": "Open cabinet compartment and its forward insertion corridor; the shelf/panels and outside slide channels must not be replaced by an enclosing hull. Test against base only, not the drawers inside it.",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/inspect_geometry.py; work/inventory/inventory.json",
+     "text": "Open cabinet compartment and its forward insertion corridor; the shelf/panels and outside slide channels must not be replaced by an enclosing hull. Test against base only, not the drawers inside it."
+    }
+   ]
+  },
+  {
+   "name": "guide_lower_left",
+   "body": "base",
+   "kind": "void",
+   "shape": {
+    "shape": "box",
+    "min_m": [
+     0.0172,
+     0.0152,
+     0.0572
+    ],
+    "max_m": [
+     0.0228,
+     0.2648,
+     0.0818
+    ]
+   },
+   "basis": "Measured C-channel empty section admits the moving inner bar. The void belongs to base; the bar belongs to the drawer. Probe envelope is inset 0.2 mm from the channel surfaces.",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/inspect_geometry.py; work/inventory/inventory.json",
+     "text": "Measured C-channel empty section admits the moving inner bar. The void belongs to base; the bar belongs to the drawer. Probe envelope is inset 0.2 mm from the channel surfaces."
+    }
+   ]
+  },
+  {
+   "name": "guide_lower_right",
+   "body": "base",
+   "kind": "void",
+   "shape": {
+    "shape": "box",
+    "min_m": [
+     0.3372,
+     0.0152,
+     0.0572
+    ],
+    "max_m": [
+     0.3428,
+     0.2648,
+     0.0818
+    ]
+   },
+   "basis": "Measured C-channel empty section admits the moving inner bar. The void belongs to base; the bar belongs to the drawer. Probe envelope is inset 0.2 mm from the channel surfaces.",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/inspect_geometry.py; work/inventory/inventory.json",
+     "text": "Measured C-channel empty section admits the moving inner bar. The void belongs to base; the bar belongs to the drawer. Probe envelope is inset 0.2 mm from the channel surfaces."
+    }
+   ]
+  },
+  {
+   "name": "guide_upper_left",
+   "body": "base",
+   "kind": "void",
+   "shape": {
+    "shape": "box",
+    "min_m": [
+     0.0172,
+     0.0152,
+     0.1802
+    ],
+    "max_m": [
+     0.0228,
+     0.2648,
+     0.2048
+    ]
+   },
+   "basis": "Measured C-channel empty section admits the moving inner bar. The void belongs to base; the bar belongs to the drawer. Probe envelope is inset 0.2 mm from the channel surfaces.",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/inspect_geometry.py; work/inventory/inventory.json",
+     "text": "Measured C-channel empty section admits the moving inner bar. The void belongs to base; the bar belongs to the drawer. Probe envelope is inset 0.2 mm from the channel surfaces."
+    }
+   ]
+  },
+  {
+   "name": "guide_upper_right",
+   "body": "base",
+   "kind": "void",
+   "shape": {
+    "shape": "box",
+    "min_m": [
+     0.3372,
+     0.0152,
+     0.1802
+    ],
+    "max_m": [
+     0.3428,
+     0.2648,
+     0.2048
+    ]
+   },
+   "basis": "Measured C-channel empty section admits the moving inner bar. The void belongs to base; the bar belongs to the drawer. Probe envelope is inset 0.2 mm from the channel surfaces.",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/inspect_geometry.py; work/inventory/inventory.json",
+     "text": "Measured C-channel empty section admits the moving inner bar. The void belongs to base; the bar belongs to the drawer. Probe envelope is inset 0.2 mm from the channel surfaces."
+    }
+   ]
+  },
+  {
+   "name": "drawer_lower_storage",
+   "body": "drawer_lower",
+   "kind": "void",
+   "shape": {
+    "shape": "box",
+    "min_m": [
+     0.0302,
+     0.0112,
+     0.0232
+    ],
+    "max_m": [
+     0.3298,
+     0.2588,
+     0.1238
+    ]
+   },
+   "basis": "Open storage interior above the six-millimetre drawer floor and between the four walls; racks, samples and handling tools must enter here. Envelope is inset 0.2 mm from solid surfaces.",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/inspect_geometry.py; work/inventory/inventory.json",
+     "text": "Open storage interior above the six-millimetre drawer floor and between the four walls; racks, samples and handling tools must enter here. Envelope is inset 0.2 mm from solid surfaces."
+    }
+   ]
+  },
+  {
+   "name": "drawer_lower_handle_grip",
+   "body": "drawer_lower",
+   "kind": "void",
+   "shape": {
+    "shape": "box",
+    "min_m": [
+     0.136,
+     -0.0465,
+     0.064
+    ],
+    "max_m": [
+     0.224,
+     -0.0125,
+     0.073
+    ]
+   },
+   "basis": "Clear gap between the pull bar and drawer front, between the two cylindrical standoffs; a grasp must fit here.",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/inspect_geometry.py; work/inventory/inventory.json",
+     "text": "Clear gap between the pull bar and drawer front, between the two cylindrical standoffs; a grasp must fit here."
+    }
+   ]
+  },
+  {
+   "name": "drawer_upper_storage",
+   "body": "drawer_upper",
+   "kind": "void",
+   "shape": {
+    "shape": "box",
+    "min_m": [
+     0.0302,
+     0.0112,
+     0.1462
+    ],
+    "max_m": [
+     0.3298,
+     0.2588,
+     0.2468
+    ]
+   },
+   "basis": "Open storage interior above the six-millimetre drawer floor and between the four walls; racks, samples and handling tools must enter here. Envelope is inset 0.2 mm from solid surfaces.",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/inspect_geometry.py; work/inventory/inventory.json",
+     "text": "Open storage interior above the six-millimetre drawer floor and between the four walls; racks, samples and handling tools must enter here. Envelope is inset 0.2 mm from solid surfaces."
+    }
+   ]
+  },
+  {
+   "name": "drawer_upper_handle_grip",
+   "body": "drawer_upper",
+   "kind": "void",
+   "shape": {
+    "shape": "box",
+    "min_m": [
+     0.136,
+     -0.0465,
+     0.187
+    ],
+    "max_m": [
+     0.224,
+     -0.0125,
+     0.196
+    ]
+   },
+   "basis": "Clear gap between the pull bar and drawer front, between the two cylindrical standoffs; a grasp must fit here.",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/inspect_geometry.py; work/inventory/inventory.json",
+     "text": "Clear gap between the pull bar and drawer front, between the two cylindrical standoffs; a grasp must fit here."
+    }
+   ]
+  },
+  {
+   "name": "rack_lane_1",
+   "body": "rack",
+   "kind": "void",
+   "shape": {
+    "shape": "box",
+    "min_m": [
+     0.0402,
+     0.0202,
+     0.0262
+    ],
+    "max_m": [
+     0.1083,
+     0.1798,
+     0.0902
+    ]
+   },
+   "basis": "Open lane above the insert floor and between measured 3 mm divider plates; the vial and its insertion/removal path must remain clear. No cylindrical well is present in this insert.",
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/inspect_geometry.py; work/inventory/inventory.json",
+     "text": "Open lane above the insert floor and between measured 3 mm divider plates; the vial and its insertion/removal path must remain clear. No cylindrical well is present in this insert."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.additional_motion_or_removal",
+     "text": "None beyond those. Each vial and its cap are one piece; the cap is not removed separately. The drawers stay on their rails (0 to 200 mm travel, 50 mm engagement at the end) and are not taken off. Keep the three holder holes and the four insert cells open for picking and placing the vials."
+    }
+   ]
+  },
+  {
+   "name": "rack_lane_2",
+   "body": "rack",
+   "kind": "void",
+   "shape": {
+    "shape": "box",
+    "min_m": [
+     0.1117,
+     0.0202,
+     0.0262
+    ],
+    "max_m": [
+     0.1783,
+     0.1798,
+     0.0902
+    ]
+   },
+   "basis": "Open lane above the insert floor and between measured 3 mm divider plates; the vial and its insertion/removal path must remain clear. No cylindrical well is present in this insert.",
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/inspect_geometry.py; work/inventory/inventory.json",
+     "text": "Open lane above the insert floor and between measured 3 mm divider plates; the vial and its insertion/removal path must remain clear. No cylindrical well is present in this insert."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.additional_motion_or_removal",
+     "text": "None beyond those. Each vial and its cap are one piece; the cap is not removed separately. The drawers stay on their rails (0 to 200 mm travel, 50 mm engagement at the end) and are not taken off. Keep the three holder holes and the four insert cells open for picking and placing the vials."
+    }
+   ]
+  },
+  {
+   "name": "rack_lane_3",
+   "body": "rack",
+   "kind": "void",
+   "shape": {
+    "shape": "box",
+    "min_m": [
+     0.1817,
+     0.0202,
+     0.0262
+    ],
+    "max_m": [
+     0.2483,
+     0.1798,
+     0.0902
+    ]
+   },
+   "basis": "Open lane above the insert floor and between measured 3 mm divider plates; the vial and its insertion/removal path must remain clear. No cylindrical well is present in this insert.",
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/inspect_geometry.py; work/inventory/inventory.json",
+     "text": "Open lane above the insert floor and between measured 3 mm divider plates; the vial and its insertion/removal path must remain clear. No cylindrical well is present in this insert."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.additional_motion_or_removal",
+     "text": "None beyond those. Each vial and its cap are one piece; the cap is not removed separately. The drawers stay on their rails (0 to 200 mm travel, 50 mm engagement at the end) and are not taken off. Keep the three holder holes and the four insert cells open for picking and placing the vials."
+    }
+   ]
+  },
+  {
+   "name": "rack_lane_4",
+   "body": "rack",
+   "kind": "void",
+   "shape": {
+    "shape": "box",
+    "min_m": [
+     0.2517,
+     0.0202,
+     0.0262
+    ],
+    "max_m": [
+     0.3198,
+     0.1798,
+     0.0902
+    ]
+   },
+   "basis": "Open lane above the insert floor and between measured 3 mm divider plates; the vial and its insertion/removal path must remain clear. No cylindrical well is present in this insert.",
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/inspect_geometry.py; work/inventory/inventory.json",
+     "text": "Open lane above the insert floor and between measured 3 mm divider plates; the vial and its insertion/removal path must remain clear. No cylindrical well is present in this insert."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.additional_motion_or_removal",
+     "text": "None beyond those. Each vial and its cap are one piece; the cap is not removed separately. The drawers stay on their rails (0 to 200 mm travel, 50 mm engagement at the end) and are not taken off. Keep the three holder holes and the four insert cells open for picking and placing the vials."
+    }
+   ]
+  },
+  {
+   "name": "rack_vial_seating",
+   "body": "rack",
+   "kind": "support",
+   "points_m": [
+    [
+     0.07425,
+     0.1,
+     0.026
+    ],
+    [
+     0.145,
+     0.1,
+     0.026
+    ],
+    [
+     0.215,
+     0.1,
+     0.026
+    ],
+    [
+     0.28575,
+     0.1,
+     0.026
+    ]
+   ],
+   "tolerance_m": 0.0001,
+   "basis": "All four CAD vial bases rest on the rack floor at Z=26 mm.",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/inventory/inventory.json",
+     "text": "All four CAD vial bases rest on the rack floor at Z=26 mm."
+    }
+   ]
+  },
+  {
+   "name": "lower_drawer_rack_seating",
+   "body": "drawer_lower",
+   "kind": "support",
+   "points_m": [
+    [
+     0.045,
+     0.025,
+     0.023
+    ],
+    [
+     0.045,
+     0.175,
+     0.023
+    ],
+    [
+     0.315,
+     0.025,
+     0.023
+    ],
+    [
+     0.315,
+     0.175,
+     0.023
+    ]
+   ],
+   "tolerance_m": 0.0001,
+   "basis": "The removable insert bottom coincides with the lower drawer floor at Z=23 mm.",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/inventory/inventory.json",
+     "text": "The removable insert bottom coincides with the lower drawer floor at Z=23 mm."
+    }
+   ]
+  },
+  {
+   "name": "top_well_1",
+   "body": "base",
+   "kind": "void",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.255,
+     0.05,
+     0.285
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.0139,
+    "length_m": 0.0298
+   },
+   "basis": "XG213-10 contains a measured diameter 28 mm, depth 30 mm blind cylindrical well from Z=300 to 270 mm. A diameter 27.5 mm CAD vial fits with 0.25 mm radial clearance. Test envelope is inset 0.1 mm from wall/floor/rim; keep the modeled bottom.",
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/inspect_geometry.py; work/inventory/inventory.json",
+     "text": "XG213-10 contains a measured diameter 28 mm, depth 30 mm blind cylindrical well from Z=300 to 270 mm. A diameter 27.5 mm CAD vial fits with 0.25 mm radial clearance. Test envelope is inset 0.1 mm from wall/floor/rim; keep the modeled bottom."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.additional_motion_or_removal",
+     "text": "None beyond those. Each vial and its cap are one piece; the cap is not removed separately. The drawers stay on their rails (0 to 200 mm travel, 50 mm engagement at the end) and are not taken off. Keep the three holder holes and the four insert cells open for picking and placing the vials."
+    }
+   ]
+  },
+  {
+   "name": "top_well_1_floor",
+   "body": "base",
+   "kind": "support",
+   "points_m": [
+    [
+     0.255,
+     0.05,
+     0.27
+    ]
+   ],
+   "tolerance_m": 0.0001,
+   "basis": "Measured blind-well floor at Z=270 mm supports an inserted vial; do not turn the blind well into a through hole.",
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/inventory/inventory.json",
+     "text": "Measured blind-well floor at Z=270 mm supports an inserted vial; do not turn the blind well into a through hole."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.additional_motion_or_removal",
+     "text": "None beyond those. Each vial and its cap are one piece; the cap is not removed separately. The drawers stay on their rails (0 to 200 mm travel, 50 mm engagement at the end) and are not taken off. Keep the three holder holes and the four insert cells open for picking and placing the vials."
+    }
+   ]
+  },
+  {
+   "name": "top_well_2",
+   "body": "base",
+   "kind": "void",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.29,
+     0.05,
+     0.285
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.0139,
+    "length_m": 0.0298
+   },
+   "basis": "XG213-10 contains a measured diameter 28 mm, depth 30 mm blind cylindrical well from Z=300 to 270 mm. A diameter 27.5 mm CAD vial fits with 0.25 mm radial clearance. Test envelope is inset 0.1 mm from wall/floor/rim; keep the modeled bottom.",
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/inspect_geometry.py; work/inventory/inventory.json",
+     "text": "XG213-10 contains a measured diameter 28 mm, depth 30 mm blind cylindrical well from Z=300 to 270 mm. A diameter 27.5 mm CAD vial fits with 0.25 mm radial clearance. Test envelope is inset 0.1 mm from wall/floor/rim; keep the modeled bottom."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.additional_motion_or_removal",
+     "text": "None beyond those. Each vial and its cap are one piece; the cap is not removed separately. The drawers stay on their rails (0 to 200 mm travel, 50 mm engagement at the end) and are not taken off. Keep the three holder holes and the four insert cells open for picking and placing the vials."
+    }
+   ]
+  },
+  {
+   "name": "top_well_2_floor",
+   "body": "base",
+   "kind": "support",
+   "points_m": [
+    [
+     0.29,
+     0.05,
+     0.27
+    ]
+   ],
+   "tolerance_m": 0.0001,
+   "basis": "Measured blind-well floor at Z=270 mm supports an inserted vial; do not turn the blind well into a through hole.",
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/inventory/inventory.json",
+     "text": "Measured blind-well floor at Z=270 mm supports an inserted vial; do not turn the blind well into a through hole."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.additional_motion_or_removal",
+     "text": "None beyond those. Each vial and its cap are one piece; the cap is not removed separately. The drawers stay on their rails (0 to 200 mm travel, 50 mm engagement at the end) and are not taken off. Keep the three holder holes and the four insert cells open for picking and placing the vials."
+    }
+   ]
+  },
+  {
+   "name": "top_well_3",
+   "body": "base",
+   "kind": "void",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.325,
+     0.05,
+     0.285
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.0139,
+    "length_m": 0.0298
+   },
+   "basis": "XG213-10 contains a measured diameter 28 mm, depth 30 mm blind cylindrical well from Z=300 to 270 mm. A diameter 27.5 mm CAD vial fits with 0.25 mm radial clearance. Test envelope is inset 0.1 mm from wall/floor/rim; keep the modeled bottom.",
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/inspect_geometry.py; work/inventory/inventory.json",
+     "text": "XG213-10 contains a measured diameter 28 mm, depth 30 mm blind cylindrical well from Z=300 to 270 mm. A diameter 27.5 mm CAD vial fits with 0.25 mm radial clearance. Test envelope is inset 0.1 mm from wall/floor/rim; keep the modeled bottom."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.additional_motion_or_removal",
+     "text": "None beyond those. Each vial and its cap are one piece; the cap is not removed separately. The drawers stay on their rails (0 to 200 mm travel, 50 mm engagement at the end) and are not taken off. Keep the three holder holes and the four insert cells open for picking and placing the vials."
+    }
+   ]
+  },
+  {
+   "name": "top_well_3_floor",
+   "body": "base",
+   "kind": "support",
+   "points_m": [
+    [
+     0.325,
+     0.05,
+     0.27
+    ]
+   ],
+   "tolerance_m": 0.0001,
+   "basis": "Measured blind-well floor at Z=270 mm supports an inserted vial; do not turn the blind well into a through hole.",
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/inventory/inventory.json",
+     "text": "Measured blind-well floor at Z=270 mm supports an inserted vial; do not turn the blind well into a through hole."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.additional_motion_or_removal",
+     "text": "None beyond those. Each vial and its cap are one piece; the cap is not removed separately. The drawers stay on their rails (0 to 200 mm travel, 50 mm engagement at the end) and are not taken off. Keep the three holder holes and the four insert cells open for picking and placing the vials."
+    }
+   ]
+  }
+ ],
+ "collision": {
+  "default": "convex_decomposition",
+  "omit_select": [
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:12"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:13"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:14"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:15"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:16"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:17"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:18"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:19"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:20"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:21"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:22"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:23"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:24"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:25"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:26"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:27"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:28"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:29"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:30"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:31"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:32"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:33"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:34"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:35"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:36"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:37"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:38"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:39"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:40"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:41"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:42"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:43"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:44"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:45"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:46"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:47"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:48"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:49"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:6/0:1:1:17:8"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:6/0:1:1:17:9"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:6/0:1:1:17:10"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:6/0:1:1:17:11"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:6/0:1:1:17:12"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:6/0:1:1:17:13"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:6/0:1:1:17:14"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:6/0:1:1:17:15"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:6/0:1:1:17:16"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:6/0:1:1:17:17"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:6/0:1:1:17:18"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:6/0:1:1:17:19"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:6/0:1:1:17:20"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:6/0:1:1:17:21"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:6/0:1:1:17:22"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:6/0:1:1:17:23"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:7/0:1:1:17:8"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:7/0:1:1:17:9"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:7/0:1:1:17:10"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:7/0:1:1:17:11"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:7/0:1:1:17:12"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:7/0:1:1:17:13"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:7/0:1:1:17:14"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:7/0:1:1:17:15"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:7/0:1:1:17:16"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:7/0:1:1:17:17"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:7/0:1:1:17:18"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:7/0:1:1:17:19"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:7/0:1:1:17:20"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:7/0:1:1:17:21"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:7/0:1:1:17:22"
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:7/0:1:1:17:23"
+   }
+  ],
+  "omit_below_extent_m": null,
+  "max_hull_vertices": 64
+ },
+ "defaults": {
+  "density_kg_m3": null
+ },
+ "visual": {
+  "linear_deflection_m": 0.0002,
+  "relative_deflection": 0.002,
+  "angular_deflection_rad": 0.35
+ },
+ "budget": {
+  "max_collision_elements": null
+ },
+ "draft_notes": {
+  "leaf_occurrences": 116,
+  "structure": "assembly",
+  "top_level": [
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1",
+    "name": "TB-51-1560",
+    "leaves": 49
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:2",
+    "name": "TB-51-1490",
+    "leaves": 2
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:3",
+    "name": "TB-51-6510",
+    "leaves": 2
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:4",
+    "name": "TB-51-1490",
+    "leaves": 2
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:5",
+    "name": "TB-51-6510",
+    "leaves": 2
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:6",
+    "name": "TB-51-4520",
+    "leaves": 25
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:7",
+    "name": "TB-51-4520",
+    "leaves": 25
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:8",
+    "name": "detail_F3",
+    "leaves": 1
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:9",
+    "name": "TB-51-6460",
+    "leaves": 2
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:10",
+    "name": "TB-51-6460",
+    "leaves": 2
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:11",
+    "name": "TB-51-6460",
+    "leaves": 2
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:12",
+    "name": "TB-51-6460",
+    "leaves": 2
+   }
+  ],
+  "units": [
+   "millimetre"
+  ]
+ },
+ "agent_answers": {
+  "additional_motion_or_removal": "None beyond those. Each vial and its cap are one piece; the cap is not removed separately. The drawers stay on their rails (0 to 200 mm travel, 50 mm engagement at the end) and are not taken off. Keep the three holder holes and the four insert cells open for picking and placing the vials."
+ },
+ "model_notes": [
+  "All coordinates are STEP world coordinates in metres. The expert confirms +Z up, both drawer axes along [0,-1,0], 0..0.200 m travel relative to the exported CAD pose, and home displacement 0 m.",
+  "Per agent.top_holder_removable, XG213-10 is fixed on top of the cabinet and stays in base. Only the insert and four assembled vials are removable during normal use.",
+  "Per agent.additional_motion_or_removal, each vial and its cap remain one rigid piece; no independent cap motion or detachment is modeled. Both drawers stay on their rails, with 0.050 m rail engagement at their 0.200 m travel limit.",
+  "The expert requires all three holder wells and all four insert cells to remain open for picking and placing vials. Their measured CAD shapes and collision primitives are retained, with functional voids scoped to the owning body.",
+  "The six optional dynamics questions were skipped. Body masses, densities, contents masses, actuation, effort and velocity remain as they were after rigid_apply; no passive or motor-driven behavior is inferred from the device description. Friction and other unprovided contact parameters remain unspecified.",
+  "No package was built during round 1, and no Isaac Sim runtime validation was performed."
+ ],
+ "interview": [
+  {
+   "question_id": "agent.top_holder_removable",
+   "question": "Can the three-well block XG213-10 on top of the cabinet (X=230..350, Y=20..80, Z=260..300 mm) be lifted off as a separate object during normal use? Answer yes for removable, no for fixed to the cabinet, or unknown. A yes moves its CAD part and well collision spaces into one detachable body.",
+   "answer": "no",
+   "text": "The three-hole holder is fixed on top of the cabinet. Only the insert and the four vials are removable."
+  },
+  {
+   "question_id": "agent.additional_motion_or_removal",
+   "question": "Beyond the two sliding drawers, lift-out four-lane rack, and four removable assembled vials, what else moves independently or can be removed during normal operation? In particular, are the small top cylinders TB-51-044 separate removable vial closures, and can a drawer be released completely from its rails? Describe any such part, how it moves or detaches, and any other required insertion space; otherwise answer none. Do not treat screw disassembly for maintenance as normal operation.",
+   "answer": "None beyond those. Each vial and its cap are one piece; the cap is not removed separately. The drawers stay on their rails (0 to 200 mm travel, 50 mm engagement at the end) and are not taken off. Keep the three holder holes and the four insert cells open for picking and placing the vials.",
+   "text": "None beyond those. Each vial and its cap are one piece; the cap is not removed separately. The drawers stay on their rails (0 to 200 mm travel, 50 mm engagement at the end) and are not taken off. Keep the three holder holes and the four insert cells open for picking and placing the vials."
+  }
+ ]
+}

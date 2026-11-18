@@ -1,0 +1,10 @@
+{
+ "schema": "rigid_interview.v1",
+ "part": "dynamics",
+ "round": 1,
+ "contract_path": "work\\contract.json",
+ "contract_sha256": "6c205aa234bcae6a999998c76bad26bc3604eea9ae99b9572e69172e1f0313d2",
+ "follow_up_path": "round0\\applied.json",
+ "note": "For each question write the value in `answer`; `text` is your own words, optional but recommended (kept as evidence). choice: one of `options`; confirm: \"yes\" or \"no\"; number: one number in `unit`; numbers: a list in the order of `fields`; text: free text (`text` alone is enough). \"unknown\" leaves the value unknown and it is not asked again. Leave `answer` and `text` empty to skip. Return kinematics.json and dynamics.json together.",
+ "questions": []
+}

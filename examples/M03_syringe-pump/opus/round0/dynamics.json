@@ -1,0 +1,504 @@
+{
+ "schema": "rigid_interview.v1",
+ "part": "dynamics",
+ "round": 0,
+ "contract_path": "work\\contract.json",
+ "contract_sha256": "3fe35ecc29551ab611556155622d1c4035e30b6e324aeb44ad017846765df336",
+ "note": "For each question write the value in `answer`; `text` is your own words, optional but recommended (kept as evidence). choice: one of `options`; confirm: \"yes\" or \"no\"; number: one number in `unit`; numbers: a list in the order of `fields`; text: free text (`text` alone is enough). \"unknown\" leaves the value unknown and it is not asked again. Leave `answer` and `text` empty to skip. Return kinematics.json and dynamics.json together.",
+ "questions": [
+  {
+   "id": "bodies[lead_screw].mass_kg",
+   "rule": "mass",
+   "part": "dynamics",
+   "path": "/bodies/1/mass_kg",
+   "kind": "number",
+   "question": "What is the total mass of body 'lead_screw'?",
+   "unit": "kg",
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "leaves": 2,
+    "leaf_names": [
+     "item_26",
+     "part_07"
+    ],
+    "bbox_size_m": [
+     0.207,
+     0.02,
+     0.02
+    ]
+   },
+   "why": "Otherwise its mass and inertia are CAD volume x density, an assumption; with the mass the inertia is scaled to it.",
+   "target": "lead_screw",
+   "asked_by": "mcp",
+   "answer": "",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "bodies[carriage].mass_kg",
+   "rule": "mass",
+   "part": "dynamics",
+   "path": "/bodies/2/mass_kg",
+   "kind": "number",
+   "question": "What is the total mass of body 'carriage'?",
+   "unit": "kg",
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "leaves": 4,
+    "leaf_names": [
+     "DIN912-M4x8",
+     "SBX366-67",
+     "SK-17-041"
+    ],
+    "bbox_size_m": [
+     0.03,
+     0.06,
+     0.087
+    ]
+   },
+   "why": "Otherwise its mass and inertia are CAD volume x density, an assumption; with the mass the inertia is scaled to it.",
+   "target": "carriage",
+   "asked_by": "mcp",
+   "answer": "",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "bodies[clamp_arm].mass_kg",
+   "rule": "mass",
+   "part": "dynamics",
+   "path": "/bodies/3/mass_kg",
+   "kind": "number",
+   "question": "What is the total mass of body 'clamp_arm'?",
+   "unit": "kg",
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "leaves": 1,
+    "leaf_names": [
+     "unit_E8"
+    ],
+    "bbox_size_m": [
+     0.018,
+     0.047,
+     0.006
+    ]
+   },
+   "why": "Otherwise its mass and inertia are CAD volume x density, an assumption; with the mass the inertia is scaled to it.",
+   "target": "clamp_arm",
+   "asked_by": "mcp",
+   "answer": "",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "bodies[syringe_barrel].mass_kg",
+   "rule": "mass",
+   "part": "dynamics",
+   "path": "/bodies/4/mass_kg",
+   "kind": "number",
+   "question": "What is the total mass of body 'syringe_barrel'?",
+   "unit": "kg",
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "leaves": 1,
+    "leaf_names": [
+     "SK-17-043"
+    ],
+    "bbox_size_m": [
+     0.0805,
+     0.023,
+     0.023
+    ]
+   },
+   "why": "Otherwise its mass and inertia are CAD volume x density, an assumption; with the mass the inertia is scaled to it.",
+   "target": "syringe_barrel",
+   "asked_by": "mcp",
+   "answer": "",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "bodies[plunger].mass_kg",
+   "rule": "mass",
+   "part": "dynamics",
+   "path": "/bodies/5/mass_kg",
+   "kind": "number",
+   "question": "What is the total mass of body 'plunger'?",
+   "unit": "kg",
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "leaves": 1,
+    "leaf_names": [
+     "SK-17-049"
+    ],
+    "bbox_size_m": [
+     0.063,
+     0.016,
+     0.016
+    ]
+   },
+   "why": "Otherwise its mass and inertia are CAD volume x density, an assumption; with the mass the inertia is scaled to it.",
+   "target": "plunger",
+   "asked_by": "mcp",
+   "answer": "",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "joints[lead_screw_spin].actuated",
+   "rule": "actuated",
+   "part": "dynamics",
+   "path": "/joints/0/actuated",
+   "kind": "choice",
+   "question": "Is joint 'lead_screw_spin' driven by an actuator (motor, cylinder, controller), or does it move only when something pushes it (hand, gravity, contact)?",
+   "options": [
+    "actuated",
+    "passive"
+   ],
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "type": "continuous",
+    "parent": "base",
+    "child": "lead_screw",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "origin_m": [
+     0.08,
+     0.04,
+     0.031
+    ]
+   },
+   "why": "A passive joint is written without actuator force (effort 0); an actuated one gets its force and speed limits.",
+   "target": "lead_screw_spin",
+   "asked_by": "mcp",
+   "answer": "",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "joints[lead_screw_spin].effort_velocity",
+   "rule": "effort_velocity",
+   "part": "dynamics",
+   "path": "/joints/0/limits",
+   "kind": "numbers",
+   "question": "If joint 'lead_screw_spin' is actuated: what are its maximum force (torque) and maximum speed?",
+   "fields": [
+    "effort",
+    "velocity"
+   ],
+   "unit": "N*m, rad/s",
+   "current": {
+    "value": [
+     null,
+     null
+    ],
+    "status": "pending"
+   },
+   "context": {
+    "type": "continuous",
+    "parent": "base",
+    "child": "lead_screw",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "origin_m": [
+     0.08,
+     0.04,
+     0.031
+    ]
+   },
+   "why": "They become the URDF effort and velocity limits; unknown means effort 0 and velocity 1000 (no limit), not hardware data.",
+   "target": "lead_screw_spin",
+   "asked_by": "mcp",
+   "answer": "",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "joints[carriage_slide].actuated",
+   "rule": "actuated",
+   "part": "dynamics",
+   "path": "/joints/1/actuated",
+   "kind": "choice",
+   "question": "Is joint 'carriage_slide' driven by an actuator (motor, cylinder, controller), or does it move only when something pushes it (hand, gravity, contact)?",
+   "options": [
+    "actuated",
+    "passive"
+   ],
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "type": "prismatic",
+    "parent": "base",
+    "child": "carriage",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "origin_m": [
+     0.131,
+     0.04,
+     0.031
+    ]
+   },
+   "why": "A passive joint is written without actuator force (effort 0); an actuated one gets its force and speed limits.",
+   "target": "carriage_slide",
+   "asked_by": "mcp",
+   "answer": "",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "joints[carriage_slide].effort_velocity",
+   "rule": "effort_velocity",
+   "part": "dynamics",
+   "path": "/joints/1/limits",
+   "kind": "numbers",
+   "question": "If joint 'carriage_slide' is actuated: what are its maximum force (torque) and maximum speed?",
+   "fields": [
+    "effort",
+    "velocity"
+   ],
+   "unit": "N, m/s",
+   "current": {
+    "value": [
+     null,
+     null
+    ],
+    "status": "pending"
+   },
+   "context": {
+    "type": "prismatic",
+    "parent": "base",
+    "child": "carriage",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "origin_m": [
+     0.131,
+     0.04,
+     0.031
+    ]
+   },
+   "why": "They become the URDF effort and velocity limits; unknown means effort 0 and velocity 1000 (no limit), not hardware data.",
+   "target": "carriage_slide",
+   "asked_by": "mcp",
+   "answer": "",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "joints[clamp_hinge].actuated",
+   "rule": "actuated",
+   "part": "dynamics",
+   "path": "/joints/2/actuated",
+   "kind": "choice",
+   "question": "Is joint 'clamp_hinge' driven by an actuator (motor, cylinder, controller), or does it move only when something pushes it (hand, gravity, contact)?",
+   "options": [
+    "actuated",
+    "passive"
+   ],
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "type": "revolute",
+    "parent": "base",
+    "child": "clamp_arm",
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "origin_m": [
+     0.225,
+     0.066,
+     0.106
+    ]
+   },
+   "why": "A passive joint is written without actuator force (effort 0); an actuated one gets its force and speed limits.",
+   "target": "clamp_hinge",
+   "asked_by": "mcp",
+   "answer": "",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "joints[clamp_hinge].effort_velocity",
+   "rule": "effort_velocity",
+   "part": "dynamics",
+   "path": "/joints/2/limits",
+   "kind": "numbers",
+   "question": "If joint 'clamp_hinge' is actuated: what are its maximum force (torque) and maximum speed?",
+   "fields": [
+    "effort",
+    "velocity"
+   ],
+   "unit": "N*m, rad/s",
+   "current": {
+    "value": [
+     null,
+     null
+    ],
+    "status": "pending"
+   },
+   "context": {
+    "type": "revolute",
+    "parent": "base",
+    "child": "clamp_arm",
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "origin_m": [
+     0.225,
+     0.066,
+     0.106
+    ]
+   },
+   "why": "They become the URDF effort and velocity limits; unknown means effort 0 and velocity 1000 (no limit), not hardware data.",
+   "target": "clamp_hinge",
+   "asked_by": "mcp",
+   "answer": "",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "joints[plunger_slide].actuated",
+   "rule": "actuated",
+   "part": "dynamics",
+   "path": "/joints/3/actuated",
+   "kind": "choice",
+   "question": "Is joint 'plunger_slide' driven by an actuator (motor, cylinder, controller), or does it move only when something pushes it (hand, gravity, contact)?",
+   "options": [
+    "actuated",
+    "passive"
+   ],
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "type": "prismatic",
+    "parent": "syringe_barrel",
+    "child": "plunger",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "origin_m": [
+     0.1675,
+     0.04,
+     0.095
+    ]
+   },
+   "why": "A passive joint is written without actuator force (effort 0); an actuated one gets its force and speed limits.",
+   "target": "plunger_slide",
+   "asked_by": "mcp",
+   "answer": "",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "joints[plunger_slide].effort_velocity",
+   "rule": "effort_velocity",
+   "part": "dynamics",
+   "path": "/joints/3/limits",
+   "kind": "numbers",
+   "question": "If joint 'plunger_slide' is actuated: what are its maximum force (torque) and maximum speed?",
+   "fields": [
+    "effort",
+    "velocity"
+   ],
+   "unit": "N, m/s",
+   "current": {
+    "value": [
+     null,
+     null
+    ],
+    "status": "pending"
+   },
+   "context": {
+    "type": "prismatic",
+    "parent": "syringe_barrel",
+    "child": "plunger",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "origin_m": [
+     0.1675,
+     0.04,
+     0.095
+    ]
+   },
+   "why": "They become the URDF effort and velocity limits; unknown means effort 0 and velocity 1000 (no limit), not hardware data.",
+   "target": "plunger_slide",
+   "asked_by": "mcp",
+   "answer": "",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "defaults.density_kg_m3",
+   "rule": "density",
+   "part": "dynamics",
+   "path": "/defaults/density_kg_m3",
+   "kind": "number",
+   "question": "What is the density of the material of bodies without their own density or mass?",
+   "unit": "kg/m^3",
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "bodies": [
+     "base",
+     "lead_screw",
+     "carriage",
+     "clamp_arm",
+     "syringe_barrel",
+     "plunger"
+    ]
+   },
+   "why": "Masses and inertias are volume x density; without an answer 2700 kg/m^3 (aluminium) is assumed.",
+   "target": null,
+   "asked_by": "mcp",
+   "answer": "",
+   "text": "",
+   "answered_by": "user"
+  }
+ ]
+}

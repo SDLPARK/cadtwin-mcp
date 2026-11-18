@@ -1,0 +1,123 @@
+{
+ "schema": "scene.v1",
+ "frame": "package frame: the STEP world frame turned so that up_axis is +Z, metres",
+ "up_axis": {
+  "axis": "+Z",
+  "assumed": false,
+  "rotation": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "articulations": [
+  {
+   "name": "base",
+   "urdf": "base.urdf",
+   "fixed_base": true,
+   "pose_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "bodies": [
+    "base",
+    "drive_shaft",
+    "carriage",
+    "syringe_clamp"
+   ],
+   "joints": [
+    "drive_rotation",
+    "carriage_slide",
+    "clamp_hinge"
+   ],
+   "locked_pending": [
+    "carriage_slide",
+    "clamp_hinge"
+   ]
+  },
+  {
+   "name": "syringe_barrel",
+   "urdf": "syringe_barrel.urdf",
+   "fixed_base": false,
+   "pose_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "bodies": [
+    "syringe_barrel",
+    "syringe_plunger"
+   ],
+   "joints": [
+    "plunger_slide"
+   ],
+   "locked_pending": [
+    "plunger_slide"
+   ]
+  }
+ ]
+}

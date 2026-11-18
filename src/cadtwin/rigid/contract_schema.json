@@ -1,0 +1,104 @@
+{
+ "schema": "rigid_contract.v2",
+ "purpose": "A rigid-body contract for a simulation twin. Decide which CAD leaf parts move together (one rigid body), how bodies are jointed, which bodies are detachable, which functional spaces must stay open, and which way is up. Everything else about a body is computed from the CAD.",
+ "fields": {
+  "step_sha256": "SHA-256 of the STEP file (inventory.source.sha256); the build refuses a contract written for another file.",
+  "up_axis": "{\"axis\": \"+X\"|\"-X\"|\"+Y\"|\"-Y\"|\"+Z\"|\"-Z\", \"status\", \"evidence\"}: the STEP axis that points up (against gravity). The build follows a confirmed or inferred value (evidence required) and turns the package by one fixed rotation so that it becomes +Z (+Y: Rx(+90), -Y: Rx(-90), +X: Ry(-90), -X: Ry(+90), -Z: Rx(180)). Missing or pending: +Z, reported as pending and as an assumption. All contract coordinates and selectors stay in the STEP frame.",
+  "default_body": "Name of the fixed body that receives every leaf not selected elsewhere. Usually 'base'.",
+  "bodies[]": {
+   "name": "Letters, digits, underscore; starts with a letter.",
+   "select": "List of selectors: {\"id\": \"occ:...\"} | {\"path\": \"ASSY/SUB/PART#2\"} | {\"name\": \"LID*\"} | {\"center_m\": [x,y,z]}. An assembly selects all leaves below it. Names are product or instance names; #k is the k-th sibling with that name in XCAFDoc_ShapeTool.GetComponents order.",
+   "status": "confirmed | inferred | pending",
+   "evidence": "Required (except for the default body): [{\"kind\": part_name|assembly|document|geometry|interview|design|measurement, \"ref\": \"where\", \"text\": \"what it shows\"}]",
+   "detachable": "true for a free object (its own floating articulation).",
+   "density_kg_m3": "Optional. Otherwise defaults.density_kg_m3, else 2700 (reported as an assumption).",
+   "mass_kg": "Optional total mass; inertia is scaled to it.",
+   "collision": "Optional override: {\"method\": ..., \"primitives\": [...], \"pitch_m\": ...}"
+  },
+  "excluded[]": "[{\"select\": [...], \"reason\": \"...\"}] leaves left out of the package.",
+  "joints[]": {
+   "type": "revolute | continuous | prismatic | fixed | orbit",
+   "parent, child": "Body names. Each body has at most one parent; the joint graph is a forest.",
+   "origin_m": "A point on the axis, world frame of the STEP file, metres (prismatic: optional).",
+   "axis": "Direction in the world frame of the STEP file.",
+   "limits": "{\"lower\": rad|m, \"upper\": rad|m, \"effort\": N|Nm, \"velocity\": rad/s|m/s, \"acceleration\": rad/s^2|m/s^2} - null values stay pending (an unknown acceleration means no ramp limit); a revolute or prismatic joint with a pending limit is written as a fixed joint in the URDF, an unknown velocity as 1000 (no limit; 0 would stop the joint in Isaac Sim).",
+   "home": "null unless known.",
+   "mimic": "{\"joint\": <the joint it follows>, \"multiplier\": 1.0, \"offset\": 0.0}: the joint always stands at multiplier * the leader's value + offset (the second finger of a gripper). The URDF carries it as <mimic>. A follower gets no step in motions and no questions of its own; limits, home and drive values it does not give come from its leader. false: not coupled, only on the person's word. With documents.json next to the contract (the CAD record), rigid_questions and the tool write the mimic of every motion the record says moves `with` another, and the build fails the check `coupling: ...` while such a motion has no joint of its own.",
+   "orbit": "Type orbit only: {\"radius_m\", \"frequency_hz\"}; axis is the normal of the circle. The child goes round the circle without turning (the table of an orbital shaker). The build writes it as two slides in series, '<name> (u)' and '<name> (v)' with the link '<child>__orbit' between them, played as u = r sin(2 pi f t + 90 deg), v = r sin(2 pi f t). limits.effort and limits.velocity are the torque (N*m) and speed (rad/s) of the drive behind it; an orbit gets no step in motions.",
+   "actuated": "true: driven by an actuator (effort and velocity are its limits); false: passive, moved only by contact, gravity or hand (effort 0 is its true value); null: unknown.",
+   "status, evidence": "As for bodies; evidence is required."
+  },
+  "motions": "{\"steps\": [{\"joint\", \"to\": rad|m from the CAD pose, \"start_s\" | \"after\": index of an earlier step, \"wait_s\", \"speed\": the speed of this move, optional, within the velocity limit, \"operation\": the id of the operation of the workflow the step belongs to, optional, \"wave\": {amplitude, frequency_hz, seconds}, optional: the joint swings about to for that long}], \"status\", \"evidence\"}: the order in which the actuated joints move (one cycle or an observed run); a measured speed of a run belongs here, the velocity limit is the hardware maximum. Written by rigid_apply from a motions answer; each to lies within its joint's limits. rigid_build copies the steps to scene.json motions next to the drives (effort, velocity, acceleration per moving joint).",
+  "functional_spaces[]": {
+   "name": "Unique.",
+   "body": "The body whose own collision pieces must respect this space.",
+   "kind": "void (probes must stay outside every piece) | support (probes within tolerance_m of a piece)",
+   "shape": "{\"shape\": \"cylinder\", \"center_m\", \"axis\", \"radius_m\", \"length_m\"} | {\"shape\": \"box\", \"min_m\", \"max_m\"} | {\"shape\": \"disk\", \"center_m\", \"normal\", \"radius_m\"} - or give points_m directly.",
+   "tolerance_m": "Support only; default 0.001.",
+   "basis": "Why this space matters."
+  },
+  "splits[]": {
+   "name": "Unique; the cut piece is named after it.",
+   "select": "Selectors of exactly one leaf: a solid the user says moves in parts.",
+   "method": "planes (default) | solids | pieces: how the piece is cut. Splits of one leaf cut in contract order; what is left is the piece \"rest\".",
+   "region": "planes: [{\"point_m\": [x, y, z], \"normal\": [x, y, z]}], half-spaces in the STEP frame, normals pointing into the piece.",
+   "solids": "solids: the leaf's solids that make the piece, 1-based in part_step order (no geometry is changed).",
+   "step_path": "pieces: absolute path of a STEP file with the piece, cut with code from part_step's file and kept in its frame.",
+   "step_sha256": "pieces: the SHA-256 of that file (rigid_contract names it when it is missing or wrong); a changed file needs a new yes.",
+   "cad_tool": "pieces: what cut it (\"python\"; a contract of the time a CAD program cut the piece names that program).",
+   "purpose": "What the piece is for, in the user's terms (shown in the question).",
+   "status": "Not confirmed: asked by rigid_questions, which draws the pieces. rigid_split cuts only splits the user answered yes, into a new inventory where the pieces are leaves <leaf path>/<name> and <leaf path>/rest.",
+   "evidence": "Needs interview evidence: the user's words that call for the cut."
+  },
+  "collision": {
+   "default": "convex_decomposition (default: CoACD per solid with its published default parameters and seed 0; every solid runs to the end; one that fails or hangs past CADTWIN_DECOMPOSE_TIMEOUT_S, a hang guard of 1800 s by default, keeps its convex hull) | convex_hull_per_solid | convex_hull_per_leaf | convex_hull (one per body) | box | voxel_cuboids (needs pitch_m; at most 3,000,000 cells per body) | primitives | none",
+   "primitives": "Per body: box{min_m,max_m} | cylinder{center_m,axis,radius_m,length_m} | tube{center_m,axis,inner_radius_m,outer_radius_m,length_m,sectors} | convex{points_m} | difference{stock, cutter}",
+   "omit_select": "Selectors of leaves that get no collision piece (kept in visual and mass).",
+   "omit_below_extent_m": "Leaves smaller than this get no collision piece.",
+   "max_hull_vertices": "Default 64 (GPU PhysX limit); larger hulls are reduced from the inside."
+  },
+  "defaults": {"density_kg_m3": "Default density.", "open_shell_mass": "'error' (default) or 'estimate' (bounding box x density x 0.3, reported).", "evidence": "Written by rigid_apply with a density answer: [{\"kind\": \"interview\", \"ref\": \"defaults.density_kg_m3\", \"text\": the user's words}]."},
+  "visual": {"linear_deflection_m": "default 0.0002", "relative_deflection": "default 0.002", "angular_deflection_rad": "default 0.35"},
+  "budget": {"max_collision_elements": "Optional cap; the build fails above it."},
+  "interview": "Written by rigid_apply: answers to open and agent questions and every \"unknown\" answer, [{\"question_id\", \"question\", \"answer\", \"text\"}] (with \"targets\" for a question on identical bodies or joints); a question listed here is not asked again, for any of its targets."
+ },
+ "rules": [
+  "Ask, do not guess: moving bodies, joint axes, detachable parts, functional spaces and the up axis come from the user, documents or clear geometry, and each is backed by evidence.",
+  "Leave unknown limits, home positions, masses, actuation and the up axis null or pending; the build reports them as pending.",
+  "Mark a value confirmed only after the user confirmed it: rigid_questions lists what is open, rigid_apply records the answers.",
+  "The interview has two parts: kinematics.json (up axis, bodies, joints, limits, homes, open questions) and dynamics.json (mass of each body that moves, actuated or passive, effort, velocity and acceleration, the motion sequence, default density).",
+  "After editing the file yourself, call rigid_contract so the edit becomes a version.",
+  "Cut a solid only when an answer of the user calls for it, and only after their yes to the split."
+ ],
+ "example": {
+  "schema": "rigid_contract.v2",
+  "step_sha256": "<sha256 of the STEP file>",
+  "up_axis": {"axis": "+Z", "status": "confirmed",
+   "evidence": [{"kind": "interview", "ref": "up_axis", "text": "the box stands on its base plate, lid on top"}]},
+  "default_body": "base",
+  "bodies": [
+   {"name": "base", "select": [], "status": "confirmed",
+    "collision": {"method": "primitives", "primitives": [
+     {"shape": "difference", "stock": {"shape": "box", "min_m": [0, 0, 0], "max_m": [0.1, 0.08, 0.02]},
+      "cutter": {"shape": "cylinder", "center_m": [0.05, 0.04, 0.015], "axis": [0, 0, 1], "radius_m": 0.015, "length_m": 0.02}}]}},
+   {"name": "lid", "select": [{"path": "HINGED_BOX/LID_ASSY"}], "status": "confirmed",
+    "evidence": [{"kind": "assembly", "ref": "HINGED_BOX/LID_ASSY", "text": "lid and pin form one sub-assembly"},
+                 {"kind": "interview", "ref": "Q1", "text": "the lid swings open about the pin"}]},
+   {"name": "sample", "select": [{"name": "SAMPLE"}], "detachable": true, "status": "confirmed",
+    "evidence": [{"kind": "interview", "ref": "Q2", "text": "the sample is lifted out by hand"}]}
+  ],
+  "joints": [
+   {"name": "lid_hinge", "type": "revolute", "parent": "base", "child": "lid",
+    "origin_m": [0, 0.08, 0.025], "axis": [-1, 0, 0],
+    "limits": {"lower": 0, "upper": null}, "home": null, "status": "confirmed",
+    "evidence": [{"kind": "geometry", "ref": "HINGE_PIN", "text": "pin axis along X at y=80 mm, z=25 mm"}]}
+  ],
+  "functional_spaces": [
+   {"name": "pocket", "body": "base", "kind": "void", "basis": "the sample sits in this pocket",
+    "shape": {"shape": "cylinder", "center_m": [0.05, 0.04, 0.0125], "axis": [0, 0, 1], "radius_m": 0.014, "length_m": 0.014}}
+  ],
+  "collision": {"default": "convex_decomposition", "omit_select": [
+   {"center_m": [0.008, 0.008, 0.016]}, {"center_m": [0.092, 0.008, 0.016]},
+   {"center_m": [0.008, 0.072, 0.016]}, {"center_m": [0.092, 0.072, 0.016]}]}
+ }
+}

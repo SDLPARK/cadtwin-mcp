@@ -1,0 +1,774 @@
+{
+ "schema": "rigid_applied.v2",
+ "round": 0,
+ "contract_path": "work\\contract.json",
+ "version": 3,
+ "new_version": true,
+ "answers": [
+  {
+   "question_id": "up_axis",
+   "part": "kinematics",
+   "kind": "choice",
+   "answer": "+Z",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/up_axis/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "PN502-37 / SK-17-052",
+       "text": "Base plate PN502-37 spans z 0-10 mm; four feet SK-17-052 hang below it at z -12..0 mm; the motor, rails, syringe and clamp are all at higher z (syringe axis z=95 mm). The assembly stands on its feet with +Z up."
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "PN502-37 / SK-17-052",
+       "text": "Base plate PN502-37 spans z 0-10 mm; four feet SK-17-052 hang below it at z -12..0 mm; the motor, rails, syringe and clamp are all at higher z (syringe axis z=95 mm). The assembly stands on its feet with +Z up."
+      },
+      {
+       "kind": "interview",
+       "ref": "up_axis",
+       "text": "+Z"
+      }
+     ]
+    },
+    {
+     "path": "/up_axis/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "bodies[leadscrew].status",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/bodies/1/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "item_26 / part_07",
+       "text": "item_26 is an 8 mm rod along X (y=40 mm, z=31 mm) from x=80 to 268 mm, passing through a clearance hole r=4.5 mm in the bearing block SBX520-16 and the saddle SK-17-037; part_07 is a 20 mm coupling between the motor shaft (r=2.5 mm, ends x=61 mm) and the rod. Together they look like a lead screw turned by the motor."
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "item_26 / part_07",
+       "text": "item_26 is an 8 mm rod along X (y=40 mm, z=31 mm) from x=80 to 268 mm, passing through a clearance hole r=4.5 mm in the bearing block SBX520-16 and the saddle SK-17-037; part_07 is a 20 mm coupling between the motor shaft (r=2.5 mm, ends x=61 mm) and the rod. Together they look like a lead screw turned by the motor."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[leadscrew].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/1/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "bodies[carriage].status",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/bodies/2/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "SK-17-4620 (SK-17-041, SBX366-67)",
+       "text": "Block SK-17-041 (x 116-146 mm) has three through bores r=4.2 mm at y=20, 40, 60 mm, z=31 mm, matching the two guide rods and the lead screw; pusher block SBX366-67 stands on it up to z=105 mm"
+      },
+      {
+       "kind": "geometry",
+       "ref": "SK-17-049",
+       "text": "Plunger SK-17-049 (x 136-199 mm): its thumb plate sits against the pusher block face at x=136 mm and its stopper r=6 mm enters the syringe bore, so it is grouped with the carriage"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "SK-17-4620 (SK-17-041, SBX366-67)",
+       "text": "Block SK-17-041 (x 116-146 mm) has three through bores r=4.2 mm at y=20, 40, 60 mm, z=31 mm, matching the two guide rods and the lead screw; pusher block SBX366-67 stands on it up to z=105 mm"
+      },
+      {
+       "kind": "geometry",
+       "ref": "SK-17-049",
+       "text": "Plunger SK-17-049 (x 136-199 mm): its thumb plate sits against the pusher block face at x=136 mm and its stopper r=6 mm enters the syringe bore, so it is grouped with the carriage"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[carriage].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/2/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "bodies[syringe].status",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/bodies/3/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "SK-17-043",
+       "text": "Syringe barrel: tube r 7.5 mm outside / 6.2 mm bore, finger flange 23 x 23 mm at x=185.5 mm, axis y=40 mm z=95 mm; it lies in the r=7.6 mm cradle of SK-17-037 under the strap SK-17-6640 with no fasteners, so it can be lifted out"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "SK-17-043",
+       "text": "Syringe barrel: tube r 7.5 mm outside / 6.2 mm bore, finger flange 23 x 23 mm at x=185.5 mm, axis y=40 mm z=95 mm; it lies in the r=7.6 mm cradle of SK-17-037 under the strap SK-17-6640 with no fasteners, so it can be lifted out"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[syringe].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/3/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "bodies[syringe].detachable",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/bodies/3/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "SK-17-043",
+       "text": "Syringe barrel: tube r 7.5 mm outside / 6.2 mm bore, finger flange 23 x 23 mm at x=185.5 mm, axis y=40 mm z=95 mm; it lies in the r=7.6 mm cradle of SK-17-037 under the strap SK-17-6640 with no fasteners, so it can be lifted out"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[syringe].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "SK-17-043",
+       "text": "Syringe barrel: tube r 7.5 mm outside / 6.2 mm bore, finger flange 23 x 23 mm at x=185.5 mm, axis y=40 mm z=95 mm; it lies in the r=7.6 mm cradle of SK-17-037 under the strap SK-17-6640 with no fasteners, so it can be lifted out"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[syringe].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[syringe].detachable",
+       "text": "yes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "bodies[clamp].status",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/bodies/4/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "SK-17-6640 / unit_E8",
+       "text": "Strap unit_E8 (x 216-234 mm, z 103-109 mm) lies across the top of the syringe barrel; its bore r=2.1 mm at y=66 mm, z=106 mm fits the pin detail_C8 (r=2 mm, along X), so it can swing about that pin"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "SK-17-6640 / unit_E8",
+       "text": "Strap unit_E8 (x 216-234 mm, z 103-109 mm) lies across the top of the syringe barrel; its bore r=2.1 mm at y=66 mm, z=106 mm fits the pin detail_C8 (r=2 mm, along X), so it can swing about that pin"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[clamp].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/4/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "default_body",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/bodies/0/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "SK-17-5710/SK-17-4570",
+       "text": "Plate, stepper motor (piece_10), bearing block (SBX520-16), end block (body_A2), two guide rods (SK-17-026, SK-17-033), syringe saddle (SK-17-037), clamp post (holder_05) and hinge pin (detail_C8), feet and screws form the fixed frame"
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "SK-17-5710/SK-17-4570",
+       "text": "Plate, stepper motor (piece_10), bearing block (SBX520-16), end block (body_A2), two guide rods (SK-17-026, SK-17-033), syringe saddle (SK-17-037), clamp post (holder_05) and hinge pin (detail_C8), feet and screws form the fixed frame"
+      },
+      {
+       "kind": "interview",
+       "ref": "default_body",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/0/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "joints[leadscrew_spin].status",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/joints/0/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "item_26",
+       "text": "Cylinder r=4 mm with axis along X through (y=40 mm, z=31 mm), in line with the motor shaft (motor centre y=40 mm, z=31 mm) and the bearing holes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "item_26",
+       "text": "Cylinder r=4 mm with axis along X through (y=40 mm, z=31 mm), in line with the motor shaft (motor centre y=40 mm, z=31 mm) and the bearing holes"
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[leadscrew_spin].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/joints/0/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "joints[leadscrew_spin].home",
+   "part": "kinematics",
+   "kind": "number",
+   "answer": 0,
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/joints/0/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "item_26",
+       "text": "Cylinder r=4 mm with axis along X through (y=40 mm, z=31 mm), in line with the motor shaft (motor centre y=40 mm, z=31 mm) and the bearing holes"
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[leadscrew_spin].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "item_26",
+       "text": "Cylinder r=4 mm with axis along X through (y=40 mm, z=31 mm), in line with the motor shaft (motor centre y=40 mm, z=31 mm) and the bearing holes"
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[leadscrew_spin].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[leadscrew_spin].home",
+       "text": "0"
+      }
+     ]
+    },
+    {
+     "path": "/joints/0/home",
+     "before": null,
+     "after": 0.0
+    }
+   ]
+  },
+  {
+   "question_id": "joints[carriage_slide].status",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/joints/1/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "SK-17-041 / SK-17-026 / SK-17-033",
+       "text": "Carriage bores r=4.2 mm fit the guide rods (r=4 mm, y=20 and 60 mm, x 90-270 mm) and the lead screw; the carriage can only slide along X. Its CAD position is x=116-146 mm, between the stops at x=90 mm (bearing block) and x=270 mm (end block)."
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "SK-17-041 / SK-17-026 / SK-17-033",
+       "text": "Carriage bores r=4.2 mm fit the guide rods (r=4 mm, y=20 and 60 mm, x 90-270 mm) and the lead screw; the carriage can only slide along X. Its CAD position is x=116-146 mm, between the stops at x=90 mm (bearing block) and x=270 mm (end block)."
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[carriage_slide].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/joints/1/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "joints[carriage_slide].limits",
+   "part": "kinematics",
+   "kind": "numbers",
+   "answer": "unknown",
+   "text": "0",
+   "answered_by": "user",
+   "status": "unknown"
+  },
+  {
+   "question_id": "joints[carriage_slide].home",
+   "part": "kinematics",
+   "kind": "number",
+   "answer": 0,
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/joints/1/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "SK-17-041 / SK-17-026 / SK-17-033",
+       "text": "Carriage bores r=4.2 mm fit the guide rods (r=4 mm, y=20 and 60 mm, x 90-270 mm) and the lead screw; the carriage can only slide along X. Its CAD position is x=116-146 mm, between the stops at x=90 mm (bearing block) and x=270 mm (end block)."
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[carriage_slide].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "SK-17-041 / SK-17-026 / SK-17-033",
+       "text": "Carriage bores r=4.2 mm fit the guide rods (r=4 mm, y=20 and 60 mm, x 90-270 mm) and the lead screw; the carriage can only slide along X. Its CAD position is x=116-146 mm, between the stops at x=90 mm (bearing block) and x=270 mm (end block)."
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[carriage_slide].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[carriage_slide].home",
+       "text": "0"
+      }
+     ]
+    },
+    {
+     "path": "/joints/1/home",
+     "before": null,
+     "after": 0.0
+    }
+   ]
+  },
+  {
+   "question_id": "joints[clamp_hinge].status",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/joints/2/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "detail_C8 / unit_E8",
+       "text": "Pin r=2 mm along X at y=66 mm, z=106 mm through the strap bore r=2.1 mm; the pin is fixed to the post holder_05"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "detail_C8 / unit_E8",
+       "text": "Pin r=2 mm along X at y=66 mm, z=106 mm through the strap bore r=2.1 mm; the pin is fixed to the post holder_05"
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[clamp_hinge].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/joints/2/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "joints[clamp_hinge].limits",
+   "part": "kinematics",
+   "kind": "numbers",
+   "answer": [
+    -1.57,
+    0
+   ],
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/joints/2/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "detail_C8 / unit_E8",
+       "text": "Pin r=2 mm along X at y=66 mm, z=106 mm through the strap bore r=2.1 mm; the pin is fixed to the post holder_05"
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[clamp_hinge].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "detail_C8 / unit_E8",
+       "text": "Pin r=2 mm along X at y=66 mm, z=106 mm through the strap bore r=2.1 mm; the pin is fixed to the post holder_05"
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[clamp_hinge].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[clamp_hinge].limits",
+       "text": "[-1.57, 0]"
+      }
+     ]
+    },
+    {
+     "path": "/joints/2/limits/lower",
+     "before": null,
+     "after": -1.57
+    },
+    {
+     "path": "/joints/2/limits/upper",
+     "before": null,
+     "after": 0.0
+    }
+   ]
+  },
+  {
+   "question_id": "joints[clamp_hinge].home",
+   "part": "kinematics",
+   "kind": "number",
+   "answer": 0,
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/joints/2/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "detail_C8 / unit_E8",
+       "text": "Pin r=2 mm along X at y=66 mm, z=106 mm through the strap bore r=2.1 mm; the pin is fixed to the post holder_05"
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[clamp_hinge].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[clamp_hinge].limits",
+       "text": "[-1.57, 0]"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "detail_C8 / unit_E8",
+       "text": "Pin r=2 mm along X at y=66 mm, z=106 mm through the strap bore r=2.1 mm; the pin is fixed to the post holder_05"
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[clamp_hinge].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[clamp_hinge].limits",
+       "text": "[-1.57, 0]"
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[clamp_hinge].home",
+       "text": "0"
+      }
+     ]
+    },
+    {
+     "path": "/joints/2/home",
+     "before": null,
+     "after": 0.0
+    }
+   ]
+  },
+  {
+   "question_id": "agent.plunger_with_carriage",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/interview",
+     "before": [
+      {
+       "question_id": "joints[carriage_slide].limits",
+       "answer": "unknown",
+       "question": "What are the lower and upper limits of joint 'carriage_slide', measured from the CAD pose? Positive slides along axis [1, 0, 0].",
+       "text": "0"
+      }
+     ],
+     "after": [
+      {
+       "question_id": "joints[carriage_slide].limits",
+       "answer": "unknown",
+       "question": "What are the lower and upper limits of joint 'carriage_slide', measured from the CAD pose? Positive slides along axis [1, 0, 0].",
+       "text": "0"
+      },
+      {
+       "question_id": "agent.plunger_with_carriage",
+       "question": "The plunger SK-17-049 (thumb plate against the pusher block SBX366-67 at x=136 mm) is grouped with the carriage so that it moves with the carriage along X and pushes into the syringe barrel. Is that right, i.e. the plunger stays with the carriage when the syringe barrel is taken out? Answer 'no' if the plunger is a free part that is removed together with the syringe (say so in text).",
+       "answer": "yes",
+       "text": "yes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "bodies[leadscrew].mass_kg",
+   "part": "dynamics",
+   "kind": "number",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "bodies[carriage].mass_kg",
+   "part": "dynamics",
+   "kind": "number",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "bodies[syringe].mass_kg",
+   "part": "dynamics",
+   "kind": "number",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "bodies[clamp].mass_kg",
+   "part": "dynamics",
+   "kind": "number",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "joints[leadscrew_spin].actuated",
+   "part": "dynamics",
+   "kind": "choice",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "joints[leadscrew_spin].effort_velocity",
+   "part": "dynamics",
+   "kind": "numbers",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "joints[carriage_slide].actuated",
+   "part": "dynamics",
+   "kind": "choice",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "joints[carriage_slide].effort_velocity",
+   "part": "dynamics",
+   "kind": "numbers",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "joints[clamp_hinge].actuated",
+   "part": "dynamics",
+   "kind": "choice",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "joints[clamp_hinge].effort_velocity",
+   "part": "dynamics",
+   "kind": "numbers",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "defaults.density_kg_m3",
+   "part": "dynamics",
+   "kind": "number",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  }
+ ],
+ "follow_up": [],
+ "names": {
+  "bodies": [
+   "base",
+   "leadscrew",
+   "carriage",
+   "syringe",
+   "clamp"
+  ],
+  "joints": [
+   "leadscrew_spin",
+   "carriage_slide",
+   "clamp_hinge"
+  ]
+ },
+ "contract_errors": []
+}

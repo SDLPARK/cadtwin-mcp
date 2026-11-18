@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="tray">
+  <link name="tray">
+    <inertial>
+      <origin xyz="0.18 0.1 0.03095" rpy="0 0 0" />
+      <mass value="0.5184" />
+      <inertia ixx="0.001177250544" ixy="6.86096687276e-18" ixz="1.14349447879e-18" iyy="0.002950295184" iyz="1.14349447879e-18" izz="0.00398488464" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/tray_visual.stl" />
+      </geometry>
+      <material name="tray_color">
+        <color rgba="0.69387804 0.9 0.405 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/tray_c000.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/tray_c001.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/tray_c002.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/tray_c003.obj" />
+      </geometry>
+    </collision>
+  </link>
+</robot>

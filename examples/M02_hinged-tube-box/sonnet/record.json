@@ -1,0 +1,74 @@
+{
+ "module": "M02",
+ "model": "sonnet",
+ "model_id": "claude-sonnet-5-5",
+ "client": "Claude Code 2.1.301",
+ "effort": "high",
+ "sessions": [
+  {
+   "round": 0,
+   "minutes": 3.8,
+   "cost_usd": 0.4772,
+   "turns": 31,
+   "prepared_ahead": false
+  },
+  {
+   "round": 1,
+   "minutes": 1.0,
+   "cost_usd": 0.5488,
+   "turns": 16,
+   "prepared_ahead": false
+  }
+ ],
+ "cost_usd_total": 1.026,
+ "cost_basis": "API prices: Claude Code's own cost; GPT from per-request Codex tokens at OpenAI's published gpt-6.1-sol prices (2026-10-28)",
+ "questions": {
+  "round0": {
+   "kinematics": 12,
+   "from_mcp": 10,
+   "from_agent": 2,
+   "dynamics": 5
+  },
+  "round1": {
+   "kinematics": 0,
+   "from_mcp": 0,
+   "from_agent": 0,
+   "dynamics": 0
+  }
+ },
+ "answers": {
+  "inferred_confirmed": 7,
+  "inferred_changed": 1,
+  "pending_filled": 2,
+  "pending_unknown": 0,
+  "agent_questions": 2
+ },
+ "answer_seconds": 559.7,
+ "answer_seconds_note": "terminal timestamps, one question counted at most 300 s",
+ "package": {
+  "bodies": 15,
+  "moving_joints": 1,
+  "visual_triangles": 12464,
+  "collision_pieces": 509,
+  "collision_triangles": 13204,
+  "functional_spaces": 12,
+  "checks_failed": []
+ },
+ "isaac_rest": {
+  "simulator": "Isaac Sim 6.1, CPU PhysX 120 Hz, 2 s at rest, joints free",
+  "max_body_move_mm": 0.116,
+  "unstable": false
+ },
+ "against_truth": {
+  "pair_f1": 1.0,
+  "bodies": "15/15",
+  "joints_found": "1/1",
+  "detachable_found": "13/13",
+  "made_up_values": 0,
+  "open_spaces": "14/16",
+  "blocked_spaces": [
+   "rack_grip_left",
+   "rack_grip_right"
+  ]
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "schema": "rigid_applied.v2",
+ "round": 1,
+ "contract_path": "work\\contract.json",
+ "version": 3,
+ "new_version": false,
+ "answers": [
+  {
+   "question_id": "joints[drawer_upper_slide+1].limits",
+   "part": "kinematics",
+   "kind": "numbers",
+   "answer": "[0,0.2]",
+   "text": "",
+   "answered_by": "user",
+   "status": "rejected",
+   "reason": "answer must be a list of 2 numbers: ['lower', 'upper']"
+  },
+  {
+   "question_id": "joints[drawer_upper_slide+1].home",
+   "part": "kinematics",
+   "kind": "number",
+   "answer": "0",
+   "text": "",
+   "answered_by": "user",
+   "status": "rejected",
+   "reason": "answer must be a finite number"
+  }
+ ],
+ "follow_up": [
+  {
+   "question_id": "joints[drawer_upper_slide+1].limits",
+   "part": "kinematics",
+   "reason": "rejected",
+   "detail": "answer must be a list of 2 numbers: ['lower', 'upper']",
+   "targets": [
+    "drawer_upper_slide",
+    "drawer_lower_slide"
+   ]
+  },
+  {
+   "question_id": "joints[drawer_upper_slide+1].home",
+   "part": "kinematics",
+   "reason": "rejected",
+   "detail": "answer must be a finite number",
+   "targets": [
+    "drawer_upper_slide",
+    "drawer_lower_slide"
+   ]
+  }
+ ],
+ "names": {
+  "bodies": [
+   "base",
+   "drawer_upper",
+   "drawer_lower",
+   "rack",
+   "vial_1",
+   "vial_2",
+   "vial_3",
+   "vial_4"
+  ],
+  "joints": [
+   "drawer_upper_slide",
+   "drawer_lower_slide"
+  ]
+ },
+ "contract_errors": []
+}

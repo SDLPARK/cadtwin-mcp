@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="tube_06">
+  <link name="tube_06">
+    <inertial>
+      <origin xyz="0.13 0.12 0.0728853868195" rpy="0 0 0" />
+      <mass value="0.0740080689369" />
+      <inertia ixx="8.75688942538e-05" ixy="1.11671156166e-22" ixz="-1.2043717407e-21" iyy="8.75688942538e-05" iyz="1.50914143818e-22" izz="2.85007936252e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/tube_06_visual.stl" />
+      </geometry>
+      <material name="tube_06_color">
+        <color rgba="0.9 0.405 0.57051216 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/tube_06_c000.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/tube_06_c001.obj" />
+      </geometry>
+    </collision>
+  </link>
+</robot>

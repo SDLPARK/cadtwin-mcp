@@ -1,0 +1,75 @@
+{
+ "module": "M03",
+ "model": "opus",
+ "model_id": "claude-opus-5-5",
+ "client": "Claude Code 2.1.301",
+ "effort": "high",
+ "sessions": [
+  {
+   "round": 0,
+   "minutes": 3.7,
+   "cost_usd": 0.921,
+   "turns": 22,
+   "prepared_ahead": true
+  },
+  {
+   "round": 1,
+   "minutes": 0.5,
+   "cost_usd": 0.6353,
+   "turns": 5,
+   "prepared_ahead": false
+  }
+ ],
+ "cost_usd_total": 1.5563,
+ "cost_basis": "API prices: Claude Code's own cost; GPT from per-request Codex tokens at OpenAI's published gpt-6.1-sol prices (2026-10-28)",
+ "questions": {
+  "round0": {
+   "kinematics": 19,
+   "from_mcp": 19,
+   "from_agent": 0,
+   "dynamics": 14
+  }
+ },
+ "answers": {
+  "inferred_confirmed": 12,
+  "inferred_changed": 0,
+  "pending_filled": 5,
+  "pending_unknown": 2,
+  "agent_questions": 0
+ },
+ "answer_seconds": 105.8,
+ "answer_seconds_note": "terminal timestamps, one question counted at most 300 s",
+ "package": {
+  "bodies": 6,
+  "moving_joints": 4,
+  "visual_triangles": 5664,
+  "collision_pieces": 78,
+  "collision_triangles": 4784,
+  "functional_spaces": 8,
+  "checks_failed": [
+   "barrel_bore",
+   "holder_screw_bore",
+   "bearing_block_bore",
+   "carriage_rod_bore_y20",
+   "carriage_screw_bore",
+   "carriage_rod_bore_y60",
+   "clamp_pin_bore"
+  ]
+ },
+ "isaac_rest": {
+  "simulator": "Isaac Sim 6.1, CPU PhysX 120 Hz, 2 s at rest, joints free",
+  "max_body_move_mm": 0.487,
+  "unstable": false
+ },
+ "against_truth": {
+  "pair_f1": 0.9036,
+  "bodies": "6/5",
+  "joints_found": "3/3",
+  "detachable_found": "1/1",
+  "made_up_values": 0,
+  "open_spaces": "2/3",
+  "blocked_spaces": [
+   "barrel_bore"
+  ]
+ }
+}

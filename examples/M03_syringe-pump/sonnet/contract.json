@@ -1,0 +1,558 @@
+{
+ "schema": "rigid_contract.v2",
+ "step_sha256": "89e338be9ae0f192e9057e3568d49e2af279e70484f99270944bcdfc0b7e0b2a",
+ "up_axis": {
+  "axis": "+Z",
+  "status": "confirmed",
+  "evidence": [
+   {
+    "kind": "geometry",
+    "ref": "PN502-37 / SK-17-052",
+    "text": "Base plate PN502-37 spans z 0-10 mm; four feet SK-17-052 hang below it at z -12..0 mm; the motor, rails, syringe and clamp are all at higher z (syringe axis z=95 mm). The assembly stands on its feet with +Z up."
+   },
+   {
+    "kind": "interview",
+    "ref": "up_axis",
+    "text": "+Z"
+   }
+  ]
+ },
+ "default_body": "base",
+ "bodies": [
+  {
+   "name": "base",
+   "select": [],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "SK-17-5710/SK-17-4570",
+     "text": "Plate, stepper motor (piece_10), bearing block (SBX520-16), end block (body_A2), two guide rods (SK-17-026, SK-17-033), syringe saddle (SK-17-037), clamp post (holder_05) and hinge pin (detail_C8), feet and screws form the fixed frame"
+    },
+    {
+     "kind": "interview",
+     "ref": "default_body",
+     "text": "yes"
+    }
+   ]
+  },
+  {
+   "name": "leadscrew",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:3"
+    },
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:4"
+    }
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "item_26 / part_07",
+     "text": "item_26 is an 8 mm rod along X (y=40 mm, z=31 mm) from x=80 to 268 mm, passing through a clearance hole r=4.5 mm in the bearing block SBX520-16 and the saddle SK-17-037; part_07 is a 20 mm coupling between the motor shaft (r=2.5 mm, ends x=61 mm) and the rod. Together they look like a lead screw turned by the motor."
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[leadscrew].status",
+     "text": "yes"
+    }
+   ]
+  },
+  {
+   "name": "carriage",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:2"
+    },
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:4/0:1:1:22:2"
+    }
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "SK-17-4620 (SK-17-041, SBX366-67)",
+     "text": "Block SK-17-041 (x 116-146 mm) has three through bores r=4.2 mm at y=20, 40, 60 mm, z=31 mm, matching the two guide rods and the lead screw; pusher block SBX366-67 stands on it up to z=105 mm"
+    },
+    {
+     "kind": "geometry",
+     "ref": "SK-17-049",
+     "text": "Plunger SK-17-049 (x 136-199 mm): its thumb plate sits against the pusher block face at x=136 mm and its stopper r=6 mm enters the syringe bore, so it is grouped with the carriage"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[carriage].status",
+     "text": "yes"
+    }
+   ]
+  },
+  {
+   "name": "syringe",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:4/0:1:1:22:1"
+    }
+   ],
+   "detachable": true,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "SK-17-043",
+     "text": "Syringe barrel: tube r 7.5 mm outside / 6.2 mm bore, finger flange 23 x 23 mm at x=185.5 mm, axis y=40 mm z=95 mm; it lies in the r=7.6 mm cradle of SK-17-037 under the strap SK-17-6640 with no fasteners, so it can be lifted out"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[syringe].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[syringe].detachable",
+     "text": "yes"
+    }
+   ],
+   "collision": {
+    "method": "primitives",
+    "primitives": [
+     {
+      "shape": "tube",
+      "center_m": [
+       0.227,
+       0.04,
+       0.095
+      ],
+      "axis": [
+       1,
+       0,
+       0
+      ],
+      "inner_radius_m": 0.0062,
+      "outer_radius_m": 0.0075,
+      "length_m": 0.078,
+      "sectors": 32
+     },
+     {
+      "shape": "difference",
+      "stock": {
+       "shape": "box",
+       "min_m": [
+        0.1855,
+        0.0285,
+        0.0835
+       ],
+       "max_m": [
+        0.188,
+        0.0515,
+        0.1065
+       ]
+      },
+      "cutter": {
+       "shape": "cylinder",
+       "center_m": [
+        0.187,
+        0.04,
+        0.095
+       ],
+       "axis": [
+        1,
+        0,
+        0
+       ],
+       "radius_m": 0.0062,
+       "length_m": 0.005
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "clamp",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:3"
+    }
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "SK-17-6640 / unit_E8",
+     "text": "Strap unit_E8 (x 216-234 mm, z 103-109 mm) lies across the top of the syringe barrel; its bore r=2.1 mm at y=66 mm, z=106 mm fits the pin detail_C8 (r=2 mm, along X), so it can swing about that pin"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[clamp].status",
+     "text": "yes"
+    }
+   ]
+  }
+ ],
+ "excluded": [],
+ "joints": [
+  {
+   "name": "leadscrew_spin",
+   "type": "continuous",
+   "parent": "base",
+   "child": "leadscrew",
+   "origin_m": [
+    0.08,
+    0.04,
+    0.031
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "limits": {
+    "lower": null,
+    "upper": null,
+    "effort": null,
+    "velocity": null
+   },
+   "home": 0.0,
+   "actuated": null,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "item_26",
+     "text": "Cylinder r=4 mm with axis along X through (y=40 mm, z=31 mm), in line with the motor shaft (motor centre y=40 mm, z=31 mm) and the bearing holes"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[leadscrew_spin].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[leadscrew_spin].home",
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "name": "carriage_slide",
+   "type": "prismatic",
+   "parent": "base",
+   "child": "carriage",
+   "origin_m": [
+    0.131,
+    0.04,
+    0.031
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "limits": {
+    "lower": null,
+    "upper": null,
+    "effort": null,
+    "velocity": null
+   },
+   "home": 0.0,
+   "actuated": null,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "SK-17-041 / SK-17-026 / SK-17-033",
+     "text": "Carriage bores r=4.2 mm fit the guide rods (r=4 mm, y=20 and 60 mm, x 90-270 mm) and the lead screw; the carriage can only slide along X. Its CAD position is x=116-146 mm, between the stops at x=90 mm (bearing block) and x=270 mm (end block)."
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[carriage_slide].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[carriage_slide].home",
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "name": "clamp_hinge",
+   "type": "revolute",
+   "parent": "base",
+   "child": "clamp",
+   "origin_m": [
+    0.225,
+    0.066,
+    0.106
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "limits": {
+    "lower": -1.57,
+    "upper": 0.0,
+    "effort": null,
+    "velocity": null
+   },
+   "home": 0.0,
+   "actuated": null,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "detail_C8 / unit_E8",
+     "text": "Pin r=2 mm along X at y=66 mm, z=106 mm through the strap bore r=2.1 mm; the pin is fixed to the post holder_05"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[clamp_hinge].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[clamp_hinge].limits",
+     "text": "[-1.57, 0]"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[clamp_hinge].home",
+     "text": "0"
+    }
+   ]
+  }
+ ],
+ "functional_spaces": [
+  {
+   "name": "syringe_bore",
+   "body": "syringe",
+   "kind": "void",
+   "basis": "the plunger stopper (r=6 mm) enters the barrel bore (r=6.2 mm)",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.2265,
+     0.04,
+     0.095
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "radius_m": 0.006,
+    "length_m": 0.075
+   }
+  },
+  {
+   "name": "carriage_bore_rod_left",
+   "body": "carriage",
+   "kind": "void",
+   "basis": "guide rod r=4 mm passes through the carriage bore r=4.2 mm",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.131,
+     0.02,
+     0.031
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "radius_m": 0.004,
+    "length_m": 0.03
+   }
+  },
+  {
+   "name": "carriage_bore_screw",
+   "body": "carriage",
+   "kind": "void",
+   "basis": "lead screw r=4 mm passes through the carriage bore r=4.2 mm",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.131,
+     0.04,
+     0.031
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "radius_m": 0.004,
+    "length_m": 0.03
+   }
+  },
+  {
+   "name": "carriage_bore_rod_right",
+   "body": "carriage",
+   "kind": "void",
+   "basis": "guide rod r=4 mm passes through the carriage bore r=4.2 mm",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.131,
+     0.06,
+     0.031
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "radius_m": 0.004,
+    "length_m": 0.03
+   }
+  },
+  {
+   "name": "bearing_hole",
+   "body": "base",
+   "kind": "void",
+   "basis": "lead screw turns in the hole r=4.5 mm of the bearing block SBX520-16",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.085,
+     0.04,
+     0.031
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "radius_m": 0.004,
+    "length_m": 0.01
+   }
+  },
+  {
+   "name": "saddle_screw_hole",
+   "body": "base",
+   "kind": "void",
+   "basis": "lead screw passes through the hole r=4.5 mm of the saddle SK-17-037",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.225,
+     0.04,
+     0.031
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "radius_m": 0.004,
+    "length_m": 0.05
+   }
+  },
+  {
+   "name": "saddle_cradle",
+   "body": "base",
+   "kind": "void",
+   "basis": "the syringe barrel (r=7.5 mm) lies in the saddle cradle (r=7.6 mm)",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.225,
+     0.04,
+     0.095
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "radius_m": 0.0074,
+    "length_m": 0.05
+   }
+  },
+  {
+   "name": "clamp_pin_bore",
+   "body": "clamp",
+   "kind": "void",
+   "basis": "hinge pin r=2 mm passes through the strap bore r=2.1 mm",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.225,
+     0.066,
+     0.106
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "radius_m": 0.002,
+    "length_m": 0.018
+   }
+  }
+ ],
+ "collision": {
+  "default": "convex_decomposition",
+  "omit_select": [],
+  "omit_below_extent_m": null,
+  "max_hull_vertices": 64
+ },
+ "defaults": {
+  "density_kg_m3": null
+ },
+ "visual": {
+  "linear_deflection_m": 0.0002,
+  "relative_deflection": 0.002,
+  "angular_deflection_rad": 0.35
+ },
+ "budget": {
+  "max_collision_elements": null
+ },
+ "draft_notes": {
+  "leaf_occurrences": 28,
+  "structure": "assembly",
+  "top_level": [
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1",
+    "name": "SK-17-4570",
+    "leaves": 21
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:2",
+    "name": "SK-17-4620",
+    "leaves": 4
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:3",
+    "name": "SK-17-6640",
+    "leaves": 1
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:4",
+    "name": "SK-17-1680",
+    "leaves": 2
+   }
+  ],
+  "units": [
+   "millimetre"
+  ]
+ },
+ "interview": [
+  {
+   "question_id": "joints[carriage_slide].limits",
+   "answer": "unknown",
+   "question": "What are the lower and upper limits of joint 'carriage_slide', measured from the CAD pose? Positive slides along axis [1, 0, 0].",
+   "text": "0"
+  },
+  {
+   "question_id": "agent.plunger_with_carriage",
+   "question": "The plunger SK-17-049 (thumb plate against the pusher block SBX366-67 at x=136 mm) is grouped with the carriage so that it moves with the carriage along X and pushes into the syringe barrel. Is that right, i.e. the plunger stays with the carriage when the syringe barrel is taken out? Answer 'no' if the plunger is a free part that is removed together with the syringe (say so in text).",
+   "answer": "yes",
+   "text": "yes"
+  }
+ ]
+}

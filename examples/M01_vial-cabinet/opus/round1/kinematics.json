@@ -1,0 +1,134 @@
+{
+ "schema": "rigid_interview.v1",
+ "part": "kinematics",
+ "round": 1,
+ "contract_path": "work\\contract.json",
+ "contract_sha256": "76ffa89996658fa84b5f7f2ab45775b41c991f6e63d4c690d45b81da4ed98ad8",
+ "follow_up_path": "round0\\applied.json",
+ "note": "For each question write the value in `answer`; `text` is your own words, optional but recommended (kept as evidence). choice: one of `options`; confirm: \"yes\" or \"no\"; number: one number in `unit`; numbers: a list in the order of `fields`; text: free text (`text` alone is enough). \"unknown\" leaves the value unknown and it is not asked again. Leave `answer` and `text` empty to skip. Return kinematics.json and dynamics.json together.",
+ "questions": [
+  {
+   "id": "joints[drawer_upper_slide+1].limits",
+   "rule": "limits",
+   "part": "kinematics",
+   "path": [
+    "/joints/0/limits",
+    "/joints/1/limits"
+   ],
+   "kind": "numbers",
+   "question": "What are the lower and upper limits of each of these 2 joints (drawer_upper_slide, drawer_lower_slide), measured from the CAD pose? Positive slides along axis [0, -1, 0].",
+   "fields": [
+    "lower",
+    "upper"
+   ],
+   "unit": "m",
+   "current": {
+    "value": [
+     null,
+     null
+    ],
+    "status": "pending"
+   },
+   "context": {
+    "count": 2,
+    "names": [
+     "drawer_upper_slide",
+     "drawer_lower_slide"
+    ],
+    "type": "prismatic",
+    "parent": "base",
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "children": [
+     "drawer_upper",
+     "drawer_lower"
+    ],
+    "origins_m": [
+     [
+      0.18,
+      0.13,
+      0.19
+     ],
+     [
+      0.18,
+      0.13,
+      0.068
+     ]
+    ]
+   },
+   "why": "Until both are known the joint is written as a fixed (locked) joint; with them it moves in that range. One answer applies to each of the 2.",
+   "targets": [
+    "drawer_upper_slide",
+    "drawer_lower_slide"
+   ],
+   "asked_by": "mcp",
+   "follow_up_of": "joints[drawer_upper_slide+1].limits",
+   "reason": "rejected",
+   "detail": "answer must be a list of 2 numbers: ['lower', 'upper']",
+   "answer": "[0,0.2]",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "joints[drawer_upper_slide+1].home",
+   "rule": "home",
+   "part": "kinematics",
+   "path": [
+    "/joints/0/home",
+    "/joints/1/home"
+   ],
+   "kind": "number",
+   "question": "Where does each of these 2 joints (drawer_upper_slide, drawer_lower_slide) rest at the start (0 = as drawn in the CAD)? Positive slides along axis [0, -1, 0].",
+   "unit": "m",
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "count": 2,
+    "names": [
+     "drawer_upper_slide",
+     "drawer_lower_slide"
+    ],
+    "type": "prismatic",
+    "parent": "base",
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "children": [
+     "drawer_upper",
+     "drawer_lower"
+    ],
+    "origins_m": [
+     [
+      0.18,
+      0.13,
+      0.19
+     ],
+     [
+      0.18,
+      0.13,
+      0.068
+     ]
+    ]
+   },
+   "why": "The simulation starts the joint there; unknown means the CAD pose. One answer applies to each of the 2.",
+   "targets": [
+    "drawer_upper_slide",
+    "drawer_lower_slide"
+   ],
+   "asked_by": "mcp",
+   "follow_up_of": "joints[drawer_upper_slide+1].home",
+   "reason": "rejected",
+   "detail": "answer must be a finite number",
+   "answer": "0",
+   "text": "",
+   "answered_by": "user"
+  }
+ ]
+}

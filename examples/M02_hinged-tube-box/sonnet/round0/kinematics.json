@@ -1,0 +1,512 @@
+{
+ "schema": "rigid_interview.v1",
+ "part": "kinematics",
+ "round": 0,
+ "contract_path": "work\\contract.json",
+ "contract_sha256": "771a19d75d631df0c9397a077033a259dd0b877c22b5cd0b359110298d786f98",
+ "note": "For each question write the value in `answer`; `text` is your own words, optional but recommended (kept as evidence). choice: one of `options`; confirm: \"yes\" or \"no\"; number: one number in `unit`; numbers: a list in the order of `fields`; text: free text (`text` alone is enough). \"unknown\" leaves the value unknown and it is not asked again. Leave `answer` and `text` empty to skip. Return kinematics.json and dynamics.json together.",
+ "questions": [
+  {
+   "id": "up_axis",
+   "rule": "up_axis",
+   "part": "kinematics",
+   "path": "/up_axis",
+   "kind": "choice",
+   "question": "Which axis of the CAD model points up (against gravity)?",
+   "options": [
+    "+Z",
+    "-Z",
+    "+Y",
+    "-Y",
+    "+X",
+    "-X"
+   ],
+   "current": {
+    "value": "+Z",
+    "status": "inferred"
+   },
+   "context": {
+    "model": {
+     "leaves": 63,
+     "leaf_names": [
+      "A-64-033",
+      "A-64-034",
+      "DIN7991-M4x12",
+      "DIN7991-M4x8",
+      "SBX546-80",
+      "XG645-28",
+      "bracket_G4",
+      "cover_16",
+      "cover_22",
+      "cover_28",
+      "foot_18",
+      "item_15"
+     ],
+     "bbox_size_m": [
+      0.3,
+      0.254,
+      0.1665
+     ]
+    }
+   },
+   "why": "The package is turned so that this axis becomes +Z, the simulator's up; without an answer +Z is assumed.",
+   "target": null,
+   "asked_by": "mcp",
+   "answer": "+Z",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "bodies[lid].status",
+   "rule": "body",
+   "part": "kinematics",
+   "path": "/bodies/0/status",
+   "kind": "confirm",
+   "question": "Do these parts move together as one rigid body 'lid'?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "current": {
+    "value": "inferred",
+    "status": "inferred"
+   },
+   "context": {
+    "leaves": 12,
+    "leaf_names": [
+     "DIN7991-M4x8",
+     "bracket_G4",
+     "cover_16",
+     "plate_E1",
+     "plate_E7",
+     "rod_08",
+     "unit_F8"
+    ],
+    "bbox_size_m": [
+     0.3,
+     0.254,
+     0.0175
+    ]
+   },
+   "why": "Yes confirms the body; no marks it pending, and the agent must regroup its parts.",
+   "target": "lid",
+   "asked_by": "mcp",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "bodies[rack].status",
+   "rule": "body",
+   "part": "kinematics",
+   "path": "/bodies/1/status",
+   "kind": "confirm",
+   "question": "Do these parts move together as one rigid body 'rack'?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "current": {
+    "value": "inferred",
+    "status": "inferred"
+   },
+   "context": {
+    "leaves": 1,
+    "leaf_names": [
+     "A-64-033"
+    ],
+    "bbox_size_m": [
+     0.24,
+     0.1,
+     0.12
+    ]
+   },
+   "why": "Yes confirms the body; no marks it pending, and the agent must regroup its parts.",
+   "target": "rack",
+   "asked_by": "mcp",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "bodies[tube_c1r1+11].status",
+   "rule": "body",
+   "part": "kinematics",
+   "path": [
+    "/bodies/2/status",
+    "/bodies/3/status",
+    "/bodies/4/status",
+    "/bodies/5/status",
+    "/bodies/6/status",
+    "/bodies/7/status",
+    "/bodies/8/status",
+    "/bodies/9/status",
+    "/bodies/10/status",
+    "/bodies/11/status",
+    "/bodies/12/status",
+    "/bodies/13/status"
+   ],
+   "kind": "confirm",
+   "question": "Do the parts of each of these 12 bodies (tube_c1r1, tube_c1r2, ...; parts 'A-64-034', 'SBX546-80') move together as one rigid body?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "current": {
+    "value": "inferred",
+    "status": "inferred"
+   },
+   "context": {
+    "count": 12,
+    "names": [
+     "tube_c1r1",
+     "tube_c1r2",
+     "tube_c2r1",
+     "tube_c2r2",
+     "tube_c3r1",
+     "tube_c3r2",
+     "tube_c4r1",
+     "tube_c4r2",
+     "tube_c5r1",
+     "tube_c5r2",
+     "tube_c6r1",
+     "tube_c6r2"
+    ],
+    "part_names": [
+     "A-64-034",
+     "SBX546-80"
+    ],
+    "leaves": 2,
+    "bbox_size_m": [
+     0.02,
+     0.02,
+     0.115
+    ]
+   },
+   "why": "Yes confirms the body; no marks it pending, and the agent must regroup its parts. One answer applies to each of the 12.",
+   "targets": [
+    "tube_c1r1",
+    "tube_c1r2",
+    "tube_c2r1",
+    "tube_c2r2",
+    "tube_c3r1",
+    "tube_c3r2",
+    "tube_c4r1",
+    "tube_c4r2",
+    "tube_c5r1",
+    "tube_c5r2",
+    "tube_c6r1",
+    "tube_c6r2"
+   ],
+   "asked_by": "mcp",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "bodies[tube_c1r1+11].detachable",
+   "rule": "detachable",
+   "part": "kinematics",
+   "path": [
+    "/bodies/2/detachable",
+    "/bodies/3/detachable",
+    "/bodies/4/detachable",
+    "/bodies/5/detachable",
+    "/bodies/6/detachable",
+    "/bodies/7/detachable",
+    "/bodies/8/detachable",
+    "/bodies/9/detachable",
+    "/bodies/10/detachable",
+    "/bodies/11/detachable",
+    "/bodies/12/detachable",
+    "/bodies/13/detachable"
+   ],
+   "kind": "confirm",
+   "question": "Is each of these 12 bodies (tube_c1r1, tube_c1r2, ...; parts 'A-64-034', 'SBX546-80') taken out or lifted off in use (a free object)?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "current": {
+    "value": true,
+    "status": "inferred"
+   },
+   "context": {
+    "count": 12,
+    "names": [
+     "tube_c1r1",
+     "tube_c1r2",
+     "tube_c2r1",
+     "tube_c2r2",
+     "tube_c3r1",
+     "tube_c3r2",
+     "tube_c4r1",
+     "tube_c4r2",
+     "tube_c5r1",
+     "tube_c5r2",
+     "tube_c6r1",
+     "tube_c6r2"
+    ],
+    "part_names": [
+     "A-64-034",
+     "SBX546-80"
+    ],
+    "leaves": 2,
+    "bbox_size_m": [
+     0.02,
+     0.02,
+     0.115
+    ]
+   },
+   "why": "A detachable body is a free object in the simulation; otherwise it stays attached. One answer applies to each of the 12.",
+   "targets": [
+    "tube_c1r1",
+    "tube_c1r2",
+    "tube_c2r1",
+    "tube_c2r2",
+    "tube_c3r1",
+    "tube_c3r2",
+    "tube_c4r1",
+    "tube_c4r2",
+    "tube_c5r1",
+    "tube_c5r2",
+    "tube_c6r1",
+    "tube_c6r2"
+   ],
+   "asked_by": "mcp",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "default_body",
+   "rule": "default_body",
+   "part": "kinematics",
+   "path": "/bodies/-",
+   "kind": "confirm",
+   "question": "Do all remaining parts stay fixed together as 'base' (none of them moves on its own)?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "current": {
+    "value": "inferred",
+    "status": "inferred"
+   },
+   "context": {
+    "leaves": 26,
+    "leaf_names": [
+     "DIN7991-M4x12",
+     "DIN7991-M4x8",
+     "XG645-28",
+     "cover_22",
+     "cover_28",
+     "foot_18",
+     "item_15",
+     "piece_F8",
+     "plate_F6",
+     "plate_F7",
+     "plate_G5"
+    ],
+    "bbox_size_m": [
+     0.3,
+     0.207,
+     0.163
+    ]
+   },
+   "why": "Yes confirms the fixed default body; no marks it pending, and the agent must split out what moves.",
+   "target": "base",
+   "asked_by": "mcp",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "joints[lid_hinge].status",
+   "rule": "joint",
+   "part": "kinematics",
+   "path": "/joints/0/status",
+   "kind": "confirm",
+   "question": "Is joint 'lid_hinge' right: 'lid' turns on 'base' (revolute) along/about axis [-1, 0, 0] through [0.15, 0.204, 0.148] m?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "current": {
+    "value": "inferred",
+    "status": "inferred"
+   },
+   "context": {
+    "type": "revolute",
+    "parent": "base",
+    "child": "lid",
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "origin_m": [
+     0.15,
+     0.204,
+     0.148
+    ]
+   },
+   "why": "Yes confirms the joint; no marks it pending, and the agent must correct it.",
+   "target": "lid_hinge",
+   "asked_by": "mcp",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "joints[lid_hinge].limits",
+   "rule": "limits",
+   "part": "kinematics",
+   "path": "/joints/0/limits",
+   "kind": "numbers",
+   "question": "What are the lower and upper limits of joint 'lid_hinge', measured from the CAD pose? Positive turns right-handed about axis [-1, 0, 0] (thumb along the axis).",
+   "fields": [
+    "lower",
+    "upper"
+   ],
+   "unit": "rad",
+   "current": {
+    "value": [
+     null,
+     null
+    ],
+    "status": "pending"
+   },
+   "context": {
+    "type": "revolute",
+    "parent": "base",
+    "child": "lid",
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "origin_m": [
+     0.15,
+     0.204,
+     0.148
+    ]
+   },
+   "why": "Until both are known the joint is written as a fixed (locked) joint; with them it moves in that range.",
+   "target": "lid_hinge",
+   "asked_by": "mcp",
+   "answer": [
+    0,
+    1.8327
+   ],
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "joints[lid_hinge].home",
+   "rule": "home",
+   "part": "kinematics",
+   "path": "/joints/0/home",
+   "kind": "number",
+   "question": "Where does joint 'lid_hinge' rest at the start (0 = as drawn in the CAD)? Positive turns right-handed about axis [-1, 0, 0] (thumb along the axis).",
+   "unit": "rad",
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "type": "revolute",
+    "parent": "base",
+    "child": "lid",
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "origin_m": [
+     0.15,
+     0.204,
+     0.148
+    ]
+   },
+   "why": "The simulation starts the joint there; unknown means the CAD pose.",
+   "target": "lid_hinge",
+   "asked_by": "mcp",
+   "answer": 0,
+   "text": "0",
+   "answered_by": "user"
+  },
+  {
+   "id": "joints[rack_mount].status",
+   "rule": "joint",
+   "part": "kinematics",
+   "path": "/joints/1/status",
+   "kind": "confirm",
+   "question": "Is joint 'rack_mount' right: 'rack' turns on 'base' (fixed) along/about axis [0, 0, 1] through [0.15, 0.1, 0.008] m?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "current": {
+    "value": "inferred",
+    "status": "inferred"
+   },
+   "context": {
+    "type": "fixed",
+    "parent": "base",
+    "child": "rack",
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "origin_m": [
+     0.15,
+     0.1,
+     0.008
+    ]
+   },
+   "why": "Yes confirms the joint; no marks it pending, and the agent must correct it.",
+   "target": "rack_mount",
+   "asked_by": "mcp",
+   "answer": "no",
+   "text": "The rack is not attached to the box. It stands loose on the box floor and can be lifted out, so it should not be a fixed joint.",
+   "answered_by": "user"
+  },
+  {
+   "id": "agent.rack_removable",
+   "asked_by": "agent",
+   "part": "kinematics",
+   "kind": "confirm",
+   "question": "Can the tube rack (the plate with 12 wells, part A-64-033) be lifted out of the box by hand? Answer 'no' if it is fixed to the box (the CAD shows no screws for it; the model currently treats it as fixed to the box floor).",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "target": "rack",
+   "patch": [
+    {
+     "op": "set",
+     "path": "/bodies/1/detachable",
+     "value": true
+    },
+    {
+     "op": "remove",
+     "path": "/joints/1"
+    }
+   ],
+   "answer": "yes",
+   "text": ""
+  },
+  {
+   "id": "agent.tube_cap",
+   "asked_by": "agent",
+   "part": "kinematics",
+   "kind": "text",
+   "question": "Each tube (SBX546-80) has a cap (A-64-034) on top, and the model treats tube and cap as one rigid body. Is the cap ever opened, screwed off or hinged during use? If so, describe how (pivot, direction, removable or not).",
+   "target": "tube_c1r1",
+   "answer": "No. The caps stay on the tubes and are never opened, screwed off or hinged during use. Each tube and its cap move as one body.",
+   "text": "No. The caps stay on the tubes and are never opened, screwed off or hinged during use. Each tube and its cap move as one body."
+  }
+ ]
+}

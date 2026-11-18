@@ -1,0 +1,811 @@
+{
+ "schema": "rigid_interview.v1",
+ "part": "kinematics",
+ "round": 0,
+ "contract_path": "work\\contract.json",
+ "contract_sha256": "3cd6393f09b49b51b3fd596fcfe459e1dc8574d4dcaa9ce9eefe96a8c7620029",
+ "note": "For each question write the value in `answer`; `text` is your own words, optional but recommended (kept as evidence). choice: one of `options`; confirm: \"yes\" or \"no\"; number: one number in `unit`; numbers: a list in the order of `fields`; text: free text (`text` alone is enough). \"unknown\" leaves the value unknown and it is not asked again. Leave `answer` and `text` empty to skip. Return kinematics.json and dynamics.json together.",
+ "questions": [
+  {
+   "id": "up_axis",
+   "rule": "up_axis",
+   "part": "kinematics",
+   "path": "/up_axis",
+   "kind": "choice",
+   "question": "Which axis of the CAD model points up (against gravity)?",
+   "options": [
+    "+Z",
+    "-Z",
+    "+Y",
+    "-Y",
+    "+X",
+    "-X"
+   ],
+   "current": {
+    "value": "+Z",
+    "status": "inferred"
+   },
+   "context": {
+    "model": {
+     "leaves": 63,
+     "leaf_names": [
+      "A-64-033",
+      "A-64-034",
+      "DIN7991-M4x12",
+      "DIN7991-M4x8",
+      "SBX546-80",
+      "XG645-28",
+      "bracket_G4",
+      "cover_16",
+      "cover_22",
+      "cover_28",
+      "foot_18",
+      "item_15"
+     ],
+     "bbox_size_m": [
+      0.3,
+      0.254,
+      0.1665
+     ]
+    }
+   },
+   "why": "The package is turned so that this axis becomes +Z, the simulator's up; without an answer +Z is assumed.",
+   "target": null,
+   "asked_by": "mcp",
+   "answer": "+Z",
+   "text": "yes",
+   "answered_by": "user"
+  },
+  {
+   "id": "bodies[lid].status",
+   "rule": "body",
+   "part": "kinematics",
+   "path": "/bodies/1/status",
+   "kind": "confirm",
+   "question": "Do these parts move together as one rigid body 'lid'?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "current": {
+    "value": "inferred",
+    "status": "inferred"
+   },
+   "context": {
+    "leaves": 12,
+    "leaf_names": [
+     "DIN7991-M4x8",
+     "bracket_G4",
+     "cover_16",
+     "plate_E1",
+     "plate_E7",
+     "rod_08",
+     "unit_F8"
+    ],
+    "bbox_size_m": [
+     0.3,
+     0.254,
+     0.0175
+    ]
+   },
+   "why": "Yes confirms the body; no marks it pending, and the agent must regroup its parts.",
+   "target": "lid",
+   "asked_by": "mcp",
+   "answer": "yes",
+   "text": "yes",
+   "answered_by": "user"
+  },
+  {
+   "id": "bodies[rack].status",
+   "rule": "body",
+   "part": "kinematics",
+   "path": "/bodies/2/status",
+   "kind": "confirm",
+   "question": "Do these parts move together as one rigid body 'rack'?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "current": {
+    "value": "inferred",
+    "status": "inferred"
+   },
+   "context": {
+    "leaves": 1,
+    "leaf_names": [
+     "A-64-033"
+    ],
+    "bbox_size_m": [
+     0.24,
+     0.1,
+     0.12
+    ]
+   },
+   "why": "Yes confirms the body; no marks it pending, and the agent must regroup its parts.",
+   "target": "rack",
+   "asked_by": "mcp",
+   "answer": "yes",
+   "text": "yes",
+   "answered_by": "user"
+  },
+  {
+   "id": "bodies[rack].detachable",
+   "rule": "detachable",
+   "part": "kinematics",
+   "path": "/bodies/2/detachable",
+   "kind": "confirm",
+   "question": "Is 'rack' taken out or lifted off in use (a free object)?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "current": {
+    "value": true,
+    "status": "inferred"
+   },
+   "context": {
+    "leaves": 1,
+    "leaf_names": [
+     "A-64-033"
+    ],
+    "bbox_size_m": [
+     0.24,
+     0.1,
+     0.12
+    ]
+   },
+   "why": "A detachable body is a free object in the simulation; otherwise it stays attached.",
+   "target": "rack",
+   "asked_by": "mcp",
+   "answer": "yes",
+   "text": "yes",
+   "answered_by": "user"
+  },
+  {
+   "id": "bodies[tube_01+11].status",
+   "rule": "body",
+   "part": "kinematics",
+   "path": [
+    "/bodies/3/status",
+    "/bodies/4/status",
+    "/bodies/5/status",
+    "/bodies/6/status",
+    "/bodies/7/status",
+    "/bodies/8/status",
+    "/bodies/9/status",
+    "/bodies/10/status",
+    "/bodies/11/status",
+    "/bodies/12/status",
+    "/bodies/13/status",
+    "/bodies/14/status"
+   ],
+   "kind": "confirm",
+   "question": "Do the parts of each of these 12 bodies (tube_01, tube_02, ...; parts 'A-64-034', 'SBX546-80') move together as one rigid body?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "current": {
+    "value": "inferred",
+    "status": "inferred"
+   },
+   "context": {
+    "count": 12,
+    "names": [
+     "tube_01",
+     "tube_02",
+     "tube_03",
+     "tube_04",
+     "tube_05",
+     "tube_06",
+     "tube_07",
+     "tube_08",
+     "tube_09",
+     "tube_10",
+     "tube_11",
+     "tube_12"
+    ],
+    "part_names": [
+     "A-64-034",
+     "SBX546-80"
+    ],
+    "leaves": 2,
+    "bbox_size_m": [
+     0.02,
+     0.02,
+     0.115
+    ]
+   },
+   "why": "Yes confirms the body; no marks it pending, and the agent must regroup its parts. One answer applies to each of the 12.",
+   "targets": [
+    "tube_01",
+    "tube_02",
+    "tube_03",
+    "tube_04",
+    "tube_05",
+    "tube_06",
+    "tube_07",
+    "tube_08",
+    "tube_09",
+    "tube_10",
+    "tube_11",
+    "tube_12"
+   ],
+   "asked_by": "mcp",
+   "answer": "yes",
+   "text": "yes",
+   "answered_by": "user"
+  },
+  {
+   "id": "bodies[tube_01+11].detachable",
+   "rule": "detachable",
+   "part": "kinematics",
+   "path": [
+    "/bodies/3/detachable",
+    "/bodies/4/detachable",
+    "/bodies/5/detachable",
+    "/bodies/6/detachable",
+    "/bodies/7/detachable",
+    "/bodies/8/detachable",
+    "/bodies/9/detachable",
+    "/bodies/10/detachable",
+    "/bodies/11/detachable",
+    "/bodies/12/detachable",
+    "/bodies/13/detachable",
+    "/bodies/14/detachable"
+   ],
+   "kind": "confirm",
+   "question": "Is each of these 12 bodies (tube_01, tube_02, ...; parts 'A-64-034', 'SBX546-80') taken out or lifted off in use (a free object)?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "current": {
+    "value": true,
+    "status": "inferred"
+   },
+   "context": {
+    "count": 12,
+    "names": [
+     "tube_01",
+     "tube_02",
+     "tube_03",
+     "tube_04",
+     "tube_05",
+     "tube_06",
+     "tube_07",
+     "tube_08",
+     "tube_09",
+     "tube_10",
+     "tube_11",
+     "tube_12"
+    ],
+    "part_names": [
+     "A-64-034",
+     "SBX546-80"
+    ],
+    "leaves": 2,
+    "bbox_size_m": [
+     0.02,
+     0.02,
+     0.115
+    ]
+   },
+   "why": "A detachable body is a free object in the simulation; otherwise it stays attached. One answer applies to each of the 12.",
+   "targets": [
+    "tube_01",
+    "tube_02",
+    "tube_03",
+    "tube_04",
+    "tube_05",
+    "tube_06",
+    "tube_07",
+    "tube_08",
+    "tube_09",
+    "tube_10",
+    "tube_11",
+    "tube_12"
+   ],
+   "asked_by": "mcp",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "default_body",
+   "rule": "default_body",
+   "part": "kinematics",
+   "path": "/bodies/0/status",
+   "kind": "confirm",
+   "question": "Do all remaining parts stay fixed together as 'base' (none of them moves on its own)?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "current": {
+    "value": "inferred",
+    "status": "inferred"
+   },
+   "context": {
+    "leaves": 26,
+    "leaf_names": [
+     "DIN7991-M4x12",
+     "DIN7991-M4x8",
+     "XG645-28",
+     "cover_22",
+     "cover_28",
+     "foot_18",
+     "item_15",
+     "piece_F8",
+     "plate_F6",
+     "plate_F7",
+     "plate_G5"
+    ],
+    "bbox_size_m": [
+     0.3,
+     0.207,
+     0.163
+    ]
+   },
+   "why": "Yes confirms the fixed default body; no marks it pending, and the agent must split out what moves.",
+   "target": "base",
+   "asked_by": "mcp",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "joints[lid_hinge].status",
+   "rule": "joint",
+   "part": "kinematics",
+   "path": "/joints/0/status",
+   "kind": "confirm",
+   "question": "Is joint 'lid_hinge' right: 'lid' turns on 'base' (revolute) along/about axis [-1.0, 0.0, 0.0] through [0.15, 0.204, 0.148] m?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "current": {
+    "value": "inferred",
+    "status": "inferred"
+   },
+   "context": {
+    "type": "revolute",
+    "parent": "base",
+    "child": "lid",
+    "axis": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "origin_m": [
+     0.15,
+     0.204,
+     0.148
+    ]
+   },
+   "why": "Yes confirms the joint; no marks it pending, and the agent must correct it.",
+   "target": "lid_hinge",
+   "asked_by": "mcp",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "joints[lid_hinge].limits",
+   "rule": "limits",
+   "part": "kinematics",
+   "path": "/joints/0/limits",
+   "kind": "numbers",
+   "question": "What are the lower and upper limits of joint 'lid_hinge', measured from the CAD pose? Positive turns right-handed about axis [-1, 0, 0] (thumb along the axis).",
+   "fields": [
+    "lower",
+    "upper"
+   ],
+   "unit": "rad",
+   "current": {
+    "value": [
+     null,
+     null
+    ],
+    "status": "pending"
+   },
+   "context": {
+    "type": "revolute",
+    "parent": "base",
+    "child": "lid",
+    "axis": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "origin_m": [
+     0.15,
+     0.204,
+     0.148
+    ]
+   },
+   "why": "Until both are known the joint is written as a fixed (locked) joint; with them it moves in that range.",
+   "target": "lid_hinge",
+   "asked_by": "mcp",
+   "answer": [
+    0,
+    1.75
+   ],
+   "text": "0",
+   "answered_by": "user"
+  },
+  {
+   "id": "joints[lid_hinge].home",
+   "rule": "home",
+   "part": "kinematics",
+   "path": "/joints/0/home",
+   "kind": "number",
+   "question": "Where does joint 'lid_hinge' rest at the start (0 = as drawn in the CAD)? Positive turns right-handed about axis [-1, 0, 0] (thumb along the axis).",
+   "unit": "rad",
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "type": "revolute",
+    "parent": "base",
+    "child": "lid",
+    "axis": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "origin_m": [
+     0.15,
+     0.204,
+     0.148
+    ]
+   },
+   "why": "The simulation starts the joint there; unknown means the CAD pose.",
+   "target": "lid_hinge",
+   "asked_by": "mcp",
+   "answer": 0,
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "agent.tube_caps_separate",
+   "asked_by": "agent",
+   "part": "kinematics",
+   "kind": "confirm",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "question": "Each of the 12 tubes (SBX546-80, D17 x 100 mm) carries a cap (A-64-034, D20 x 15 mm). Must the simulation take the caps off the tubes (decapping), so that each cap is its own free object? 'no' keeps tube and cap as one rigid body.",
+   "why": "Yes splits every tube body into a tube and a free cap body (12 more bodies); no keeps 12 tube bodies with their caps.",
+   "context": {
+    "count": 12,
+    "tube_bodies": [
+     "tube_01",
+     "tube_02",
+     "tube_03",
+     "tube_04",
+     "tube_05",
+     "tube_06",
+     "tube_07",
+     "tube_08",
+     "tube_09",
+     "tube_10",
+     "tube_11",
+     "tube_12"
+    ],
+    "part_names": [
+     "SBX546-80",
+     "A-64-034"
+    ]
+   },
+   "patch": [
+    {
+     "op": "remove",
+     "path": "/bodies/3/select/1"
+    },
+    {
+     "op": "remove",
+     "path": "/bodies/4/select/1"
+    },
+    {
+     "op": "remove",
+     "path": "/bodies/5/select/1"
+    },
+    {
+     "op": "remove",
+     "path": "/bodies/6/select/1"
+    },
+    {
+     "op": "remove",
+     "path": "/bodies/7/select/1"
+    },
+    {
+     "op": "remove",
+     "path": "/bodies/8/select/1"
+    },
+    {
+     "op": "remove",
+     "path": "/bodies/9/select/1"
+    },
+    {
+     "op": "remove",
+     "path": "/bodies/10/select/1"
+    },
+    {
+     "op": "remove",
+     "path": "/bodies/11/select/1"
+    },
+    {
+     "op": "remove",
+     "path": "/bodies/12/select/1"
+    },
+    {
+     "op": "remove",
+     "path": "/bodies/13/select/1"
+    },
+    {
+     "op": "remove",
+     "path": "/bodies/14/select/1"
+    },
+    {
+     "op": "add",
+     "path": "/bodies/-",
+     "value": {
+      "name": "cap_01",
+      "select": [
+       {
+        "id": "occ:0:1:1:1/0:1:1:1:6/0:1:1:24:2"
+       }
+      ],
+      "status": "confirmed",
+      "detachable": true,
+      "evidence": [
+       {
+        "kind": "interview",
+        "ref": "agent.tube_caps_separate",
+        "text": "the user answered yes: the cap A-64-034 is taken off tube_01 as a separate object"
+       }
+      ]
+     }
+    },
+    {
+     "op": "add",
+     "path": "/bodies/-",
+     "value": {
+      "name": "cap_02",
+      "select": [
+       {
+        "id": "occ:0:1:1:1/0:1:1:1:7/0:1:1:24:2"
+       }
+      ],
+      "status": "confirmed",
+      "detachable": true,
+      "evidence": [
+       {
+        "kind": "interview",
+        "ref": "agent.tube_caps_separate",
+        "text": "the user answered yes: the cap A-64-034 is taken off tube_02 as a separate object"
+       }
+      ]
+     }
+    },
+    {
+     "op": "add",
+     "path": "/bodies/-",
+     "value": {
+      "name": "cap_03",
+      "select": [
+       {
+        "id": "occ:0:1:1:1/0:1:1:1:8/0:1:1:24:2"
+       }
+      ],
+      "status": "confirmed",
+      "detachable": true,
+      "evidence": [
+       {
+        "kind": "interview",
+        "ref": "agent.tube_caps_separate",
+        "text": "the user answered yes: the cap A-64-034 is taken off tube_03 as a separate object"
+       }
+      ]
+     }
+    },
+    {
+     "op": "add",
+     "path": "/bodies/-",
+     "value": {
+      "name": "cap_04",
+      "select": [
+       {
+        "id": "occ:0:1:1:1/0:1:1:1:9/0:1:1:24:2"
+       }
+      ],
+      "status": "confirmed",
+      "detachable": true,
+      "evidence": [
+       {
+        "kind": "interview",
+        "ref": "agent.tube_caps_separate",
+        "text": "the user answered yes: the cap A-64-034 is taken off tube_04 as a separate object"
+       }
+      ]
+     }
+    },
+    {
+     "op": "add",
+     "path": "/bodies/-",
+     "value": {
+      "name": "cap_05",
+      "select": [
+       {
+        "id": "occ:0:1:1:1/0:1:1:1:10/0:1:1:24:2"
+       }
+      ],
+      "status": "confirmed",
+      "detachable": true,
+      "evidence": [
+       {
+        "kind": "interview",
+        "ref": "agent.tube_caps_separate",
+        "text": "the user answered yes: the cap A-64-034 is taken off tube_05 as a separate object"
+       }
+      ]
+     }
+    },
+    {
+     "op": "add",
+     "path": "/bodies/-",
+     "value": {
+      "name": "cap_06",
+      "select": [
+       {
+        "id": "occ:0:1:1:1/0:1:1:1:11/0:1:1:24:2"
+       }
+      ],
+      "status": "confirmed",
+      "detachable": true,
+      "evidence": [
+       {
+        "kind": "interview",
+        "ref": "agent.tube_caps_separate",
+        "text": "the user answered yes: the cap A-64-034 is taken off tube_06 as a separate object"
+       }
+      ]
+     }
+    },
+    {
+     "op": "add",
+     "path": "/bodies/-",
+     "value": {
+      "name": "cap_07",
+      "select": [
+       {
+        "id": "occ:0:1:1:1/0:1:1:1:12/0:1:1:24:2"
+       }
+      ],
+      "status": "confirmed",
+      "detachable": true,
+      "evidence": [
+       {
+        "kind": "interview",
+        "ref": "agent.tube_caps_separate",
+        "text": "the user answered yes: the cap A-64-034 is taken off tube_07 as a separate object"
+       }
+      ]
+     }
+    },
+    {
+     "op": "add",
+     "path": "/bodies/-",
+     "value": {
+      "name": "cap_08",
+      "select": [
+       {
+        "id": "occ:0:1:1:1/0:1:1:1:13/0:1:1:24:2"
+       }
+      ],
+      "status": "confirmed",
+      "detachable": true,
+      "evidence": [
+       {
+        "kind": "interview",
+        "ref": "agent.tube_caps_separate",
+        "text": "the user answered yes: the cap A-64-034 is taken off tube_08 as a separate object"
+       }
+      ]
+     }
+    },
+    {
+     "op": "add",
+     "path": "/bodies/-",
+     "value": {
+      "name": "cap_09",
+      "select": [
+       {
+        "id": "occ:0:1:1:1/0:1:1:1:14/0:1:1:24:2"
+       }
+      ],
+      "status": "confirmed",
+      "detachable": true,
+      "evidence": [
+       {
+        "kind": "interview",
+        "ref": "agent.tube_caps_separate",
+        "text": "the user answered yes: the cap A-64-034 is taken off tube_09 as a separate object"
+       }
+      ]
+     }
+    },
+    {
+     "op": "add",
+     "path": "/bodies/-",
+     "value": {
+      "name": "cap_10",
+      "select": [
+       {
+        "id": "occ:0:1:1:1/0:1:1:1:15/0:1:1:24:2"
+       }
+      ],
+      "status": "confirmed",
+      "detachable": true,
+      "evidence": [
+       {
+        "kind": "interview",
+        "ref": "agent.tube_caps_separate",
+        "text": "the user answered yes: the cap A-64-034 is taken off tube_10 as a separate object"
+       }
+      ]
+     }
+    },
+    {
+     "op": "add",
+     "path": "/bodies/-",
+     "value": {
+      "name": "cap_11",
+      "select": [
+       {
+        "id": "occ:0:1:1:1/0:1:1:1:16/0:1:1:24:2"
+       }
+      ],
+      "status": "confirmed",
+      "detachable": true,
+      "evidence": [
+       {
+        "kind": "interview",
+        "ref": "agent.tube_caps_separate",
+        "text": "the user answered yes: the cap A-64-034 is taken off tube_11 as a separate object"
+       }
+      ]
+     }
+    },
+    {
+     "op": "add",
+     "path": "/bodies/-",
+     "value": {
+      "name": "cap_12",
+      "select": [
+       {
+        "id": "occ:0:1:1:1/0:1:1:1:17/0:1:1:24:2"
+       }
+      ],
+      "status": "confirmed",
+      "detachable": true,
+      "evidence": [
+       {
+        "kind": "interview",
+        "ref": "agent.tube_caps_separate",
+        "text": "the user answered yes: the cap A-64-034 is taken off tube_12 as a separate object"
+       }
+      ]
+     }
+    }
+   ],
+   "answer": "no",
+   "text": "\"The simulation does not need decapping. In the supplied STEP, the tubes and caps are solid cylinders with no bore or thread, so there is no opening mechanism to simulate. Each cap stays on its tube, and each tube and cap is one rigid body.\"",
+   "answered_by": "user"
+  }
+ ]
+}

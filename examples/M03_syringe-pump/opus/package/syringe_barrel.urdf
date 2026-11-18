@@ -1,0 +1,130 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="syringe_barrel">
+  <link name="syringe_barrel">
+    <inertial>
+      <origin xyz="0.219371372674 0.04 0.095" rpy="0 0 0" />
+      <mass value="0.014539042697" />
+      <inertia ixx="8.57041009651e-07" ixy="-5.58346913473e-21" ixz="-1.00502444425e-20" iyy="1.00222929754e-05" iyz="-1.11669382695e-21" izz="1.00222929754e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/syringe_barrel_visual.stl" />
+      </geometry>
+      <material name="syringe_barrel_color">
+        <color rgba="0.405 0.9 0.81724392 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/syringe_barrel_c000.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/syringe_barrel_c001.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/syringe_barrel_c002.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/syringe_barrel_c003.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/syringe_barrel_c004.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/syringe_barrel_c005.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/syringe_barrel_c006.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/syringe_barrel_c007.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/syringe_barrel_c008.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/syringe_barrel_c009.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/syringe_barrel_c010.obj" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="plunger">
+    <inertial>
+      <origin xyz="-0.00477272727273 6.93889390391e-18 0" rpy="0 0 0" />
+      <mass value="0.00447865448696" />
+      <inertia ixx="7.24727726071e-08" ixy="8.8624549506e-22" ixz="-5.58346913473e-22" iyy="2.74996788234e-06" iyz="-6.97933641842e-23" izz="2.74996788234e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/plunger_visual.stl" />
+      </geometry>
+      <material name="plunger_color">
+        <color rgba="0.9 0.6728049 0.405 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/plunger_c000.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/plunger_c001.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/plunger_c002.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/plunger_c003.obj" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="plunger_slide" type="fixed">
+    <origin xyz="0.1675 0.04 0.095" rpy="0 0 0" />
+    <parent link="syringe_barrel" />
+    <child link="plunger" />
+  </joint>
+</robot>

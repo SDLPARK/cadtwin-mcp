@@ -1,0 +1,72 @@
+{
+ "module": "M03",
+ "model": "sonnet",
+ "model_id": "claude-sonnet-5-5",
+ "client": "Claude Code 2.1.301",
+ "effort": "high",
+ "sessions": [
+  {
+   "round": 0,
+   "minutes": 2.7,
+   "cost_usd": 0.388,
+   "turns": 25,
+   "prepared_ahead": true
+  },
+  {
+   "round": 1,
+   "minutes": 0.4,
+   "cost_usd": 0.2744,
+   "turns": 5,
+   "prepared_ahead": false
+  }
+ ],
+ "cost_usd_total": 0.6624,
+ "cost_basis": "API prices: Claude Code's own cost; GPT from per-request Codex tokens at OpenAI's published gpt-6.1-sol prices (2026-10-28)",
+ "questions": {
+  "round0": {
+   "kinematics": 16,
+   "from_mcp": 15,
+   "from_agent": 1,
+   "dynamics": 11
+  }
+ },
+ "answers": {
+  "inferred_confirmed": 10,
+  "inferred_changed": 0,
+  "pending_filled": 4,
+  "pending_unknown": 1,
+  "agent_questions": 1
+ },
+ "answer_seconds": 101.9,
+ "answer_seconds_note": "terminal timestamps, one question counted at most 300 s",
+ "package": {
+  "bodies": 5,
+  "moving_joints": 3,
+  "visual_triangles": 5664,
+  "collision_pieces": 131,
+  "collision_triangles": 4964,
+  "functional_spaces": 8,
+  "checks_failed": [
+   "carriage_bore_rod_left",
+   "carriage_bore_screw",
+   "carriage_bore_rod_right",
+   "bearing_hole",
+   "saddle_screw_hole",
+   "clamp_pin_bore"
+  ]
+ },
+ "isaac_rest": {
+  "simulator": "Isaac Sim 6.1, CPU PhysX 120 Hz, 2 s at rest, joints free",
+  "max_body_move_mm": 0.898,
+  "unstable": false
+ },
+ "against_truth": {
+  "pair_f1": 0.8945,
+  "bodies": "5/5",
+  "joints_found": "2/3",
+  "detachable_found": "1/1",
+  "made_up_values": 0,
+  "open_spaces": "3/3",
+  "blocked_spaces": []
+ }
+}

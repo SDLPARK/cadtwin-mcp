@@ -1,0 +1,10 @@
+{
+ "schema": "rigid_interview.v1",
+ "part": "kinematics",
+ "round": 1,
+ "contract_path": "work\\contract.json",
+ "contract_sha256": "6c205aa234bcae6a999998c76bad26bc3604eea9ae99b9572e69172e1f0313d2",
+ "follow_up_path": "round0\\applied.json",
+ "note": "No follow-up needed: the two carried-over agent questions (agent.rack_removable, agent.tube_cap) were already answered clearly in round 0 and applied to the contract by the agent (version 4).",
+ "questions": []
+}

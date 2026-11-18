@@ -1,0 +1,543 @@
+{
+ "schema": "scene.v1",
+ "frame": "package frame: the STEP world frame turned so that up_axis is +Z, metres",
+ "up_axis": {
+  "axis": "+Z",
+  "assumed": false,
+  "rotation": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "articulations": [
+  {
+   "name": "base",
+   "urdf": "base.urdf",
+   "fixed_base": true,
+   "pose_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "bodies": [
+    "base",
+    "lid"
+   ],
+   "joints": [
+    "lid_hinge"
+   ],
+   "locked_pending": []
+  },
+  {
+   "name": "rack",
+   "urdf": "rack.urdf",
+   "fixed_base": false,
+   "pose_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "bodies": [
+    "rack"
+   ],
+   "joints": [],
+   "locked_pending": []
+  },
+  {
+   "name": "tube_01",
+   "urdf": "tube_01.urdf",
+   "fixed_base": false,
+   "pose_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "bodies": [
+    "tube_01"
+   ],
+   "joints": [],
+   "locked_pending": []
+  },
+  {
+   "name": "tube_02",
+   "urdf": "tube_02.urdf",
+   "fixed_base": false,
+   "pose_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "bodies": [
+    "tube_02"
+   ],
+   "joints": [],
+   "locked_pending": []
+  },
+  {
+   "name": "tube_03",
+   "urdf": "tube_03.urdf",
+   "fixed_base": false,
+   "pose_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "bodies": [
+    "tube_03"
+   ],
+   "joints": [],
+   "locked_pending": []
+  },
+  {
+   "name": "tube_04",
+   "urdf": "tube_04.urdf",
+   "fixed_base": false,
+   "pose_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "bodies": [
+    "tube_04"
+   ],
+   "joints": [],
+   "locked_pending": []
+  },
+  {
+   "name": "tube_05",
+   "urdf": "tube_05.urdf",
+   "fixed_base": false,
+   "pose_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "bodies": [
+    "tube_05"
+   ],
+   "joints": [],
+   "locked_pending": []
+  },
+  {
+   "name": "tube_06",
+   "urdf": "tube_06.urdf",
+   "fixed_base": false,
+   "pose_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "bodies": [
+    "tube_06"
+   ],
+   "joints": [],
+   "locked_pending": []
+  },
+  {
+   "name": "tube_07",
+   "urdf": "tube_07.urdf",
+   "fixed_base": false,
+   "pose_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "bodies": [
+    "tube_07"
+   ],
+   "joints": [],
+   "locked_pending": []
+  },
+  {
+   "name": "tube_08",
+   "urdf": "tube_08.urdf",
+   "fixed_base": false,
+   "pose_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "bodies": [
+    "tube_08"
+   ],
+   "joints": [],
+   "locked_pending": []
+  },
+  {
+   "name": "tube_09",
+   "urdf": "tube_09.urdf",
+   "fixed_base": false,
+   "pose_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "bodies": [
+    "tube_09"
+   ],
+   "joints": [],
+   "locked_pending": []
+  },
+  {
+   "name": "tube_10",
+   "urdf": "tube_10.urdf",
+   "fixed_base": false,
+   "pose_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "bodies": [
+    "tube_10"
+   ],
+   "joints": [],
+   "locked_pending": []
+  },
+  {
+   "name": "tube_11",
+   "urdf": "tube_11.urdf",
+   "fixed_base": false,
+   "pose_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "bodies": [
+    "tube_11"
+   ],
+   "joints": [],
+   "locked_pending": []
+  },
+  {
+   "name": "tube_12",
+   "urdf": "tube_12.urdf",
+   "fixed_base": false,
+   "pose_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "bodies": [
+    "tube_12"
+   ],
+   "joints": [],
+   "locked_pending": []
+  }
+ ]
+}

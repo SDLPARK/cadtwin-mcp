@@ -1,0 +1,605 @@
+{
+ "schema": "rigid_contract.v2",
+ "step_sha256": "89e338be9ae0f192e9057e3568d49e2af279e70484f99270944bcdfc0b7e0b2a",
+ "up_axis": {
+  "axis": "+Z",
+  "status": "confirmed",
+  "evidence": [
+   {
+    "kind": "geometry",
+    "ref": "SK-17-052 (4x)",
+    "text": "four Ø30 x 12 mm cylindrical feet sit under the base plate PN502-37 at z = -12..0 mm, at its four corners"
+   },
+   {
+    "kind": "geometry",
+    "ref": "PN502-37",
+    "text": "300 x 80 x 10 mm base plate spans z = 0..10 mm; every other component (motor, rails, carriage, syringe holder, syringe) stands on its +Z face; the DIN912 screw heads are recessed under it"
+   },
+   {
+    "kind": "interview",
+    "ref": "up_axis",
+    "text": "+Z"
+   }
+  ]
+ },
+ "default_body": "base",
+ "bodies": [
+  {
+   "name": "base",
+   "select": [],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "SK-17-5710/SK-17-4570",
+     "text": "frame sub-assembly: base plate, feet, motor piece_10, end blocks SBX520-16 and body_A2, guide rods SK-17-026/033, syringe holder SK-17-037, clamp post holder_05, hinge pin detail_C8 and the DIN912-M4x12 screws that bolt them to the plate"
+    },
+    {
+     "kind": "geometry",
+     "ref": "SK-17-026, SK-17-033",
+     "text": "Ø8 mm guide rods end flush against the two end blocks at x = 90 and 270 mm: static rails"
+    },
+    {
+     "kind": "interview",
+     "ref": "default_body",
+     "text": "yes"
+    }
+   ]
+  },
+  {
+   "name": "lead_screw",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:3"
+    },
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:4"
+    }
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "part_07",
+     "text": "Ø20 mm coupler with a Ø5 mm bore that holds the Ø5 mm motor shaft of piece_10 (x = 41..61 mm) on the axis y = 40, z = 31 mm"
+    },
+    {
+     "kind": "geometry",
+     "ref": "item_26",
+     "text": "Ø8 mm screw shaft x = 80..268 mm, coaxial with the coupler; it runs through the Ø9 mm bearing bore of SBX520-16, the Ø8.4 mm centre bore of the carriage and the Ø9 mm bore of SK-17-037 (no thread is modelled)"
+    },
+    {
+     "kind": "design",
+     "ref": "syringe pump",
+     "text": "motor -> coupler -> lead screw drive; coupler and screw turn together relative to the frame"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[lead_screw].status",
+     "text": "yes"
+    }
+   ]
+  },
+  {
+   "name": "carriage",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:2"
+    }
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "SK-17-5710/SK-17-4620",
+     "text": "own sub-assembly: slider block SK-17-041, pusher plate SBX366-67 and two DIN912-M4x8 screws that join them"
+    },
+    {
+     "kind": "geometry",
+     "ref": "SK-17-041",
+     "text": "three Ø8.4 mm through-bores along X at y = 20, 40, 60 mm (z = 31 mm) around the two Ø8 mm guide rods and the Ø8 mm lead screw: sliding clearance"
+    },
+    {
+     "kind": "geometry",
+     "ref": "SBX366-67",
+     "text": "pusher plate face at x = 136 mm touches the plunger thumb disk of SK-17-049 (x = 136..139 mm)"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[carriage].status",
+     "text": "yes"
+    }
+   ]
+  },
+  {
+   "name": "clamp_arm",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:3"
+    }
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "SK-17-5710/SK-17-6640",
+     "text": "own sub-assembly with the single part unit_E8"
+    },
+    {
+     "kind": "geometry",
+     "ref": "unit_E8",
+     "text": "arm 18 x 47 x 6 mm with a Ø6 mm knuckle and a Ø4.2 mm bore around the Ø4 mm pin detail_C8 (axis along X at y = 66, z = 106 mm); its underside (z = 103 mm) lies 0.5 mm above the top of the syringe barrel"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[clamp_arm].status",
+     "text": "yes"
+    }
+   ]
+  },
+  {
+   "name": "syringe_barrel",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:4/0:1:1:22:1"
+    }
+   ],
+   "detachable": true,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "SK-17-5710/SK-17-1680",
+     "text": "the syringe (barrel SK-17-043 and plunger SK-17-049) is its own sub-assembly, not bolted to the frame"
+    },
+    {
+     "kind": "geometry",
+     "ref": "SK-17-043 / SK-17-037",
+     "text": "Ø15 mm barrel (bore Ø12.4 mm, 23 x 23 mm finger flange) lies loosely in the Ø15.2 mm cradle on top of SK-17-037 and is held down only by the clamp arm"
+    },
+    {
+     "kind": "design",
+     "ref": "syringe pump",
+     "text": "the syringe is a consumable that is put in and taken out by hand"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[syringe_barrel].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[syringe_barrel].detachable",
+     "text": "yes"
+    }
+   ]
+  },
+  {
+   "name": "plunger",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:4/0:1:1:22:2"
+    }
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "SK-17-049",
+     "text": "Ø12 mm piston (x = 196..199 mm) inside the Ø12.4 mm barrel bore, Ø4 mm rod and Ø16 mm thumb disk at x = 136..139 mm, coaxial with the barrel (y = 40, z = 95 mm)"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[plunger].status",
+     "text": "yes"
+    }
+   ]
+  }
+ ],
+ "excluded": [],
+ "joints": [
+  {
+   "name": "lead_screw_spin",
+   "type": "continuous",
+   "parent": "base",
+   "child": "lead_screw",
+   "origin_m": [
+    0.08,
+    0.04,
+    0.031
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "limits": {
+    "lower": null,
+    "upper": null,
+    "effort": null,
+    "velocity": null
+   },
+   "home": 0.0,
+   "actuated": null,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "piece_10 / part_07 / item_26",
+     "text": "motor shaft, coupler and screw are coaxial on the line y = 40 mm, z = 31 mm along X; the screw turns in the Ø9 mm bores of SBX520-16 and SK-17-037"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[lead_screw_spin].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[lead_screw_spin].home",
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "name": "carriage_slide",
+   "type": "prismatic",
+   "parent": "base",
+   "child": "carriage",
+   "origin_m": [
+    0.131,
+    0.04,
+    0.031
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "limits": {
+    "lower": null,
+    "upper": null,
+    "effort": null,
+    "velocity": null
+   },
+   "home": 0.0,
+   "actuated": null,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "SK-17-041 / SK-17-026 / SK-17-033",
+     "text": "slider block rides on the two Ø8 mm guide rods along X (x = 90..270 mm); +X moves the pusher plate toward the syringe. Free space in the CAD: 26 mm back to SBX520-16 and 54 mm forward to SK-17-037 (geometric clearance only, not a confirmed travel)"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[carriage_slide].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[carriage_slide].home",
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "name": "clamp_hinge",
+   "type": "revolute",
+   "parent": "base",
+   "child": "clamp_arm",
+   "origin_m": [
+    0.225,
+    0.066,
+    0.106
+   ],
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "limits": {
+    "lower": 0.0,
+    "upper": 1.57,
+    "effort": null,
+    "velocity": null
+   },
+   "home": 0.0,
+   "actuated": null,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "detail_C8 / unit_E8",
+     "text": "Ø4 mm pin along X at y = 66, z = 106 mm, x = 214..236 mm, inside the Ø4.2 mm knuckle bore of the arm; axis -X so that a positive angle lifts the arm off the barrel (the arm reaches toward -Y)"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[clamp_hinge].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[clamp_hinge].limits",
+     "text": "[0, 1.57]"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[clamp_hinge].home",
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "name": "plunger_slide",
+   "type": "prismatic",
+   "parent": "syringe_barrel",
+   "child": "plunger",
+   "origin_m": [
+    0.1675,
+    0.04,
+    0.095
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "limits": {
+    "lower": null,
+    "upper": null,
+    "effort": null,
+    "velocity": null
+   },
+   "home": 0.0,
+   "actuated": null,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "SK-17-043 / SK-17-049",
+     "text": "piston Ø12 mm in the Ø12.4 mm bore, coaxial along X at y = 40, z = 95 mm; +X pushes the plunger into the barrel (dispensing)"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[plunger_slide].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[plunger_slide].home",
+     "text": "0"
+    }
+   ]
+  }
+ ],
+ "functional_spaces": [
+  {
+   "name": "barrel_bore",
+   "body": "syringe_barrel",
+   "kind": "void",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.22575,
+     0.04,
+     0.095
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "radius_m": 0.006,
+    "length_m": 0.0795
+   },
+   "basis": "the plunger piston (Ø12 mm) slides in the Ø12.4 mm bore of SK-17-043 over its whole length"
+  },
+  {
+   "name": "barrel_cradle",
+   "body": "base",
+   "kind": "void",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.225,
+     0.04,
+     0.095
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "radius_m": 0.0074,
+    "length_m": 0.0495
+   },
+   "basis": "the Ø15 mm syringe barrel lies in the Ø15.2 mm cradle on top of SK-17-037"
+  },
+  {
+   "name": "holder_screw_bore",
+   "body": "base",
+   "kind": "void",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.225,
+     0.04,
+     0.031
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "radius_m": 0.004,
+    "length_m": 0.0495
+   },
+   "basis": "the Ø8 mm lead screw passes through the Ø9 mm bore of SK-17-037"
+  },
+  {
+   "name": "bearing_block_bore",
+   "body": "base",
+   "kind": "void",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.085,
+     0.04,
+     0.031
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "radius_m": 0.004,
+    "length_m": 0.0095
+   },
+   "basis": "the Ø8 mm lead screw turns in the Ø9 mm bore of end block SBX520-16"
+  },
+  {
+   "name": "carriage_rod_bore_y20",
+   "body": "carriage",
+   "kind": "void",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.131,
+     0.02,
+     0.031
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "radius_m": 0.004,
+    "length_m": 0.0295
+   },
+   "basis": "guide rod SK-17-026 (Ø8 mm) runs through this Ø8.4 mm bore of the slider block"
+  },
+  {
+   "name": "carriage_screw_bore",
+   "body": "carriage",
+   "kind": "void",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.131,
+     0.04,
+     0.031
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "radius_m": 0.004,
+    "length_m": 0.0295
+   },
+   "basis": "the Ø8 mm lead screw (its own body) runs through this Ø8.4 mm bore of the slider block"
+  },
+  {
+   "name": "carriage_rod_bore_y60",
+   "body": "carriage",
+   "kind": "void",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.131,
+     0.06,
+     0.031
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "radius_m": 0.004,
+    "length_m": 0.0295
+   },
+   "basis": "guide rod SK-17-033 (Ø8 mm) runs through this Ø8.4 mm bore of the slider block"
+  },
+  {
+   "name": "clamp_pin_bore",
+   "body": "clamp_arm",
+   "kind": "void",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.225,
+     0.066,
+     0.106
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "radius_m": 0.0019,
+    "length_m": 0.0175
+   },
+   "basis": "hinge pin detail_C8 (Ø4 mm) sits in the Ø4.2 mm knuckle bore of the clamp arm"
+  }
+ ],
+ "collision": {
+  "default": "convex_decomposition",
+  "omit_select": [],
+  "omit_below_extent_m": null,
+  "max_hull_vertices": 64
+ },
+ "defaults": {
+  "density_kg_m3": null
+ },
+ "visual": {
+  "linear_deflection_m": 0.0002,
+  "relative_deflection": 0.002,
+  "angular_deflection_rad": 0.35
+ },
+ "budget": {
+  "max_collision_elements": null
+ },
+ "draft_notes": {
+  "leaf_occurrences": 28,
+  "structure": "assembly",
+  "top_level": [
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1",
+    "name": "SK-17-4570",
+    "leaves": 21
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:2",
+    "name": "SK-17-4620",
+    "leaves": 4
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:3",
+    "name": "SK-17-6640",
+    "leaves": 1
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:4",
+    "name": "SK-17-1680",
+    "leaves": 2
+   }
+  ],
+  "units": [
+   "millimetre"
+  ]
+ },
+ "interview": [
+  {
+   "question_id": "joints[carriage_slide].limits",
+   "answer": "unknown",
+   "question": "What are the lower and upper limits of joint 'carriage_slide', measured from the CAD pose? Positive slides along axis [1, 0, 0].",
+   "text": "unknown"
+  },
+  {
+   "question_id": "joints[plunger_slide].limits",
+   "answer": "unknown",
+   "question": "What are the lower and upper limits of joint 'plunger_slide', measured from the CAD pose? Positive slides along axis [1, 0, 0].",
+   "text": "unknown"
+  }
+ ]
+}

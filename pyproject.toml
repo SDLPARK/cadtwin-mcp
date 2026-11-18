@@ -1,0 +1,62 @@
+[project]
+name = "cadtwin"
+version = "0.1.0"
+description = "An MCP server that turns a CAD assembly (STEP) into a rigid-body simulation package by asking the user what the CAD cannot tell, with its evaluation (cadtwin-eval)"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { file = "LICENSE" }
+dependencies = [
+    "fastmcp==2.14.5",
+    "numpy==2.5.3",
+    "scipy==1.18.1",
+    "psutil==7.0.0",
+]
+
+[project.optional-dependencies]
+cad = [
+    "cadquery-ocp==7.9.3.1.1",
+    "trimesh==5.1.0",
+    "rtree==1.4.1",
+    "coacd==1.0.14",
+    "networkx==3.6.1",
+    "matplotlib==3.11.2",
+]
+eval = [
+    "websockets==17.2",
+]
+web = [
+    "pypdf==7.1.0",
+]
+dev = [
+    "pytest==8.4.2",
+    "pytest-asyncio==1.2.0",
+    "ruff==0.14.0",
+]
+
+[project.scripts]
+cadtwin-rigid = "cadtwin.rigid.server:main"
+cadtwin-eval = "cadtwin_eval.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cadtwin", "eval/cadtwin_eval"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "eval/tests"]
+# faulthandler prints a handled WMI error from platform.uname() on Windows/Python 3.12 as a "fatal exception".
+addopts = "-p no:cacheprovider -p no:faulthandler"
+filterwarnings = ["ignore::DeprecationWarning", "ignore:.*is deprecated.*"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 110
+src = [".", "src", "eval"]
+
+[tool.ruff.lint]
+select = ["E4", "E501", "E7", "E9", "F", "B", "I"]
+

@@ -1,0 +1,1257 @@
+{
+ "schema": "rigid_applied.v2",
+ "round": 0,
+ "contract_path": "work\\contract.json",
+ "version": 3,
+ "new_version": true,
+ "answers": [
+  {
+   "question_id": "up_axis",
+   "part": "kinematics",
+   "kind": "choice",
+   "answer": "+Z",
+   "text": "yes",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/up_axis/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "foot_18 x4",
+       "text": "four feet (D30 mm) sit under the floor plate cover_22 at z=-12..0 mm, the lowest parts of the assembly"
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-6510 / A-64-1370",
+       "text": "the lid plate cover_16 closes the box at z=140..150 mm and carries the handle rod_08 on its front edge"
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420 x12",
+       "text": "tubes stand in blind holes of the rack opening toward +Z, caps on top (z=113..128 mm)"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "foot_18 x4",
+       "text": "four feet (D30 mm) sit under the floor plate cover_22 at z=-12..0 mm, the lowest parts of the assembly"
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-6510 / A-64-1370",
+       "text": "the lid plate cover_16 closes the box at z=140..150 mm and carries the handle rod_08 on its front edge"
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420 x12",
+       "text": "tubes stand in blind holes of the rack opening toward +Z, caps on top (z=113..128 mm)"
+      },
+      {
+       "kind": "interview",
+       "ref": "up_axis",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/up_axis/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "bodies[lid].status",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "yes",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/bodies/1/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "A-64-6510",
+       "text": "lid plate cover_16, gasket bracket_G4, handle A-64-1370, catch magnet plate_E1 and screws form one sub-assembly"
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-1450/plate_E7 x2",
+       "text": "moving hinge leaves plate_E7 lie on the lid top and are screwed to it (DIN7991-M4x8 at x=70/250 mm of A-64-6510)"
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "A-64-6510",
+       "text": "lid plate cover_16, gasket bracket_G4, handle A-64-1370, catch magnet plate_E1 and screws form one sub-assembly"
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-1450/plate_E7 x2",
+       "text": "moving hinge leaves plate_E7 lie on the lid top and are screwed to it (DIN7991-M4x8 at x=70/250 mm of A-64-6510)"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[lid].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/1/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "bodies[rack].status",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "yes",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/bodies/2/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-033",
+       "text": "one-piece tube rack (240x100x40 mm block, 12 blind D18 mm holes) with two end handles (x=30..36 and 264..270 mm, finger slots 24x16 mm); it rests on the floor at z=8 mm with no fastener"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-033",
+       "text": "one-piece tube rack (240x100x40 mm block, 12 blind D18 mm holes) with two end handles (x=30..36 and 264..270 mm, finger slots 24x16 mm); it rests on the floor at z=8 mm with no fastener"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[rack].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/2/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "bodies[rack].detachable",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "yes",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/bodies/2/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-033",
+       "text": "one-piece tube rack (240x100x40 mm block, 12 blind D18 mm holes) with two end handles (x=30..36 and 264..270 mm, finger slots 24x16 mm); it rests on the floor at z=8 mm with no fastener"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[rack].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-033",
+       "text": "one-piece tube rack (240x100x40 mm block, 12 blind D18 mm holes) with two end handles (x=30..36 and 264..270 mm, finger slots 24x16 mm); it rests on the floor at z=8 mm with no fastener"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[rack].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[rack].detachable",
+       "text": "yes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "bodies[tube_01+11].status",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "yes",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/bodies/3/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#1",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=50, y=80 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#1",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=50, y=80 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/3/status",
+     "before": "inferred",
+     "after": "confirmed"
+    },
+    {
+     "path": "/bodies/4/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#2",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=50, y=120 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#2",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=50, y=120 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/4/status",
+     "before": "inferred",
+     "after": "confirmed"
+    },
+    {
+     "path": "/bodies/5/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#3",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=90, y=80 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#3",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=90, y=80 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/5/status",
+     "before": "inferred",
+     "after": "confirmed"
+    },
+    {
+     "path": "/bodies/6/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#4",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=90, y=120 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#4",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=90, y=120 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/6/status",
+     "before": "inferred",
+     "after": "confirmed"
+    },
+    {
+     "path": "/bodies/7/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#5",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=130, y=80 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#5",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=130, y=80 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/7/status",
+     "before": "inferred",
+     "after": "confirmed"
+    },
+    {
+     "path": "/bodies/8/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#6",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=130, y=120 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#6",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=130, y=120 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/8/status",
+     "before": "inferred",
+     "after": "confirmed"
+    },
+    {
+     "path": "/bodies/9/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#7",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=170, y=80 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#7",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=170, y=80 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/9/status",
+     "before": "inferred",
+     "after": "confirmed"
+    },
+    {
+     "path": "/bodies/10/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#8",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=170, y=120 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#8",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=170, y=120 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/10/status",
+     "before": "inferred",
+     "after": "confirmed"
+    },
+    {
+     "path": "/bodies/11/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#9",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=210, y=80 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#9",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=210, y=80 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/11/status",
+     "before": "inferred",
+     "after": "confirmed"
+    },
+    {
+     "path": "/bodies/12/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#10",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=210, y=120 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#10",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=210, y=120 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/12/status",
+     "before": "inferred",
+     "after": "confirmed"
+    },
+    {
+     "path": "/bodies/13/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#11",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=250, y=80 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#11",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=250, y=80 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/13/status",
+     "before": "inferred",
+     "after": "confirmed"
+    },
+    {
+     "path": "/bodies/14/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#12",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=250, y=120 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#12",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=250, y=120 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/14/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "bodies[tube_01+11].detachable",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/bodies/3/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#1",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=50, y=80 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#1",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=50, y=80 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].detachable",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/4/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#2",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=50, y=120 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#2",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=50, y=120 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].detachable",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/5/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#3",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=90, y=80 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#3",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=90, y=80 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].detachable",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/6/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#4",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=90, y=120 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#4",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=90, y=120 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].detachable",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/7/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#5",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=130, y=80 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#5",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=130, y=80 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].detachable",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/8/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#6",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=130, y=120 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#6",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=130, y=120 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].detachable",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/9/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#7",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=170, y=80 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#7",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=170, y=80 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].detachable",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/10/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#8",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=170, y=120 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#8",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=170, y=120 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].detachable",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/11/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#9",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=210, y=80 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#9",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=210, y=80 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].detachable",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/12/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#10",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=210, y=120 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#10",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=210, y=120 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].detachable",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/13/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#11",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=250, y=80 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#11",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=250, y=80 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].detachable",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/14/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#12",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=250, y=120 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-2420#12",
+       "text": "tube SBX546-80 (D17 x 100 mm) with cap A-64-034 stands loose in rack hole at x=250, y=120 mm (hole D18 mm, bottom z=13 mm); no fastener"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].detachable",
+       "text": "yes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "default_body",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/bodies/0/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "A-64-5460",
+       "text": "floor, four walls, feet, catch piece piece_F8 and screws form the box"
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-1450/item_15",
+       "text": "fixed hinge leaves item_15 are screwed (DIN7991-M4x8 of A-64-5460) to the back wall plate_F7; the hinge pins XG645-28 stay with them"
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "A-64-5460",
+       "text": "floor, four walls, feet, catch piece piece_F8 and screws form the box"
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-1450/item_15",
+       "text": "fixed hinge leaves item_15 are screwed (DIN7991-M4x8 of A-64-5460) to the back wall plate_F7; the hinge pins XG645-28 stay with them"
+      },
+      {
+       "kind": "interview",
+       "ref": "default_body",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/0/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "joints[lid_hinge].status",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/joints/0/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-1450 x2 / XG645-28",
+       "text": "two hinges at the back top edge; pins D3 mm and knuckle bores D3.2 mm are coaxial along X at y=204 mm, z=148 mm (x=40.5..80 and 220.5..260 mm)"
+      },
+      {
+       "kind": "geometry",
+       "ref": "cover_16",
+       "text": "the CAD shows the lid closed on the walls (angle 0); axis -X makes opening (front edge lifting) the positive direction"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-1450 x2 / XG645-28",
+       "text": "two hinges at the back top edge; pins D3 mm and knuckle bores D3.2 mm are coaxial along X at y=204 mm, z=148 mm (x=40.5..80 and 220.5..260 mm)"
+      },
+      {
+       "kind": "geometry",
+       "ref": "cover_16",
+       "text": "the CAD shows the lid closed on the walls (angle 0); axis -X makes opening (front edge lifting) the positive direction"
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[lid_hinge].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/joints/0/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "joints[lid_hinge].limits",
+   "part": "kinematics",
+   "kind": "numbers",
+   "answer": [
+    0,
+    1.75
+   ],
+   "text": "0",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/joints/0/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-1450 x2 / XG645-28",
+       "text": "two hinges at the back top edge; pins D3 mm and knuckle bores D3.2 mm are coaxial along X at y=204 mm, z=148 mm (x=40.5..80 and 220.5..260 mm)"
+      },
+      {
+       "kind": "geometry",
+       "ref": "cover_16",
+       "text": "the CAD shows the lid closed on the walls (angle 0); axis -X makes opening (front edge lifting) the positive direction"
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[lid_hinge].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-1450 x2 / XG645-28",
+       "text": "two hinges at the back top edge; pins D3 mm and knuckle bores D3.2 mm are coaxial along X at y=204 mm, z=148 mm (x=40.5..80 and 220.5..260 mm)"
+      },
+      {
+       "kind": "geometry",
+       "ref": "cover_16",
+       "text": "the CAD shows the lid closed on the walls (angle 0); axis -X makes opening (front edge lifting) the positive direction"
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[lid_hinge].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[lid_hinge].limits",
+       "text": "0"
+      }
+     ]
+    },
+    {
+     "path": "/joints/0/limits/lower",
+     "before": null,
+     "after": 0.0
+    },
+    {
+     "path": "/joints/0/limits/upper",
+     "before": null,
+     "after": 1.75
+    }
+   ]
+  },
+  {
+   "question_id": "joints[lid_hinge].home",
+   "part": "kinematics",
+   "kind": "number",
+   "answer": 0,
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/joints/0/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-1450 x2 / XG645-28",
+       "text": "two hinges at the back top edge; pins D3 mm and knuckle bores D3.2 mm are coaxial along X at y=204 mm, z=148 mm (x=40.5..80 and 220.5..260 mm)"
+      },
+      {
+       "kind": "geometry",
+       "ref": "cover_16",
+       "text": "the CAD shows the lid closed on the walls (angle 0); axis -X makes opening (front edge lifting) the positive direction"
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[lid_hinge].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[lid_hinge].limits",
+       "text": "0"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-1450 x2 / XG645-28",
+       "text": "two hinges at the back top edge; pins D3 mm and knuckle bores D3.2 mm are coaxial along X at y=204 mm, z=148 mm (x=40.5..80 and 220.5..260 mm)"
+      },
+      {
+       "kind": "geometry",
+       "ref": "cover_16",
+       "text": "the CAD shows the lid closed on the walls (angle 0); axis -X makes opening (front edge lifting) the positive direction"
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[lid_hinge].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[lid_hinge].limits",
+       "text": "0"
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[lid_hinge].home",
+       "text": "0"
+      }
+     ]
+    },
+    {
+     "path": "/joints/0/home",
+     "before": null,
+     "after": 0.0
+    }
+   ]
+  },
+  {
+   "question_id": "agent.tube_caps_separate",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "no",
+   "text": "\"The simulation does not need decapping. In the supplied STEP, the tubes and caps are solid cylinders with no bore or thread, so there is no opening mechanism to simulate. Each cap stays on its tube, and each tube and cap is one rigid body.\"",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/interview",
+     "before": null,
+     "after": [
+      {
+       "question_id": "agent.tube_caps_separate",
+       "question": "Each of the 12 tubes (SBX546-80, D17 x 100 mm) carries a cap (A-64-034, D20 x 15 mm). Must the simulation take the caps off the tubes (decapping), so that each cap is its own free object? 'no' keeps tube and cap as one rigid body.",
+       "answer": "no",
+       "text": "\"The simulation does not need decapping. In the supplied STEP, the tubes and caps are solid cylinders with no bore or thread, so there is no opening mechanism to simulate. Each cap stays on its tube, and each tube and cap is one rigid body.\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "bodies[lid].mass_kg",
+   "part": "dynamics",
+   "kind": "number",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "bodies[rack].mass_kg",
+   "part": "dynamics",
+   "kind": "number",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "bodies[tube_01+11].mass_kg",
+   "part": "dynamics",
+   "kind": "number",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "joints[lid_hinge].actuated",
+   "part": "dynamics",
+   "kind": "choice",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "joints[lid_hinge].effort_velocity",
+   "part": "dynamics",
+   "kind": "numbers",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "defaults.density_kg_m3",
+   "part": "dynamics",
+   "kind": "number",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  }
+ ],
+ "follow_up": [],
+ "names": {
+  "bodies": [
+   "base",
+   "lid",
+   "rack",
+   "tube_01",
+   "tube_02",
+   "tube_03",
+   "tube_04",
+   "tube_05",
+   "tube_06",
+   "tube_07",
+   "tube_08",
+   "tube_09",
+   "tube_10",
+   "tube_11",
+   "tube_12"
+  ],
+  "joints": [
+   "lid_hinge"
+  ]
+ },
+ "contract_errors": []
+}

@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="vial_1">
+  <link name="vial_1">
+    <inertial>
+      <origin xyz="0.07425 0.1 0.0567837013647" rpy="0 0 0" />
+      <mass value="0.0980490281787" />
+      <inertia ixx="3.6201481286e-05" ixy="1.70382410968e-22" ixz="-1.75368041351e-21" iyy="3.6201481286e-05" iyz="1.7274937341e-22" izz="8.93844732041e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/vial_1_visual.stl" />
+      </geometry>
+      <material name="vial_1_color">
+        <color rgba="0.9 0.405 0.83831706 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/vial_1_c000.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/vial_1_c001.obj" />
+      </geometry>
+    </collision>
+  </link>
+</robot>

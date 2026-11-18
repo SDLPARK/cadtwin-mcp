@@ -1,0 +1,9335 @@
+{
+ "schema": "rigid_report.v1",
+ "variant": "contract",
+ "package": "contract",
+ "isaac_runtime_tested": false,
+ "checks_passed": true,
+ "checks_failed": [],
+ "counts": {
+  "leaf_occurrences": 63,
+  "part_definitions": 20,
+  "leaves_used": 63,
+  "excluded_leaves": 0,
+  "leaves_without_faces": 0,
+  "bodies": 15,
+  "articulations": 14,
+  "moving_joints": 1,
+  "fixed_joints": 0,
+  "locked_pending_joints": 0,
+  "visual_triangles": 12464,
+  "collision_pieces": 509,
+  "collision_triangles": 13204,
+  "hulls_capped": 74,
+  "max_hull_vertices": 59,
+  "hulls_over_64_triangles": 74,
+  "degenerate_pieces_dropped": 0,
+  "total_mass_kg": 9.134941453232692,
+  "open_shell_leaves": 0,
+  "parts_meshed_face_by_face": 0,
+  "faces_skipped": 0
+ },
+ "up_axis": {
+  "axis": "+Z",
+  "assumed": false,
+  "rotation": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "bodies": {
+  "lid": {
+   "leaves": 12,
+   "default": false,
+   "detachable": false,
+   "leaf_names": [
+    "DIN7991-M4x8",
+    "bracket_G4",
+    "cover_16",
+    "plate_E1",
+    "plate_E7",
+    "rod_08",
+    "unit_F8"
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "A-64-1550/A-64-6510",
+     "text": "sub-assembly with cover_16 (lid plate), bracket_G4, handle (rod_08 + 2 unit_F8), catch plate_E1 and four M4x8 screws"
+    },
+    {
+     "kind": "geometry",
+     "ref": "A-64-1450/plate_E7",
+     "text": "the two plate_E7 hinge leaves lie on the lid (z=145..152) and are screwed to it by the M4x8 screws of A-64-6510 (x=66..74 and 246..254, y=174..198)"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[lid].status",
+     "text": "yes"
+    }
+   ],
+   "frame_origin_world_m": [
+    0.15,
+    0.204,
+    0.148
+   ],
+   "mass_kg": 1.681241376517718,
+   "com_world_m": [
+    0.15006591632885785,
+    0.09618945828951074,
+    0.1450452804236717
+   ],
+   "inertia_kg_m2": [
+    [
+     0.006446441863017432,
+     -1.0326087251551557e-05,
+     -5.956273899481503e-07
+    ],
+    [
+     -1.0326087251551557e-05,
+     0.01228453261805621,
+     -5.927245312821338e-06
+    ],
+    [
+     -5.956273899481503e-07,
+     -5.927245312821338e-06,
+     0.01870245483543522
+    ]
+   ],
+   "density_kg_m3": 2700.0,
+   "density_assumed": true,
+   "visual_triangles": 2380,
+   "collision_method": "convex_decomposition",
+   "collision_pieces": 33,
+   "collision_triangles": 2246,
+   "open_shell_leaves": 0,
+   "mass_note": null,
+   "rgba": [
+    0.9,
+    0.40499999999999997,
+    0.40499999999999997,
+    1.0
+   ]
+  },
+  "rack": {
+   "leaves": 1,
+   "default": false,
+   "detachable": true,
+   "leaf_names": [
+    "A-64-033"
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "part_name",
+     "ref": "A-64-1550/A-64-033",
+     "text": "single plate with 12 blind wells (r=9 mm, z=13..48 mm) in 6x2 grid, two end tabs; has no fasteners in the CAD, rests on the box floor (z=8)"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[rack].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[rack_mount].status",
+     "text": "The rack is not attached to the box. It stands loose on the box floor and can be lifted out, so it should not be a fixed joint."
+    }
+   ],
+   "frame_origin_world_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_kg": 2.394670548397156,
+   "com_world_m": [
+    0.15000000000000047,
+    0.10000000000000024,
+    0.029860082997209957
+   ],
+   "inertia_kg_m2": [
+    [
+     0.00269849995430754,
+     8.233160247311799e-17,
+     2.286988957586611e-17
+    ],
+    [
+     8.233160247311799e-17,
+     0.012984886490401965,
+     1.3721933745519665e-17
+    ],
+    [
+     2.286988957586611e-17,
+     1.3721933745519665e-17,
+     0.014390298863222125
+    ]
+   ],
+   "density_kg_m3": 2700.0,
+   "density_assumed": true,
+   "visual_triangles": 1812,
+   "collision_method": "primitives",
+   "collision_pieces": 398,
+   "collision_triangles": 4162,
+   "open_shell_leaves": 0,
+   "mass_note": null,
+   "rgba": [
+    0.40499999999999997,
+    0.54943902,
+    0.9,
+    1.0
+   ]
+  },
+  "tube_c1r1": {
+   "leaves": 2,
+   "default": false,
+   "detachable": true,
+   "leaf_names": [
+    "A-64-034",
+    "SBX546-80"
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "A-64-1550/A-64-2420 (#1)",
+     "text": "tube SBX546-80 (r=8.5 mm, z=13..113) with cap A-64-034 (r=10 mm, z=113..128); stands in a rack well at x=50, y=80 mm with no fastener, so it can be lifted out"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].detachable",
+     "text": "yes"
+    }
+   ],
+   "frame_origin_world_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_kg": 0.07400806893694162,
+   "com_world_m": [
+    0.05,
+    0.08,
+    0.07288538681948425
+   ],
+   "inertia_kg_m2": [
+    [
+     8.756889425378485e-05,
+     1.116711561663476e-22,
+     -1.2043717407029403e-21
+    ],
+    [
+     1.116711561663476e-22,
+     8.75688942537848e-05,
+     1.5091414381846585e-22
+    ],
+    [
+     -1.2043717407029403e-21,
+     1.5091414381846585e-22,
+     2.8500793625246932e-06
+    ]
+   ],
+   "density_kg_m3": 2700.0,
+   "density_assumed": true,
+   "visual_triangles": 280,
+   "collision_method": "convex_decomposition",
+   "collision_pieces": 2,
+   "collision_triangles": 224,
+   "open_shell_leaves": 0,
+   "mass_note": null,
+   "rgba": [
+    0.6938780400000002,
+    0.9,
+    0.40499999999999997,
+    1.0
+   ]
+  },
+  "tube_c1r2": {
+   "leaves": 2,
+   "default": false,
+   "detachable": true,
+   "leaf_names": [
+    "A-64-034",
+    "SBX546-80"
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "A-64-1550/A-64-2420 (#2)",
+     "text": "tube SBX546-80 (r=8.5 mm, z=13..113) with cap A-64-034 (r=10 mm, z=113..128); stands in a rack well at x=50, y=120 mm with no fastener, so it can be lifted out"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].detachable",
+     "text": "yes"
+    }
+   ],
+   "frame_origin_world_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_kg": 0.07400806893694162,
+   "com_world_m": [
+    0.05,
+    0.12,
+    0.07288538681948425
+   ],
+   "inertia_kg_m2": [
+    [
+     8.756889425378485e-05,
+     1.116711561663476e-22,
+     -1.2043717407029403e-21
+    ],
+    [
+     1.116711561663476e-22,
+     8.75688942537848e-05,
+     1.5091414381846585e-22
+    ],
+    [
+     -1.2043717407029403e-21,
+     1.5091414381846585e-22,
+     2.8500793625246932e-06
+    ]
+   ],
+   "density_kg_m3": 2700.0,
+   "density_assumed": true,
+   "visual_triangles": 280,
+   "collision_method": "convex_decomposition",
+   "collision_pieces": 2,
+   "collision_triangles": 224,
+   "open_shell_leaves": 0,
+   "mass_note": null,
+   "rgba": [
+    0.9,
+    0.40499999999999997,
+    0.8383170600000005,
+    1.0
+   ]
+  },
+  "tube_c2r1": {
+   "leaves": 2,
+   "default": false,
+   "detachable": true,
+   "leaf_names": [
+    "A-64-034",
+    "SBX546-80"
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "A-64-1550/A-64-2420 (#3)",
+     "text": "tube SBX546-80 (r=8.5 mm, z=13..113) with cap A-64-034 (r=10 mm, z=113..128); stands in a rack well at x=90, y=80 mm with no fastener, so it can be lifted out"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].detachable",
+     "text": "yes"
+    }
+   ],
+   "frame_origin_world_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_kg": 0.07400806893694162,
+   "com_world_m": [
+    0.09000000000000001,
+    0.08,
+    0.07288538681948425
+   ],
+   "inertia_kg_m2": [
+    [
+     8.756889425378485e-05,
+     1.116711561663476e-22,
+     -1.204371740702942e-21
+    ],
+    [
+     1.116711561663476e-22,
+     8.75688942537848e-05,
+     1.5091414381846585e-22
+    ],
+    [
+     -1.204371740702942e-21,
+     1.5091414381846585e-22,
+     2.8500793625246932e-06
+    ]
+   ],
+   "density_kg_m3": 2700.0,
+   "density_assumed": true,
+   "visual_triangles": 280,
+   "collision_method": "convex_decomposition",
+   "collision_pieces": 2,
+   "collision_triangles": 224,
+   "open_shell_leaves": 0,
+   "mass_note": null,
+   "rgba": [
+    0.40499999999999997,
+    0.9,
+    0.8172439199999997,
+    1.0
+   ]
+  },
+  "tube_c2r2": {
+   "leaves": 2,
+   "default": false,
+   "detachable": true,
+   "leaf_names": [
+    "A-64-034",
+    "SBX546-80"
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "A-64-1550/A-64-2420 (#4)",
+     "text": "tube SBX546-80 (r=8.5 mm, z=13..113) with cap A-64-034 (r=10 mm, z=113..128); stands in a rack well at x=90, y=120 mm with no fastener, so it can be lifted out"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].detachable",
+     "text": "yes"
+    }
+   ],
+   "frame_origin_world_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_kg": 0.07400806893694162,
+   "com_world_m": [
+    0.09000000000000001,
+    0.12,
+    0.07288538681948425
+   ],
+   "inertia_kg_m2": [
+    [
+     8.756889425378485e-05,
+     1.116711561663476e-22,
+     -1.204371740702942e-21
+    ],
+    [
+     1.116711561663476e-22,
+     8.75688942537848e-05,
+     1.5091414381846585e-22
+    ],
+    [
+     -1.204371740702942e-21,
+     1.5091414381846585e-22,
+     2.8500793625246932e-06
+    ]
+   ],
+   "density_kg_m3": 2700.0,
+   "density_assumed": true,
+   "visual_triangles": 280,
+   "collision_method": "convex_decomposition",
+   "collision_pieces": 2,
+   "collision_triangles": 224,
+   "open_shell_leaves": 0,
+   "mass_note": null,
+   "rgba": [
+    0.9,
+    0.6728048999999989,
+    0.40499999999999997,
+    1.0
+   ]
+  },
+  "tube_c3r1": {
+   "leaves": 2,
+   "default": false,
+   "detachable": true,
+   "leaf_names": [
+    "A-64-034",
+    "SBX546-80"
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "A-64-1550/A-64-2420 (#5)",
+     "text": "tube SBX546-80 (r=8.5 mm, z=13..113) with cap A-64-034 (r=10 mm, z=113..128); stands in a rack well at x=130, y=80 mm with no fastener, so it can be lifted out"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].detachable",
+     "text": "yes"
+    }
+   ],
+   "frame_origin_world_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_kg": 0.07400806893694162,
+   "com_world_m": [
+    0.13,
+    0.08,
+    0.07288538681948425
+   ],
+   "inertia_kg_m2": [
+    [
+     8.756889425378485e-05,
+     1.116711561663476e-22,
+     -1.2043717407029403e-21
+    ],
+    [
+     1.116711561663476e-22,
+     8.75688942537848e-05,
+     1.5091414381846585e-22
+    ],
+    [
+     -1.2043717407029403e-21,
+     1.5091414381846585e-22,
+     2.8500793625246932e-06
+    ]
+   ],
+   "density_kg_m3": 2700.0,
+   "density_assumed": true,
+   "visual_triangles": 280,
+   "collision_method": "convex_decomposition",
+   "collision_pieces": 2,
+   "collision_triangles": 224,
+   "open_shell_leaves": 0,
+   "mass_note": null,
+   "rgba": [
+    0.5283658799999995,
+    0.40499999999999997,
+    0.9,
+    1.0
+   ]
+  },
+  "tube_c3r2": {
+   "leaves": 2,
+   "default": false,
+   "detachable": true,
+   "leaf_names": [
+    "A-64-034",
+    "SBX546-80"
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "A-64-1550/A-64-2420 (#6)",
+     "text": "tube SBX546-80 (r=8.5 mm, z=13..113) with cap A-64-034 (r=10 mm, z=113..128); stands in a rack well at x=130, y=120 mm with no fastener, so it can be lifted out"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].detachable",
+     "text": "yes"
+    }
+   ],
+   "frame_origin_world_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_kg": 0.07400806893694162,
+   "com_world_m": [
+    0.13,
+    0.12,
+    0.07288538681948425
+   ],
+   "inertia_kg_m2": [
+    [
+     8.756889425378485e-05,
+     1.116711561663476e-22,
+     -1.2043717407029403e-21
+    ],
+    [
+     1.116711561663476e-22,
+     8.75688942537848e-05,
+     1.5091414381846585e-22
+    ],
+    [
+     -1.2043717407029403e-21,
+     1.5091414381846585e-22,
+     2.8500793625246932e-06
+    ]
+   ],
+   "density_kg_m3": 2700.0,
+   "density_assumed": true,
+   "visual_triangles": 280,
+   "collision_method": "convex_decomposition",
+   "collision_pieces": 2,
+   "collision_triangles": 224,
+   "open_shell_leaves": 0,
+   "mass_note": null,
+   "rgba": [
+    0.4260731399999999,
+    0.9,
+    0.40499999999999997,
+    1.0
+   ]
+  },
+  "tube_c4r1": {
+   "leaves": 2,
+   "default": false,
+   "detachable": true,
+   "leaf_names": [
+    "A-64-034",
+    "SBX546-80"
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "A-64-1550/A-64-2420 (#7)",
+     "text": "tube SBX546-80 (r=8.5 mm, z=13..113) with cap A-64-034 (r=10 mm, z=113..128); stands in a rack well at x=170, y=80 mm with no fastener, so it can be lifted out"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].detachable",
+     "text": "yes"
+    }
+   ],
+   "frame_origin_world_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_kg": 0.07400806893694162,
+   "com_world_m": [
+    0.17,
+    0.08,
+    0.07288538681948425
+   ],
+   "inertia_kg_m2": [
+    [
+     8.756889425378485e-05,
+     1.116711561663476e-22,
+     -1.2043717407029403e-21
+    ],
+    [
+     1.116711561663476e-22,
+     8.75688942537848e-05,
+     1.5091414381846585e-22
+    ],
+    [
+     -1.2043717407029403e-21,
+     1.5091414381846585e-22,
+     2.8500793625246932e-06
+    ]
+   ],
+   "density_kg_m3": 2700.0,
+   "density_assumed": true,
+   "visual_triangles": 280,
+   "collision_method": "convex_decomposition",
+   "collision_pieces": 2,
+   "collision_triangles": 224,
+   "open_shell_leaves": 0,
+   "mass_note": null,
+   "rgba": [
+    0.9,
+    0.40499999999999997,
+    0.5705121600000006,
+    1.0
+   ]
+  },
+  "tube_c4r2": {
+   "leaves": 2,
+   "default": false,
+   "detachable": true,
+   "leaf_names": [
+    "A-64-034",
+    "SBX546-80"
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "A-64-1550/A-64-2420 (#8)",
+     "text": "tube SBX546-80 (r=8.5 mm, z=13..113) with cap A-64-034 (r=10 mm, z=113..128); stands in a rack well at x=170, y=120 mm with no fastener, so it can be lifted out"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].detachable",
+     "text": "yes"
+    }
+   ],
+   "frame_origin_world_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_kg": 0.07400806893694162,
+   "com_world_m": [
+    0.17,
+    0.12,
+    0.07288538681948425
+   ],
+   "inertia_kg_m2": [
+    [
+     8.756889425378485e-05,
+     1.116711561663476e-22,
+     -1.2043717407029403e-21
+    ],
+    [
+     1.116711561663476e-22,
+     8.75688942537848e-05,
+     1.5091414381846585e-22
+    ],
+    [
+     -1.2043717407029403e-21,
+     1.5091414381846585e-22,
+     2.8500793625246932e-06
+    ]
+   ],
+   "density_kg_m3": 2700.0,
+   "density_assumed": true,
+   "visual_triangles": 280,
+   "collision_method": "convex_decomposition",
+   "collision_pieces": 2,
+   "collision_triangles": 224,
+   "open_shell_leaves": 0,
+   "mass_note": null,
+   "rgba": [
+    0.40499999999999997,
+    0.7149511800000015,
+    0.9,
+    1.0
+   ]
+  },
+  "tube_c5r1": {
+   "leaves": 2,
+   "default": false,
+   "detachable": true,
+   "leaf_names": [
+    "A-64-034",
+    "SBX546-80"
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "A-64-1550/A-64-2420 (#9)",
+     "text": "tube SBX546-80 (r=8.5 mm, z=13..113) with cap A-64-034 (r=10 mm, z=113..128); stands in a rack well at x=210, y=80 mm with no fastener, so it can be lifted out"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].detachable",
+     "text": "yes"
+    }
+   ],
+   "frame_origin_world_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_kg": 0.07400806893694162,
+   "com_world_m": [
+    0.21,
+    0.08,
+    0.07288538681948425
+   ],
+   "inertia_kg_m2": [
+    [
+     8.756889425378485e-05,
+     1.116711561663476e-22,
+     -1.2043717407029403e-21
+    ],
+    [
+     1.116711561663476e-22,
+     8.75688942537848e-05,
+     1.5091414381846585e-22
+    ],
+    [
+     -1.2043717407029403e-21,
+     1.5091414381846585e-22,
+     2.8500793625246932e-06
+    ]
+   ],
+   "density_kg_m3": 2700.0,
+   "density_assumed": true,
+   "visual_triangles": 280,
+   "collision_method": "convex_decomposition",
+   "collision_pieces": 2,
+   "collision_triangles": 224,
+   "open_shell_leaves": 0,
+   "mass_note": null,
+   "rgba": [
+    0.8593902000000021,
+    0.9,
+    0.40499999999999997,
+    1.0
+   ]
+  },
+  "tube_c5r2": {
+   "leaves": 2,
+   "default": false,
+   "detachable": true,
+   "leaf_names": [
+    "A-64-034",
+    "SBX546-80"
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "A-64-1550/A-64-2420 (#10)",
+     "text": "tube SBX546-80 (r=8.5 mm, z=13..113) with cap A-64-034 (r=10 mm, z=113..128); stands in a rack well at x=210, y=120 mm with no fastener, so it can be lifted out"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].detachable",
+     "text": "yes"
+    }
+   ],
+   "frame_origin_world_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_kg": 0.07400806893694162,
+   "com_world_m": [
+    0.21,
+    0.12,
+    0.07288538681948425
+   ],
+   "inertia_kg_m2": [
+    [
+     8.756889425378485e-05,
+     1.116711561663476e-22,
+     -1.2043717407029403e-21
+    ],
+    [
+     1.116711561663476e-22,
+     8.75688942537848e-05,
+     1.5091414381846585e-22
+    ],
+    [
+     -1.2043717407029403e-21,
+     1.5091414381846585e-22,
+     2.8500793625246932e-06
+    ]
+   ],
+   "density_kg_m3": 2700.0,
+   "density_assumed": true,
+   "visual_triangles": 280,
+   "collision_method": "convex_decomposition",
+   "collision_pieces": 2,
+   "collision_triangles": 224,
+   "open_shell_leaves": 0,
+   "mass_note": null,
+   "rgba": [
+    0.7961707799999997,
+    0.40499999999999997,
+    0.9,
+    1.0
+   ]
+  },
+  "tube_c6r1": {
+   "leaves": 2,
+   "default": false,
+   "detachable": true,
+   "leaf_names": [
+    "A-64-034",
+    "SBX546-80"
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "A-64-1550/A-64-2420 (#11)",
+     "text": "tube SBX546-80 (r=8.5 mm, z=13..113) with cap A-64-034 (r=10 mm, z=113..128); stands in a rack well at x=250, y=80 mm with no fastener, so it can be lifted out"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].detachable",
+     "text": "yes"
+    }
+   ],
+   "frame_origin_world_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_kg": 0.07400806893694162,
+   "com_world_m": [
+    0.25,
+    0.08,
+    0.07288538681948425
+   ],
+   "inertia_kg_m2": [
+    [
+     8.756889425378485e-05,
+     1.116711561663476e-22,
+     -1.2043717407029403e-21
+    ],
+    [
+     1.116711561663476e-22,
+     8.75688942537848e-05,
+     1.5091414381846585e-22
+    ],
+    [
+     -1.2043717407029403e-21,
+     1.5091414381846585e-22,
+     2.8500793625246932e-06
+    ]
+   ],
+   "density_kg_m3": 2700.0,
+   "density_assumed": true,
+   "visual_triangles": 280,
+   "collision_method": "convex_decomposition",
+   "collision_pieces": 2,
+   "collision_triangles": 224,
+   "open_shell_leaves": 0,
+   "mass_note": null,
+   "rgba": [
+    0.40499999999999997,
+    0.9,
+    0.651731759999999,
+    1.0
+   ]
+  },
+  "tube_c6r2": {
+   "leaves": 2,
+   "default": false,
+   "detachable": true,
+   "leaf_names": [
+    "A-64-034",
+    "SBX546-80"
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "A-64-1550/A-64-2420 (#12)",
+     "text": "tube SBX546-80 (r=8.5 mm, z=13..113) with cap A-64-034 (r=10 mm, z=113..128); stands in a rack well at x=250, y=120 mm with no fastener, so it can be lifted out"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].detachable",
+     "text": "yes"
+    }
+   ],
+   "frame_origin_world_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_kg": 0.07400806893694162,
+   "com_world_m": [
+    0.25,
+    0.12,
+    0.07288538681948425
+   ],
+   "inertia_kg_m2": [
+    [
+     8.756889425378485e-05,
+     1.116711561663476e-22,
+     -1.2043717407029403e-21
+    ],
+    [
+     1.116711561663476e-22,
+     8.75688942537848e-05,
+     1.5091414381846585e-22
+    ],
+    [
+     -1.2043717407029403e-21,
+     1.5091414381846585e-22,
+     2.8500793625246932e-06
+    ]
+   ],
+   "density_kg_m3": 2700.0,
+   "density_assumed": true,
+   "visual_triangles": 280,
+   "collision_method": "convex_decomposition",
+   "collision_pieces": 2,
+   "collision_triangles": 224,
+   "open_shell_leaves": 0,
+   "mass_note": null,
+   "rgba": [
+    0.9,
+    0.5072927400000009,
+    0.40499999999999997,
+    1.0
+   ]
+  },
+  "base": {
+   "leaves": 26,
+   "default": true,
+   "detachable": false,
+   "leaf_names": [
+    "DIN7991-M4x12",
+    "DIN7991-M4x8",
+    "XG645-28",
+    "cover_22",
+    "cover_28",
+    "foot_18",
+    "item_15",
+    "piece_F8",
+    "plate_F6",
+    "plate_F7",
+    "plate_G5"
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "interview",
+     "ref": "default_body",
+     "text": "yes"
+    }
+   ],
+   "frame_origin_world_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_kg": 4.170932701074517,
+   "com_world_m": [
+    0.1499749836569042,
+    0.1002045792689887,
+    0.05064350258278109
+   ],
+   "inertia_kg_m2": [
+    [
+     0.03255676359756785,
+     1.0572827285730582e-05,
+     8.680965096183428e-06
+    ],
+    [
+     1.0572827285730582e-05,
+     0.055302227649891136,
+     -7.392378049529805e-05
+    ],
+    [
+     8.680965096183428e-06,
+     -7.392378049529805e-05,
+     0.07031303418843425
+    ]
+   ],
+   "density_kg_m3": 2700.0,
+   "density_assumed": true,
+   "visual_triangles": 4912,
+   "collision_method": "convex_decomposition",
+   "collision_pieces": 54,
+   "collision_triangles": 4108,
+   "open_shell_leaves": 0,
+   "mass_note": null,
+   "rgba": [
+    0.40499999999999997,
+    0.4471462799999998,
+    0.9,
+    1.0
+   ]
+  }
+ },
+ "joints": [
+  {
+   "name": "lid_hinge",
+   "type": "revolute",
+   "parent": "base",
+   "child": "lid",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "origin_m": [
+    0.15,
+    0.204,
+    0.148
+   ],
+   "limits": {
+    "lower": 0.0,
+    "upper": 1.8327,
+    "effort": null,
+    "velocity": null
+   },
+   "home": 0.0,
+   "actuated": null,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "A-64-1450/XG645-28 (x2)",
+     "text": "two hinge pins (r=1.5 mm) along X at y=204 mm, z=148 mm (x=40..80 and 220..260) through knuckles of item_15 (screwed to the back wall plate_F7) and plate_E7 (on the lid)"
+    },
+    {
+     "kind": "geometry",
+     "ref": "lid_hinge axis sign",
+     "text": "axis -X chosen so that positive rotation lifts the front of the lid (assumption: opening is positive); the lid hangs at y<204 from the hinge"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[lid_hinge].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[lid_hinge].limits",
+     "text": "[0, 1.8327]"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[lid_hinge].home",
+     "text": "0"
+    }
+   ],
+   "locked_pending": false,
+   "urdf_type": "revolute"
+  }
+ ],
+ "functional_spaces": [
+  {
+   "name": "well_c1r1",
+   "kind": "void",
+   "body": "rack",
+   "probes": 125,
+   "pieces_checked": 398,
+   "basis": "blind well r=9 mm, z=13..48 mm, receives the tube SBX546-80 (r=8.5 mm)",
+   "points_m": [
+    [
+     0.05,
+     0.08,
+     0.0152
+    ],
+    [
+     0.05,
+     0.08,
+     0.02285
+    ],
+    [
+     0.05,
+     0.08,
+     0.0305
+    ],
+    [
+     0.05,
+     0.08,
+     0.03815
+    ],
+    [
+     0.05,
+     0.08,
+     0.0458
+    ],
+    [
+     0.05,
+     0.076175,
+     0.0152
+    ],
+    [
+     0.05,
+     0.076175,
+     0.02285
+    ],
+    [
+     0.05,
+     0.076175,
+     0.0305
+    ],
+    [
+     0.05,
+     0.076175,
+     0.03815
+    ],
+    [
+     0.05,
+     0.076175,
+     0.0458
+    ],
+    [
+     0.051912,
+     0.076687,
+     0.0152
+    ],
+    [
+     0.051912,
+     0.076687,
+     0.02285
+    ],
+    [
+     0.051912,
+     0.076687,
+     0.0305
+    ],
+    [
+     0.051912,
+     0.076687,
+     0.03815
+    ],
+    [
+     0.051912,
+     0.076687,
+     0.0458
+    ],
+    [
+     0.053313,
+     0.078088,
+     0.0152
+    ],
+    [
+     0.053313,
+     0.078088,
+     0.02285
+    ],
+    [
+     0.053313,
+     0.078088,
+     0.0305
+    ],
+    [
+     0.053313,
+     0.078088,
+     0.03815
+    ],
+    [
+     0.053313,
+     0.078088,
+     0.0458
+    ],
+    [
+     0.053825,
+     0.08,
+     0.0152
+    ],
+    [
+     0.053825,
+     0.08,
+     0.02285
+    ],
+    [
+     0.053825,
+     0.08,
+     0.0305
+    ],
+    [
+     0.053825,
+     0.08,
+     0.03815
+    ],
+    [
+     0.053825,
+     0.08,
+     0.0458
+    ],
+    [
+     0.053313,
+     0.081912,
+     0.0152
+    ],
+    [
+     0.053313,
+     0.081912,
+     0.02285
+    ],
+    [
+     0.053313,
+     0.081912,
+     0.0305
+    ],
+    [
+     0.053313,
+     0.081912,
+     0.03815
+    ],
+    [
+     0.053313,
+     0.081912,
+     0.0458
+    ],
+    [
+     0.051913,
+     0.083313,
+     0.0152
+    ],
+    [
+     0.051913,
+     0.083313,
+     0.02285
+    ],
+    [
+     0.051913,
+     0.083313,
+     0.0305
+    ],
+    [
+     0.051913,
+     0.083313,
+     0.03815
+    ],
+    [
+     0.051913,
+     0.083313,
+     0.0458
+    ],
+    [
+     0.05,
+     0.083825,
+     0.0152
+    ],
+    [
+     0.05,
+     0.083825,
+     0.02285
+    ],
+    [
+     0.05,
+     0.083825,
+     0.0305
+    ],
+    [
+     0.05,
+     0.083825,
+     0.03815
+    ],
+    [
+     0.05,
+     0.083825,
+     0.0458
+    ],
+    [
+     0.048088,
+     0.083313,
+     0.0152
+    ],
+    [
+     0.048088,
+     0.083313,
+     0.02285
+    ],
+    [
+     0.048088,
+     0.083313,
+     0.0305
+    ],
+    [
+     0.048088,
+     0.083313,
+     0.03815
+    ],
+    [
+     0.048088,
+     0.083313,
+     0.0458
+    ],
+    [
+     0.046687,
+     0.081912,
+     0.0152
+    ],
+    [
+     0.046687,
+     0.081912,
+     0.02285
+    ],
+    [
+     0.046687,
+     0.081912,
+     0.0305
+    ],
+    [
+     0.046687,
+     0.081912,
+     0.03815
+    ],
+    [
+     0.046687,
+     0.081912,
+     0.0458
+    ],
+    [
+     0.046175,
+     0.08,
+     0.0152
+    ],
+    [
+     0.046175,
+     0.08,
+     0.02285
+    ],
+    [
+     0.046175,
+     0.08,
+     0.0305
+    ],
+    [
+     0.046175,
+     0.08,
+     0.03815
+    ],
+    [
+     0.046175,
+     0.08,
+     0.0458
+    ],
+    [
+     0.046687,
+     0.078088,
+     0.0152
+    ],
+    [
+     0.046687,
+     0.078088,
+     0.02285
+    ],
+    [
+     0.046687,
+     0.078088,
+     0.0305
+    ],
+    [
+     0.046687,
+     0.078088,
+     0.03815
+    ],
+    [
+     0.046687,
+     0.078088,
+     0.0458
+    ],
+    [
+     0.048088,
+     0.076687,
+     0.0152
+    ],
+    [
+     0.048088,
+     0.076687,
+     0.02285
+    ],
+    [
+     0.048088,
+     0.076687,
+     0.0305
+    ],
+    [
+     0.048088,
+     0.076687,
+     0.03815
+    ],
+    [
+     0.048088,
+     0.076687,
+     0.0458
+    ],
+    [
+     0.05,
+     0.07235,
+     0.0152
+    ],
+    [
+     0.05,
+     0.07235,
+     0.02285
+    ],
+    [
+     0.05,
+     0.07235,
+     0.0305
+    ],
+    [
+     0.05,
+     0.07235,
+     0.03815
+    ],
+    [
+     0.05,
+     0.07235,
+     0.0458
+    ],
+    [
+     0.053825,
+     0.073375,
+     0.0152
+    ],
+    [
+     0.053825,
+     0.073375,
+     0.02285
+    ],
+    [
+     0.053825,
+     0.073375,
+     0.0305
+    ],
+    [
+     0.053825,
+     0.073375,
+     0.03815
+    ],
+    [
+     0.053825,
+     0.073375,
+     0.0458
+    ],
+    [
+     0.056625,
+     0.076175,
+     0.0152
+    ],
+    [
+     0.056625,
+     0.076175,
+     0.02285
+    ],
+    [
+     0.056625,
+     0.076175,
+     0.0305
+    ],
+    [
+     0.056625,
+     0.076175,
+     0.03815
+    ],
+    [
+     0.056625,
+     0.076175,
+     0.0458
+    ],
+    [
+     0.05765,
+     0.08,
+     0.0152
+    ],
+    [
+     0.05765,
+     0.08,
+     0.02285
+    ],
+    [
+     0.05765,
+     0.08,
+     0.0305
+    ],
+    [
+     0.05765,
+     0.08,
+     0.03815
+    ],
+    [
+     0.05765,
+     0.08,
+     0.0458
+    ],
+    [
+     0.056625,
+     0.083825,
+     0.0152
+    ],
+    [
+     0.056625,
+     0.083825,
+     0.02285
+    ],
+    [
+     0.056625,
+     0.083825,
+     0.0305
+    ],
+    [
+     0.056625,
+     0.083825,
+     0.03815
+    ],
+    [
+     0.056625,
+     0.083825,
+     0.0458
+    ],
+    [
+     0.053825,
+     0.086625,
+     0.0152
+    ],
+    [
+     0.053825,
+     0.086625,
+     0.02285
+    ],
+    [
+     0.053825,
+     0.086625,
+     0.0305
+    ],
+    [
+     0.053825,
+     0.086625,
+     0.03815
+    ],
+    [
+     0.053825,
+     0.086625,
+     0.0458
+    ],
+    [
+     0.05,
+     0.08765,
+     0.0152
+    ],
+    [
+     0.05,
+     0.08765,
+     0.02285
+    ],
+    [
+     0.05,
+     0.08765,
+     0.0305
+    ],
+    [
+     0.05,
+     0.08765,
+     0.03815
+    ],
+    [
+     0.05,
+     0.08765,
+     0.0458
+    ],
+    [
+     0.046175,
+     0.086625,
+     0.0152
+    ],
+    [
+     0.046175,
+     0.086625,
+     0.02285
+    ],
+    [
+     0.046175,
+     0.086625,
+     0.0305
+    ],
+    [
+     0.046175,
+     0.086625,
+     0.03815
+    ],
+    [
+     0.046175,
+     0.086625,
+     0.0458
+    ],
+    [
+     0.043375,
+     0.083825,
+     0.0152
+    ],
+    [
+     0.043375,
+     0.083825,
+     0.02285
+    ],
+    [
+     0.043375,
+     0.083825,
+     0.0305
+    ],
+    [
+     0.043375,
+     0.083825,
+     0.03815
+    ],
+    [
+     0.043375,
+     0.083825,
+     0.0458
+    ],
+    [
+     0.04235,
+     0.08,
+     0.0152
+    ],
+    [
+     0.04235,
+     0.08,
+     0.02285
+    ],
+    [
+     0.04235,
+     0.08,
+     0.0305
+    ],
+    [
+     0.04235,
+     0.08,
+     0.03815
+    ],
+    [
+     0.04235,
+     0.08,
+     0.0458
+    ],
+    [
+     0.043375,
+     0.076175,
+     0.0152
+    ],
+    [
+     0.043375,
+     0.076175,
+     0.02285
+    ],
+    [
+     0.043375,
+     0.076175,
+     0.0305
+    ],
+    [
+     0.043375,
+     0.076175,
+     0.03815
+    ],
+    [
+     0.043375,
+     0.076175,
+     0.0458
+    ],
+    [
+     0.046175,
+     0.073375,
+     0.0152
+    ],
+    [
+     0.046175,
+     0.073375,
+     0.02285
+    ],
+    [
+     0.046175,
+     0.073375,
+     0.0305
+    ],
+    [
+     0.046175,
+     0.073375,
+     0.03815
+    ],
+    [
+     0.046175,
+     0.073375,
+     0.0458
+    ]
+   ],
+   "blocked": 0,
+   "blocked_indices": [],
+   "passed": true
+  },
+  {
+   "name": "well_c1r2",
+   "kind": "void",
+   "body": "rack",
+   "probes": 125,
+   "pieces_checked": 398,
+   "basis": "blind well r=9 mm, z=13..48 mm, receives the tube SBX546-80 (r=8.5 mm)",
+   "points_m": [
+    [
+     0.05,
+     0.12,
+     0.0152
+    ],
+    [
+     0.05,
+     0.12,
+     0.02285
+    ],
+    [
+     0.05,
+     0.12,
+     0.0305
+    ],
+    [
+     0.05,
+     0.12,
+     0.03815
+    ],
+    [
+     0.05,
+     0.12,
+     0.0458
+    ],
+    [
+     0.05,
+     0.116175,
+     0.0152
+    ],
+    [
+     0.05,
+     0.116175,
+     0.02285
+    ],
+    [
+     0.05,
+     0.116175,
+     0.0305
+    ],
+    [
+     0.05,
+     0.116175,
+     0.03815
+    ],
+    [
+     0.05,
+     0.116175,
+     0.0458
+    ],
+    [
+     0.051912,
+     0.116687,
+     0.0152
+    ],
+    [
+     0.051912,
+     0.116687,
+     0.02285
+    ],
+    [
+     0.051912,
+     0.116687,
+     0.0305
+    ],
+    [
+     0.051912,
+     0.116687,
+     0.03815
+    ],
+    [
+     0.051912,
+     0.116687,
+     0.0458
+    ],
+    [
+     0.053313,
+     0.118088,
+     0.0152
+    ],
+    [
+     0.053313,
+     0.118088,
+     0.02285
+    ],
+    [
+     0.053313,
+     0.118088,
+     0.0305
+    ],
+    [
+     0.053313,
+     0.118088,
+     0.03815
+    ],
+    [
+     0.053313,
+     0.118088,
+     0.0458
+    ],
+    [
+     0.053825,
+     0.12,
+     0.0152
+    ],
+    [
+     0.053825,
+     0.12,
+     0.02285
+    ],
+    [
+     0.053825,
+     0.12,
+     0.0305
+    ],
+    [
+     0.053825,
+     0.12,
+     0.03815
+    ],
+    [
+     0.053825,
+     0.12,
+     0.0458
+    ],
+    [
+     0.053313,
+     0.121912,
+     0.0152
+    ],
+    [
+     0.053313,
+     0.121912,
+     0.02285
+    ],
+    [
+     0.053313,
+     0.121912,
+     0.0305
+    ],
+    [
+     0.053313,
+     0.121912,
+     0.03815
+    ],
+    [
+     0.053313,
+     0.121912,
+     0.0458
+    ],
+    [
+     0.051913,
+     0.123313,
+     0.0152
+    ],
+    [
+     0.051913,
+     0.123313,
+     0.02285
+    ],
+    [
+     0.051913,
+     0.123313,
+     0.0305
+    ],
+    [
+     0.051913,
+     0.123313,
+     0.03815
+    ],
+    [
+     0.051913,
+     0.123313,
+     0.0458
+    ],
+    [
+     0.05,
+     0.123825,
+     0.0152
+    ],
+    [
+     0.05,
+     0.123825,
+     0.02285
+    ],
+    [
+     0.05,
+     0.123825,
+     0.0305
+    ],
+    [
+     0.05,
+     0.123825,
+     0.03815
+    ],
+    [
+     0.05,
+     0.123825,
+     0.0458
+    ],
+    [
+     0.048088,
+     0.123313,
+     0.0152
+    ],
+    [
+     0.048088,
+     0.123313,
+     0.02285
+    ],
+    [
+     0.048088,
+     0.123313,
+     0.0305
+    ],
+    [
+     0.048088,
+     0.123313,
+     0.03815
+    ],
+    [
+     0.048088,
+     0.123313,
+     0.0458
+    ],
+    [
+     0.046687,
+     0.121912,
+     0.0152
+    ],
+    [
+     0.046687,
+     0.121912,
+     0.02285
+    ],
+    [
+     0.046687,
+     0.121912,
+     0.0305
+    ],
+    [
+     0.046687,
+     0.121912,
+     0.03815
+    ],
+    [
+     0.046687,
+     0.121912,
+     0.0458
+    ],
+    [
+     0.046175,
+     0.12,
+     0.0152
+    ],
+    [
+     0.046175,
+     0.12,
+     0.02285
+    ],
+    [
+     0.046175,
+     0.12,
+     0.0305
+    ],
+    [
+     0.046175,
+     0.12,
+     0.03815
+    ],
+    [
+     0.046175,
+     0.12,
+     0.0458
+    ],
+    [
+     0.046687,
+     0.118088,
+     0.0152
+    ],
+    [
+     0.046687,
+     0.118088,
+     0.02285
+    ],
+    [
+     0.046687,
+     0.118088,
+     0.0305
+    ],
+    [
+     0.046687,
+     0.118088,
+     0.03815
+    ],
+    [
+     0.046687,
+     0.118088,
+     0.0458
+    ],
+    [
+     0.048088,
+     0.116687,
+     0.0152
+    ],
+    [
+     0.048088,
+     0.116687,
+     0.02285
+    ],
+    [
+     0.048088,
+     0.116687,
+     0.0305
+    ],
+    [
+     0.048088,
+     0.116687,
+     0.03815
+    ],
+    [
+     0.048088,
+     0.116687,
+     0.0458
+    ],
+    [
+     0.05,
+     0.11235,
+     0.0152
+    ],
+    [
+     0.05,
+     0.11235,
+     0.02285
+    ],
+    [
+     0.05,
+     0.11235,
+     0.0305
+    ],
+    [
+     0.05,
+     0.11235,
+     0.03815
+    ],
+    [
+     0.05,
+     0.11235,
+     0.0458
+    ],
+    [
+     0.053825,
+     0.113375,
+     0.0152
+    ],
+    [
+     0.053825,
+     0.113375,
+     0.02285
+    ],
+    [
+     0.053825,
+     0.113375,
+     0.0305
+    ],
+    [
+     0.053825,
+     0.113375,
+     0.03815
+    ],
+    [
+     0.053825,
+     0.113375,
+     0.0458
+    ],
+    [
+     0.056625,
+     0.116175,
+     0.0152
+    ],
+    [
+     0.056625,
+     0.116175,
+     0.02285
+    ],
+    [
+     0.056625,
+     0.116175,
+     0.0305
+    ],
+    [
+     0.056625,
+     0.116175,
+     0.03815
+    ],
+    [
+     0.056625,
+     0.116175,
+     0.0458
+    ],
+    [
+     0.05765,
+     0.12,
+     0.0152
+    ],
+    [
+     0.05765,
+     0.12,
+     0.02285
+    ],
+    [
+     0.05765,
+     0.12,
+     0.0305
+    ],
+    [
+     0.05765,
+     0.12,
+     0.03815
+    ],
+    [
+     0.05765,
+     0.12,
+     0.0458
+    ],
+    [
+     0.056625,
+     0.123825,
+     0.0152
+    ],
+    [
+     0.056625,
+     0.123825,
+     0.02285
+    ],
+    [
+     0.056625,
+     0.123825,
+     0.0305
+    ],
+    [
+     0.056625,
+     0.123825,
+     0.03815
+    ],
+    [
+     0.056625,
+     0.123825,
+     0.0458
+    ],
+    [
+     0.053825,
+     0.126625,
+     0.0152
+    ],
+    [
+     0.053825,
+     0.126625,
+     0.02285
+    ],
+    [
+     0.053825,
+     0.126625,
+     0.0305
+    ],
+    [
+     0.053825,
+     0.126625,
+     0.03815
+    ],
+    [
+     0.053825,
+     0.126625,
+     0.0458
+    ],
+    [
+     0.05,
+     0.12765,
+     0.0152
+    ],
+    [
+     0.05,
+     0.12765,
+     0.02285
+    ],
+    [
+     0.05,
+     0.12765,
+     0.0305
+    ],
+    [
+     0.05,
+     0.12765,
+     0.03815
+    ],
+    [
+     0.05,
+     0.12765,
+     0.0458
+    ],
+    [
+     0.046175,
+     0.126625,
+     0.0152
+    ],
+    [
+     0.046175,
+     0.126625,
+     0.02285
+    ],
+    [
+     0.046175,
+     0.126625,
+     0.0305
+    ],
+    [
+     0.046175,
+     0.126625,
+     0.03815
+    ],
+    [
+     0.046175,
+     0.126625,
+     0.0458
+    ],
+    [
+     0.043375,
+     0.123825,
+     0.0152
+    ],
+    [
+     0.043375,
+     0.123825,
+     0.02285
+    ],
+    [
+     0.043375,
+     0.123825,
+     0.0305
+    ],
+    [
+     0.043375,
+     0.123825,
+     0.03815
+    ],
+    [
+     0.043375,
+     0.123825,
+     0.0458
+    ],
+    [
+     0.04235,
+     0.12,
+     0.0152
+    ],
+    [
+     0.04235,
+     0.12,
+     0.02285
+    ],
+    [
+     0.04235,
+     0.12,
+     0.0305
+    ],
+    [
+     0.04235,
+     0.12,
+     0.03815
+    ],
+    [
+     0.04235,
+     0.12,
+     0.0458
+    ],
+    [
+     0.043375,
+     0.116175,
+     0.0152
+    ],
+    [
+     0.043375,
+     0.116175,
+     0.02285
+    ],
+    [
+     0.043375,
+     0.116175,
+     0.0305
+    ],
+    [
+     0.043375,
+     0.116175,
+     0.03815
+    ],
+    [
+     0.043375,
+     0.116175,
+     0.0458
+    ],
+    [
+     0.046175,
+     0.113375,
+     0.0152
+    ],
+    [
+     0.046175,
+     0.113375,
+     0.02285
+    ],
+    [
+     0.046175,
+     0.113375,
+     0.0305
+    ],
+    [
+     0.046175,
+     0.113375,
+     0.03815
+    ],
+    [
+     0.046175,
+     0.113375,
+     0.0458
+    ]
+   ],
+   "blocked": 0,
+   "blocked_indices": [],
+   "passed": true
+  },
+  {
+   "name": "well_c2r1",
+   "kind": "void",
+   "body": "rack",
+   "probes": 125,
+   "pieces_checked": 398,
+   "basis": "blind well r=9 mm, z=13..48 mm, receives the tube SBX546-80 (r=8.5 mm)",
+   "points_m": [
+    [
+     0.09,
+     0.08,
+     0.0152
+    ],
+    [
+     0.09,
+     0.08,
+     0.02285
+    ],
+    [
+     0.09,
+     0.08,
+     0.0305
+    ],
+    [
+     0.09,
+     0.08,
+     0.03815
+    ],
+    [
+     0.09,
+     0.08,
+     0.0458
+    ],
+    [
+     0.09,
+     0.076175,
+     0.0152
+    ],
+    [
+     0.09,
+     0.076175,
+     0.02285
+    ],
+    [
+     0.09,
+     0.076175,
+     0.0305
+    ],
+    [
+     0.09,
+     0.076175,
+     0.03815
+    ],
+    [
+     0.09,
+     0.076175,
+     0.0458
+    ],
+    [
+     0.091912,
+     0.076687,
+     0.0152
+    ],
+    [
+     0.091912,
+     0.076687,
+     0.02285
+    ],
+    [
+     0.091912,
+     0.076687,
+     0.0305
+    ],
+    [
+     0.091912,
+     0.076687,
+     0.03815
+    ],
+    [
+     0.091912,
+     0.076687,
+     0.0458
+    ],
+    [
+     0.093313,
+     0.078088,
+     0.0152
+    ],
+    [
+     0.093313,
+     0.078088,
+     0.02285
+    ],
+    [
+     0.093313,
+     0.078088,
+     0.0305
+    ],
+    [
+     0.093313,
+     0.078088,
+     0.03815
+    ],
+    [
+     0.093313,
+     0.078088,
+     0.0458
+    ],
+    [
+     0.093825,
+     0.08,
+     0.0152
+    ],
+    [
+     0.093825,
+     0.08,
+     0.02285
+    ],
+    [
+     0.093825,
+     0.08,
+     0.0305
+    ],
+    [
+     0.093825,
+     0.08,
+     0.03815
+    ],
+    [
+     0.093825,
+     0.08,
+     0.0458
+    ],
+    [
+     0.093313,
+     0.081912,
+     0.0152
+    ],
+    [
+     0.093313,
+     0.081912,
+     0.02285
+    ],
+    [
+     0.093313,
+     0.081912,
+     0.0305
+    ],
+    [
+     0.093313,
+     0.081912,
+     0.03815
+    ],
+    [
+     0.093313,
+     0.081912,
+     0.0458
+    ],
+    [
+     0.091912,
+     0.083313,
+     0.0152
+    ],
+    [
+     0.091912,
+     0.083313,
+     0.02285
+    ],
+    [
+     0.091912,
+     0.083313,
+     0.0305
+    ],
+    [
+     0.091912,
+     0.083313,
+     0.03815
+    ],
+    [
+     0.091912,
+     0.083313,
+     0.0458
+    ],
+    [
+     0.09,
+     0.083825,
+     0.0152
+    ],
+    [
+     0.09,
+     0.083825,
+     0.02285
+    ],
+    [
+     0.09,
+     0.083825,
+     0.0305
+    ],
+    [
+     0.09,
+     0.083825,
+     0.03815
+    ],
+    [
+     0.09,
+     0.083825,
+     0.0458
+    ],
+    [
+     0.088088,
+     0.083313,
+     0.0152
+    ],
+    [
+     0.088088,
+     0.083313,
+     0.02285
+    ],
+    [
+     0.088088,
+     0.083313,
+     0.0305
+    ],
+    [
+     0.088088,
+     0.083313,
+     0.03815
+    ],
+    [
+     0.088088,
+     0.083313,
+     0.0458
+    ],
+    [
+     0.086687,
+     0.081912,
+     0.0152
+    ],
+    [
+     0.086687,
+     0.081912,
+     0.02285
+    ],
+    [
+     0.086687,
+     0.081912,
+     0.0305
+    ],
+    [
+     0.086687,
+     0.081912,
+     0.03815
+    ],
+    [
+     0.086687,
+     0.081912,
+     0.0458
+    ],
+    [
+     0.086175,
+     0.08,
+     0.0152
+    ],
+    [
+     0.086175,
+     0.08,
+     0.02285
+    ],
+    [
+     0.086175,
+     0.08,
+     0.0305
+    ],
+    [
+     0.086175,
+     0.08,
+     0.03815
+    ],
+    [
+     0.086175,
+     0.08,
+     0.0458
+    ],
+    [
+     0.086687,
+     0.078088,
+     0.0152
+    ],
+    [
+     0.086687,
+     0.078088,
+     0.02285
+    ],
+    [
+     0.086687,
+     0.078088,
+     0.0305
+    ],
+    [
+     0.086687,
+     0.078088,
+     0.03815
+    ],
+    [
+     0.086687,
+     0.078088,
+     0.0458
+    ],
+    [
+     0.088088,
+     0.076687,
+     0.0152
+    ],
+    [
+     0.088088,
+     0.076687,
+     0.02285
+    ],
+    [
+     0.088088,
+     0.076687,
+     0.0305
+    ],
+    [
+     0.088088,
+     0.076687,
+     0.03815
+    ],
+    [
+     0.088088,
+     0.076687,
+     0.0458
+    ],
+    [
+     0.09,
+     0.07235,
+     0.0152
+    ],
+    [
+     0.09,
+     0.07235,
+     0.02285
+    ],
+    [
+     0.09,
+     0.07235,
+     0.0305
+    ],
+    [
+     0.09,
+     0.07235,
+     0.03815
+    ],
+    [
+     0.09,
+     0.07235,
+     0.0458
+    ],
+    [
+     0.093825,
+     0.073375,
+     0.0152
+    ],
+    [
+     0.093825,
+     0.073375,
+     0.02285
+    ],
+    [
+     0.093825,
+     0.073375,
+     0.0305
+    ],
+    [
+     0.093825,
+     0.073375,
+     0.03815
+    ],
+    [
+     0.093825,
+     0.073375,
+     0.0458
+    ],
+    [
+     0.096625,
+     0.076175,
+     0.0152
+    ],
+    [
+     0.096625,
+     0.076175,
+     0.02285
+    ],
+    [
+     0.096625,
+     0.076175,
+     0.0305
+    ],
+    [
+     0.096625,
+     0.076175,
+     0.03815
+    ],
+    [
+     0.096625,
+     0.076175,
+     0.0458
+    ],
+    [
+     0.09765,
+     0.08,
+     0.0152
+    ],
+    [
+     0.09765,
+     0.08,
+     0.02285
+    ],
+    [
+     0.09765,
+     0.08,
+     0.0305
+    ],
+    [
+     0.09765,
+     0.08,
+     0.03815
+    ],
+    [
+     0.09765,
+     0.08,
+     0.0458
+    ],
+    [
+     0.096625,
+     0.083825,
+     0.0152
+    ],
+    [
+     0.096625,
+     0.083825,
+     0.02285
+    ],
+    [
+     0.096625,
+     0.083825,
+     0.0305
+    ],
+    [
+     0.096625,
+     0.083825,
+     0.03815
+    ],
+    [
+     0.096625,
+     0.083825,
+     0.0458
+    ],
+    [
+     0.093825,
+     0.086625,
+     0.0152
+    ],
+    [
+     0.093825,
+     0.086625,
+     0.02285
+    ],
+    [
+     0.093825,
+     0.086625,
+     0.0305
+    ],
+    [
+     0.093825,
+     0.086625,
+     0.03815
+    ],
+    [
+     0.093825,
+     0.086625,
+     0.0458
+    ],
+    [
+     0.09,
+     0.08765,
+     0.0152
+    ],
+    [
+     0.09,
+     0.08765,
+     0.02285
+    ],
+    [
+     0.09,
+     0.08765,
+     0.0305
+    ],
+    [
+     0.09,
+     0.08765,
+     0.03815
+    ],
+    [
+     0.09,
+     0.08765,
+     0.0458
+    ],
+    [
+     0.086175,
+     0.086625,
+     0.0152
+    ],
+    [
+     0.086175,
+     0.086625,
+     0.02285
+    ],
+    [
+     0.086175,
+     0.086625,
+     0.0305
+    ],
+    [
+     0.086175,
+     0.086625,
+     0.03815
+    ],
+    [
+     0.086175,
+     0.086625,
+     0.0458
+    ],
+    [
+     0.083375,
+     0.083825,
+     0.0152
+    ],
+    [
+     0.083375,
+     0.083825,
+     0.02285
+    ],
+    [
+     0.083375,
+     0.083825,
+     0.0305
+    ],
+    [
+     0.083375,
+     0.083825,
+     0.03815
+    ],
+    [
+     0.083375,
+     0.083825,
+     0.0458
+    ],
+    [
+     0.08235,
+     0.08,
+     0.0152
+    ],
+    [
+     0.08235,
+     0.08,
+     0.02285
+    ],
+    [
+     0.08235,
+     0.08,
+     0.0305
+    ],
+    [
+     0.08235,
+     0.08,
+     0.03815
+    ],
+    [
+     0.08235,
+     0.08,
+     0.0458
+    ],
+    [
+     0.083375,
+     0.076175,
+     0.0152
+    ],
+    [
+     0.083375,
+     0.076175,
+     0.02285
+    ],
+    [
+     0.083375,
+     0.076175,
+     0.0305
+    ],
+    [
+     0.083375,
+     0.076175,
+     0.03815
+    ],
+    [
+     0.083375,
+     0.076175,
+     0.0458
+    ],
+    [
+     0.086175,
+     0.073375,
+     0.0152
+    ],
+    [
+     0.086175,
+     0.073375,
+     0.02285
+    ],
+    [
+     0.086175,
+     0.073375,
+     0.0305
+    ],
+    [
+     0.086175,
+     0.073375,
+     0.03815
+    ],
+    [
+     0.086175,
+     0.073375,
+     0.0458
+    ]
+   ],
+   "blocked": 0,
+   "blocked_indices": [],
+   "passed": true
+  },
+  {
+   "name": "well_c2r2",
+   "kind": "void",
+   "body": "rack",
+   "probes": 125,
+   "pieces_checked": 398,
+   "basis": "blind well r=9 mm, z=13..48 mm, receives the tube SBX546-80 (r=8.5 mm)",
+   "points_m": [
+    [
+     0.09,
+     0.12,
+     0.0152
+    ],
+    [
+     0.09,
+     0.12,
+     0.02285
+    ],
+    [
+     0.09,
+     0.12,
+     0.0305
+    ],
+    [
+     0.09,
+     0.12,
+     0.03815
+    ],
+    [
+     0.09,
+     0.12,
+     0.0458
+    ],
+    [
+     0.09,
+     0.116175,
+     0.0152
+    ],
+    [
+     0.09,
+     0.116175,
+     0.02285
+    ],
+    [
+     0.09,
+     0.116175,
+     0.0305
+    ],
+    [
+     0.09,
+     0.116175,
+     0.03815
+    ],
+    [
+     0.09,
+     0.116175,
+     0.0458
+    ],
+    [
+     0.091912,
+     0.116687,
+     0.0152
+    ],
+    [
+     0.091912,
+     0.116687,
+     0.02285
+    ],
+    [
+     0.091912,
+     0.116687,
+     0.0305
+    ],
+    [
+     0.091912,
+     0.116687,
+     0.03815
+    ],
+    [
+     0.091912,
+     0.116687,
+     0.0458
+    ],
+    [
+     0.093313,
+     0.118088,
+     0.0152
+    ],
+    [
+     0.093313,
+     0.118088,
+     0.02285
+    ],
+    [
+     0.093313,
+     0.118088,
+     0.0305
+    ],
+    [
+     0.093313,
+     0.118088,
+     0.03815
+    ],
+    [
+     0.093313,
+     0.118088,
+     0.0458
+    ],
+    [
+     0.093825,
+     0.12,
+     0.0152
+    ],
+    [
+     0.093825,
+     0.12,
+     0.02285
+    ],
+    [
+     0.093825,
+     0.12,
+     0.0305
+    ],
+    [
+     0.093825,
+     0.12,
+     0.03815
+    ],
+    [
+     0.093825,
+     0.12,
+     0.0458
+    ],
+    [
+     0.093313,
+     0.121912,
+     0.0152
+    ],
+    [
+     0.093313,
+     0.121912,
+     0.02285
+    ],
+    [
+     0.093313,
+     0.121912,
+     0.0305
+    ],
+    [
+     0.093313,
+     0.121912,
+     0.03815
+    ],
+    [
+     0.093313,
+     0.121912,
+     0.0458
+    ],
+    [
+     0.091912,
+     0.123313,
+     0.0152
+    ],
+    [
+     0.091912,
+     0.123313,
+     0.02285
+    ],
+    [
+     0.091912,
+     0.123313,
+     0.0305
+    ],
+    [
+     0.091912,
+     0.123313,
+     0.03815
+    ],
+    [
+     0.091912,
+     0.123313,
+     0.0458
+    ],
+    [
+     0.09,
+     0.123825,
+     0.0152
+    ],
+    [
+     0.09,
+     0.123825,
+     0.02285
+    ],
+    [
+     0.09,
+     0.123825,
+     0.0305
+    ],
+    [
+     0.09,
+     0.123825,
+     0.03815
+    ],
+    [
+     0.09,
+     0.123825,
+     0.0458
+    ],
+    [
+     0.088088,
+     0.123313,
+     0.0152
+    ],
+    [
+     0.088088,
+     0.123313,
+     0.02285
+    ],
+    [
+     0.088088,
+     0.123313,
+     0.0305
+    ],
+    [
+     0.088088,
+     0.123313,
+     0.03815
+    ],
+    [
+     0.088088,
+     0.123313,
+     0.0458
+    ],
+    [
+     0.086687,
+     0.121912,
+     0.0152
+    ],
+    [
+     0.086687,
+     0.121912,
+     0.02285
+    ],
+    [
+     0.086687,
+     0.121912,
+     0.0305
+    ],
+    [
+     0.086687,
+     0.121912,
+     0.03815
+    ],
+    [
+     0.086687,
+     0.121912,
+     0.0458
+    ],
+    [
+     0.086175,
+     0.12,
+     0.0152
+    ],
+    [
+     0.086175,
+     0.12,
+     0.02285
+    ],
+    [
+     0.086175,
+     0.12,
+     0.0305
+    ],
+    [
+     0.086175,
+     0.12,
+     0.03815
+    ],
+    [
+     0.086175,
+     0.12,
+     0.0458
+    ],
+    [
+     0.086687,
+     0.118088,
+     0.0152
+    ],
+    [
+     0.086687,
+     0.118088,
+     0.02285
+    ],
+    [
+     0.086687,
+     0.118088,
+     0.0305
+    ],
+    [
+     0.086687,
+     0.118088,
+     0.03815
+    ],
+    [
+     0.086687,
+     0.118088,
+     0.0458
+    ],
+    [
+     0.088088,
+     0.116687,
+     0.0152
+    ],
+    [
+     0.088088,
+     0.116687,
+     0.02285
+    ],
+    [
+     0.088088,
+     0.116687,
+     0.0305
+    ],
+    [
+     0.088088,
+     0.116687,
+     0.03815
+    ],
+    [
+     0.088088,
+     0.116687,
+     0.0458
+    ],
+    [
+     0.09,
+     0.11235,
+     0.0152
+    ],
+    [
+     0.09,
+     0.11235,
+     0.02285
+    ],
+    [
+     0.09,
+     0.11235,
+     0.0305
+    ],
+    [
+     0.09,
+     0.11235,
+     0.03815
+    ],
+    [
+     0.09,
+     0.11235,
+     0.0458
+    ],
+    [
+     0.093825,
+     0.113375,
+     0.0152
+    ],
+    [
+     0.093825,
+     0.113375,
+     0.02285
+    ],
+    [
+     0.093825,
+     0.113375,
+     0.0305
+    ],
+    [
+     0.093825,
+     0.113375,
+     0.03815
+    ],
+    [
+     0.093825,
+     0.113375,
+     0.0458
+    ],
+    [
+     0.096625,
+     0.116175,
+     0.0152
+    ],
+    [
+     0.096625,
+     0.116175,
+     0.02285
+    ],
+    [
+     0.096625,
+     0.116175,
+     0.0305
+    ],
+    [
+     0.096625,
+     0.116175,
+     0.03815
+    ],
+    [
+     0.096625,
+     0.116175,
+     0.0458
+    ],
+    [
+     0.09765,
+     0.12,
+     0.0152
+    ],
+    [
+     0.09765,
+     0.12,
+     0.02285
+    ],
+    [
+     0.09765,
+     0.12,
+     0.0305
+    ],
+    [
+     0.09765,
+     0.12,
+     0.03815
+    ],
+    [
+     0.09765,
+     0.12,
+     0.0458
+    ],
+    [
+     0.096625,
+     0.123825,
+     0.0152
+    ],
+    [
+     0.096625,
+     0.123825,
+     0.02285
+    ],
+    [
+     0.096625,
+     0.123825,
+     0.0305
+    ],
+    [
+     0.096625,
+     0.123825,
+     0.03815
+    ],
+    [
+     0.096625,
+     0.123825,
+     0.0458
+    ],
+    [
+     0.093825,
+     0.126625,
+     0.0152
+    ],
+    [
+     0.093825,
+     0.126625,
+     0.02285
+    ],
+    [
+     0.093825,
+     0.126625,
+     0.0305
+    ],
+    [
+     0.093825,
+     0.126625,
+     0.03815
+    ],
+    [
+     0.093825,
+     0.126625,
+     0.0458
+    ],
+    [
+     0.09,
+     0.12765,
+     0.0152
+    ],
+    [
+     0.09,
+     0.12765,
+     0.02285
+    ],
+    [
+     0.09,
+     0.12765,
+     0.0305
+    ],
+    [
+     0.09,
+     0.12765,
+     0.03815
+    ],
+    [
+     0.09,
+     0.12765,
+     0.0458
+    ],
+    [
+     0.086175,
+     0.126625,
+     0.0152
+    ],
+    [
+     0.086175,
+     0.126625,
+     0.02285
+    ],
+    [
+     0.086175,
+     0.126625,
+     0.0305
+    ],
+    [
+     0.086175,
+     0.126625,
+     0.03815
+    ],
+    [
+     0.086175,
+     0.126625,
+     0.0458
+    ],
+    [
+     0.083375,
+     0.123825,
+     0.0152
+    ],
+    [
+     0.083375,
+     0.123825,
+     0.02285
+    ],
+    [
+     0.083375,
+     0.123825,
+     0.0305
+    ],
+    [
+     0.083375,
+     0.123825,
+     0.03815
+    ],
+    [
+     0.083375,
+     0.123825,
+     0.0458
+    ],
+    [
+     0.08235,
+     0.12,
+     0.0152
+    ],
+    [
+     0.08235,
+     0.12,
+     0.02285
+    ],
+    [
+     0.08235,
+     0.12,
+     0.0305
+    ],
+    [
+     0.08235,
+     0.12,
+     0.03815
+    ],
+    [
+     0.08235,
+     0.12,
+     0.0458
+    ],
+    [
+     0.083375,
+     0.116175,
+     0.0152
+    ],
+    [
+     0.083375,
+     0.116175,
+     0.02285
+    ],
+    [
+     0.083375,
+     0.116175,
+     0.0305
+    ],
+    [
+     0.083375,
+     0.116175,
+     0.03815
+    ],
+    [
+     0.083375,
+     0.116175,
+     0.0458
+    ],
+    [
+     0.086175,
+     0.113375,
+     0.0152
+    ],
+    [
+     0.086175,
+     0.113375,
+     0.02285
+    ],
+    [
+     0.086175,
+     0.113375,
+     0.0305
+    ],
+    [
+     0.086175,
+     0.113375,
+     0.03815
+    ],
+    [
+     0.086175,
+     0.113375,
+     0.0458
+    ]
+   ],
+   "blocked": 0,
+   "blocked_indices": [],
+   "passed": true
+  },
+  {
+   "name": "well_c3r1",
+   "kind": "void",
+   "body": "rack",
+   "probes": 125,
+   "pieces_checked": 398,
+   "basis": "blind well r=9 mm, z=13..48 mm, receives the tube SBX546-80 (r=8.5 mm)",
+   "points_m": [
+    [
+     0.13,
+     0.08,
+     0.0152
+    ],
+    [
+     0.13,
+     0.08,
+     0.02285
+    ],
+    [
+     0.13,
+     0.08,
+     0.0305
+    ],
+    [
+     0.13,
+     0.08,
+     0.03815
+    ],
+    [
+     0.13,
+     0.08,
+     0.0458
+    ],
+    [
+     0.13,
+     0.076175,
+     0.0152
+    ],
+    [
+     0.13,
+     0.076175,
+     0.02285
+    ],
+    [
+     0.13,
+     0.076175,
+     0.0305
+    ],
+    [
+     0.13,
+     0.076175,
+     0.03815
+    ],
+    [
+     0.13,
+     0.076175,
+     0.0458
+    ],
+    [
+     0.131913,
+     0.076687,
+     0.0152
+    ],
+    [
+     0.131913,
+     0.076687,
+     0.02285
+    ],
+    [
+     0.131913,
+     0.076687,
+     0.0305
+    ],
+    [
+     0.131913,
+     0.076687,
+     0.03815
+    ],
+    [
+     0.131913,
+     0.076687,
+     0.0458
+    ],
+    [
+     0.133313,
+     0.078088,
+     0.0152
+    ],
+    [
+     0.133313,
+     0.078088,
+     0.02285
+    ],
+    [
+     0.133313,
+     0.078088,
+     0.0305
+    ],
+    [
+     0.133313,
+     0.078088,
+     0.03815
+    ],
+    [
+     0.133313,
+     0.078088,
+     0.0458
+    ],
+    [
+     0.133825,
+     0.08,
+     0.0152
+    ],
+    [
+     0.133825,
+     0.08,
+     0.02285
+    ],
+    [
+     0.133825,
+     0.08,
+     0.0305
+    ],
+    [
+     0.133825,
+     0.08,
+     0.03815
+    ],
+    [
+     0.133825,
+     0.08,
+     0.0458
+    ],
+    [
+     0.133313,
+     0.081912,
+     0.0152
+    ],
+    [
+     0.133313,
+     0.081912,
+     0.02285
+    ],
+    [
+     0.133313,
+     0.081912,
+     0.0305
+    ],
+    [
+     0.133313,
+     0.081912,
+     0.03815
+    ],
+    [
+     0.133313,
+     0.081912,
+     0.0458
+    ],
+    [
+     0.131913,
+     0.083313,
+     0.0152
+    ],
+    [
+     0.131913,
+     0.083313,
+     0.02285
+    ],
+    [
+     0.131913,
+     0.083313,
+     0.0305
+    ],
+    [
+     0.131913,
+     0.083313,
+     0.03815
+    ],
+    [
+     0.131913,
+     0.083313,
+     0.0458
+    ],
+    [
+     0.13,
+     0.083825,
+     0.0152
+    ],
+    [
+     0.13,
+     0.083825,
+     0.02285
+    ],
+    [
+     0.13,
+     0.083825,
+     0.0305
+    ],
+    [
+     0.13,
+     0.083825,
+     0.03815
+    ],
+    [
+     0.13,
+     0.083825,
+     0.0458
+    ],
+    [
+     0.128088,
+     0.083313,
+     0.0152
+    ],
+    [
+     0.128088,
+     0.083313,
+     0.02285
+    ],
+    [
+     0.128088,
+     0.083313,
+     0.0305
+    ],
+    [
+     0.128088,
+     0.083313,
+     0.03815
+    ],
+    [
+     0.128088,
+     0.083313,
+     0.0458
+    ],
+    [
+     0.126687,
+     0.081912,
+     0.0152
+    ],
+    [
+     0.126687,
+     0.081912,
+     0.02285
+    ],
+    [
+     0.126687,
+     0.081912,
+     0.0305
+    ],
+    [
+     0.126687,
+     0.081912,
+     0.03815
+    ],
+    [
+     0.126687,
+     0.081912,
+     0.0458
+    ],
+    [
+     0.126175,
+     0.08,
+     0.0152
+    ],
+    [
+     0.126175,
+     0.08,
+     0.02285
+    ],
+    [
+     0.126175,
+     0.08,
+     0.0305
+    ],
+    [
+     0.126175,
+     0.08,
+     0.03815
+    ],
+    [
+     0.126175,
+     0.08,
+     0.0458
+    ],
+    [
+     0.126687,
+     0.078088,
+     0.0152
+    ],
+    [
+     0.126687,
+     0.078088,
+     0.02285
+    ],
+    [
+     0.126687,
+     0.078088,
+     0.0305
+    ],
+    [
+     0.126687,
+     0.078088,
+     0.03815
+    ],
+    [
+     0.126687,
+     0.078088,
+     0.0458
+    ],
+    [
+     0.128088,
+     0.076687,
+     0.0152
+    ],
+    [
+     0.128088,
+     0.076687,
+     0.02285
+    ],
+    [
+     0.128088,
+     0.076687,
+     0.0305
+    ],
+    [
+     0.128088,
+     0.076687,
+     0.03815
+    ],
+    [
+     0.128088,
+     0.076687,
+     0.0458
+    ],
+    [
+     0.13,
+     0.07235,
+     0.0152
+    ],
+    [
+     0.13,
+     0.07235,
+     0.02285
+    ],
+    [
+     0.13,
+     0.07235,
+     0.0305
+    ],
+    [
+     0.13,
+     0.07235,
+     0.03815
+    ],
+    [
+     0.13,
+     0.07235,
+     0.0458
+    ],
+    [
+     0.133825,
+     0.073375,
+     0.0152
+    ],
+    [
+     0.133825,
+     0.073375,
+     0.02285
+    ],
+    [
+     0.133825,
+     0.073375,
+     0.0305
+    ],
+    [
+     0.133825,
+     0.073375,
+     0.03815
+    ],
+    [
+     0.133825,
+     0.073375,
+     0.0458
+    ],
+    [
+     0.136625,
+     0.076175,
+     0.0152
+    ],
+    [
+     0.136625,
+     0.076175,
+     0.02285
+    ],
+    [
+     0.136625,
+     0.076175,
+     0.0305
+    ],
+    [
+     0.136625,
+     0.076175,
+     0.03815
+    ],
+    [
+     0.136625,
+     0.076175,
+     0.0458
+    ],
+    [
+     0.13765,
+     0.08,
+     0.0152
+    ],
+    [
+     0.13765,
+     0.08,
+     0.02285
+    ],
+    [
+     0.13765,
+     0.08,
+     0.0305
+    ],
+    [
+     0.13765,
+     0.08,
+     0.03815
+    ],
+    [
+     0.13765,
+     0.08,
+     0.0458
+    ],
+    [
+     0.136625,
+     0.083825,
+     0.0152
+    ],
+    [
+     0.136625,
+     0.083825,
+     0.02285
+    ],
+    [
+     0.136625,
+     0.083825,
+     0.0305
+    ],
+    [
+     0.136625,
+     0.083825,
+     0.03815
+    ],
+    [
+     0.136625,
+     0.083825,
+     0.0458
+    ],
+    [
+     0.133825,
+     0.086625,
+     0.0152
+    ],
+    [
+     0.133825,
+     0.086625,
+     0.02285
+    ],
+    [
+     0.133825,
+     0.086625,
+     0.0305
+    ],
+    [
+     0.133825,
+     0.086625,
+     0.03815
+    ],
+    [
+     0.133825,
+     0.086625,
+     0.0458
+    ],
+    [
+     0.13,
+     0.08765,
+     0.0152
+    ],
+    [
+     0.13,
+     0.08765,
+     0.02285
+    ],
+    [
+     0.13,
+     0.08765,
+     0.0305
+    ],
+    [
+     0.13,
+     0.08765,
+     0.03815
+    ],
+    [
+     0.13,
+     0.08765,
+     0.0458
+    ],
+    [
+     0.126175,
+     0.086625,
+     0.0152
+    ],
+    [
+     0.126175,
+     0.086625,
+     0.02285
+    ],
+    [
+     0.126175,
+     0.086625,
+     0.0305
+    ],
+    [
+     0.126175,
+     0.086625,
+     0.03815
+    ],
+    [
+     0.126175,
+     0.086625,
+     0.0458
+    ],
+    [
+     0.123375,
+     0.083825,
+     0.0152
+    ],
+    [
+     0.123375,
+     0.083825,
+     0.02285
+    ],
+    [
+     0.123375,
+     0.083825,
+     0.0305
+    ],
+    [
+     0.123375,
+     0.083825,
+     0.03815
+    ],
+    [
+     0.123375,
+     0.083825,
+     0.0458
+    ],
+    [
+     0.12235,
+     0.08,
+     0.0152
+    ],
+    [
+     0.12235,
+     0.08,
+     0.02285
+    ],
+    [
+     0.12235,
+     0.08,
+     0.0305
+    ],
+    [
+     0.12235,
+     0.08,
+     0.03815
+    ],
+    [
+     0.12235,
+     0.08,
+     0.0458
+    ],
+    [
+     0.123375,
+     0.076175,
+     0.0152
+    ],
+    [
+     0.123375,
+     0.076175,
+     0.02285
+    ],
+    [
+     0.123375,
+     0.076175,
+     0.0305
+    ],
+    [
+     0.123375,
+     0.076175,
+     0.03815
+    ],
+    [
+     0.123375,
+     0.076175,
+     0.0458
+    ],
+    [
+     0.126175,
+     0.073375,
+     0.0152
+    ],
+    [
+     0.126175,
+     0.073375,
+     0.02285
+    ],
+    [
+     0.126175,
+     0.073375,
+     0.0305
+    ],
+    [
+     0.126175,
+     0.073375,
+     0.03815
+    ],
+    [
+     0.126175,
+     0.073375,
+     0.0458
+    ]
+   ],
+   "blocked": 0,
+   "blocked_indices": [],
+   "passed": true
+  },
+  {
+   "name": "well_c3r2",
+   "kind": "void",
+   "body": "rack",
+   "probes": 125,
+   "pieces_checked": 398,
+   "basis": "blind well r=9 mm, z=13..48 mm, receives the tube SBX546-80 (r=8.5 mm)",
+   "points_m": [
+    [
+     0.13,
+     0.12,
+     0.0152
+    ],
+    [
+     0.13,
+     0.12,
+     0.02285
+    ],
+    [
+     0.13,
+     0.12,
+     0.0305
+    ],
+    [
+     0.13,
+     0.12,
+     0.03815
+    ],
+    [
+     0.13,
+     0.12,
+     0.0458
+    ],
+    [
+     0.13,
+     0.116175,
+     0.0152
+    ],
+    [
+     0.13,
+     0.116175,
+     0.02285
+    ],
+    [
+     0.13,
+     0.116175,
+     0.0305
+    ],
+    [
+     0.13,
+     0.116175,
+     0.03815
+    ],
+    [
+     0.13,
+     0.116175,
+     0.0458
+    ],
+    [
+     0.131913,
+     0.116687,
+     0.0152
+    ],
+    [
+     0.131913,
+     0.116687,
+     0.02285
+    ],
+    [
+     0.131913,
+     0.116687,
+     0.0305
+    ],
+    [
+     0.131913,
+     0.116687,
+     0.03815
+    ],
+    [
+     0.131913,
+     0.116687,
+     0.0458
+    ],
+    [
+     0.133313,
+     0.118088,
+     0.0152
+    ],
+    [
+     0.133313,
+     0.118088,
+     0.02285
+    ],
+    [
+     0.133313,
+     0.118088,
+     0.0305
+    ],
+    [
+     0.133313,
+     0.118088,
+     0.03815
+    ],
+    [
+     0.133313,
+     0.118088,
+     0.0458
+    ],
+    [
+     0.133825,
+     0.12,
+     0.0152
+    ],
+    [
+     0.133825,
+     0.12,
+     0.02285
+    ],
+    [
+     0.133825,
+     0.12,
+     0.0305
+    ],
+    [
+     0.133825,
+     0.12,
+     0.03815
+    ],
+    [
+     0.133825,
+     0.12,
+     0.0458
+    ],
+    [
+     0.133313,
+     0.121912,
+     0.0152
+    ],
+    [
+     0.133313,
+     0.121912,
+     0.02285
+    ],
+    [
+     0.133313,
+     0.121912,
+     0.0305
+    ],
+    [
+     0.133313,
+     0.121912,
+     0.03815
+    ],
+    [
+     0.133313,
+     0.121912,
+     0.0458
+    ],
+    [
+     0.131913,
+     0.123313,
+     0.0152
+    ],
+    [
+     0.131913,
+     0.123313,
+     0.02285
+    ],
+    [
+     0.131913,
+     0.123313,
+     0.0305
+    ],
+    [
+     0.131913,
+     0.123313,
+     0.03815
+    ],
+    [
+     0.131913,
+     0.123313,
+     0.0458
+    ],
+    [
+     0.13,
+     0.123825,
+     0.0152
+    ],
+    [
+     0.13,
+     0.123825,
+     0.02285
+    ],
+    [
+     0.13,
+     0.123825,
+     0.0305
+    ],
+    [
+     0.13,
+     0.123825,
+     0.03815
+    ],
+    [
+     0.13,
+     0.123825,
+     0.0458
+    ],
+    [
+     0.128088,
+     0.123313,
+     0.0152
+    ],
+    [
+     0.128088,
+     0.123313,
+     0.02285
+    ],
+    [
+     0.128088,
+     0.123313,
+     0.0305
+    ],
+    [
+     0.128088,
+     0.123313,
+     0.03815
+    ],
+    [
+     0.128088,
+     0.123313,
+     0.0458
+    ],
+    [
+     0.126687,
+     0.121912,
+     0.0152
+    ],
+    [
+     0.126687,
+     0.121912,
+     0.02285
+    ],
+    [
+     0.126687,
+     0.121912,
+     0.0305
+    ],
+    [
+     0.126687,
+     0.121912,
+     0.03815
+    ],
+    [
+     0.126687,
+     0.121912,
+     0.0458
+    ],
+    [
+     0.126175,
+     0.12,
+     0.0152
+    ],
+    [
+     0.126175,
+     0.12,
+     0.02285
+    ],
+    [
+     0.126175,
+     0.12,
+     0.0305
+    ],
+    [
+     0.126175,
+     0.12,
+     0.03815
+    ],
+    [
+     0.126175,
+     0.12,
+     0.0458
+    ],
+    [
+     0.126687,
+     0.118088,
+     0.0152
+    ],
+    [
+     0.126687,
+     0.118088,
+     0.02285
+    ],
+    [
+     0.126687,
+     0.118088,
+     0.0305
+    ],
+    [
+     0.126687,
+     0.118088,
+     0.03815
+    ],
+    [
+     0.126687,
+     0.118088,
+     0.0458
+    ],
+    [
+     0.128088,
+     0.116687,
+     0.0152
+    ],
+    [
+     0.128088,
+     0.116687,
+     0.02285
+    ],
+    [
+     0.128088,
+     0.116687,
+     0.0305
+    ],
+    [
+     0.128088,
+     0.116687,
+     0.03815
+    ],
+    [
+     0.128088,
+     0.116687,
+     0.0458
+    ],
+    [
+     0.13,
+     0.11235,
+     0.0152
+    ],
+    [
+     0.13,
+     0.11235,
+     0.02285
+    ],
+    [
+     0.13,
+     0.11235,
+     0.0305
+    ],
+    [
+     0.13,
+     0.11235,
+     0.03815
+    ],
+    [
+     0.13,
+     0.11235,
+     0.0458
+    ],
+    [
+     0.133825,
+     0.113375,
+     0.0152
+    ],
+    [
+     0.133825,
+     0.113375,
+     0.02285
+    ],
+    [
+     0.133825,
+     0.113375,
+     0.0305
+    ],
+    [
+     0.133825,
+     0.113375,
+     0.03815
+    ],
+    [
+     0.133825,
+     0.113375,
+     0.0458
+    ],
+    [
+     0.136625,
+     0.116175,
+     0.0152
+    ],
+    [
+     0.136625,
+     0.116175,
+     0.02285
+    ],
+    [
+     0.136625,
+     0.116175,
+     0.0305
+    ],
+    [
+     0.136625,
+     0.116175,
+     0.03815
+    ],
+    [
+     0.136625,
+     0.116175,
+     0.0458
+    ],
+    [
+     0.13765,
+     0.12,
+     0.0152
+    ],
+    [
+     0.13765,
+     0.12,
+     0.02285
+    ],
+    [
+     0.13765,
+     0.12,
+     0.0305
+    ],
+    [
+     0.13765,
+     0.12,
+     0.03815
+    ],
+    [
+     0.13765,
+     0.12,
+     0.0458
+    ],
+    [
+     0.136625,
+     0.123825,
+     0.0152
+    ],
+    [
+     0.136625,
+     0.123825,
+     0.02285
+    ],
+    [
+     0.136625,
+     0.123825,
+     0.0305
+    ],
+    [
+     0.136625,
+     0.123825,
+     0.03815
+    ],
+    [
+     0.136625,
+     0.123825,
+     0.0458
+    ],
+    [
+     0.133825,
+     0.126625,
+     0.0152
+    ],
+    [
+     0.133825,
+     0.126625,
+     0.02285
+    ],
+    [
+     0.133825,
+     0.126625,
+     0.0305
+    ],
+    [
+     0.133825,
+     0.126625,
+     0.03815
+    ],
+    [
+     0.133825,
+     0.126625,
+     0.0458
+    ],
+    [
+     0.13,
+     0.12765,
+     0.0152
+    ],
+    [
+     0.13,
+     0.12765,
+     0.02285
+    ],
+    [
+     0.13,
+     0.12765,
+     0.0305
+    ],
+    [
+     0.13,
+     0.12765,
+     0.03815
+    ],
+    [
+     0.13,
+     0.12765,
+     0.0458
+    ],
+    [
+     0.126175,
+     0.126625,
+     0.0152
+    ],
+    [
+     0.126175,
+     0.126625,
+     0.02285
+    ],
+    [
+     0.126175,
+     0.126625,
+     0.0305
+    ],
+    [
+     0.126175,
+     0.126625,
+     0.03815
+    ],
+    [
+     0.126175,
+     0.126625,
+     0.0458
+    ],
+    [
+     0.123375,
+     0.123825,
+     0.0152
+    ],
+    [
+     0.123375,
+     0.123825,
+     0.02285
+    ],
+    [
+     0.123375,
+     0.123825,
+     0.0305
+    ],
+    [
+     0.123375,
+     0.123825,
+     0.03815
+    ],
+    [
+     0.123375,
+     0.123825,
+     0.0458
+    ],
+    [
+     0.12235,
+     0.12,
+     0.0152
+    ],
+    [
+     0.12235,
+     0.12,
+     0.02285
+    ],
+    [
+     0.12235,
+     0.12,
+     0.0305
+    ],
+    [
+     0.12235,
+     0.12,
+     0.03815
+    ],
+    [
+     0.12235,
+     0.12,
+     0.0458
+    ],
+    [
+     0.123375,
+     0.116175,
+     0.0152
+    ],
+    [
+     0.123375,
+     0.116175,
+     0.02285
+    ],
+    [
+     0.123375,
+     0.116175,
+     0.0305
+    ],
+    [
+     0.123375,
+     0.116175,
+     0.03815
+    ],
+    [
+     0.123375,
+     0.116175,
+     0.0458
+    ],
+    [
+     0.126175,
+     0.113375,
+     0.0152
+    ],
+    [
+     0.126175,
+     0.113375,
+     0.02285
+    ],
+    [
+     0.126175,
+     0.113375,
+     0.0305
+    ],
+    [
+     0.126175,
+     0.113375,
+     0.03815
+    ],
+    [
+     0.126175,
+     0.113375,
+     0.0458
+    ]
+   ],
+   "blocked": 0,
+   "blocked_indices": [],
+   "passed": true
+  },
+  {
+   "name": "well_c4r1",
+   "kind": "void",
+   "body": "rack",
+   "probes": 125,
+   "pieces_checked": 398,
+   "basis": "blind well r=9 mm, z=13..48 mm, receives the tube SBX546-80 (r=8.5 mm)",
+   "points_m": [
+    [
+     0.17,
+     0.08,
+     0.0152
+    ],
+    [
+     0.17,
+     0.08,
+     0.02285
+    ],
+    [
+     0.17,
+     0.08,
+     0.0305
+    ],
+    [
+     0.17,
+     0.08,
+     0.03815
+    ],
+    [
+     0.17,
+     0.08,
+     0.0458
+    ],
+    [
+     0.17,
+     0.076175,
+     0.0152
+    ],
+    [
+     0.17,
+     0.076175,
+     0.02285
+    ],
+    [
+     0.17,
+     0.076175,
+     0.0305
+    ],
+    [
+     0.17,
+     0.076175,
+     0.03815
+    ],
+    [
+     0.17,
+     0.076175,
+     0.0458
+    ],
+    [
+     0.171912,
+     0.076687,
+     0.0152
+    ],
+    [
+     0.171912,
+     0.076687,
+     0.02285
+    ],
+    [
+     0.171912,
+     0.076687,
+     0.0305
+    ],
+    [
+     0.171912,
+     0.076687,
+     0.03815
+    ],
+    [
+     0.171912,
+     0.076687,
+     0.0458
+    ],
+    [
+     0.173313,
+     0.078088,
+     0.0152
+    ],
+    [
+     0.173313,
+     0.078088,
+     0.02285
+    ],
+    [
+     0.173313,
+     0.078088,
+     0.0305
+    ],
+    [
+     0.173313,
+     0.078088,
+     0.03815
+    ],
+    [
+     0.173313,
+     0.078088,
+     0.0458
+    ],
+    [
+     0.173825,
+     0.08,
+     0.0152
+    ],
+    [
+     0.173825,
+     0.08,
+     0.02285
+    ],
+    [
+     0.173825,
+     0.08,
+     0.0305
+    ],
+    [
+     0.173825,
+     0.08,
+     0.03815
+    ],
+    [
+     0.173825,
+     0.08,
+     0.0458
+    ],
+    [
+     0.173313,
+     0.081912,
+     0.0152
+    ],
+    [
+     0.173313,
+     0.081912,
+     0.02285
+    ],
+    [
+     0.173313,
+     0.081912,
+     0.0305
+    ],
+    [
+     0.173313,
+     0.081912,
+     0.03815
+    ],
+    [
+     0.173313,
+     0.081912,
+     0.0458
+    ],
+    [
+     0.171912,
+     0.083313,
+     0.0152
+    ],
+    [
+     0.171912,
+     0.083313,
+     0.02285
+    ],
+    [
+     0.171912,
+     0.083313,
+     0.0305
+    ],
+    [
+     0.171912,
+     0.083313,
+     0.03815
+    ],
+    [
+     0.171912,
+     0.083313,
+     0.0458
+    ],
+    [
+     0.17,
+     0.083825,
+     0.0152
+    ],
+    [
+     0.17,
+     0.083825,
+     0.02285
+    ],
+    [
+     0.17,
+     0.083825,
+     0.0305
+    ],
+    [
+     0.17,
+     0.083825,
+     0.03815
+    ],
+    [
+     0.17,
+     0.083825,
+     0.0458
+    ],
+    [
+     0.168087,
+     0.083313,
+     0.0152
+    ],
+    [
+     0.168087,
+     0.083313,
+     0.02285
+    ],
+    [
+     0.168087,
+     0.083313,
+     0.0305
+    ],
+    [
+     0.168087,
+     0.083313,
+     0.03815
+    ],
+    [
+     0.168087,
+     0.083313,
+     0.0458
+    ],
+    [
+     0.166687,
+     0.081912,
+     0.0152
+    ],
+    [
+     0.166687,
+     0.081912,
+     0.02285
+    ],
+    [
+     0.166687,
+     0.081912,
+     0.0305
+    ],
+    [
+     0.166687,
+     0.081912,
+     0.03815
+    ],
+    [
+     0.166687,
+     0.081912,
+     0.0458
+    ],
+    [
+     0.166175,
+     0.08,
+     0.0152
+    ],
+    [
+     0.166175,
+     0.08,
+     0.02285
+    ],
+    [
+     0.166175,
+     0.08,
+     0.0305
+    ],
+    [
+     0.166175,
+     0.08,
+     0.03815
+    ],
+    [
+     0.166175,
+     0.08,
+     0.0458
+    ],
+    [
+     0.166687,
+     0.078088,
+     0.0152
+    ],
+    [
+     0.166687,
+     0.078088,
+     0.02285
+    ],
+    [
+     0.166687,
+     0.078088,
+     0.0305
+    ],
+    [
+     0.166687,
+     0.078088,
+     0.03815
+    ],
+    [
+     0.166687,
+     0.078088,
+     0.0458
+    ],
+    [
+     0.168087,
+     0.076687,
+     0.0152
+    ],
+    [
+     0.168087,
+     0.076687,
+     0.02285
+    ],
+    [
+     0.168087,
+     0.076687,
+     0.0305
+    ],
+    [
+     0.168087,
+     0.076687,
+     0.03815
+    ],
+    [
+     0.168087,
+     0.076687,
+     0.0458
+    ],
+    [
+     0.17,
+     0.07235,
+     0.0152
+    ],
+    [
+     0.17,
+     0.07235,
+     0.02285
+    ],
+    [
+     0.17,
+     0.07235,
+     0.0305
+    ],
+    [
+     0.17,
+     0.07235,
+     0.03815
+    ],
+    [
+     0.17,
+     0.07235,
+     0.0458
+    ],
+    [
+     0.173825,
+     0.073375,
+     0.0152
+    ],
+    [
+     0.173825,
+     0.073375,
+     0.02285
+    ],
+    [
+     0.173825,
+     0.073375,
+     0.0305
+    ],
+    [
+     0.173825,
+     0.073375,
+     0.03815
+    ],
+    [
+     0.173825,
+     0.073375,
+     0.0458
+    ],
+    [
+     0.176625,
+     0.076175,
+     0.0152
+    ],
+    [
+     0.176625,
+     0.076175,
+     0.02285
+    ],
+    [
+     0.176625,
+     0.076175,
+     0.0305
+    ],
+    [
+     0.176625,
+     0.076175,
+     0.03815
+    ],
+    [
+     0.176625,
+     0.076175,
+     0.0458
+    ],
+    [
+     0.17765,
+     0.08,
+     0.0152
+    ],
+    [
+     0.17765,
+     0.08,
+     0.02285
+    ],
+    [
+     0.17765,
+     0.08,
+     0.0305
+    ],
+    [
+     0.17765,
+     0.08,
+     0.03815
+    ],
+    [
+     0.17765,
+     0.08,
+     0.0458
+    ],
+    [
+     0.176625,
+     0.083825,
+     0.0152
+    ],
+    [
+     0.176625,
+     0.083825,
+     0.02285
+    ],
+    [
+     0.176625,
+     0.083825,
+     0.0305
+    ],
+    [
+     0.176625,
+     0.083825,
+     0.03815
+    ],
+    [
+     0.176625,
+     0.083825,
+     0.0458
+    ],
+    [
+     0.173825,
+     0.086625,
+     0.0152
+    ],
+    [
+     0.173825,
+     0.086625,
+     0.02285
+    ],
+    [
+     0.173825,
+     0.086625,
+     0.0305
+    ],
+    [
+     0.173825,
+     0.086625,
+     0.03815
+    ],
+    [
+     0.173825,
+     0.086625,
+     0.0458
+    ],
+    [
+     0.17,
+     0.08765,
+     0.0152
+    ],
+    [
+     0.17,
+     0.08765,
+     0.02285
+    ],
+    [
+     0.17,
+     0.08765,
+     0.0305
+    ],
+    [
+     0.17,
+     0.08765,
+     0.03815
+    ],
+    [
+     0.17,
+     0.08765,
+     0.0458
+    ],
+    [
+     0.166175,
+     0.086625,
+     0.0152
+    ],
+    [
+     0.166175,
+     0.086625,
+     0.02285
+    ],
+    [
+     0.166175,
+     0.086625,
+     0.0305
+    ],
+    [
+     0.166175,
+     0.086625,
+     0.03815
+    ],
+    [
+     0.166175,
+     0.086625,
+     0.0458
+    ],
+    [
+     0.163375,
+     0.083825,
+     0.0152
+    ],
+    [
+     0.163375,
+     0.083825,
+     0.02285
+    ],
+    [
+     0.163375,
+     0.083825,
+     0.0305
+    ],
+    [
+     0.163375,
+     0.083825,
+     0.03815
+    ],
+    [
+     0.163375,
+     0.083825,
+     0.0458
+    ],
+    [
+     0.16235,
+     0.08,
+     0.0152
+    ],
+    [
+     0.16235,
+     0.08,
+     0.02285
+    ],
+    [
+     0.16235,
+     0.08,
+     0.0305
+    ],
+    [
+     0.16235,
+     0.08,
+     0.03815
+    ],
+    [
+     0.16235,
+     0.08,
+     0.0458
+    ],
+    [
+     0.163375,
+     0.076175,
+     0.0152
+    ],
+    [
+     0.163375,
+     0.076175,
+     0.02285
+    ],
+    [
+     0.163375,
+     0.076175,
+     0.0305
+    ],
+    [
+     0.163375,
+     0.076175,
+     0.03815
+    ],
+    [
+     0.163375,
+     0.076175,
+     0.0458
+    ],
+    [
+     0.166175,
+     0.073375,
+     0.0152
+    ],
+    [
+     0.166175,
+     0.073375,
+     0.02285
+    ],
+    [
+     0.166175,
+     0.073375,
+     0.0305
+    ],
+    [
+     0.166175,
+     0.073375,
+     0.03815
+    ],
+    [
+     0.166175,
+     0.073375,
+     0.0458
+    ]
+   ],
+   "blocked": 0,
+   "blocked_indices": [],
+   "passed": true
+  },
+  {
+   "name": "well_c4r2",
+   "kind": "void",
+   "body": "rack",
+   "probes": 125,
+   "pieces_checked": 398,
+   "basis": "blind well r=9 mm, z=13..48 mm, receives the tube SBX546-80 (r=8.5 mm)",
+   "points_m": [
+    [
+     0.17,
+     0.12,
+     0.0152
+    ],
+    [
+     0.17,
+     0.12,
+     0.02285
+    ],
+    [
+     0.17,
+     0.12,
+     0.0305
+    ],
+    [
+     0.17,
+     0.12,
+     0.03815
+    ],
+    [
+     0.17,
+     0.12,
+     0.0458
+    ],
+    [
+     0.17,
+     0.116175,
+     0.0152
+    ],
+    [
+     0.17,
+     0.116175,
+     0.02285
+    ],
+    [
+     0.17,
+     0.116175,
+     0.0305
+    ],
+    [
+     0.17,
+     0.116175,
+     0.03815
+    ],
+    [
+     0.17,
+     0.116175,
+     0.0458
+    ],
+    [
+     0.171912,
+     0.116687,
+     0.0152
+    ],
+    [
+     0.171912,
+     0.116687,
+     0.02285
+    ],
+    [
+     0.171912,
+     0.116687,
+     0.0305
+    ],
+    [
+     0.171912,
+     0.116687,
+     0.03815
+    ],
+    [
+     0.171912,
+     0.116687,
+     0.0458
+    ],
+    [
+     0.173313,
+     0.118088,
+     0.0152
+    ],
+    [
+     0.173313,
+     0.118088,
+     0.02285
+    ],
+    [
+     0.173313,
+     0.118088,
+     0.0305
+    ],
+    [
+     0.173313,
+     0.118088,
+     0.03815
+    ],
+    [
+     0.173313,
+     0.118088,
+     0.0458
+    ],
+    [
+     0.173825,
+     0.12,
+     0.0152
+    ],
+    [
+     0.173825,
+     0.12,
+     0.02285
+    ],
+    [
+     0.173825,
+     0.12,
+     0.0305
+    ],
+    [
+     0.173825,
+     0.12,
+     0.03815
+    ],
+    [
+     0.173825,
+     0.12,
+     0.0458
+    ],
+    [
+     0.173313,
+     0.121912,
+     0.0152
+    ],
+    [
+     0.173313,
+     0.121912,
+     0.02285
+    ],
+    [
+     0.173313,
+     0.121912,
+     0.0305
+    ],
+    [
+     0.173313,
+     0.121912,
+     0.03815
+    ],
+    [
+     0.173313,
+     0.121912,
+     0.0458
+    ],
+    [
+     0.171912,
+     0.123313,
+     0.0152
+    ],
+    [
+     0.171912,
+     0.123313,
+     0.02285
+    ],
+    [
+     0.171912,
+     0.123313,
+     0.0305
+    ],
+    [
+     0.171912,
+     0.123313,
+     0.03815
+    ],
+    [
+     0.171912,
+     0.123313,
+     0.0458
+    ],
+    [
+     0.17,
+     0.123825,
+     0.0152
+    ],
+    [
+     0.17,
+     0.123825,
+     0.02285
+    ],
+    [
+     0.17,
+     0.123825,
+     0.0305
+    ],
+    [
+     0.17,
+     0.123825,
+     0.03815
+    ],
+    [
+     0.17,
+     0.123825,
+     0.0458
+    ],
+    [
+     0.168087,
+     0.123313,
+     0.0152
+    ],
+    [
+     0.168087,
+     0.123313,
+     0.02285
+    ],
+    [
+     0.168087,
+     0.123313,
+     0.0305
+    ],
+    [
+     0.168087,
+     0.123313,
+     0.03815
+    ],
+    [
+     0.168087,
+     0.123313,
+     0.0458
+    ],
+    [
+     0.166687,
+     0.121912,
+     0.0152
+    ],
+    [
+     0.166687,
+     0.121912,
+     0.02285
+    ],
+    [
+     0.166687,
+     0.121912,
+     0.0305
+    ],
+    [
+     0.166687,
+     0.121912,
+     0.03815
+    ],
+    [
+     0.166687,
+     0.121912,
+     0.0458
+    ],
+    [
+     0.166175,
+     0.12,
+     0.0152
+    ],
+    [
+     0.166175,
+     0.12,
+     0.02285
+    ],
+    [
+     0.166175,
+     0.12,
+     0.0305
+    ],
+    [
+     0.166175,
+     0.12,
+     0.03815
+    ],
+    [
+     0.166175,
+     0.12,
+     0.0458
+    ],
+    [
+     0.166687,
+     0.118088,
+     0.0152
+    ],
+    [
+     0.166687,
+     0.118088,
+     0.02285
+    ],
+    [
+     0.166687,
+     0.118088,
+     0.0305
+    ],
+    [
+     0.166687,
+     0.118088,
+     0.03815
+    ],
+    [
+     0.166687,
+     0.118088,
+     0.0458
+    ],
+    [
+     0.168087,
+     0.116687,
+     0.0152
+    ],
+    [
+     0.168087,
+     0.116687,
+     0.02285
+    ],
+    [
+     0.168087,
+     0.116687,
+     0.0305
+    ],
+    [
+     0.168087,
+     0.116687,
+     0.03815
+    ],
+    [
+     0.168087,
+     0.116687,
+     0.0458
+    ],
+    [
+     0.17,
+     0.11235,
+     0.0152
+    ],
+    [
+     0.17,
+     0.11235,
+     0.02285
+    ],
+    [
+     0.17,
+     0.11235,
+     0.0305
+    ],
+    [
+     0.17,
+     0.11235,
+     0.03815
+    ],
+    [
+     0.17,
+     0.11235,
+     0.0458
+    ],
+    [
+     0.173825,
+     0.113375,
+     0.0152
+    ],
+    [
+     0.173825,
+     0.113375,
+     0.02285
+    ],
+    [
+     0.173825,
+     0.113375,
+     0.0305
+    ],
+    [
+     0.173825,
+     0.113375,
+     0.03815
+    ],
+    [
+     0.173825,
+     0.113375,
+     0.0458
+    ],
+    [
+     0.176625,
+     0.116175,
+     0.0152
+    ],
+    [
+     0.176625,
+     0.116175,
+     0.02285
+    ],
+    [
+     0.176625,
+     0.116175,
+     0.0305
+    ],
+    [
+     0.176625,
+     0.116175,
+     0.03815
+    ],
+    [
+     0.176625,
+     0.116175,
+     0.0458
+    ],
+    [
+     0.17765,
+     0.12,
+     0.0152
+    ],
+    [
+     0.17765,
+     0.12,
+     0.02285
+    ],
+    [
+     0.17765,
+     0.12,
+     0.0305
+    ],
+    [
+     0.17765,
+     0.12,
+     0.03815
+    ],
+    [
+     0.17765,
+     0.12,
+     0.0458
+    ],
+    [
+     0.176625,
+     0.123825,
+     0.0152
+    ],
+    [
+     0.176625,
+     0.123825,
+     0.02285
+    ],
+    [
+     0.176625,
+     0.123825,
+     0.0305
+    ],
+    [
+     0.176625,
+     0.123825,
+     0.03815
+    ],
+    [
+     0.176625,
+     0.123825,
+     0.0458
+    ],
+    [
+     0.173825,
+     0.126625,
+     0.0152
+    ],
+    [
+     0.173825,
+     0.126625,
+     0.02285
+    ],
+    [
+     0.173825,
+     0.126625,
+     0.0305
+    ],
+    [
+     0.173825,
+     0.126625,
+     0.03815
+    ],
+    [
+     0.173825,
+     0.126625,
+     0.0458
+    ],
+    [
+     0.17,
+     0.12765,
+     0.0152
+    ],
+    [
+     0.17,
+     0.12765,
+     0.02285
+    ],
+    [
+     0.17,
+     0.12765,
+     0.0305
+    ],
+    [
+     0.17,
+     0.12765,
+     0.03815
+    ],
+    [
+     0.17,
+     0.12765,
+     0.0458
+    ],
+    [
+     0.166175,
+     0.126625,
+     0.0152
+    ],
+    [
+     0.166175,
+     0.126625,
+     0.02285
+    ],
+    [
+     0.166175,
+     0.126625,
+     0.0305
+    ],
+    [
+     0.166175,
+     0.126625,
+     0.03815
+    ],
+    [
+     0.166175,
+     0.126625,
+     0.0458
+    ],
+    [
+     0.163375,
+     0.123825,
+     0.0152
+    ],
+    [
+     0.163375,
+     0.123825,
+     0.02285
+    ],
+    [
+     0.163375,
+     0.123825,
+     0.0305
+    ],
+    [
+     0.163375,
+     0.123825,
+     0.03815
+    ],
+    [
+     0.163375,
+     0.123825,
+     0.0458
+    ],
+    [
+     0.16235,
+     0.12,
+     0.0152
+    ],
+    [
+     0.16235,
+     0.12,
+     0.02285
+    ],
+    [
+     0.16235,
+     0.12,
+     0.0305
+    ],
+    [
+     0.16235,
+     0.12,
+     0.03815
+    ],
+    [
+     0.16235,
+     0.12,
+     0.0458
+    ],
+    [
+     0.163375,
+     0.116175,
+     0.0152
+    ],
+    [
+     0.163375,
+     0.116175,
+     0.02285
+    ],
+    [
+     0.163375,
+     0.116175,
+     0.0305
+    ],
+    [
+     0.163375,
+     0.116175,
+     0.03815
+    ],
+    [
+     0.163375,
+     0.116175,
+     0.0458
+    ],
+    [
+     0.166175,
+     0.113375,
+     0.0152
+    ],
+    [
+     0.166175,
+     0.113375,
+     0.02285
+    ],
+    [
+     0.166175,
+     0.113375,
+     0.0305
+    ],
+    [
+     0.166175,
+     0.113375,
+     0.03815
+    ],
+    [
+     0.166175,
+     0.113375,
+     0.0458
+    ]
+   ],
+   "blocked": 0,
+   "blocked_indices": [],
+   "passed": true
+  },
+  {
+   "name": "well_c5r1",
+   "kind": "void",
+   "body": "rack",
+   "probes": 125,
+   "pieces_checked": 398,
+   "basis": "blind well r=9 mm, z=13..48 mm, receives the tube SBX546-80 (r=8.5 mm)",
+   "points_m": [
+    [
+     0.21,
+     0.08,
+     0.0152
+    ],
+    [
+     0.21,
+     0.08,
+     0.02285
+    ],
+    [
+     0.21,
+     0.08,
+     0.0305
+    ],
+    [
+     0.21,
+     0.08,
+     0.03815
+    ],
+    [
+     0.21,
+     0.08,
+     0.0458
+    ],
+    [
+     0.21,
+     0.076175,
+     0.0152
+    ],
+    [
+     0.21,
+     0.076175,
+     0.02285
+    ],
+    [
+     0.21,
+     0.076175,
+     0.0305
+    ],
+    [
+     0.21,
+     0.076175,
+     0.03815
+    ],
+    [
+     0.21,
+     0.076175,
+     0.0458
+    ],
+    [
+     0.211913,
+     0.076687,
+     0.0152
+    ],
+    [
+     0.211913,
+     0.076687,
+     0.02285
+    ],
+    [
+     0.211913,
+     0.076687,
+     0.0305
+    ],
+    [
+     0.211913,
+     0.076687,
+     0.03815
+    ],
+    [
+     0.211913,
+     0.076687,
+     0.0458
+    ],
+    [
+     0.213313,
+     0.078088,
+     0.0152
+    ],
+    [
+     0.213313,
+     0.078088,
+     0.02285
+    ],
+    [
+     0.213313,
+     0.078088,
+     0.0305
+    ],
+    [
+     0.213313,
+     0.078088,
+     0.03815
+    ],
+    [
+     0.213313,
+     0.078088,
+     0.0458
+    ],
+    [
+     0.213825,
+     0.08,
+     0.0152
+    ],
+    [
+     0.213825,
+     0.08,
+     0.02285
+    ],
+    [
+     0.213825,
+     0.08,
+     0.0305
+    ],
+    [
+     0.213825,
+     0.08,
+     0.03815
+    ],
+    [
+     0.213825,
+     0.08,
+     0.0458
+    ],
+    [
+     0.213313,
+     0.081912,
+     0.0152
+    ],
+    [
+     0.213313,
+     0.081912,
+     0.02285
+    ],
+    [
+     0.213313,
+     0.081912,
+     0.0305
+    ],
+    [
+     0.213313,
+     0.081912,
+     0.03815
+    ],
+    [
+     0.213313,
+     0.081912,
+     0.0458
+    ],
+    [
+     0.211913,
+     0.083313,
+     0.0152
+    ],
+    [
+     0.211913,
+     0.083313,
+     0.02285
+    ],
+    [
+     0.211913,
+     0.083313,
+     0.0305
+    ],
+    [
+     0.211913,
+     0.083313,
+     0.03815
+    ],
+    [
+     0.211913,
+     0.083313,
+     0.0458
+    ],
+    [
+     0.21,
+     0.083825,
+     0.0152
+    ],
+    [
+     0.21,
+     0.083825,
+     0.02285
+    ],
+    [
+     0.21,
+     0.083825,
+     0.0305
+    ],
+    [
+     0.21,
+     0.083825,
+     0.03815
+    ],
+    [
+     0.21,
+     0.083825,
+     0.0458
+    ],
+    [
+     0.208088,
+     0.083313,
+     0.0152
+    ],
+    [
+     0.208088,
+     0.083313,
+     0.02285
+    ],
+    [
+     0.208088,
+     0.083313,
+     0.0305
+    ],
+    [
+     0.208088,
+     0.083313,
+     0.03815
+    ],
+    [
+     0.208088,
+     0.083313,
+     0.0458
+    ],
+    [
+     0.206687,
+     0.081912,
+     0.0152
+    ],
+    [
+     0.206687,
+     0.081912,
+     0.02285
+    ],
+    [
+     0.206687,
+     0.081912,
+     0.0305
+    ],
+    [
+     0.206687,
+     0.081912,
+     0.03815
+    ],
+    [
+     0.206687,
+     0.081912,
+     0.0458
+    ],
+    [
+     0.206175,
+     0.08,
+     0.0152
+    ],
+    [
+     0.206175,
+     0.08,
+     0.02285
+    ],
+    [
+     0.206175,
+     0.08,
+     0.0305
+    ],
+    [
+     0.206175,
+     0.08,
+     0.03815
+    ],
+    [
+     0.206175,
+     0.08,
+     0.0458
+    ],
+    [
+     0.206687,
+     0.078088,
+     0.0152
+    ],
+    [
+     0.206687,
+     0.078088,
+     0.02285
+    ],
+    [
+     0.206687,
+     0.078088,
+     0.0305
+    ],
+    [
+     0.206687,
+     0.078088,
+     0.03815
+    ],
+    [
+     0.206687,
+     0.078088,
+     0.0458
+    ],
+    [
+     0.208088,
+     0.076687,
+     0.0152
+    ],
+    [
+     0.208088,
+     0.076687,
+     0.02285
+    ],
+    [
+     0.208088,
+     0.076687,
+     0.0305
+    ],
+    [
+     0.208088,
+     0.076687,
+     0.03815
+    ],
+    [
+     0.208088,
+     0.076687,
+     0.0458
+    ],
+    [
+     0.21,
+     0.07235,
+     0.0152
+    ],
+    [
+     0.21,
+     0.07235,
+     0.02285
+    ],
+    [
+     0.21,
+     0.07235,
+     0.0305
+    ],
+    [
+     0.21,
+     0.07235,
+     0.03815
+    ],
+    [
+     0.21,
+     0.07235,
+     0.0458
+    ],
+    [
+     0.213825,
+     0.073375,
+     0.0152
+    ],
+    [
+     0.213825,
+     0.073375,
+     0.02285
+    ],
+    [
+     0.213825,
+     0.073375,
+     0.0305
+    ],
+    [
+     0.213825,
+     0.073375,
+     0.03815
+    ],
+    [
+     0.213825,
+     0.073375,
+     0.0458
+    ],
+    [
+     0.216625,
+     0.076175,
+     0.0152
+    ],
+    [
+     0.216625,
+     0.076175,
+     0.02285
+    ],
+    [
+     0.216625,
+     0.076175,
+     0.0305
+    ],
+    [
+     0.216625,
+     0.076175,
+     0.03815
+    ],
+    [
+     0.216625,
+     0.076175,
+     0.0458
+    ],
+    [
+     0.21765,
+     0.08,
+     0.0152
+    ],
+    [
+     0.21765,
+     0.08,
+     0.02285
+    ],
+    [
+     0.21765,
+     0.08,
+     0.0305
+    ],
+    [
+     0.21765,
+     0.08,
+     0.03815
+    ],
+    [
+     0.21765,
+     0.08,
+     0.0458
+    ],
+    [
+     0.216625,
+     0.083825,
+     0.0152
+    ],
+    [
+     0.216625,
+     0.083825,
+     0.02285
+    ],
+    [
+     0.216625,
+     0.083825,
+     0.0305
+    ],
+    [
+     0.216625,
+     0.083825,
+     0.03815
+    ],
+    [
+     0.216625,
+     0.083825,
+     0.0458
+    ],
+    [
+     0.213825,
+     0.086625,
+     0.0152
+    ],
+    [
+     0.213825,
+     0.086625,
+     0.02285
+    ],
+    [
+     0.213825,
+     0.086625,
+     0.0305
+    ],
+    [
+     0.213825,
+     0.086625,
+     0.03815
+    ],
+    [
+     0.213825,
+     0.086625,
+     0.0458
+    ],
+    [
+     0.21,
+     0.08765,
+     0.0152
+    ],
+    [
+     0.21,
+     0.08765,
+     0.02285
+    ],
+    [
+     0.21,
+     0.08765,
+     0.0305
+    ],
+    [
+     0.21,
+     0.08765,
+     0.03815
+    ],
+    [
+     0.21,
+     0.08765,
+     0.0458
+    ],
+    [
+     0.206175,
+     0.086625,
+     0.0152
+    ],
+    [
+     0.206175,
+     0.086625,
+     0.02285
+    ],
+    [
+     0.206175,
+     0.086625,
+     0.0305
+    ],
+    [
+     0.206175,
+     0.086625,
+     0.03815
+    ],
+    [
+     0.206175,
+     0.086625,
+     0.0458
+    ],
+    [
+     0.203375,
+     0.083825,
+     0.0152
+    ],
+    [
+     0.203375,
+     0.083825,
+     0.02285
+    ],
+    [
+     0.203375,
+     0.083825,
+     0.0305
+    ],
+    [
+     0.203375,
+     0.083825,
+     0.03815
+    ],
+    [
+     0.203375,
+     0.083825,
+     0.0458
+    ],
+    [
+     0.20235,
+     0.08,
+     0.0152
+    ],
+    [
+     0.20235,
+     0.08,
+     0.02285
+    ],
+    [
+     0.20235,
+     0.08,
+     0.0305
+    ],
+    [
+     0.20235,
+     0.08,
+     0.03815
+    ],
+    [
+     0.20235,
+     0.08,
+     0.0458
+    ],
+    [
+     0.203375,
+     0.076175,
+     0.0152
+    ],
+    [
+     0.203375,
+     0.076175,
+     0.02285
+    ],
+    [
+     0.203375,
+     0.076175,
+     0.0305
+    ],
+    [
+     0.203375,
+     0.076175,
+     0.03815
+    ],
+    [
+     0.203375,
+     0.076175,
+     0.0458
+    ],
+    [
+     0.206175,
+     0.073375,
+     0.0152
+    ],
+    [
+     0.206175,
+     0.073375,
+     0.02285
+    ],
+    [
+     0.206175,
+     0.073375,
+     0.0305
+    ],
+    [
+     0.206175,
+     0.073375,
+     0.03815
+    ],
+    [
+     0.206175,
+     0.073375,
+     0.0458
+    ]
+   ],
+   "blocked": 0,
+   "blocked_indices": [],
+   "passed": true
+  },
+  {
+   "name": "well_c5r2",
+   "kind": "void",
+   "body": "rack",
+   "probes": 125,
+   "pieces_checked": 398,
+   "basis": "blind well r=9 mm, z=13..48 mm, receives the tube SBX546-80 (r=8.5 mm)",
+   "points_m": [
+    [
+     0.21,
+     0.12,
+     0.0152
+    ],
+    [
+     0.21,
+     0.12,
+     0.02285
+    ],
+    [
+     0.21,
+     0.12,
+     0.0305
+    ],
+    [
+     0.21,
+     0.12,
+     0.03815
+    ],
+    [
+     0.21,
+     0.12,
+     0.0458
+    ],
+    [
+     0.21,
+     0.116175,
+     0.0152
+    ],
+    [
+     0.21,
+     0.116175,
+     0.02285
+    ],
+    [
+     0.21,
+     0.116175,
+     0.0305
+    ],
+    [
+     0.21,
+     0.116175,
+     0.03815
+    ],
+    [
+     0.21,
+     0.116175,
+     0.0458
+    ],
+    [
+     0.211913,
+     0.116687,
+     0.0152
+    ],
+    [
+     0.211913,
+     0.116687,
+     0.02285
+    ],
+    [
+     0.211913,
+     0.116687,
+     0.0305
+    ],
+    [
+     0.211913,
+     0.116687,
+     0.03815
+    ],
+    [
+     0.211913,
+     0.116687,
+     0.0458
+    ],
+    [
+     0.213313,
+     0.118088,
+     0.0152
+    ],
+    [
+     0.213313,
+     0.118088,
+     0.02285
+    ],
+    [
+     0.213313,
+     0.118088,
+     0.0305
+    ],
+    [
+     0.213313,
+     0.118088,
+     0.03815
+    ],
+    [
+     0.213313,
+     0.118088,
+     0.0458
+    ],
+    [
+     0.213825,
+     0.12,
+     0.0152
+    ],
+    [
+     0.213825,
+     0.12,
+     0.02285
+    ],
+    [
+     0.213825,
+     0.12,
+     0.0305
+    ],
+    [
+     0.213825,
+     0.12,
+     0.03815
+    ],
+    [
+     0.213825,
+     0.12,
+     0.0458
+    ],
+    [
+     0.213313,
+     0.121912,
+     0.0152
+    ],
+    [
+     0.213313,
+     0.121912,
+     0.02285
+    ],
+    [
+     0.213313,
+     0.121912,
+     0.0305
+    ],
+    [
+     0.213313,
+     0.121912,
+     0.03815
+    ],
+    [
+     0.213313,
+     0.121912,
+     0.0458
+    ],
+    [
+     0.211913,
+     0.123313,
+     0.0152
+    ],
+    [
+     0.211913,
+     0.123313,
+     0.02285
+    ],
+    [
+     0.211913,
+     0.123313,
+     0.0305
+    ],
+    [
+     0.211913,
+     0.123313,
+     0.03815
+    ],
+    [
+     0.211913,
+     0.123313,
+     0.0458
+    ],
+    [
+     0.21,
+     0.123825,
+     0.0152
+    ],
+    [
+     0.21,
+     0.123825,
+     0.02285
+    ],
+    [
+     0.21,
+     0.123825,
+     0.0305
+    ],
+    [
+     0.21,
+     0.123825,
+     0.03815
+    ],
+    [
+     0.21,
+     0.123825,
+     0.0458
+    ],
+    [
+     0.208088,
+     0.123313,
+     0.0152
+    ],
+    [
+     0.208088,
+     0.123313,
+     0.02285
+    ],
+    [
+     0.208088,
+     0.123313,
+     0.0305
+    ],
+    [
+     0.208088,
+     0.123313,
+     0.03815
+    ],
+    [
+     0.208088,
+     0.123313,
+     0.0458
+    ],
+    [
+     0.206687,
+     0.121912,
+     0.0152
+    ],
+    [
+     0.206687,
+     0.121912,
+     0.02285
+    ],
+    [
+     0.206687,
+     0.121912,
+     0.0305
+    ],
+    [
+     0.206687,
+     0.121912,
+     0.03815
+    ],
+    [
+     0.206687,
+     0.121912,
+     0.0458
+    ],
+    [
+     0.206175,
+     0.12,
+     0.0152
+    ],
+    [
+     0.206175,
+     0.12,
+     0.02285
+    ],
+    [
+     0.206175,
+     0.12,
+     0.0305
+    ],
+    [
+     0.206175,
+     0.12,
+     0.03815
+    ],
+    [
+     0.206175,
+     0.12,
+     0.0458
+    ],
+    [
+     0.206687,
+     0.118088,
+     0.0152
+    ],
+    [
+     0.206687,
+     0.118088,
+     0.02285
+    ],
+    [
+     0.206687,
+     0.118088,
+     0.0305
+    ],
+    [
+     0.206687,
+     0.118088,
+     0.03815
+    ],
+    [
+     0.206687,
+     0.118088,
+     0.0458
+    ],
+    [
+     0.208088,
+     0.116687,
+     0.0152
+    ],
+    [
+     0.208088,
+     0.116687,
+     0.02285
+    ],
+    [
+     0.208088,
+     0.116687,
+     0.0305
+    ],
+    [
+     0.208088,
+     0.116687,
+     0.03815
+    ],
+    [
+     0.208088,
+     0.116687,
+     0.0458
+    ],
+    [
+     0.21,
+     0.11235,
+     0.0152
+    ],
+    [
+     0.21,
+     0.11235,
+     0.02285
+    ],
+    [
+     0.21,
+     0.11235,
+     0.0305
+    ],
+    [
+     0.21,
+     0.11235,
+     0.03815
+    ],
+    [
+     0.21,
+     0.11235,
+     0.0458
+    ],
+    [
+     0.213825,
+     0.113375,
+     0.0152
+    ],
+    [
+     0.213825,
+     0.113375,
+     0.02285
+    ],
+    [
+     0.213825,
+     0.113375,
+     0.0305
+    ],
+    [
+     0.213825,
+     0.113375,
+     0.03815
+    ],
+    [
+     0.213825,
+     0.113375,
+     0.0458
+    ],
+    [
+     0.216625,
+     0.116175,
+     0.0152
+    ],
+    [
+     0.216625,
+     0.116175,
+     0.02285
+    ],
+    [
+     0.216625,
+     0.116175,
+     0.0305
+    ],
+    [
+     0.216625,
+     0.116175,
+     0.03815
+    ],
+    [
+     0.216625,
+     0.116175,
+     0.0458
+    ],
+    [
+     0.21765,
+     0.12,
+     0.0152
+    ],
+    [
+     0.21765,
+     0.12,
+     0.02285
+    ],
+    [
+     0.21765,
+     0.12,
+     0.0305
+    ],
+    [
+     0.21765,
+     0.12,
+     0.03815
+    ],
+    [
+     0.21765,
+     0.12,
+     0.0458
+    ],
+    [
+     0.216625,
+     0.123825,
+     0.0152
+    ],
+    [
+     0.216625,
+     0.123825,
+     0.02285
+    ],
+    [
+     0.216625,
+     0.123825,
+     0.0305
+    ],
+    [
+     0.216625,
+     0.123825,
+     0.03815
+    ],
+    [
+     0.216625,
+     0.123825,
+     0.0458
+    ],
+    [
+     0.213825,
+     0.126625,
+     0.0152
+    ],
+    [
+     0.213825,
+     0.126625,
+     0.02285
+    ],
+    [
+     0.213825,
+     0.126625,
+     0.0305
+    ],
+    [
+     0.213825,
+     0.126625,
+     0.03815
+    ],
+    [
+     0.213825,
+     0.126625,
+     0.0458
+    ],
+    [
+     0.21,
+     0.12765,
+     0.0152
+    ],
+    [
+     0.21,
+     0.12765,
+     0.02285
+    ],
+    [
+     0.21,
+     0.12765,
+     0.0305
+    ],
+    [
+     0.21,
+     0.12765,
+     0.03815
+    ],
+    [
+     0.21,
+     0.12765,
+     0.0458
+    ],
+    [
+     0.206175,
+     0.126625,
+     0.0152
+    ],
+    [
+     0.206175,
+     0.126625,
+     0.02285
+    ],
+    [
+     0.206175,
+     0.126625,
+     0.0305
+    ],
+    [
+     0.206175,
+     0.126625,
+     0.03815
+    ],
+    [
+     0.206175,
+     0.126625,
+     0.0458
+    ],
+    [
+     0.203375,
+     0.123825,
+     0.0152
+    ],
+    [
+     0.203375,
+     0.123825,
+     0.02285
+    ],
+    [
+     0.203375,
+     0.123825,
+     0.0305
+    ],
+    [
+     0.203375,
+     0.123825,
+     0.03815
+    ],
+    [
+     0.203375,
+     0.123825,
+     0.0458
+    ],
+    [
+     0.20235,
+     0.12,
+     0.0152
+    ],
+    [
+     0.20235,
+     0.12,
+     0.02285
+    ],
+    [
+     0.20235,
+     0.12,
+     0.0305
+    ],
+    [
+     0.20235,
+     0.12,
+     0.03815
+    ],
+    [
+     0.20235,
+     0.12,
+     0.0458
+    ],
+    [
+     0.203375,
+     0.116175,
+     0.0152
+    ],
+    [
+     0.203375,
+     0.116175,
+     0.02285
+    ],
+    [
+     0.203375,
+     0.116175,
+     0.0305
+    ],
+    [
+     0.203375,
+     0.116175,
+     0.03815
+    ],
+    [
+     0.203375,
+     0.116175,
+     0.0458
+    ],
+    [
+     0.206175,
+     0.113375,
+     0.0152
+    ],
+    [
+     0.206175,
+     0.113375,
+     0.02285
+    ],
+    [
+     0.206175,
+     0.113375,
+     0.0305
+    ],
+    [
+     0.206175,
+     0.113375,
+     0.03815
+    ],
+    [
+     0.206175,
+     0.113375,
+     0.0458
+    ]
+   ],
+   "blocked": 0,
+   "blocked_indices": [],
+   "passed": true
+  },
+  {
+   "name": "well_c6r1",
+   "kind": "void",
+   "body": "rack",
+   "probes": 125,
+   "pieces_checked": 398,
+   "basis": "blind well r=9 mm, z=13..48 mm, receives the tube SBX546-80 (r=8.5 mm)",
+   "points_m": [
+    [
+     0.25,
+     0.08,
+     0.0152
+    ],
+    [
+     0.25,
+     0.08,
+     0.02285
+    ],
+    [
+     0.25,
+     0.08,
+     0.0305
+    ],
+    [
+     0.25,
+     0.08,
+     0.03815
+    ],
+    [
+     0.25,
+     0.08,
+     0.0458
+    ],
+    [
+     0.25,
+     0.076175,
+     0.0152
+    ],
+    [
+     0.25,
+     0.076175,
+     0.02285
+    ],
+    [
+     0.25,
+     0.076175,
+     0.0305
+    ],
+    [
+     0.25,
+     0.076175,
+     0.03815
+    ],
+    [
+     0.25,
+     0.076175,
+     0.0458
+    ],
+    [
+     0.251912,
+     0.076687,
+     0.0152
+    ],
+    [
+     0.251912,
+     0.076687,
+     0.02285
+    ],
+    [
+     0.251912,
+     0.076687,
+     0.0305
+    ],
+    [
+     0.251912,
+     0.076687,
+     0.03815
+    ],
+    [
+     0.251912,
+     0.076687,
+     0.0458
+    ],
+    [
+     0.253313,
+     0.078088,
+     0.0152
+    ],
+    [
+     0.253313,
+     0.078088,
+     0.02285
+    ],
+    [
+     0.253313,
+     0.078088,
+     0.0305
+    ],
+    [
+     0.253313,
+     0.078088,
+     0.03815
+    ],
+    [
+     0.253313,
+     0.078088,
+     0.0458
+    ],
+    [
+     0.253825,
+     0.08,
+     0.0152
+    ],
+    [
+     0.253825,
+     0.08,
+     0.02285
+    ],
+    [
+     0.253825,
+     0.08,
+     0.0305
+    ],
+    [
+     0.253825,
+     0.08,
+     0.03815
+    ],
+    [
+     0.253825,
+     0.08,
+     0.0458
+    ],
+    [
+     0.253313,
+     0.081912,
+     0.0152
+    ],
+    [
+     0.253313,
+     0.081912,
+     0.02285
+    ],
+    [
+     0.253313,
+     0.081912,
+     0.0305
+    ],
+    [
+     0.253313,
+     0.081912,
+     0.03815
+    ],
+    [
+     0.253313,
+     0.081912,
+     0.0458
+    ],
+    [
+     0.251912,
+     0.083313,
+     0.0152
+    ],
+    [
+     0.251912,
+     0.083313,
+     0.02285
+    ],
+    [
+     0.251912,
+     0.083313,
+     0.0305
+    ],
+    [
+     0.251912,
+     0.083313,
+     0.03815
+    ],
+    [
+     0.251912,
+     0.083313,
+     0.0458
+    ],
+    [
+     0.25,
+     0.083825,
+     0.0152
+    ],
+    [
+     0.25,
+     0.083825,
+     0.02285
+    ],
+    [
+     0.25,
+     0.083825,
+     0.0305
+    ],
+    [
+     0.25,
+     0.083825,
+     0.03815
+    ],
+    [
+     0.25,
+     0.083825,
+     0.0458
+    ],
+    [
+     0.248088,
+     0.083313,
+     0.0152
+    ],
+    [
+     0.248088,
+     0.083313,
+     0.02285
+    ],
+    [
+     0.248088,
+     0.083313,
+     0.0305
+    ],
+    [
+     0.248088,
+     0.083313,
+     0.03815
+    ],
+    [
+     0.248088,
+     0.083313,
+     0.0458
+    ],
+    [
+     0.246687,
+     0.081912,
+     0.0152
+    ],
+    [
+     0.246687,
+     0.081912,
+     0.02285
+    ],
+    [
+     0.246687,
+     0.081912,
+     0.0305
+    ],
+    [
+     0.246687,
+     0.081912,
+     0.03815
+    ],
+    [
+     0.246687,
+     0.081912,
+     0.0458
+    ],
+    [
+     0.246175,
+     0.08,
+     0.0152
+    ],
+    [
+     0.246175,
+     0.08,
+     0.02285
+    ],
+    [
+     0.246175,
+     0.08,
+     0.0305
+    ],
+    [
+     0.246175,
+     0.08,
+     0.03815
+    ],
+    [
+     0.246175,
+     0.08,
+     0.0458
+    ],
+    [
+     0.246687,
+     0.078088,
+     0.0152
+    ],
+    [
+     0.246687,
+     0.078088,
+     0.02285
+    ],
+    [
+     0.246687,
+     0.078088,
+     0.0305
+    ],
+    [
+     0.246687,
+     0.078088,
+     0.03815
+    ],
+    [
+     0.246687,
+     0.078088,
+     0.0458
+    ],
+    [
+     0.248088,
+     0.076687,
+     0.0152
+    ],
+    [
+     0.248088,
+     0.076687,
+     0.02285
+    ],
+    [
+     0.248088,
+     0.076687,
+     0.0305
+    ],
+    [
+     0.248088,
+     0.076687,
+     0.03815
+    ],
+    [
+     0.248088,
+     0.076687,
+     0.0458
+    ],
+    [
+     0.25,
+     0.07235,
+     0.0152
+    ],
+    [
+     0.25,
+     0.07235,
+     0.02285
+    ],
+    [
+     0.25,
+     0.07235,
+     0.0305
+    ],
+    [
+     0.25,
+     0.07235,
+     0.03815
+    ],
+    [
+     0.25,
+     0.07235,
+     0.0458
+    ],
+    [
+     0.253825,
+     0.073375,
+     0.0152
+    ],
+    [
+     0.253825,
+     0.073375,
+     0.02285
+    ],
+    [
+     0.253825,
+     0.073375,
+     0.0305
+    ],
+    [
+     0.253825,
+     0.073375,
+     0.03815
+    ],
+    [
+     0.253825,
+     0.073375,
+     0.0458
+    ],
+    [
+     0.256625,
+     0.076175,
+     0.0152
+    ],
+    [
+     0.256625,
+     0.076175,
+     0.02285
+    ],
+    [
+     0.256625,
+     0.076175,
+     0.0305
+    ],
+    [
+     0.256625,
+     0.076175,
+     0.03815
+    ],
+    [
+     0.256625,
+     0.076175,
+     0.0458
+    ],
+    [
+     0.25765,
+     0.08,
+     0.0152
+    ],
+    [
+     0.25765,
+     0.08,
+     0.02285
+    ],
+    [
+     0.25765,
+     0.08,
+     0.0305
+    ],
+    [
+     0.25765,
+     0.08,
+     0.03815
+    ],
+    [
+     0.25765,
+     0.08,
+     0.0458
+    ],
+    [
+     0.256625,
+     0.083825,
+     0.0152
+    ],
+    [
+     0.256625,
+     0.083825,
+     0.02285
+    ],
+    [
+     0.256625,
+     0.083825,
+     0.0305
+    ],
+    [
+     0.256625,
+     0.083825,
+     0.03815
+    ],
+    [
+     0.256625,
+     0.083825,
+     0.0458
+    ],
+    [
+     0.253825,
+     0.086625,
+     0.0152
+    ],
+    [
+     0.253825,
+     0.086625,
+     0.02285
+    ],
+    [
+     0.253825,
+     0.086625,
+     0.0305
+    ],
+    [
+     0.253825,
+     0.086625,
+     0.03815
+    ],
+    [
+     0.253825,
+     0.086625,
+     0.0458
+    ],
+    [
+     0.25,
+     0.08765,
+     0.0152
+    ],
+    [
+     0.25,
+     0.08765,
+     0.02285
+    ],
+    [
+     0.25,
+     0.08765,
+     0.0305
+    ],
+    [
+     0.25,
+     0.08765,
+     0.03815
+    ],
+    [
+     0.25,
+     0.08765,
+     0.0458
+    ],
+    [
+     0.246175,
+     0.086625,
+     0.0152
+    ],
+    [
+     0.246175,
+     0.086625,
+     0.02285
+    ],
+    [
+     0.246175,
+     0.086625,
+     0.0305
+    ],
+    [
+     0.246175,
+     0.086625,
+     0.03815
+    ],
+    [
+     0.246175,
+     0.086625,
+     0.0458
+    ],
+    [
+     0.243375,
+     0.083825,
+     0.0152
+    ],
+    [
+     0.243375,
+     0.083825,
+     0.02285
+    ],
+    [
+     0.243375,
+     0.083825,
+     0.0305
+    ],
+    [
+     0.243375,
+     0.083825,
+     0.03815
+    ],
+    [
+     0.243375,
+     0.083825,
+     0.0458
+    ],
+    [
+     0.24235,
+     0.08,
+     0.0152
+    ],
+    [
+     0.24235,
+     0.08,
+     0.02285
+    ],
+    [
+     0.24235,
+     0.08,
+     0.0305
+    ],
+    [
+     0.24235,
+     0.08,
+     0.03815
+    ],
+    [
+     0.24235,
+     0.08,
+     0.0458
+    ],
+    [
+     0.243375,
+     0.076175,
+     0.0152
+    ],
+    [
+     0.243375,
+     0.076175,
+     0.02285
+    ],
+    [
+     0.243375,
+     0.076175,
+     0.0305
+    ],
+    [
+     0.243375,
+     0.076175,
+     0.03815
+    ],
+    [
+     0.243375,
+     0.076175,
+     0.0458
+    ],
+    [
+     0.246175,
+     0.073375,
+     0.0152
+    ],
+    [
+     0.246175,
+     0.073375,
+     0.02285
+    ],
+    [
+     0.246175,
+     0.073375,
+     0.0305
+    ],
+    [
+     0.246175,
+     0.073375,
+     0.03815
+    ],
+    [
+     0.246175,
+     0.073375,
+     0.0458
+    ]
+   ],
+   "blocked": 0,
+   "blocked_indices": [],
+   "passed": true
+  },
+  {
+   "name": "well_c6r2",
+   "kind": "void",
+   "body": "rack",
+   "probes": 125,
+   "pieces_checked": 398,
+   "basis": "blind well r=9 mm, z=13..48 mm, receives the tube SBX546-80 (r=8.5 mm)",
+   "points_m": [
+    [
+     0.25,
+     0.12,
+     0.0152
+    ],
+    [
+     0.25,
+     0.12,
+     0.02285
+    ],
+    [
+     0.25,
+     0.12,
+     0.0305
+    ],
+    [
+     0.25,
+     0.12,
+     0.03815
+    ],
+    [
+     0.25,
+     0.12,
+     0.0458
+    ],
+    [
+     0.25,
+     0.116175,
+     0.0152
+    ],
+    [
+     0.25,
+     0.116175,
+     0.02285
+    ],
+    [
+     0.25,
+     0.116175,
+     0.0305
+    ],
+    [
+     0.25,
+     0.116175,
+     0.03815
+    ],
+    [
+     0.25,
+     0.116175,
+     0.0458
+    ],
+    [
+     0.251912,
+     0.116687,
+     0.0152
+    ],
+    [
+     0.251912,
+     0.116687,
+     0.02285
+    ],
+    [
+     0.251912,
+     0.116687,
+     0.0305
+    ],
+    [
+     0.251912,
+     0.116687,
+     0.03815
+    ],
+    [
+     0.251912,
+     0.116687,
+     0.0458
+    ],
+    [
+     0.253313,
+     0.118088,
+     0.0152
+    ],
+    [
+     0.253313,
+     0.118088,
+     0.02285
+    ],
+    [
+     0.253313,
+     0.118088,
+     0.0305
+    ],
+    [
+     0.253313,
+     0.118088,
+     0.03815
+    ],
+    [
+     0.253313,
+     0.118088,
+     0.0458
+    ],
+    [
+     0.253825,
+     0.12,
+     0.0152
+    ],
+    [
+     0.253825,
+     0.12,
+     0.02285
+    ],
+    [
+     0.253825,
+     0.12,
+     0.0305
+    ],
+    [
+     0.253825,
+     0.12,
+     0.03815
+    ],
+    [
+     0.253825,
+     0.12,
+     0.0458
+    ],
+    [
+     0.253313,
+     0.121912,
+     0.0152
+    ],
+    [
+     0.253313,
+     0.121912,
+     0.02285
+    ],
+    [
+     0.253313,
+     0.121912,
+     0.0305
+    ],
+    [
+     0.253313,
+     0.121912,
+     0.03815
+    ],
+    [
+     0.253313,
+     0.121912,
+     0.0458
+    ],
+    [
+     0.251912,
+     0.123313,
+     0.0152
+    ],
+    [
+     0.251912,
+     0.123313,
+     0.02285
+    ],
+    [
+     0.251912,
+     0.123313,
+     0.0305
+    ],
+    [
+     0.251912,
+     0.123313,
+     0.03815
+    ],
+    [
+     0.251912,
+     0.123313,
+     0.0458
+    ],
+    [
+     0.25,
+     0.123825,
+     0.0152
+    ],
+    [
+     0.25,
+     0.123825,
+     0.02285
+    ],
+    [
+     0.25,
+     0.123825,
+     0.0305
+    ],
+    [
+     0.25,
+     0.123825,
+     0.03815
+    ],
+    [
+     0.25,
+     0.123825,
+     0.0458
+    ],
+    [
+     0.248088,
+     0.123313,
+     0.0152
+    ],
+    [
+     0.248088,
+     0.123313,
+     0.02285
+    ],
+    [
+     0.248088,
+     0.123313,
+     0.0305
+    ],
+    [
+     0.248088,
+     0.123313,
+     0.03815
+    ],
+    [
+     0.248088,
+     0.123313,
+     0.0458
+    ],
+    [
+     0.246687,
+     0.121912,
+     0.0152
+    ],
+    [
+     0.246687,
+     0.121912,
+     0.02285
+    ],
+    [
+     0.246687,
+     0.121912,
+     0.0305
+    ],
+    [
+     0.246687,
+     0.121912,
+     0.03815
+    ],
+    [
+     0.246687,
+     0.121912,
+     0.0458
+    ],
+    [
+     0.246175,
+     0.12,
+     0.0152
+    ],
+    [
+     0.246175,
+     0.12,
+     0.02285
+    ],
+    [
+     0.246175,
+     0.12,
+     0.0305
+    ],
+    [
+     0.246175,
+     0.12,
+     0.03815
+    ],
+    [
+     0.246175,
+     0.12,
+     0.0458
+    ],
+    [
+     0.246687,
+     0.118088,
+     0.0152
+    ],
+    [
+     0.246687,
+     0.118088,
+     0.02285
+    ],
+    [
+     0.246687,
+     0.118088,
+     0.0305
+    ],
+    [
+     0.246687,
+     0.118088,
+     0.03815
+    ],
+    [
+     0.246687,
+     0.118088,
+     0.0458
+    ],
+    [
+     0.248088,
+     0.116687,
+     0.0152
+    ],
+    [
+     0.248088,
+     0.116687,
+     0.02285
+    ],
+    [
+     0.248088,
+     0.116687,
+     0.0305
+    ],
+    [
+     0.248088,
+     0.116687,
+     0.03815
+    ],
+    [
+     0.248088,
+     0.116687,
+     0.0458
+    ],
+    [
+     0.25,
+     0.11235,
+     0.0152
+    ],
+    [
+     0.25,
+     0.11235,
+     0.02285
+    ],
+    [
+     0.25,
+     0.11235,
+     0.0305
+    ],
+    [
+     0.25,
+     0.11235,
+     0.03815
+    ],
+    [
+     0.25,
+     0.11235,
+     0.0458
+    ],
+    [
+     0.253825,
+     0.113375,
+     0.0152
+    ],
+    [
+     0.253825,
+     0.113375,
+     0.02285
+    ],
+    [
+     0.253825,
+     0.113375,
+     0.0305
+    ],
+    [
+     0.253825,
+     0.113375,
+     0.03815
+    ],
+    [
+     0.253825,
+     0.113375,
+     0.0458
+    ],
+    [
+     0.256625,
+     0.116175,
+     0.0152
+    ],
+    [
+     0.256625,
+     0.116175,
+     0.02285
+    ],
+    [
+     0.256625,
+     0.116175,
+     0.0305
+    ],
+    [
+     0.256625,
+     0.116175,
+     0.03815
+    ],
+    [
+     0.256625,
+     0.116175,
+     0.0458
+    ],
+    [
+     0.25765,
+     0.12,
+     0.0152
+    ],
+    [
+     0.25765,
+     0.12,
+     0.02285
+    ],
+    [
+     0.25765,
+     0.12,
+     0.0305
+    ],
+    [
+     0.25765,
+     0.12,
+     0.03815
+    ],
+    [
+     0.25765,
+     0.12,
+     0.0458
+    ],
+    [
+     0.256625,
+     0.123825,
+     0.0152
+    ],
+    [
+     0.256625,
+     0.123825,
+     0.02285
+    ],
+    [
+     0.256625,
+     0.123825,
+     0.0305
+    ],
+    [
+     0.256625,
+     0.123825,
+     0.03815
+    ],
+    [
+     0.256625,
+     0.123825,
+     0.0458
+    ],
+    [
+     0.253825,
+     0.126625,
+     0.0152
+    ],
+    [
+     0.253825,
+     0.126625,
+     0.02285
+    ],
+    [
+     0.253825,
+     0.126625,
+     0.0305
+    ],
+    [
+     0.253825,
+     0.126625,
+     0.03815
+    ],
+    [
+     0.253825,
+     0.126625,
+     0.0458
+    ],
+    [
+     0.25,
+     0.12765,
+     0.0152
+    ],
+    [
+     0.25,
+     0.12765,
+     0.02285
+    ],
+    [
+     0.25,
+     0.12765,
+     0.0305
+    ],
+    [
+     0.25,
+     0.12765,
+     0.03815
+    ],
+    [
+     0.25,
+     0.12765,
+     0.0458
+    ],
+    [
+     0.246175,
+     0.126625,
+     0.0152
+    ],
+    [
+     0.246175,
+     0.126625,
+     0.02285
+    ],
+    [
+     0.246175,
+     0.126625,
+     0.0305
+    ],
+    [
+     0.246175,
+     0.126625,
+     0.03815
+    ],
+    [
+     0.246175,
+     0.126625,
+     0.0458
+    ],
+    [
+     0.243375,
+     0.123825,
+     0.0152
+    ],
+    [
+     0.243375,
+     0.123825,
+     0.02285
+    ],
+    [
+     0.243375,
+     0.123825,
+     0.0305
+    ],
+    [
+     0.243375,
+     0.123825,
+     0.03815
+    ],
+    [
+     0.243375,
+     0.123825,
+     0.0458
+    ],
+    [
+     0.24235,
+     0.12,
+     0.0152
+    ],
+    [
+     0.24235,
+     0.12,
+     0.02285
+    ],
+    [
+     0.24235,
+     0.12,
+     0.0305
+    ],
+    [
+     0.24235,
+     0.12,
+     0.03815
+    ],
+    [
+     0.24235,
+     0.12,
+     0.0458
+    ],
+    [
+     0.243375,
+     0.116175,
+     0.0152
+    ],
+    [
+     0.243375,
+     0.116175,
+     0.02285
+    ],
+    [
+     0.243375,
+     0.116175,
+     0.0305
+    ],
+    [
+     0.243375,
+     0.116175,
+     0.03815
+    ],
+    [
+     0.243375,
+     0.116175,
+     0.0458
+    ],
+    [
+     0.246175,
+     0.113375,
+     0.0152
+    ],
+    [
+     0.246175,
+     0.113375,
+     0.02285
+    ],
+    [
+     0.246175,
+     0.113375,
+     0.0305
+    ],
+    [
+     0.246175,
+     0.113375,
+     0.03815
+    ],
+    [
+     0.246175,
+     0.113375,
+     0.0458
+    ]
+   ],
+   "blocked": 0,
+   "blocked_indices": [],
+   "passed": true
+  }
+ ],
+ "pending": [
+  "joint lid_hinge: effort/velocity unknown, written as effort 0 and velocity 1000 (no limit)"
+ ],
+ "assumptions": [
+  "density 2700.0 kg/m^3 (aluminium) for bodies without a density",
+  "contact and joint friction and restitution are simulator defaults (not asked)",
+  "1 moving joint without a known velocity (lid_hinge): URDF velocity 1000 is a no-limit value for simulators, not hardware data (0 would stop the joint in Isaac Sim)",
+  "1 moving joint without a known effort (lid_hinge): URDF effort 0, not hardware data"
+ ],
+ "issues": [],
+ "issue_count": 0,
+ "questions": [
+  {
+   "id": "bodies[lid].mass_kg",
+   "rule": "mass",
+   "part": "dynamics",
+   "path": "/bodies/0/mass_kg",
+   "kind": "number",
+   "question": "What is the total mass of body 'lid'?",
+   "unit": "kg",
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "leaves": 12,
+    "leaf_names": [
+     "DIN7991-M4x8",
+     "bracket_G4",
+     "cover_16",
+     "plate_E1",
+     "plate_E7",
+     "rod_08",
+     "unit_F8"
+    ],
+    "bbox_size_m": [
+     0.3,
+     0.254,
+     0.0175
+    ]
+   },
+   "why": "Otherwise its mass and inertia are CAD volume x density, an assumption; with the mass the inertia is scaled to it.",
+   "target": "lid",
+   "asked_by": "mcp"
+  },
+  {
+   "id": "bodies[rack].mass_kg",
+   "rule": "mass",
+   "part": "dynamics",
+   "path": "/bodies/1/mass_kg",
+   "kind": "number",
+   "question": "What is the total mass of body 'rack'?",
+   "unit": "kg",
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "leaves": 1,
+    "leaf_names": [
+     "A-64-033"
+    ],
+    "bbox_size_m": [
+     0.24,
+     0.1,
+     0.12
+    ]
+   },
+   "why": "Otherwise its mass and inertia are CAD volume x density, an assumption; with the mass the inertia is scaled to it.",
+   "target": "rack",
+   "asked_by": "mcp"
+  },
+  {
+   "id": "bodies[tube_c1r1+11].mass_kg",
+   "rule": "mass",
+   "part": "dynamics",
+   "path": [
+    "/bodies/2/mass_kg",
+    "/bodies/3/mass_kg",
+    "/bodies/4/mass_kg",
+    "/bodies/5/mass_kg",
+    "/bodies/6/mass_kg",
+    "/bodies/7/mass_kg",
+    "/bodies/8/mass_kg",
+    "/bodies/9/mass_kg",
+    "/bodies/10/mass_kg",
+    "/bodies/11/mass_kg",
+    "/bodies/12/mass_kg",
+    "/bodies/13/mass_kg"
+   ],
+   "kind": "number",
+   "question": "What is the mass of each of these 12 bodies (tube_c1r1, tube_c1r2, ...; parts 'A-64-034', 'SBX546-80')?",
+   "unit": "kg",
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "count": 12,
+    "names": [
+     "tube_c1r1",
+     "tube_c1r2",
+     "tube_c2r1",
+     "tube_c2r2",
+     "tube_c3r1",
+     "tube_c3r2",
+     "tube_c4r1",
+     "tube_c4r2",
+     "tube_c5r1",
+     "tube_c5r2",
+     "tube_c6r1",
+     "tube_c6r2"
+    ],
+    "part_names": [
+     "A-64-034",
+     "SBX546-80"
+    ],
+    "leaves": 2,
+    "bbox_size_m": [
+     0.02,
+     0.02,
+     0.115
+    ]
+   },
+   "why": "Otherwise its mass and inertia are CAD volume x density, an assumption; with the mass the inertia is scaled to it. One answer applies to each of the 12.",
+   "targets": [
+    "tube_c1r1",
+    "tube_c1r2",
+    "tube_c2r1",
+    "tube_c2r2",
+    "tube_c3r1",
+    "tube_c3r2",
+    "tube_c4r1",
+    "tube_c4r2",
+    "tube_c5r1",
+    "tube_c5r2",
+    "tube_c6r1",
+    "tube_c6r2"
+   ],
+   "asked_by": "mcp"
+  },
+  {
+   "id": "joints[lid_hinge].actuated",
+   "rule": "actuated",
+   "part": "dynamics",
+   "path": "/joints/0/actuated",
+   "kind": "choice",
+   "question": "Is joint 'lid_hinge' driven by an actuator (motor, cylinder, controller), or does it move only when something pushes it (hand, gravity, contact)?",
+   "options": [
+    "actuated",
+    "passive"
+   ],
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "type": "revolute",
+    "parent": "base",
+    "child": "lid",
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "origin_m": [
+     0.15,
+     0.204,
+     0.148
+    ]
+   },
+   "why": "A passive joint is written without actuator force (effort 0); an actuated one gets its force and speed limits.",
+   "target": "lid_hinge",
+   "asked_by": "mcp"
+  },
+  {
+   "id": "joints[lid_hinge].effort_velocity",
+   "rule": "effort_velocity",
+   "part": "dynamics",
+   "path": "/joints/0/limits",
+   "kind": "numbers",
+   "question": "If joint 'lid_hinge' is actuated: what are its maximum force (torque) and maximum speed?",
+   "fields": [
+    "effort",
+    "velocity"
+   ],
+   "unit": "N*m, rad/s",
+   "current": {
+    "value": [
+     null,
+     null
+    ],
+    "status": "pending"
+   },
+   "context": {
+    "type": "revolute",
+    "parent": "base",
+    "child": "lid",
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "origin_m": [
+     0.15,
+     0.204,
+     0.148
+    ]
+   },
+   "why": "They become the URDF effort and velocity limits; unknown means effort 0 and velocity 1000 (no limit), not hardware data.",
+   "target": "lid_hinge",
+   "asked_by": "mcp"
+  },
+  {
+   "id": "defaults.density_kg_m3",
+   "rule": "density",
+   "part": "dynamics",
+   "path": "/defaults/density_kg_m3",
+   "kind": "number",
+   "question": "What is the density of the material of bodies without their own density or mass?",
+   "unit": "kg/m^3",
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "bodies": [
+     "lid",
+     "rack",
+     "tube_c1r1",
+     "tube_c1r2",
+     "tube_c2r1",
+     "tube_c2r2",
+     "tube_c3r1",
+     "tube_c3r2",
+     "tube_c4r1",
+     "tube_c4r2",
+     "tube_c5r1",
+     "tube_c5r2"
+    ]
+   },
+   "why": "Masses and inertias are volume x density; without an answer 2700 kg/m^3 (aluminium) is assumed.",
+   "target": null,
+   "asked_by": "mcp"
+  }
+ ],
+ "contract": {
+  "bodies": 15,
+  "joints": 1,
+  "spaces": 12,
+  "leaves_in_bodies": 63,
+  "default_body_leaves": 26,
+  "excluded": 0,
+  "unassigned": 0,
+  "unusable": 0,
+  "unmatched_identifiers": 0,
+  "status_counts": {
+   "confirmed": 15
+  },
+  "evidence_counts": {
+   "assembly": 13,
+   "geometry": 3,
+   "interview": 31,
+   "part_name": 1
+  },
+  "up_axis": "+Z",
+  "pending": [],
+  "confirmed": true,
+  "history": {
+   "versions": 0,
+   "log_entries": 0,
+   "questions": 0,
+   "agent_versions": 0,
+   "human_versions": 0,
+   "human_changed_paths": 0,
+   "last_actor": null,
+   "question_list": []
+  }
+ },
+ "tessellation": {
+  "linear_deflection_m": 0.0002,
+  "relative_deflection": 0.002,
+  "angular_deflection_rad": 0.35
+ },
+ "convex_decomposition": {
+  "tool": "CoACD (Wei et al., SIGGRAPH 2022)",
+  "version": "1.0.14",
+  "parameters": {
+   "threshold": 0.05,
+   "max_convex_hull": -1,
+   "preprocess_mode": "auto",
+   "preprocess_resolution": 50,
+   "resolution": 2000,
+   "mcts_nodes": 20,
+   "mcts_iterations": 150,
+   "mcts_max_depth": 3,
+   "pca": false,
+   "merge": true,
+   "decimate": false,
+   "max_ch_vertex": 256,
+   "extrude": false,
+   "extrude_margin": 0.01,
+   "apx_mode": "ch",
+   "seed": 0,
+   "real_metric": false
+  },
+  "timeout_s": 1800.0,
+  "workers": 3,
+  "part_definitions": 19,
+  "solids": 19,
+  "fallbacks": 0,
+  "seconds": 30.685,
+  "cpu_seconds": 56.53,
+  "wall_seconds": 13.453,
+  "per_solid": [
+   {
+    "part_id": "part:0:1:1:10",
+    "solid": 1,
+    "triangles": 284,
+    "pieces": 2,
+    "seconds": 3.451,
+    "cpu_seconds": 4.484,
+    "fallback": null
+   },
+   {
+    "part_id": "part:0:1:1:11",
+    "solid": 1,
+    "triangles": 284,
+    "pieces": 3,
+    "seconds": 5.837,
+    "cpu_seconds": 8.828,
+    "fallback": null
+   },
+   {
+    "part_id": "part:0:1:1:13",
+    "solid": 1,
+    "triangles": 44,
+    "pieces": 1,
+    "seconds": 0.281,
+    "cpu_seconds": 0.422,
+    "fallback": null
+   },
+   {
+    "part_id": "part:0:1:1:14",
+    "solid": 1,
+    "triangles": 32,
+    "pieces": 4,
+    "seconds": 1.979,
+    "cpu_seconds": 5.609,
+    "fallback": null
+   },
+   {
+    "part_id": "part:0:1:1:16",
+    "solid": 1,
+    "triangles": 140,
+    "pieces": 1,
+    "seconds": 0.183,
+    "cpu_seconds": 0.969,
+    "fallback": null
+   },
+   {
+    "part_id": "part:0:1:1:17",
+    "solid": 1,
+    "triangles": 140,
+    "pieces": 1,
+    "seconds": 0.078,
+    "cpu_seconds": 0.641,
+    "fallback": null
+   },
+   {
+    "part_id": "part:0:1:1:18",
+    "solid": 1,
+    "triangles": 140,
+    "pieces": 1,
+    "seconds": 0.502,
+    "cpu_seconds": 1.172,
+    "fallback": null
+   },
+   {
+    "part_id": "part:0:1:1:20",
+    "solid": 1,
+    "triangles": 296,
+    "pieces": 7,
+    "seconds": 8.354,
+    "cpu_seconds": 14.5,
+    "fallback": null
+   },
+   {
+    "part_id": "part:0:1:1:21",
+    "solid": 1,
+    "triangles": 304,
+    "pieces": 6,
+    "seconds": 7.205,
+    "cpu_seconds": 13.375,
+    "fallback": null
+   },
+   {
+    "part_id": "part:0:1:1:22",
+    "solid": 1,
+    "triangles": 140,
+    "pieces": 1,
+    "seconds": 0.066,
+    "cpu_seconds": 0.422,
+    "fallback": null
+   },
+   {
+    "part_id": "part:0:1:1:25",
+    "solid": 1,
+    "triangles": 140,
+    "pieces": 1,
+    "seconds": 0.128,
+    "cpu_seconds": 0.562,
+    "fallback": null
+   },
+   {
+    "part_id": "part:0:1:1:26",
+    "solid": 1,
+    "triangles": 140,
+    "pieces": 1,
+    "seconds": 0.535,
+    "cpu_seconds": 1.062,
+    "fallback": null
+   },
+   {
+    "part_id": "part:0:1:1:3",
+    "solid": 1,
+    "triangles": 12,
+    "pieces": 1,
+    "seconds": 0.237,
+    "cpu_seconds": 0.531,
+    "fallback": null
+   },
+   {
+    "part_id": "part:0:1:1:4",
+    "solid": 1,
+    "triangles": 12,
+    "pieces": 1,
+    "seconds": 0.225,
+    "cpu_seconds": 0.312,
+    "fallback": null
+   },
+   {
+    "part_id": "part:0:1:1:5",
+    "solid": 1,
+    "triangles": 12,
+    "pieces": 1,
+    "seconds": 0.227,
+    "cpu_seconds": 0.594,
+    "fallback": null
+   },
+   {
+    "part_id": "part:0:1:1:6",
+    "solid": 1,
+    "triangles": 12,
+    "pieces": 1,
+    "seconds": 0.283,
+    "cpu_seconds": 0.578,
+    "fallback": null
+   },
+   {
+    "part_id": "part:0:1:1:7",
+    "solid": 1,
+    "triangles": 12,
+    "pieces": 1,
+    "seconds": 0.309,
+    "cpu_seconds": 0.578,
+    "fallback": null
+   },
+   {
+    "part_id": "part:0:1:1:8",
+    "solid": 1,
+    "triangles": 140,
+    "pieces": 1,
+    "seconds": 0.505,
+    "cpu_seconds": 1.203,
+    "fallback": null
+   },
+   {
+    "part_id": "part:0:1:1:9",
+    "solid": 1,
+    "triangles": 12,
+    "pieces": 1,
+    "seconds": 0.3,
+    "cpu_seconds": 0.688,
+    "fallback": null
+   }
+  ]
+ },
+ "build_seconds": 31.015,
+ "provenance": {
+  "code": {
+   "cadtwin": "0.1.0",
+   "git_commit": null,
+   "git_commit_date": null,
+   "git_dirty": null
+  },
+  "created_at": "2026-10-28T18:50:03+09:00",
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "packages": {
+   "fastmcp": "2.14.5",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "cadquery-ocp": "7.9.3.1.1",
+   "trimesh": "5.1.0",
+   "rtree": "1.4.1",
+   "coacd": "1.0.14",
+   "matplotlib": "3.11.2"
+  },
+  "inputs": {
+   "inventory": {
+    "path": "work\\inventory\\inventory.json",
+    "sha256": "3a551d4a534030da410f94bf410d7a3d55b9fa78c8a82f69df91281840320b4e"
+   },
+   "contract": {
+    "path": "work\\contract_final.json",
+    "sha256": "6c205aa234bcae6a999998c76bad26bc3604eea9ae99b9572e69172e1f0313d2"
+   }
+  }
+ }
+}

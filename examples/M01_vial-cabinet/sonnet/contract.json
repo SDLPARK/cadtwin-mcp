@@ -1,0 +1,463 @@
+{
+ "schema": "rigid_contract.v2",
+ "step_sha256": "1f73326371a246108f0d07d598f028ee200fc7a2baf2604ea1d0bd61fb66b7da",
+ "up_axis": {
+  "axis": "+Z",
+  "status": "confirmed",
+  "evidence": [
+   {
+    "kind": "geometry",
+    "ref": "TB-51-1560/HFS170-42",
+    "text": "four feet (HFS170-42) hang below the base plate detail_D5 at z=0 (z from -0.012 to 0); the cabinet top plate TB-51-016 and handle XG213-10 are at z=0.25-0.30"
+   },
+   {
+    "kind": "geometry",
+    "ref": "TB-51-4520",
+    "text": "the two drawers are stacked along Z (z 0.013-0.124 and 0.136-0.247) and the vials stand upright along Z in the tray with their caps at the top (z 0.078-0.090)"
+   },
+   {
+    "kind": "interview",
+    "ref": "up_axis",
+    "text": "+Z"
+   }
+  ]
+ },
+ "default_body": "base",
+ "bodies": [
+  {
+   "name": "drawer_upper",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:6"
+    },
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:2/0:1:1:12:2"
+    },
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:3/0:1:1:15:2"
+    }
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "TB-51-2570/TB-51-4520 (first)",
+     "text": "drawer sub-assembly with front plate and handle at y=-0.012..-0.059, in front of the cabinet face y=0; box z 0.136-0.247, y 0.005-0.265"
+    },
+    {
+     "kind": "geometry",
+     "ref": "TB-51-1490/TB-51-025 and TB-51-6510/TB-51-025 (z 0.175-0.21)",
+     "text": "the inner, narrower rail leaf of each upper slide touches the drawer side plate (x=0.024 and x=0.336), the outer leaf (TB-51-019, part_F3) touches the cabinet wall (x=0.01 and x=0.35); so the inner leaves are taken to travel with the drawer"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[drawer_upper+1].status",
+     "text": "yes"
+    }
+   ]
+  },
+  {
+   "name": "drawer_lower",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:7"
+    },
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:4/0:1:1:12:2"
+    },
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:5/0:1:1:15:2"
+    }
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "TB-51-2570/TB-51-4520 (second)",
+     "text": "identical drawer sub-assembly placed 0.123 m lower (z 0.013-0.124), same front plate and handle"
+    },
+    {
+     "kind": "geometry",
+     "ref": "TB-51-1490/TB-51-025 and TB-51-6510/TB-51-025 (z 0.052-0.087)",
+     "text": "same rail arrangement as the upper drawer: inner leaves travel with the drawer, outer leaves stay on the cabinet"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[drawer_upper+1].status",
+     "text": "yes"
+    }
+   ]
+  },
+  {
+   "name": "tray",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:8"
+    }
+   ],
+   "detachable": true,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "detail_F3",
+     "text": "a separate top-level leaf (not inside any drawer sub-assembly), 0.28 x 0.16 x 0.043 m plate with four blind pockets (18 faces) on a 0.07 m pitch; its underside z=0.023 is 0.01 m above the lower drawer floor (z=0.013), so it only rests on or in the drawer; no screw leaf touches it"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tray].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tray].detachable",
+     "text": "The insert tray sits loose in the lower drawer and can be lifted out when the drawer is fully open."
+    }
+   ]
+  },
+  {
+   "name": "vial_1",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:9"
+    }
+   ],
+   "detachable": true,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "TB-51-6460 (x=0.07425)",
+     "text": "vial (cap_13, r=0.01375, h=0.052) with its cap (TB-51-044, r=0.012, h=0.012) standing in the first tray pocket; free-standing, no fasteners"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[vial_1+3].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[vial_1+3].detachable",
+     "text": "yes"
+    }
+   ]
+  },
+  {
+   "name": "vial_2",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:10"
+    }
+   ],
+   "detachable": true,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "TB-51-6460 (x=0.145)",
+     "text": "vial with cap standing in the second tray pocket; free-standing, no fasteners"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[vial_1+3].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[vial_1+3].detachable",
+     "text": "yes"
+    }
+   ]
+  },
+  {
+   "name": "vial_3",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:11"
+    }
+   ],
+   "detachable": true,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "TB-51-6460 (x=0.215)",
+     "text": "vial with cap standing in the third tray pocket; free-standing, no fasteners"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[vial_1+3].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[vial_1+3].detachable",
+     "text": "yes"
+    }
+   ]
+  },
+  {
+   "name": "vial_4",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:12"
+    }
+   ],
+   "detachable": true,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "TB-51-6460 (x=0.28575)",
+     "text": "vial with cap standing in the fourth tray pocket; free-standing, no fasteners"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[vial_1+3].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[vial_1+3].detachable",
+     "text": "yes"
+    }
+   ]
+  },
+  {
+   "name": "base",
+   "select": [],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "interview",
+     "ref": "default_body",
+     "text": "yes"
+    }
+   ]
+  }
+ ],
+ "excluded": [],
+ "joints": [
+  {
+   "name": "drawer_upper_slide",
+   "type": "prismatic",
+   "parent": "base",
+   "child": "drawer_upper",
+   "origin_m": [
+    0.18,
+    0.14,
+    0.1925
+   ],
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "limits": {
+    "lower": 0.0,
+    "upper": 0.2,
+    "effort": null,
+    "velocity": null
+   },
+   "home": 0.0,
+   "actuated": null,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "TB-51-1490 / TB-51-6510 (z 0.175-0.21)",
+     "text": "telescopic slide rails run 0.25 m along Y on both sides of the drawer; the handle is on the -Y face, so the drawer opens toward -Y (positive joint direction = opening)"
+    },
+    {
+     "kind": "geometry",
+     "ref": "TB-51-4520 (first)",
+     "text": "the drawer front plate lies at y=-0.012..0, against the cabinet front, so the CAD shows the drawer closed"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[drawer_upper_slide+1].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[drawer_upper_slide+1].limits",
+     "text": "[0, 0.2]"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[drawer_upper_slide+1].home",
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "name": "drawer_lower_slide",
+   "type": "prismatic",
+   "parent": "base",
+   "child": "drawer_lower",
+   "origin_m": [
+    0.18,
+    0.14,
+    0.0695
+   ],
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "limits": {
+    "lower": 0.0,
+    "upper": 0.2,
+    "effort": null,
+    "velocity": null
+   },
+   "home": 0.0,
+   "actuated": null,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "TB-51-1490 / TB-51-6510 (z 0.052-0.087)",
+     "text": "same slide rails along Y as the upper drawer; handle on the -Y face, so the drawer opens toward -Y"
+    },
+    {
+     "kind": "geometry",
+     "ref": "TB-51-4520 (second)",
+     "text": "front plate against the cabinet front, so the CAD shows the drawer closed"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[drawer_upper_slide+1].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[drawer_upper_slide+1].limits",
+     "text": "[0, 0.2]"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[drawer_upper_slide+1].home",
+     "text": "0"
+    }
+   ]
+  }
+ ],
+ "functional_spaces": [
+  {
+   "name": "tray_pocket_1",
+   "body": "tray",
+   "kind": "void",
+   "basis": "vial_1 stands in this blind pocket (centre x=0.07425, y=0.1; vial radius 0.01375, bottom z=0.026)",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.07425,
+     0.1,
+     0.048
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.013,
+    "length_m": 0.036
+   }
+  },
+  {
+   "name": "tray_pocket_2",
+   "body": "tray",
+   "kind": "void",
+   "basis": "vial_2 stands in this blind pocket (centre x=0.145, y=0.1)",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.145,
+     0.1,
+     0.048
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.013,
+    "length_m": 0.036
+   }
+  },
+  {
+   "name": "tray_pocket_3",
+   "body": "tray",
+   "kind": "void",
+   "basis": "vial_3 stands in this blind pocket (centre x=0.215, y=0.1)",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.215,
+     0.1,
+     0.048
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.013,
+    "length_m": 0.036
+   }
+  },
+  {
+   "name": "tray_pocket_4",
+   "body": "tray",
+   "kind": "void",
+   "basis": "vial_4 stands in this blind pocket (centre x=0.28575, y=0.1)",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.28575,
+     0.1,
+     0.048
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.013,
+    "length_m": 0.036
+   }
+  }
+ ],
+ "collision": {
+  "default": "convex_decomposition",
+  "omit_select": [],
+  "omit_below_extent_m": null,
+  "max_hull_vertices": 64
+ },
+ "defaults": {
+  "density_kg_m3": null
+ },
+ "visual": {
+  "linear_deflection_m": 0.0002,
+  "relative_deflection": 0.002,
+  "angular_deflection_rad": 0.35
+ },
+ "budget": {
+  "max_collision_elements": null
+ },
+ "interview": [
+  {
+   "question_id": "agent.vial_caps",
+   "question": "Are the vial caps taken off in use (own free object), or do they stay on? May a vial be put back into any pocket?",
+   "answer": "The caps stay on; they are never removed or unscrewed in use. A vial can be put back into any of the 4 cells of the insert (the cells are identical).",
+   "text": "The caps stay on; they are never removed or unscrewed in use. A vial can be put back into any of the 4 cells of the insert (the cells are identical)."
+  },
+  {
+   "question_id": "agent.top_part_XG213",
+   "question": "What is XG213-10 on top of the cabinet, does anything on it move, and does the cabinet have other moving parts?",
+   "answer": "XG213-10 is the fixed vial rack on top of the cabinet, a plate with 3 holes. Nothing on it moves. The cabinet has no other moving part: no lock, no door; only the two drawers slide",
+   "text": "XG213-10 is the fixed vial rack on top of the cabinet, a plate with 3 holes. Nothing on it moves. The cabinet has no other moving part: no lock, no door; only the two drawers slide"
+  }
+ ]
+}

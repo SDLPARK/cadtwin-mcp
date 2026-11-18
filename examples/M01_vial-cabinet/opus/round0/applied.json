@@ -1,0 +1,780 @@
+{
+ "schema": "rigid_applied.v2",
+ "round": 0,
+ "contract_path": "work\\contract.json",
+ "version": 3,
+ "new_version": true,
+ "answers": [
+  {
+   "question_id": "up_axis",
+   "part": "kinematics",
+   "kind": "choice",
+   "answer": "+Z",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/up_axis/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "TB-51-2570/TB-51-1560/HFS170-42 (4x)",
+       "text": "four round feet (r 15 mm, 12 mm high) at the corners sit below the bottom plate detail_D5, at z -12..0 mm"
+      },
+      {
+       "kind": "geometry",
+       "ref": "TB-51-4520 (2x)",
+       "text": "the two drawers are stacked along Z; each has its bottom plate at its lowest Z and is open toward +Z"
+      },
+      {
+       "kind": "geometry",
+       "ref": "TB-51-6460 (4x)",
+       "text": "each vial (cap_13) stands on the rack plate with its cap TB-51-044 on top, at its highest Z"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "TB-51-2570/TB-51-1560/HFS170-42 (4x)",
+       "text": "four round feet (r 15 mm, 12 mm high) at the corners sit below the bottom plate detail_D5, at z -12..0 mm"
+      },
+      {
+       "kind": "geometry",
+       "ref": "TB-51-4520 (2x)",
+       "text": "the two drawers are stacked along Z; each has its bottom plate at its lowest Z and is open toward +Z"
+      },
+      {
+       "kind": "geometry",
+       "ref": "TB-51-6460 (4x)",
+       "text": "each vial (cap_13) stands on the rack plate with its cap TB-51-044 on top, at its highest Z"
+      },
+      {
+       "kind": "interview",
+       "ref": "up_axis",
+       "text": "+Z"
+      }
+     ]
+    },
+    {
+     "path": "/up_axis/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "bodies[drawer_upper+1].status",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "Each drawer (front panel, handle, screws, inner rail) slides out as one piece; only the drawer as a whole moves relative to the cabinet.",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/bodies/1/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "TB-51-2570/TB-51-4520#1",
+       "text": "drawer sub-assembly: bottom, four walls, front panel TB-51-031, handle TB-51-6450 and screws, in the upper bay (z 136..247 mm)"
+      },
+      {
+       "kind": "geometry",
+       "ref": "TB-51-1490#1/TB-51-025, TB-51-6510#1/TB-51-025",
+       "text": "the inner slide members (TB-51-025) touch the drawer side walls and the drawer's side screws (x 18..32.5 mm and 327.5..342 mm) pass through them, so they move with the drawer"
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "TB-51-2570/TB-51-4520#1",
+       "text": "drawer sub-assembly: bottom, four walls, front panel TB-51-031, handle TB-51-6450 and screws, in the upper bay (z 136..247 mm)"
+      },
+      {
+       "kind": "geometry",
+       "ref": "TB-51-1490#1/TB-51-025, TB-51-6510#1/TB-51-025",
+       "text": "the inner slide members (TB-51-025) touch the drawer side walls and the drawer's side screws (x 18..32.5 mm and 327.5..342 mm) pass through them, so they move with the drawer"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[drawer_upper+1].status",
+       "text": "Each drawer (front panel, handle, screws, inner rail) slides out as one piece; only the drawer as a whole moves relative to the cabinet."
+      }
+     ]
+    },
+    {
+     "path": "/bodies/1/status",
+     "before": "inferred",
+     "after": "confirmed"
+    },
+    {
+     "path": "/bodies/2/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "TB-51-2570/TB-51-4520#2",
+       "text": "drawer sub-assembly: bottom, four walls, front panel TB-51-031, handle TB-51-6450 and screws, in the lower bay (z 13..124 mm)"
+      },
+      {
+       "kind": "geometry",
+       "ref": "TB-51-1490#2/TB-51-025, TB-51-6510#2/TB-51-025",
+       "text": "the inner slide members (TB-51-025) touch the drawer side walls and the drawer's side screws pass through them, so they move with the drawer"
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "TB-51-2570/TB-51-4520#2",
+       "text": "drawer sub-assembly: bottom, four walls, front panel TB-51-031, handle TB-51-6450 and screws, in the lower bay (z 13..124 mm)"
+      },
+      {
+       "kind": "geometry",
+       "ref": "TB-51-1490#2/TB-51-025, TB-51-6510#2/TB-51-025",
+       "text": "the inner slide members (TB-51-025) touch the drawer side walls and the drawer's side screws pass through them, so they move with the drawer"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[drawer_upper+1].status",
+       "text": "Each drawer (front panel, handle, screws, inner rail) slides out as one piece; only the drawer as a whole moves relative to the cabinet."
+      }
+     ]
+    },
+    {
+     "path": "/bodies/2/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "bodies[rack].status",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/bodies/3/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "TB-51-2570/detail_F3",
+       "text": "a top-level part, not in the drawer sub-assembly, with no screw through it"
+      },
+      {
+       "kind": "geometry",
+       "ref": "detail_F3",
+       "text": "a 280 x 160 mm tray (3 mm plate with three 3 mm x 40 mm divider fins) lying loose on the lower drawer bottom (z 23 mm), holding the four vials"
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "TB-51-2570/detail_F3",
+       "text": "a top-level part, not in the drawer sub-assembly, with no screw through it"
+      },
+      {
+       "kind": "geometry",
+       "ref": "detail_F3",
+       "text": "a 280 x 160 mm tray (3 mm plate with three 3 mm x 40 mm divider fins) lying loose on the lower drawer bottom (z 23 mm), holding the four vials"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[rack].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/3/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "bodies[rack].detachable",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/bodies/3/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "TB-51-2570/detail_F3",
+       "text": "a top-level part, not in the drawer sub-assembly, with no screw through it"
+      },
+      {
+       "kind": "geometry",
+       "ref": "detail_F3",
+       "text": "a 280 x 160 mm tray (3 mm plate with three 3 mm x 40 mm divider fins) lying loose on the lower drawer bottom (z 23 mm), holding the four vials"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[rack].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "TB-51-2570/detail_F3",
+       "text": "a top-level part, not in the drawer sub-assembly, with no screw through it"
+      },
+      {
+       "kind": "geometry",
+       "ref": "detail_F3",
+       "text": "a 280 x 160 mm tray (3 mm plate with three 3 mm x 40 mm divider fins) lying loose on the lower drawer bottom (z 23 mm), holding the four vials"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[rack].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[rack].detachable",
+       "text": "yes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "bodies[vial_1+3].status",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/bodies/4/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "TB-51-2570/TB-51-6460#1",
+       "text": "vial sub-assembly: vial cap_13 (r 13.75 mm, 52 mm) with cap TB-51-044 on top, standing free in the first rack lane"
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "TB-51-2570/TB-51-6460#1",
+       "text": "vial sub-assembly: vial cap_13 (r 13.75 mm, 52 mm) with cap TB-51-044 on top, standing free in the first rack lane"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[vial_1+3].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/4/status",
+     "before": "inferred",
+     "after": "confirmed"
+    },
+    {
+     "path": "/bodies/5/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "TB-51-2570/TB-51-6460#2",
+       "text": "vial sub-assembly: vial cap_13 (r 13.75 mm, 52 mm) with cap TB-51-044 on top, standing free in the second rack lane"
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "TB-51-2570/TB-51-6460#2",
+       "text": "vial sub-assembly: vial cap_13 (r 13.75 mm, 52 mm) with cap TB-51-044 on top, standing free in the second rack lane"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[vial_1+3].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/5/status",
+     "before": "inferred",
+     "after": "confirmed"
+    },
+    {
+     "path": "/bodies/6/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "TB-51-2570/TB-51-6460#3",
+       "text": "vial sub-assembly: vial cap_13 (r 13.75 mm, 52 mm) with cap TB-51-044 on top, standing free in the third rack lane"
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "TB-51-2570/TB-51-6460#3",
+       "text": "vial sub-assembly: vial cap_13 (r 13.75 mm, 52 mm) with cap TB-51-044 on top, standing free in the third rack lane"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[vial_1+3].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/6/status",
+     "before": "inferred",
+     "after": "confirmed"
+    },
+    {
+     "path": "/bodies/7/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "TB-51-2570/TB-51-6460#4",
+       "text": "vial sub-assembly: vial cap_13 (r 13.75 mm, 52 mm) with cap TB-51-044 on top, standing free in the fourth rack lane"
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "TB-51-2570/TB-51-6460#4",
+       "text": "vial sub-assembly: vial cap_13 (r 13.75 mm, 52 mm) with cap TB-51-044 on top, standing free in the fourth rack lane"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[vial_1+3].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/7/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "bodies[vial_1+3].detachable",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/bodies/4/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "TB-51-2570/TB-51-6460#1",
+       "text": "vial sub-assembly: vial cap_13 (r 13.75 mm, 52 mm) with cap TB-51-044 on top, standing free in the first rack lane"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[vial_1+3].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "TB-51-2570/TB-51-6460#1",
+       "text": "vial sub-assembly: vial cap_13 (r 13.75 mm, 52 mm) with cap TB-51-044 on top, standing free in the first rack lane"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[vial_1+3].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[vial_1+3].detachable",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/5/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "TB-51-2570/TB-51-6460#2",
+       "text": "vial sub-assembly: vial cap_13 (r 13.75 mm, 52 mm) with cap TB-51-044 on top, standing free in the second rack lane"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[vial_1+3].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "TB-51-2570/TB-51-6460#2",
+       "text": "vial sub-assembly: vial cap_13 (r 13.75 mm, 52 mm) with cap TB-51-044 on top, standing free in the second rack lane"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[vial_1+3].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[vial_1+3].detachable",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/6/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "TB-51-2570/TB-51-6460#3",
+       "text": "vial sub-assembly: vial cap_13 (r 13.75 mm, 52 mm) with cap TB-51-044 on top, standing free in the third rack lane"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[vial_1+3].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "TB-51-2570/TB-51-6460#3",
+       "text": "vial sub-assembly: vial cap_13 (r 13.75 mm, 52 mm) with cap TB-51-044 on top, standing free in the third rack lane"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[vial_1+3].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[vial_1+3].detachable",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/7/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "TB-51-2570/TB-51-6460#4",
+       "text": "vial sub-assembly: vial cap_13 (r 13.75 mm, 52 mm) with cap TB-51-044 on top, standing free in the fourth rack lane"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[vial_1+3].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "TB-51-2570/TB-51-6460#4",
+       "text": "vial sub-assembly: vial cap_13 (r 13.75 mm, 52 mm) with cap TB-51-044 on top, standing free in the fourth rack lane"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[vial_1+3].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[vial_1+3].detachable",
+       "text": "yes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "default_body",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/bodies/0/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "TB-51-2570/TB-51-1560",
+       "text": "cabinet frame: bottom, side, top, back and shelf plates, feet, top part XG213-10 and screws"
+      },
+      {
+       "kind": "geometry",
+       "ref": "TB-51-1490/TB-51-019, TB-51-6510/part_F3",
+       "text": "outer slide members lie against the inner faces of the side plates (x 10..24 mm and 336..350 mm) and stay with the cabinet"
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "TB-51-2570/TB-51-1560",
+       "text": "cabinet frame: bottom, side, top, back and shelf plates, feet, top part XG213-10 and screws"
+      },
+      {
+       "kind": "geometry",
+       "ref": "TB-51-1490/TB-51-019, TB-51-6510/part_F3",
+       "text": "outer slide members lie against the inner faces of the side plates (x 10..24 mm and 336..350 mm) and stay with the cabinet"
+      },
+      {
+       "kind": "interview",
+       "ref": "default_body",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/0/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "joints[drawer_upper_slide+1].status",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/joints/0/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "TB-51-1490#1, TB-51-6510#1",
+       "text": "a pair of 250 mm slide rails along Y at z 175..210 mm guide the drawer; the cabinet is open at y = 0 and the drawer front and handle are at y < 0, so the drawer pulls out toward -Y"
+      },
+      {
+       "kind": "geometry",
+       "ref": "TB-51-4520#1/TB-51-031",
+       "text": "in the CAD pose the drawer front rests against the cabinet front edge (y = 0): the drawer is shown closed"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "TB-51-1490#1, TB-51-6510#1",
+       "text": "a pair of 250 mm slide rails along Y at z 175..210 mm guide the drawer; the cabinet is open at y = 0 and the drawer front and handle are at y < 0, so the drawer pulls out toward -Y"
+      },
+      {
+       "kind": "geometry",
+       "ref": "TB-51-4520#1/TB-51-031",
+       "text": "in the CAD pose the drawer front rests against the cabinet front edge (y = 0): the drawer is shown closed"
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[drawer_upper_slide+1].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/joints/0/status",
+     "before": "inferred",
+     "after": "confirmed"
+    },
+    {
+     "path": "/joints/1/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "TB-51-1490#2, TB-51-6510#2",
+       "text": "a pair of 250 mm slide rails along Y at z 52..87 mm guide the drawer; the cabinet is open at y = 0 and the drawer front and handle are at y < 0, so the drawer pulls out toward -Y"
+      },
+      {
+       "kind": "geometry",
+       "ref": "TB-51-4520#2/TB-51-031",
+       "text": "in the CAD pose the drawer front rests against the cabinet front edge (y = 0): the drawer is shown closed"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "TB-51-1490#2, TB-51-6510#2",
+       "text": "a pair of 250 mm slide rails along Y at z 52..87 mm guide the drawer; the cabinet is open at y = 0 and the drawer front and handle are at y < 0, so the drawer pulls out toward -Y"
+      },
+      {
+       "kind": "geometry",
+       "ref": "TB-51-4520#2/TB-51-031",
+       "text": "in the CAD pose the drawer front rests against the cabinet front edge (y = 0): the drawer is shown closed"
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[drawer_upper_slide+1].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/joints/1/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "joints[drawer_upper_slide+1].limits",
+   "part": "kinematics",
+   "kind": "numbers",
+   "answer": "[0, 0.2]",
+   "text": "",
+   "answered_by": "user",
+   "status": "rejected",
+   "reason": "answer must be a list of 2 numbers: ['lower', 'upper']"
+  },
+  {
+   "question_id": "joints[drawer_upper_slide+1].home",
+   "part": "kinematics",
+   "kind": "number",
+   "answer": "0",
+   "text": "",
+   "answered_by": "user",
+   "status": "rejected",
+   "reason": "answer must be a finite number"
+  },
+  {
+   "question_id": "agent.vial_caps_separate",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "no",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/interview",
+     "before": null,
+     "after": [
+      {
+       "question_id": "agent.vial_caps_separate",
+       "question": "Each vial is modelled as one rigid body: the vial (cap_13) together with the cap on top of it (TB-51-044). Is the cap taken off the vial in the tasks you want to simulate, so that each cap should be its own free object? (yes: 4 separate cap bodies are made; no: vial and cap stay one body)",
+       "answer": "no",
+       "text": "no"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "bodies[drawer_upper+1].mass_kg",
+   "part": "dynamics",
+   "kind": "number",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "bodies[rack].mass_kg",
+   "part": "dynamics",
+   "kind": "number",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "bodies[vial_1+3].mass_kg",
+   "part": "dynamics",
+   "kind": "number",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "joints[drawer_upper_slide+1].actuated",
+   "part": "dynamics",
+   "kind": "choice",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "joints[drawer_upper_slide+1].effort_velocity",
+   "part": "dynamics",
+   "kind": "numbers",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "defaults.density_kg_m3",
+   "part": "dynamics",
+   "kind": "number",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  }
+ ],
+ "follow_up": [
+  {
+   "question_id": "joints[drawer_upper_slide+1].limits",
+   "part": "kinematics",
+   "reason": "rejected",
+   "detail": "answer must be a list of 2 numbers: ['lower', 'upper']",
+   "targets": [
+    "drawer_upper_slide",
+    "drawer_lower_slide"
+   ]
+  },
+  {
+   "question_id": "joints[drawer_upper_slide+1].home",
+   "part": "kinematics",
+   "reason": "rejected",
+   "detail": "answer must be a finite number",
+   "targets": [
+    "drawer_upper_slide",
+    "drawer_lower_slide"
+   ]
+  }
+ ],
+ "names": {
+  "bodies": [
+   "base",
+   "drawer_upper",
+   "drawer_lower",
+   "rack",
+   "vial_1",
+   "vial_2",
+   "vial_3",
+   "vial_4"
+  ],
+  "joints": [
+   "drawer_upper_slide",
+   "drawer_lower_slide"
+  ]
+ },
+ "contract_errors": []
+}

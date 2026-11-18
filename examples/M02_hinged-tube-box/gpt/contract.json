@@ -1,0 +1,1854 @@
+{
+ "schema": "rigid_contract.v2",
+ "step_sha256": "e4a4a431a18021823ec01967e920eb3c3d8dcfe8d69f4aae2c76bef63e9e5e23",
+ "up_axis": {
+  "axis": "+Z",
+  "status": "confirmed",
+  "evidence": [
+   {
+    "kind": "geometry",
+    "ref": "work/inventory/inventory.json: foot_18, cover_22, cover_16",
+    "text": "Four foot_18 cylinders support the underside of cover_22: feet occupy z=-0.012..0 m, the bottom panel z=0..0.008 m, enclosure walls z=0.008..0.140 m, and the lid z=0.140..0.150 m. Rack wells and standing tubes extend along Z above the bottom. This strongly supports +Z against gravity; confirmation still required."
+   },
+   {
+    "kind": "interview",
+    "ref": "up_axis",
+    "text": "+Z"
+   }
+  ]
+ },
+ "default_body": "base",
+ "bodies": [
+  {
+   "name": "base",
+   "select": [],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "occ:0:1:1:1/0:1:1:1:1 (A-64-5460)",
+     "text": "The bottom, four enclosure walls, four feet, front catch block piece_F8 and 12 enclosure fasteners form a connected housing subassembly (22 leaves). Infer these are rigidly attached in normal use."
+    },
+    {
+     "kind": "geometry",
+     "ref": "item_15 and XG645-28 in both A-64-1450 occurrences; work/surfaces.json",
+     "text": "Both item_15 vertical hinge leaves lie against the rear housing wall at y=0.200 m and the enclosure fasteners coincide with them. Group these leaves and their coaxial pins with base (4 further leaves). Pin spin/withdrawal is not treated as an independent operating DOF; confirm any service operation separately."
+    },
+    {
+     "kind": "design",
+     "ref": "agent_review.base_support",
+     "text": "The default-body representation holds the enclosure fixed to the world provisionally. CAD shows feet but no bench anchor; whether the whole device should slide/tip is pending an interview answer."
+    },
+    {
+     "kind": "interview",
+     "ref": "default_body",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.cap_and_other_motion",
+     "text": "Caps stay on their tubes. The front catch (piece_F8, plate_E1) and the lid handle are fixed and do not move separately. No missing motion."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.base_support",
+     "text": "fixed"
+    }
+   ],
+   "detachable": false,
+   "mass_kg": null,
+   "density_kg_m3": null
+  },
+  {
+   "name": "lid",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:2"
+    },
+    {
+     "name": "plate_E7"
+    }
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "occ:0:1:1:1/0:1:1:1:2 (A-64-6510)",
+     "text": "The lid subassembly comprises cover_16, peripheral bracket_G4, two handle stems unit_F8 and crossbar rod_08, front contact plate_E1, and four fasteners. These 10 leaves move as one lid; the handle has no modeled pivot or clearance for independent motion."
+    },
+    {
+     "kind": "geometry",
+     "ref": "plate_E7 in both A-64-1450 occurrences; work/surfaces.json",
+     "text": "The two plate_E7 horizontal hinge leaves rest on the lid at z=0.150 m and match the lid fastener placements. Add them to the lid rather than grouping each complete hinge assembly as its own body (12 lid leaves total)."
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[lid].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.cap_and_other_motion",
+     "text": "Caps stay on their tubes. The front catch (piece_F8, plate_E1) and the lid handle are fixed and do not move separately. No missing motion."
+    }
+   ],
+   "detachable": false,
+   "mass_kg": null,
+   "density_kg_m3": null
+  },
+  {
+   "name": "rack",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:5"
+    }
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "A-64-033; work/surfaces.json; work/rack.png",
+     "text": "One solid is a 0.240 x 0.100 m rack with 12 blind cylindrical wells and two upright slotted lifting handles. Its bottom rests at z=0.008 m on the housing floor. It has clearance around all sides and no modeled fastener, guide or hinge to the enclosure: infer a lift-out free object, not a prismatic joint. Removability requires human confirmation."
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[rack].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[rack].detachable",
+     "text": "yes"
+    }
+   ],
+   "detachable": true,
+   "mass_kg": null,
+   "density_kg_m3": null
+  },
+  {
+   "name": "tube_01",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:6"
+    }
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "occ:0:1:1:1/0:1:1:1:6",
+     "text": "A-64-2420 at STEP x=0.050, y=0.080 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+    },
+    {
+     "kind": "geometry",
+     "ref": "A-64-033 mating well; work/surfaces.json",
+     "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.050, y=0.080 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_01+11].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_01+11].detachable",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.cap_and_other_motion",
+     "text": "Caps stay on their tubes. The front catch (piece_F8, plate_E1) and the lid handle are fixed and do not move separately. No missing motion."
+    }
+   ],
+   "detachable": true,
+   "mass_kg": null,
+   "density_kg_m3": null
+  },
+  {
+   "name": "tube_02",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:7"
+    }
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "occ:0:1:1:1/0:1:1:1:7",
+     "text": "A-64-2420 at STEP x=0.050, y=0.120 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+    },
+    {
+     "kind": "geometry",
+     "ref": "A-64-033 mating well; work/surfaces.json",
+     "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.050, y=0.120 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_01+11].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_01+11].detachable",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.cap_and_other_motion",
+     "text": "Caps stay on their tubes. The front catch (piece_F8, plate_E1) and the lid handle are fixed and do not move separately. No missing motion."
+    }
+   ],
+   "detachable": true,
+   "mass_kg": null,
+   "density_kg_m3": null
+  },
+  {
+   "name": "tube_03",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:8"
+    }
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "occ:0:1:1:1/0:1:1:1:8",
+     "text": "A-64-2420 at STEP x=0.090, y=0.080 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+    },
+    {
+     "kind": "geometry",
+     "ref": "A-64-033 mating well; work/surfaces.json",
+     "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.090, y=0.080 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_01+11].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_01+11].detachable",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.cap_and_other_motion",
+     "text": "Caps stay on their tubes. The front catch (piece_F8, plate_E1) and the lid handle are fixed and do not move separately. No missing motion."
+    }
+   ],
+   "detachable": true,
+   "mass_kg": null,
+   "density_kg_m3": null
+  },
+  {
+   "name": "tube_04",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:9"
+    }
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "occ:0:1:1:1/0:1:1:1:9",
+     "text": "A-64-2420 at STEP x=0.090, y=0.120 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+    },
+    {
+     "kind": "geometry",
+     "ref": "A-64-033 mating well; work/surfaces.json",
+     "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.090, y=0.120 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_01+11].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_01+11].detachable",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.cap_and_other_motion",
+     "text": "Caps stay on their tubes. The front catch (piece_F8, plate_E1) and the lid handle are fixed and do not move separately. No missing motion."
+    }
+   ],
+   "detachable": true,
+   "mass_kg": null,
+   "density_kg_m3": null
+  },
+  {
+   "name": "tube_05",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:10"
+    }
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "occ:0:1:1:1/0:1:1:1:10",
+     "text": "A-64-2420 at STEP x=0.130, y=0.080 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+    },
+    {
+     "kind": "geometry",
+     "ref": "A-64-033 mating well; work/surfaces.json",
+     "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.130, y=0.080 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_01+11].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_01+11].detachable",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.cap_and_other_motion",
+     "text": "Caps stay on their tubes. The front catch (piece_F8, plate_E1) and the lid handle are fixed and do not move separately. No missing motion."
+    }
+   ],
+   "detachable": true,
+   "mass_kg": null,
+   "density_kg_m3": null
+  },
+  {
+   "name": "tube_06",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:11"
+    }
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "occ:0:1:1:1/0:1:1:1:11",
+     "text": "A-64-2420 at STEP x=0.130, y=0.120 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+    },
+    {
+     "kind": "geometry",
+     "ref": "A-64-033 mating well; work/surfaces.json",
+     "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.130, y=0.120 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_01+11].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_01+11].detachable",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.cap_and_other_motion",
+     "text": "Caps stay on their tubes. The front catch (piece_F8, plate_E1) and the lid handle are fixed and do not move separately. No missing motion."
+    }
+   ],
+   "detachable": true,
+   "mass_kg": null,
+   "density_kg_m3": null
+  },
+  {
+   "name": "tube_07",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:12"
+    }
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "occ:0:1:1:1/0:1:1:1:12",
+     "text": "A-64-2420 at STEP x=0.170, y=0.080 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+    },
+    {
+     "kind": "geometry",
+     "ref": "A-64-033 mating well; work/surfaces.json",
+     "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.170, y=0.080 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_01+11].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_01+11].detachable",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.cap_and_other_motion",
+     "text": "Caps stay on their tubes. The front catch (piece_F8, plate_E1) and the lid handle are fixed and do not move separately. No missing motion."
+    }
+   ],
+   "detachable": true,
+   "mass_kg": null,
+   "density_kg_m3": null
+  },
+  {
+   "name": "tube_08",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:13"
+    }
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "occ:0:1:1:1/0:1:1:1:13",
+     "text": "A-64-2420 at STEP x=0.170, y=0.120 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+    },
+    {
+     "kind": "geometry",
+     "ref": "A-64-033 mating well; work/surfaces.json",
+     "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.170, y=0.120 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_01+11].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_01+11].detachable",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.cap_and_other_motion",
+     "text": "Caps stay on their tubes. The front catch (piece_F8, plate_E1) and the lid handle are fixed and do not move separately. No missing motion."
+    }
+   ],
+   "detachable": true,
+   "mass_kg": null,
+   "density_kg_m3": null
+  },
+  {
+   "name": "tube_09",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:14"
+    }
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "occ:0:1:1:1/0:1:1:1:14",
+     "text": "A-64-2420 at STEP x=0.210, y=0.080 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+    },
+    {
+     "kind": "geometry",
+     "ref": "A-64-033 mating well; work/surfaces.json",
+     "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.210, y=0.080 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_01+11].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_01+11].detachable",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.cap_and_other_motion",
+     "text": "Caps stay on their tubes. The front catch (piece_F8, plate_E1) and the lid handle are fixed and do not move separately. No missing motion."
+    }
+   ],
+   "detachable": true,
+   "mass_kg": null,
+   "density_kg_m3": null
+  },
+  {
+   "name": "tube_10",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:15"
+    }
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "occ:0:1:1:1/0:1:1:1:15",
+     "text": "A-64-2420 at STEP x=0.210, y=0.120 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+    },
+    {
+     "kind": "geometry",
+     "ref": "A-64-033 mating well; work/surfaces.json",
+     "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.210, y=0.120 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_01+11].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_01+11].detachable",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.cap_and_other_motion",
+     "text": "Caps stay on their tubes. The front catch (piece_F8, plate_E1) and the lid handle are fixed and do not move separately. No missing motion."
+    }
+   ],
+   "detachable": true,
+   "mass_kg": null,
+   "density_kg_m3": null
+  },
+  {
+   "name": "tube_11",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:16"
+    }
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "occ:0:1:1:1/0:1:1:1:16",
+     "text": "A-64-2420 at STEP x=0.250, y=0.080 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+    },
+    {
+     "kind": "geometry",
+     "ref": "A-64-033 mating well; work/surfaces.json",
+     "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.250, y=0.080 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_01+11].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_01+11].detachable",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.cap_and_other_motion",
+     "text": "Caps stay on their tubes. The front catch (piece_F8, plate_E1) and the lid handle are fixed and do not move separately. No missing motion."
+    }
+   ],
+   "detachable": true,
+   "mass_kg": null,
+   "density_kg_m3": null
+  },
+  {
+   "name": "tube_12",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:17"
+    }
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "occ:0:1:1:1/0:1:1:1:17",
+     "text": "A-64-2420 at STEP x=0.250, y=0.120 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+    },
+    {
+     "kind": "geometry",
+     "ref": "A-64-033 mating well; work/surfaces.json",
+     "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.250, y=0.120 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_01+11].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_01+11].detachable",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.cap_and_other_motion",
+     "text": "Caps stay on their tubes. The front catch (piece_F8, plate_E1) and the lid handle are fixed and do not move separately. No missing motion."
+    }
+   ],
+   "detachable": true,
+   "mass_kg": null,
+   "density_kg_m3": null
+  }
+ ],
+ "excluded": [],
+ "joints": [
+  {
+   "name": "lid_hinge",
+   "type": "revolute",
+   "parent": "base",
+   "child": "lid",
+   "origin_m": [
+    0.15,
+    0.204,
+    0.148
+   ],
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "limits": {
+    "lower": 0.0,
+    "upper": 1.75,
+    "effort": null,
+    "velocity": null
+   },
+   "home": 0.0,
+   "actuated": null,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/surfaces.json: item_15 face 7, plate_E7 face 7, XG645-28 face 0; inventory occurrence matrices",
+     "text": "Both hinge pairs have radius 0.0016 m bores surrounding radius 0.0015 m pins. Applying their world translations (+0.040 m or +0.220 m in X) leaves the same common axis parallel X at y=0.204 m, z=0.148 m. One point on that line is (0.150,0.204,0.148) m. The two hinges constrain the same lid, so use one equivalent revolute joint rather than two graph edges."
+    },
+    {
+     "kind": "geometry",
+     "ref": "work/assembly.png; cover_16 and front handle placements",
+     "text": "Choose axis -X, matching the analytic cylinder direction: positive right-handed rotation raises the front edge (y near 0) from the displayed STEP pose. Joint coordinate zero denotes the STEP placement only; no operating limit or home angle is implied. The enclosure and lid geometry indicate bounded lid motion rather than unlimited rotation, but neither stop angle nor operational travel is specified."
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[lid_hinge].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[lid_hinge].limits",
+     "text": "[0, 1.75]"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[lid_hinge].home",
+     "text": "0"
+    }
+   ]
+  }
+ ],
+ "functional_spaces": [
+  {
+   "name": "enclosure_interior",
+   "body": "base",
+   "kind": "void",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/surfaces.json",
+     "text": "Five separate enclosure panels bound an open interior: x=0.008..0.292, y=0.008..0.192, z=0.008..0.140 m. This inset region avoids the front latch block (y<=0.018 m) and must admit the rack and tubes; other bodies are not obstructions to this body-specific check."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.functional_requirements",
+     "text": "no additional spaces"
+    }
+   ],
+   "basis": "Five separate enclosure panels bound an open interior: x=0.008..0.292, y=0.008..0.192, z=0.008..0.140 m. This inset region avoids the front latch block (y<=0.018 m) and must admit the rack and tubes; other bodies are not obstructions to this body-specific check.",
+   "shape": {
+    "shape": "box",
+    "min_m": [
+     0.0085,
+     0.0185,
+     0.0085
+    ],
+    "max_m": [
+     0.2915,
+     0.1915,
+     0.1395
+    ]
+   }
+  },
+  {
+   "name": "rack_well_x050_y080",
+   "body": "rack",
+   "kind": "void",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/surfaces.json",
+     "text": "Inferred tube insertion space from A-64-033 cylindrical face at x=0.05, y=0.08: CAD radius 0.009 m, blind bottom z=0.013 m, rim z=0.048 m; SBX546-80 radius 0.0085 m seats there. Probe radius is inset 0.0001 m; z=0.0131..0.1395 m includes the well and upward withdrawal path. Preserve the blind bottom separately as support."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.functional_requirements",
+     "text": "no additional spaces"
+    }
+   ],
+   "basis": "Inferred tube insertion space from A-64-033 cylindrical face at x=0.05, y=0.08: CAD radius 0.009 m, blind bottom z=0.013 m, rim z=0.048 m; SBX546-80 radius 0.0085 m seats there. Probe radius is inset 0.0001 m; z=0.0131..0.1395 m includes the well and upward withdrawal path. Preserve the blind bottom separately as support.",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.05,
+     0.08,
+     0.0763
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.0089,
+    "length_m": 0.1264
+   }
+  },
+  {
+   "name": "rack_seat_x050_y080",
+   "body": "rack",
+   "kind": "support",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/surfaces.json",
+     "text": "A-64-033 planar well floor at z=0.013 m; tube bottom is also z=0.013 m."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.functional_requirements",
+     "text": "no additional spaces"
+    }
+   ],
+   "basis": "The seated tube must be supported by the CAD blind well floor, not fall through an artificially through-cut hole.",
+   "shape": {
+    "shape": "disk",
+    "center_m": [
+     0.05,
+     0.08,
+     0.013
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.0084
+   },
+   "tolerance_m": 0.0002
+  },
+  {
+   "name": "rack_well_x050_y120",
+   "body": "rack",
+   "kind": "void",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/surfaces.json",
+     "text": "Inferred tube insertion space from A-64-033 cylindrical face at x=0.05, y=0.12: CAD radius 0.009 m, blind bottom z=0.013 m, rim z=0.048 m; SBX546-80 radius 0.0085 m seats there. Probe radius is inset 0.0001 m; z=0.0131..0.1395 m includes the well and upward withdrawal path. Preserve the blind bottom separately as support."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.functional_requirements",
+     "text": "no additional spaces"
+    }
+   ],
+   "basis": "Inferred tube insertion space from A-64-033 cylindrical face at x=0.05, y=0.12: CAD radius 0.009 m, blind bottom z=0.013 m, rim z=0.048 m; SBX546-80 radius 0.0085 m seats there. Probe radius is inset 0.0001 m; z=0.0131..0.1395 m includes the well and upward withdrawal path. Preserve the blind bottom separately as support.",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.05,
+     0.12,
+     0.0763
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.0089,
+    "length_m": 0.1264
+   }
+  },
+  {
+   "name": "rack_seat_x050_y120",
+   "body": "rack",
+   "kind": "support",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/surfaces.json",
+     "text": "A-64-033 planar well floor at z=0.013 m; tube bottom is also z=0.013 m."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.functional_requirements",
+     "text": "no additional spaces"
+    }
+   ],
+   "basis": "The seated tube must be supported by the CAD blind well floor, not fall through an artificially through-cut hole.",
+   "shape": {
+    "shape": "disk",
+    "center_m": [
+     0.05,
+     0.12,
+     0.013
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.0084
+   },
+   "tolerance_m": 0.0002
+  },
+  {
+   "name": "rack_well_x090_y080",
+   "body": "rack",
+   "kind": "void",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/surfaces.json",
+     "text": "Inferred tube insertion space from A-64-033 cylindrical face at x=0.09, y=0.08: CAD radius 0.009 m, blind bottom z=0.013 m, rim z=0.048 m; SBX546-80 radius 0.0085 m seats there. Probe radius is inset 0.0001 m; z=0.0131..0.1395 m includes the well and upward withdrawal path. Preserve the blind bottom separately as support."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.functional_requirements",
+     "text": "no additional spaces"
+    }
+   ],
+   "basis": "Inferred tube insertion space from A-64-033 cylindrical face at x=0.09, y=0.08: CAD radius 0.009 m, blind bottom z=0.013 m, rim z=0.048 m; SBX546-80 radius 0.0085 m seats there. Probe radius is inset 0.0001 m; z=0.0131..0.1395 m includes the well and upward withdrawal path. Preserve the blind bottom separately as support.",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.09,
+     0.08,
+     0.0763
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.0089,
+    "length_m": 0.1264
+   }
+  },
+  {
+   "name": "rack_seat_x090_y080",
+   "body": "rack",
+   "kind": "support",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/surfaces.json",
+     "text": "A-64-033 planar well floor at z=0.013 m; tube bottom is also z=0.013 m."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.functional_requirements",
+     "text": "no additional spaces"
+    }
+   ],
+   "basis": "The seated tube must be supported by the CAD blind well floor, not fall through an artificially through-cut hole.",
+   "shape": {
+    "shape": "disk",
+    "center_m": [
+     0.09,
+     0.08,
+     0.013
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.0084
+   },
+   "tolerance_m": 0.0002
+  },
+  {
+   "name": "rack_well_x090_y120",
+   "body": "rack",
+   "kind": "void",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/surfaces.json",
+     "text": "Inferred tube insertion space from A-64-033 cylindrical face at x=0.09, y=0.12: CAD radius 0.009 m, blind bottom z=0.013 m, rim z=0.048 m; SBX546-80 radius 0.0085 m seats there. Probe radius is inset 0.0001 m; z=0.0131..0.1395 m includes the well and upward withdrawal path. Preserve the blind bottom separately as support."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.functional_requirements",
+     "text": "no additional spaces"
+    }
+   ],
+   "basis": "Inferred tube insertion space from A-64-033 cylindrical face at x=0.09, y=0.12: CAD radius 0.009 m, blind bottom z=0.013 m, rim z=0.048 m; SBX546-80 radius 0.0085 m seats there. Probe radius is inset 0.0001 m; z=0.0131..0.1395 m includes the well and upward withdrawal path. Preserve the blind bottom separately as support.",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.09,
+     0.12,
+     0.0763
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.0089,
+    "length_m": 0.1264
+   }
+  },
+  {
+   "name": "rack_seat_x090_y120",
+   "body": "rack",
+   "kind": "support",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/surfaces.json",
+     "text": "A-64-033 planar well floor at z=0.013 m; tube bottom is also z=0.013 m."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.functional_requirements",
+     "text": "no additional spaces"
+    }
+   ],
+   "basis": "The seated tube must be supported by the CAD blind well floor, not fall through an artificially through-cut hole.",
+   "shape": {
+    "shape": "disk",
+    "center_m": [
+     0.09,
+     0.12,
+     0.013
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.0084
+   },
+   "tolerance_m": 0.0002
+  },
+  {
+   "name": "rack_well_x130_y080",
+   "body": "rack",
+   "kind": "void",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/surfaces.json",
+     "text": "Inferred tube insertion space from A-64-033 cylindrical face at x=0.13, y=0.08: CAD radius 0.009 m, blind bottom z=0.013 m, rim z=0.048 m; SBX546-80 radius 0.0085 m seats there. Probe radius is inset 0.0001 m; z=0.0131..0.1395 m includes the well and upward withdrawal path. Preserve the blind bottom separately as support."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.functional_requirements",
+     "text": "no additional spaces"
+    }
+   ],
+   "basis": "Inferred tube insertion space from A-64-033 cylindrical face at x=0.13, y=0.08: CAD radius 0.009 m, blind bottom z=0.013 m, rim z=0.048 m; SBX546-80 radius 0.0085 m seats there. Probe radius is inset 0.0001 m; z=0.0131..0.1395 m includes the well and upward withdrawal path. Preserve the blind bottom separately as support.",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.13,
+     0.08,
+     0.0763
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.0089,
+    "length_m": 0.1264
+   }
+  },
+  {
+   "name": "rack_seat_x130_y080",
+   "body": "rack",
+   "kind": "support",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/surfaces.json",
+     "text": "A-64-033 planar well floor at z=0.013 m; tube bottom is also z=0.013 m."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.functional_requirements",
+     "text": "no additional spaces"
+    }
+   ],
+   "basis": "The seated tube must be supported by the CAD blind well floor, not fall through an artificially through-cut hole.",
+   "shape": {
+    "shape": "disk",
+    "center_m": [
+     0.13,
+     0.08,
+     0.013
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.0084
+   },
+   "tolerance_m": 0.0002
+  },
+  {
+   "name": "rack_well_x130_y120",
+   "body": "rack",
+   "kind": "void",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/surfaces.json",
+     "text": "Inferred tube insertion space from A-64-033 cylindrical face at x=0.13, y=0.12: CAD radius 0.009 m, blind bottom z=0.013 m, rim z=0.048 m; SBX546-80 radius 0.0085 m seats there. Probe radius is inset 0.0001 m; z=0.0131..0.1395 m includes the well and upward withdrawal path. Preserve the blind bottom separately as support."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.functional_requirements",
+     "text": "no additional spaces"
+    }
+   ],
+   "basis": "Inferred tube insertion space from A-64-033 cylindrical face at x=0.13, y=0.12: CAD radius 0.009 m, blind bottom z=0.013 m, rim z=0.048 m; SBX546-80 radius 0.0085 m seats there. Probe radius is inset 0.0001 m; z=0.0131..0.1395 m includes the well and upward withdrawal path. Preserve the blind bottom separately as support.",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.13,
+     0.12,
+     0.0763
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.0089,
+    "length_m": 0.1264
+   }
+  },
+  {
+   "name": "rack_seat_x130_y120",
+   "body": "rack",
+   "kind": "support",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/surfaces.json",
+     "text": "A-64-033 planar well floor at z=0.013 m; tube bottom is also z=0.013 m."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.functional_requirements",
+     "text": "no additional spaces"
+    }
+   ],
+   "basis": "The seated tube must be supported by the CAD blind well floor, not fall through an artificially through-cut hole.",
+   "shape": {
+    "shape": "disk",
+    "center_m": [
+     0.13,
+     0.12,
+     0.013
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.0084
+   },
+   "tolerance_m": 0.0002
+  },
+  {
+   "name": "rack_well_x170_y080",
+   "body": "rack",
+   "kind": "void",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/surfaces.json",
+     "text": "Inferred tube insertion space from A-64-033 cylindrical face at x=0.17, y=0.08: CAD radius 0.009 m, blind bottom z=0.013 m, rim z=0.048 m; SBX546-80 radius 0.0085 m seats there. Probe radius is inset 0.0001 m; z=0.0131..0.1395 m includes the well and upward withdrawal path. Preserve the blind bottom separately as support."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.functional_requirements",
+     "text": "no additional spaces"
+    }
+   ],
+   "basis": "Inferred tube insertion space from A-64-033 cylindrical face at x=0.17, y=0.08: CAD radius 0.009 m, blind bottom z=0.013 m, rim z=0.048 m; SBX546-80 radius 0.0085 m seats there. Probe radius is inset 0.0001 m; z=0.0131..0.1395 m includes the well and upward withdrawal path. Preserve the blind bottom separately as support.",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.17,
+     0.08,
+     0.0763
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.0089,
+    "length_m": 0.1264
+   }
+  },
+  {
+   "name": "rack_seat_x170_y080",
+   "body": "rack",
+   "kind": "support",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/surfaces.json",
+     "text": "A-64-033 planar well floor at z=0.013 m; tube bottom is also z=0.013 m."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.functional_requirements",
+     "text": "no additional spaces"
+    }
+   ],
+   "basis": "The seated tube must be supported by the CAD blind well floor, not fall through an artificially through-cut hole.",
+   "shape": {
+    "shape": "disk",
+    "center_m": [
+     0.17,
+     0.08,
+     0.013
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.0084
+   },
+   "tolerance_m": 0.0002
+  },
+  {
+   "name": "rack_well_x170_y120",
+   "body": "rack",
+   "kind": "void",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/surfaces.json",
+     "text": "Inferred tube insertion space from A-64-033 cylindrical face at x=0.17, y=0.12: CAD radius 0.009 m, blind bottom z=0.013 m, rim z=0.048 m; SBX546-80 radius 0.0085 m seats there. Probe radius is inset 0.0001 m; z=0.0131..0.1395 m includes the well and upward withdrawal path. Preserve the blind bottom separately as support."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.functional_requirements",
+     "text": "no additional spaces"
+    }
+   ],
+   "basis": "Inferred tube insertion space from A-64-033 cylindrical face at x=0.17, y=0.12: CAD radius 0.009 m, blind bottom z=0.013 m, rim z=0.048 m; SBX546-80 radius 0.0085 m seats there. Probe radius is inset 0.0001 m; z=0.0131..0.1395 m includes the well and upward withdrawal path. Preserve the blind bottom separately as support.",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.17,
+     0.12,
+     0.0763
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.0089,
+    "length_m": 0.1264
+   }
+  },
+  {
+   "name": "rack_seat_x170_y120",
+   "body": "rack",
+   "kind": "support",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/surfaces.json",
+     "text": "A-64-033 planar well floor at z=0.013 m; tube bottom is also z=0.013 m."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.functional_requirements",
+     "text": "no additional spaces"
+    }
+   ],
+   "basis": "The seated tube must be supported by the CAD blind well floor, not fall through an artificially through-cut hole.",
+   "shape": {
+    "shape": "disk",
+    "center_m": [
+     0.17,
+     0.12,
+     0.013
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.0084
+   },
+   "tolerance_m": 0.0002
+  },
+  {
+   "name": "rack_well_x210_y080",
+   "body": "rack",
+   "kind": "void",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/surfaces.json",
+     "text": "Inferred tube insertion space from A-64-033 cylindrical face at x=0.21, y=0.08: CAD radius 0.009 m, blind bottom z=0.013 m, rim z=0.048 m; SBX546-80 radius 0.0085 m seats there. Probe radius is inset 0.0001 m; z=0.0131..0.1395 m includes the well and upward withdrawal path. Preserve the blind bottom separately as support."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.functional_requirements",
+     "text": "no additional spaces"
+    }
+   ],
+   "basis": "Inferred tube insertion space from A-64-033 cylindrical face at x=0.21, y=0.08: CAD radius 0.009 m, blind bottom z=0.013 m, rim z=0.048 m; SBX546-80 radius 0.0085 m seats there. Probe radius is inset 0.0001 m; z=0.0131..0.1395 m includes the well and upward withdrawal path. Preserve the blind bottom separately as support.",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.21,
+     0.08,
+     0.0763
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.0089,
+    "length_m": 0.1264
+   }
+  },
+  {
+   "name": "rack_seat_x210_y080",
+   "body": "rack",
+   "kind": "support",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/surfaces.json",
+     "text": "A-64-033 planar well floor at z=0.013 m; tube bottom is also z=0.013 m."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.functional_requirements",
+     "text": "no additional spaces"
+    }
+   ],
+   "basis": "The seated tube must be supported by the CAD blind well floor, not fall through an artificially through-cut hole.",
+   "shape": {
+    "shape": "disk",
+    "center_m": [
+     0.21,
+     0.08,
+     0.013
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.0084
+   },
+   "tolerance_m": 0.0002
+  },
+  {
+   "name": "rack_well_x210_y120",
+   "body": "rack",
+   "kind": "void",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/surfaces.json",
+     "text": "Inferred tube insertion space from A-64-033 cylindrical face at x=0.21, y=0.12: CAD radius 0.009 m, blind bottom z=0.013 m, rim z=0.048 m; SBX546-80 radius 0.0085 m seats there. Probe radius is inset 0.0001 m; z=0.0131..0.1395 m includes the well and upward withdrawal path. Preserve the blind bottom separately as support."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.functional_requirements",
+     "text": "no additional spaces"
+    }
+   ],
+   "basis": "Inferred tube insertion space from A-64-033 cylindrical face at x=0.21, y=0.12: CAD radius 0.009 m, blind bottom z=0.013 m, rim z=0.048 m; SBX546-80 radius 0.0085 m seats there. Probe radius is inset 0.0001 m; z=0.0131..0.1395 m includes the well and upward withdrawal path. Preserve the blind bottom separately as support.",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.21,
+     0.12,
+     0.0763
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.0089,
+    "length_m": 0.1264
+   }
+  },
+  {
+   "name": "rack_seat_x210_y120",
+   "body": "rack",
+   "kind": "support",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/surfaces.json",
+     "text": "A-64-033 planar well floor at z=0.013 m; tube bottom is also z=0.013 m."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.functional_requirements",
+     "text": "no additional spaces"
+    }
+   ],
+   "basis": "The seated tube must be supported by the CAD blind well floor, not fall through an artificially through-cut hole.",
+   "shape": {
+    "shape": "disk",
+    "center_m": [
+     0.21,
+     0.12,
+     0.013
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.0084
+   },
+   "tolerance_m": 0.0002
+  },
+  {
+   "name": "rack_well_x250_y080",
+   "body": "rack",
+   "kind": "void",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/surfaces.json",
+     "text": "Inferred tube insertion space from A-64-033 cylindrical face at x=0.25, y=0.08: CAD radius 0.009 m, blind bottom z=0.013 m, rim z=0.048 m; SBX546-80 radius 0.0085 m seats there. Probe radius is inset 0.0001 m; z=0.0131..0.1395 m includes the well and upward withdrawal path. Preserve the blind bottom separately as support."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.functional_requirements",
+     "text": "no additional spaces"
+    }
+   ],
+   "basis": "Inferred tube insertion space from A-64-033 cylindrical face at x=0.25, y=0.08: CAD radius 0.009 m, blind bottom z=0.013 m, rim z=0.048 m; SBX546-80 radius 0.0085 m seats there. Probe radius is inset 0.0001 m; z=0.0131..0.1395 m includes the well and upward withdrawal path. Preserve the blind bottom separately as support.",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.25,
+     0.08,
+     0.0763
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.0089,
+    "length_m": 0.1264
+   }
+  },
+  {
+   "name": "rack_seat_x250_y080",
+   "body": "rack",
+   "kind": "support",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/surfaces.json",
+     "text": "A-64-033 planar well floor at z=0.013 m; tube bottom is also z=0.013 m."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.functional_requirements",
+     "text": "no additional spaces"
+    }
+   ],
+   "basis": "The seated tube must be supported by the CAD blind well floor, not fall through an artificially through-cut hole.",
+   "shape": {
+    "shape": "disk",
+    "center_m": [
+     0.25,
+     0.08,
+     0.013
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.0084
+   },
+   "tolerance_m": 0.0002
+  },
+  {
+   "name": "rack_well_x250_y120",
+   "body": "rack",
+   "kind": "void",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/surfaces.json",
+     "text": "Inferred tube insertion space from A-64-033 cylindrical face at x=0.25, y=0.12: CAD radius 0.009 m, blind bottom z=0.013 m, rim z=0.048 m; SBX546-80 radius 0.0085 m seats there. Probe radius is inset 0.0001 m; z=0.0131..0.1395 m includes the well and upward withdrawal path. Preserve the blind bottom separately as support."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.functional_requirements",
+     "text": "no additional spaces"
+    }
+   ],
+   "basis": "Inferred tube insertion space from A-64-033 cylindrical face at x=0.25, y=0.12: CAD radius 0.009 m, blind bottom z=0.013 m, rim z=0.048 m; SBX546-80 radius 0.0085 m seats there. Probe radius is inset 0.0001 m; z=0.0131..0.1395 m includes the well and upward withdrawal path. Preserve the blind bottom separately as support.",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.25,
+     0.12,
+     0.0763
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.0089,
+    "length_m": 0.1264
+   }
+  },
+  {
+   "name": "rack_seat_x250_y120",
+   "body": "rack",
+   "kind": "support",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/surfaces.json",
+     "text": "A-64-033 planar well floor at z=0.013 m; tube bottom is also z=0.013 m."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.functional_requirements",
+     "text": "no additional spaces"
+    }
+   ],
+   "basis": "The seated tube must be supported by the CAD blind well floor, not fall through an artificially through-cut hole.",
+   "shape": {
+    "shape": "disk",
+    "center_m": [
+     0.25,
+     0.12,
+     0.013
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.0084
+   },
+   "tolerance_m": 0.0002
+  },
+  {
+   "name": "rack_left_grip_slot",
+   "body": "rack",
+   "kind": "void",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/surfaces.json",
+     "text": "A-64-033 left lifting handle has a through slot across x=0.030..0.036 m, y=0.088..0.112 m, z=0.104..0.120 m. The box extends through the wall and is inset 0.0002 m from slot edges; preserve finger/tool access."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.functional_requirements",
+     "text": "no additional spaces"
+    }
+   ],
+   "basis": "A-64-033 left lifting handle has a through slot across x=0.030..0.036 m, y=0.088..0.112 m, z=0.104..0.120 m. The box extends through the wall and is inset 0.0002 m from slot edges; preserve finger/tool access.",
+   "shape": {
+    "shape": "box",
+    "min_m": [
+     0.029,
+     0.0882,
+     0.1042
+    ],
+    "max_m": [
+     0.037,
+     0.1118,
+     0.1198
+    ]
+   }
+  },
+  {
+   "name": "rack_right_grip_slot",
+   "body": "rack",
+   "kind": "void",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/surfaces.json",
+     "text": "A-64-033 right lifting handle has a through slot across x=0.264..0.270 m, y=0.088..0.112 m, z=0.104..0.120 m. Preserve finger/tool access using the same edge inset."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.functional_requirements",
+     "text": "no additional spaces"
+    }
+   ],
+   "basis": "A-64-033 right lifting handle has a through slot across x=0.264..0.270 m, y=0.088..0.112 m, z=0.104..0.120 m. Preserve finger/tool access using the same edge inset.",
+   "shape": {
+    "shape": "box",
+    "min_m": [
+     0.263,
+     0.0882,
+     0.1042
+    ],
+    "max_m": [
+     0.271,
+     0.1118,
+     0.1198
+    ]
+   }
+  },
+  {
+   "name": "lid_handle_grip_opening",
+   "body": "lid",
+   "kind": "void",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/surfaces.json",
+     "text": "A-64-1370 contains two handle stems at world x=0.100 and 0.200 m (radius 0.005 m) and a crossbar at y=-0.041 m (radius 0.006 m). The empty region between stems, crossbar and front lid edge must remain available for grasping."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.functional_requirements",
+     "text": "no additional spaces"
+    }
+   ],
+   "basis": "A-64-1370 contains two handle stems at world x=0.100 and 0.200 m (radius 0.005 m) and a crossbar at y=-0.041 m (radius 0.006 m). The empty region between stems, crossbar and front lid edge must remain available for grasping.",
+   "shape": {
+    "shape": "box",
+    "min_m": [
+     0.106,
+     -0.034,
+     0.1405
+    ],
+    "max_m": [
+     0.194,
+     -0.001,
+     0.1495
+    ]
+   }
+  },
+  {
+   "name": "lid_hinge_bore_70",
+   "body": "lid",
+   "kind": "void",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/surfaces.json",
+     "text": "plate_E7 inner cylindrical surface has radius 0.0016 m and axis parallel X at y=0.204, z=0.148 m; preserve the bore around the 0.0015 m radius XG645-28 pin assigned to base. Probe radius is inset 0.00005 m from bore wall."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.functional_requirements",
+     "text": "no additional spaces"
+    }
+   ],
+   "basis": "plate_E7 inner cylindrical surface has radius 0.0016 m and axis parallel X at y=0.204, z=0.148 m; preserve the bore around the 0.0015 m radius XG645-28 pin assigned to base. Probe radius is inset 0.00005 m from bore wall.",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.07,
+     0.204,
+     0.148
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "radius_m": 0.00155,
+    "length_m": 0.0188
+   }
+  },
+  {
+   "name": "lid_hinge_bore_250",
+   "body": "lid",
+   "kind": "void",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "work/surfaces.json",
+     "text": "plate_E7 inner cylindrical surface has radius 0.0016 m and axis parallel X at y=0.204, z=0.148 m; preserve the bore around the 0.0015 m radius XG645-28 pin assigned to base. Probe radius is inset 0.00005 m from bore wall."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.functional_requirements",
+     "text": "no additional spaces"
+    }
+   ],
+   "basis": "plate_E7 inner cylindrical surface has radius 0.0016 m and axis parallel X at y=0.204, z=0.148 m; preserve the bore around the 0.0015 m radius XG645-28 pin assigned to base. Probe radius is inset 0.00005 m from bore wall.",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.25,
+     0.204,
+     0.148
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "radius_m": 0.00155,
+    "length_m": 0.0188
+   }
+  }
+ ],
+ "collision": {
+  "default": "convex_decomposition",
+  "omit_select": [],
+  "omit_below_extent_m": null,
+  "max_hull_vertices": 64
+ },
+ "defaults": {
+  "density_kg_m3": null
+ },
+ "visual": {
+  "linear_deflection_m": 0.0002,
+  "relative_deflection": 0.002,
+  "angular_deflection_rad": 0.35
+ },
+ "budget": {
+  "max_collision_elements": null
+ },
+ "draft_notes": {
+  "leaf_occurrences": 63,
+  "structure": "assembly",
+  "top_level": [
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:1",
+    "name": "A-64-5460",
+    "leaves": 22
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:2",
+    "name": "A-64-6510",
+    "leaves": 10
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:3",
+    "name": "A-64-1450",
+    "leaves": 3
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:4",
+    "name": "A-64-1450",
+    "leaves": 3
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:5",
+    "name": "A-64-033",
+    "leaves": 1
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:6",
+    "name": "A-64-2420",
+    "leaves": 2
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:7",
+    "name": "A-64-2420",
+    "leaves": 2
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:8",
+    "name": "A-64-2420",
+    "leaves": 2
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:9",
+    "name": "A-64-2420",
+    "leaves": 2
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:10",
+    "name": "A-64-2420",
+    "leaves": 2
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:11",
+    "name": "A-64-2420",
+    "leaves": 2
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:12",
+    "name": "A-64-2420",
+    "leaves": 2
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:13",
+    "name": "A-64-2420",
+    "leaves": 2
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:14",
+    "name": "A-64-2420",
+    "leaves": 2
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:15",
+    "name": "A-64-2420",
+    "leaves": 2
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:16",
+    "name": "A-64-2420",
+    "leaves": 2
+   },
+   {
+    "id": "occ:0:1:1:1/0:1:1:1:17",
+    "name": "A-64-2420",
+    "leaves": 2
+   }
+  ],
+  "units": [
+   "millimetre"
+  ]
+ },
+ "agent_review": {
+  "cap_and_other_motion": "Caps stay on their tubes. The front catch (piece_F8, plate_E1) and the lid handle are fixed and do not move separately. No missing motion.",
+  "functional_requirements": "no additional spaces",
+  "base_support": "fixed",
+  "contents": null,
+  "geometry_check": "work/void_check.json checks inferred void probe points against exact OCP CAD solids of the relevant body and verifies the 12 support disks lie on CAD floors. This is CAD validation only; collision shapes have not been generated or validated.",
+  "unmodeled_details": [
+   "The CAD tube and cap are solid cylinders. Caps remain attached during the confirmed operations, and no additional access spaces are required (agent.cap_and_other_motion; agent.functional_requirements). No interior bore or cap joint is added.",
+   "No extra sample, fluid, tools or unmodeled objects have been created. The person reports no missing motion; contents and loaded mass remain pending because agent.contents and all body mass questions were skipped.",
+   "The front catch piece_F8/plate_E1 and lid handle are rigidly attached to their respective bodies, with no independent motion (agent.cap_and_other_motion). The enclosure is held fixed to the world (agent.base_support).",
+   "The lid hinge axis and type are confirmed; lower/upper travel is 0/1.75 rad and home is 0 rad. Actuation, torque, speed, body masses and densities remain unchanged and pending because dynamics answers were skipped. Materials, friction, restitution, damping and spring/detent properties are unspecified."
+  ],
+  "collision_policy": "Keep CAD leaves as visuals and mass geometry within grouped bodies; decompose each solid rather than replacing a body with one hull. Preserve functional voids and well supports through body-specific build checks; a filled space must cause build failure and collision refinement. Do not omit small leaves or fill a bore to satisfy a collision budget.",
+  "operational_scope": {
+   "status": "confirmed",
+   "caps_stay_attached": true,
+   "front_catch_has_independent_motion": false,
+   "lid_handle_has_independent_motion": false,
+   "additional_operational_motion": false,
+   "additional_functional_spaces_required": false,
+   "base_fixed_to_world": true,
+   "evidence": [
+    {
+     "kind": "interview",
+     "ref": "agent.cap_and_other_motion",
+     "text": "Caps stay on their tubes. The front catch (piece_F8, plate_E1) and the lid handle are fixed and do not move separately. No missing motion."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.functional_requirements",
+     "text": "no additional spaces"
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.base_support",
+     "text": "fixed"
+    }
+   ]
+  },
+  "evidence": [
+   {
+    "kind": "interview",
+    "ref": "agent.cap_and_other_motion",
+    "text": "Caps stay on their tubes. The front catch (piece_F8, plate_E1) and the lid handle are fixed and do not move separately. No missing motion."
+   },
+   {
+    "kind": "interview",
+    "ref": "agent.functional_requirements",
+    "text": "no additional spaces"
+   },
+   {
+    "kind": "interview",
+    "ref": "agent.base_support",
+    "text": "fixed"
+   }
+  ]
+ },
+ "interview": [
+  {
+   "question_id": "agent.cap_and_other_motion",
+   "question": "During the operations this simulation must support, do the A-64-034 caps stay on their SBX546-80 tubes, or must they be manipulated separately? If separate, describe how they open (for example, pull off, screw off, or hinge) and which tubes this applies to. Also describe any other independent motion or removable object missing from the proposed grouping, especially the front catch piece_F8/plate_E1 or the lid handle. If none, say so.",
+   "answer": "Caps stay on their tubes. The front catch (piece_F8, plate_E1) and the lid handle are fixed and do not move separately. No missing motion.",
+   "text": "Caps stay on their tubes. The front catch (piece_F8, plate_E1) and the lid handle are fixed and do not move separately. No missing motion."
+  },
+  {
+   "question_id": "agent.functional_requirements",
+   "question": "The proposed model preserves the enclosure cavity, all 12 blind tube wells and their floors, both rack grip slots, the lid handle opening, and the lid hinge bores. Are any additional spaces needed for insertion or access, particularly inside the tubes? The STEP tube and cap shapes are solid cylinders with no internal bore. If open-tube access is required, give the inner diameter, usable depth and bottom position if known (in metres), or write unknown for unavailable dimensions. Say no additional spaces if the listed spaces are sufficient.",
+   "answer": "no additional spaces",
+   "text": "no additional spaces"
+  },
+  {
+   "question_id": "agent.base_support",
+   "question": "Should the enclosure be held fixed to the world in this simulation, or should the complete device be free to slide and tip on its four feet? CAD shows feet but no attachment to a bench. Choose fixed or free.",
+   "answer": "fixed",
+   "text": "fixed"
+  }
+ ]
+}

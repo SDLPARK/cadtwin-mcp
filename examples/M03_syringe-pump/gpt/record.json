@@ -1,0 +1,73 @@
+{
+ "module": "M03",
+ "model": "gpt",
+ "model_id": "gpt-6.1-sol",
+ "client": "Codex CLI 0.164.0",
+ "effort": "high",
+ "sessions": [
+  {
+   "round": 0,
+   "minutes": 6.8,
+   "cost_usd": 0.3588,
+   "turns": 1,
+   "prepared_ahead": true
+  },
+  {
+   "round": 1,
+   "minutes": 2.7,
+   "cost_usd": 0.3782,
+   "turns": 1,
+   "prepared_ahead": false
+  }
+ ],
+ "cost_usd_total": 0.737,
+ "cost_basis": "API prices: Claude Code's own cost; GPT from per-request Codex tokens at OpenAI's published gpt-6.1-sol prices (2026-10-28)",
+ "questions": {
+  "round0": {
+   "kinematics": 23,
+   "from_mcp": 19,
+   "from_agent": 4,
+   "dynamics": 15
+  }
+ },
+ "answers": {
+  "inferred_confirmed": 12,
+  "inferred_changed": 0,
+  "pending_filled": 4,
+  "pending_unknown": 3,
+  "agent_questions": 4
+ },
+ "answer_seconds": 200.5,
+ "answer_seconds_note": "terminal timestamps, one question counted at most 300 s",
+ "package": {
+  "bodies": 6,
+  "moving_joints": 4,
+  "visual_triangles": 5664,
+  "collision_pieces": 163,
+  "collision_triangles": 5474,
+  "functional_spaces": 9,
+  "checks_failed": [
+   "coupling_motor_shaft_bore",
+   "left_drive_bearing_bore",
+   "saddle_drive_shaft_bore",
+   "carriage_front_guide_bore",
+   "carriage_center_drive_bore",
+   "carriage_rear_guide_bore",
+   "clamp_pin_bore"
+  ]
+ },
+ "isaac_rest": {
+  "simulator": "Isaac Sim 6.1, CPU PhysX 120 Hz, 2 s at rest, joints free",
+  "max_body_move_mm": 1.687,
+  "unstable": false
+ },
+ "against_truth": {
+  "pair_f1": 0.9036,
+  "bodies": "6/5",
+  "joints_found": "3/3",
+  "detachable_found": "1/1",
+  "made_up_values": 0,
+  "open_spaces": "3/3",
+  "blocked_spaces": []
+ }
+}

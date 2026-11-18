@@ -1,0 +1,667 @@
+{
+ "schema": "rigid_interview.v1",
+ "part": "kinematics",
+ "round": 0,
+ "contract_path": "work\\contract.json",
+ "contract_sha256": "36679d0c323129b898b42ca45952880a0afab3321bcc7e941a34dd8f458cb6d1",
+ "note": "For each question write the value in `answer`; `text` is your own words, optional but recommended (kept as evidence). choice: one of `options`; confirm: \"yes\" or \"no\"; number: one number in `unit`; numbers: a list in the order of `fields`; text: free text (`text` alone is enough). \"unknown\" leaves the value unknown and it is not asked again. Leave `answer` and `text` empty to skip. Return kinematics.json and dynamics.json together.",
+ "questions": [
+  {
+   "id": "up_axis",
+   "rule": "up_axis",
+   "part": "kinematics",
+   "path": "/up_axis",
+   "kind": "choice",
+   "question": "Which axis of the CAD model points up (against gravity)?",
+   "options": [
+    "+Z",
+    "-Z",
+    "+Y",
+    "-Y",
+    "+X",
+    "-X"
+   ],
+   "current": {
+    "value": "+Z",
+    "status": "inferred"
+   },
+   "context": {
+    "model": {
+     "leaves": 116,
+     "leaf_names": [
+      "HFS170-42",
+      "ISO10642-M4x12",
+      "ISO10642-M4x30",
+      "TB-51-016",
+      "TB-51-019",
+      "TB-51-025",
+      "TB-51-031",
+      "TB-51-037",
+      "TB-51-044",
+      "XG213-10",
+      "cap_13",
+      "cover_05"
+     ],
+     "bbox_size_m": [
+      0.365,
+      0.359,
+      0.312
+     ]
+    }
+   },
+   "why": "The package is turned so that this axis becomes +Z, the simulator's up; without an answer +Z is assumed.",
+   "target": null,
+   "asked_by": "mcp",
+   "answer": "+Z",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "bodies[drawer_upper+1].status",
+   "rule": "body",
+   "part": "kinematics",
+   "path": [
+    "/bodies/1/status",
+    "/bodies/2/status"
+   ],
+   "kind": "confirm",
+   "question": "Do the parts of each of these 2 bodies (drawer_upper, drawer_lower; parts 'ISO10642-M4x12', 'ISO10642-M4x30', 'TB-51-025', ...) move together as one rigid body?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "current": {
+    "value": "inferred",
+    "status": "inferred"
+   },
+   "context": {
+    "count": 2,
+    "names": [
+     "drawer_upper",
+     "drawer_lower"
+    ],
+    "part_names": [
+     "ISO10642-M4x12",
+     "ISO10642-M4x30",
+     "TB-51-025",
+     "TB-51-031",
+     "TB-51-037",
+     "cover_05",
+     "element_C8",
+     "item_H9",
+     "piece_G7",
+     "sheet_18",
+     "unit_H8"
+    ],
+    "leaves": 27,
+    "bbox_size_m": [
+     0.356,
+     0.324,
+     0.111
+    ]
+   },
+   "why": "Yes confirms the body; no marks it pending, and the agent must regroup its parts. One answer applies to each of the 2.",
+   "targets": [
+    "drawer_upper",
+    "drawer_lower"
+   ],
+   "asked_by": "mcp",
+   "answer": "yes",
+   "text": "Each drawer (front panel, handle, screws, inner rail) slides out as one piece; only the drawer as a whole moves relative to the cabinet.",
+   "answered_by": "user"
+  },
+  {
+   "id": "bodies[rack].status",
+   "rule": "body",
+   "part": "kinematics",
+   "path": "/bodies/3/status",
+   "kind": "confirm",
+   "question": "Do these parts move together as one rigid body 'rack'?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "current": {
+    "value": "inferred",
+    "status": "inferred"
+   },
+   "context": {
+    "leaves": 1,
+    "leaf_names": [
+     "detail_F3"
+    ],
+    "bbox_size_m": [
+     0.28,
+     0.16,
+     0.043
+    ]
+   },
+   "why": "Yes confirms the body; no marks it pending, and the agent must regroup its parts.",
+   "target": "rack",
+   "asked_by": "mcp",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "bodies[rack].detachable",
+   "rule": "detachable",
+   "part": "kinematics",
+   "path": "/bodies/3/detachable",
+   "kind": "confirm",
+   "question": "Is 'rack' taken out or lifted off in use (a free object)?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "current": {
+    "value": true,
+    "status": "inferred"
+   },
+   "context": {
+    "leaves": 1,
+    "leaf_names": [
+     "detail_F3"
+    ],
+    "bbox_size_m": [
+     0.28,
+     0.16,
+     0.043
+    ]
+   },
+   "why": "A detachable body is a free object in the simulation; otherwise it stays attached.",
+   "target": "rack",
+   "asked_by": "mcp",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "bodies[vial_1+3].status",
+   "rule": "body",
+   "part": "kinematics",
+   "path": [
+    "/bodies/4/status",
+    "/bodies/5/status",
+    "/bodies/6/status",
+    "/bodies/7/status"
+   ],
+   "kind": "confirm",
+   "question": "Do the parts of each of these 4 bodies (vial_1, vial_2, ...; parts 'TB-51-044', 'cap_13') move together as one rigid body?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "current": {
+    "value": "inferred",
+    "status": "inferred"
+   },
+   "context": {
+    "count": 4,
+    "names": [
+     "vial_1",
+     "vial_2",
+     "vial_3",
+     "vial_4"
+    ],
+    "part_names": [
+     "TB-51-044",
+     "cap_13"
+    ],
+    "leaves": 2,
+    "bbox_size_m": [
+     0.0275,
+     0.0275,
+     0.064
+    ]
+   },
+   "why": "Yes confirms the body; no marks it pending, and the agent must regroup its parts. One answer applies to each of the 4.",
+   "targets": [
+    "vial_1",
+    "vial_2",
+    "vial_3",
+    "vial_4"
+   ],
+   "asked_by": "mcp",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "bodies[vial_1+3].detachable",
+   "rule": "detachable",
+   "part": "kinematics",
+   "path": [
+    "/bodies/4/detachable",
+    "/bodies/5/detachable",
+    "/bodies/6/detachable",
+    "/bodies/7/detachable"
+   ],
+   "kind": "confirm",
+   "question": "Is each of these 4 bodies (vial_1, vial_2, ...; parts 'TB-51-044', 'cap_13') taken out or lifted off in use (a free object)?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "current": {
+    "value": true,
+    "status": "inferred"
+   },
+   "context": {
+    "count": 4,
+    "names": [
+     "vial_1",
+     "vial_2",
+     "vial_3",
+     "vial_4"
+    ],
+    "part_names": [
+     "TB-51-044",
+     "cap_13"
+    ],
+    "leaves": 2,
+    "bbox_size_m": [
+     0.0275,
+     0.0275,
+     0.064
+    ]
+   },
+   "why": "A detachable body is a free object in the simulation; otherwise it stays attached. One answer applies to each of the 4.",
+   "targets": [
+    "vial_1",
+    "vial_2",
+    "vial_3",
+    "vial_4"
+   ],
+   "asked_by": "mcp",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "default_body",
+   "rule": "default_body",
+   "part": "kinematics",
+   "path": "/bodies/0/status",
+   "kind": "confirm",
+   "question": "Do all remaining parts stay fixed together as 'base' (none of them moves on its own)?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "current": {
+    "value": "inferred",
+    "status": "inferred"
+   },
+   "context": {
+    "leaves": 53,
+    "leaf_names": [
+     "HFS170-42",
+     "ISO10642-M4x12",
+     "TB-51-016",
+     "TB-51-019",
+     "XG213-10",
+     "detail_D5",
+     "part_F3",
+     "plate_17",
+     "plate_E4",
+     "plate_G8",
+     "sheet_19"
+    ],
+    "bbox_size_m": [
+     0.365,
+     0.3,
+     0.312
+    ]
+   },
+   "why": "Yes confirms the fixed default body; no marks it pending, and the agent must split out what moves.",
+   "target": "base",
+   "asked_by": "mcp",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "joints[drawer_upper_slide+1].status",
+   "rule": "joint",
+   "part": "kinematics",
+   "path": [
+    "/joints/0/status",
+    "/joints/1/status"
+   ],
+   "kind": "confirm",
+   "question": "Is each of these 2 joints (drawer_upper_slide, drawer_lower_slide) right: its child (drawer_upper, drawer_lower) slides on 'base' (prismatic) along/about axis [0, -1, 0] through its own origin (origins_m in the context)?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "current": {
+    "value": "inferred",
+    "status": "inferred"
+   },
+   "context": {
+    "count": 2,
+    "names": [
+     "drawer_upper_slide",
+     "drawer_lower_slide"
+    ],
+    "type": "prismatic",
+    "parent": "base",
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "children": [
+     "drawer_upper",
+     "drawer_lower"
+    ],
+    "origins_m": [
+     [
+      0.18,
+      0.13,
+      0.19
+     ],
+     [
+      0.18,
+      0.13,
+      0.068
+     ]
+    ]
+   },
+   "why": "Yes confirms the joint; no marks it pending, and the agent must correct it. One answer applies to each of the 2.",
+   "targets": [
+    "drawer_upper_slide",
+    "drawer_lower_slide"
+   ],
+   "asked_by": "mcp",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "joints[drawer_upper_slide+1].limits",
+   "rule": "limits",
+   "part": "kinematics",
+   "path": [
+    "/joints/0/limits",
+    "/joints/1/limits"
+   ],
+   "kind": "numbers",
+   "question": "What are the lower and upper limits of each of these 2 joints (drawer_upper_slide, drawer_lower_slide), measured from the CAD pose? Positive slides along axis [0, -1, 0].",
+   "fields": [
+    "lower",
+    "upper"
+   ],
+   "unit": "m",
+   "current": {
+    "value": [
+     null,
+     null
+    ],
+    "status": "pending"
+   },
+   "context": {
+    "count": 2,
+    "names": [
+     "drawer_upper_slide",
+     "drawer_lower_slide"
+    ],
+    "type": "prismatic",
+    "parent": "base",
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "children": [
+     "drawer_upper",
+     "drawer_lower"
+    ],
+    "origins_m": [
+     [
+      0.18,
+      0.13,
+      0.19
+     ],
+     [
+      0.18,
+      0.13,
+      0.068
+     ]
+    ]
+   },
+   "why": "Until both are known the joint is written as a fixed (locked) joint; with them it moves in that range. One answer applies to each of the 2.",
+   "targets": [
+    "drawer_upper_slide",
+    "drawer_lower_slide"
+   ],
+   "asked_by": "mcp",
+   "answer": "[0, 0.2]",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "joints[drawer_upper_slide+1].home",
+   "rule": "home",
+   "part": "kinematics",
+   "path": [
+    "/joints/0/home",
+    "/joints/1/home"
+   ],
+   "kind": "number",
+   "question": "Where does each of these 2 joints (drawer_upper_slide, drawer_lower_slide) rest at the start (0 = as drawn in the CAD)? Positive slides along axis [0, -1, 0].",
+   "unit": "m",
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "count": 2,
+    "names": [
+     "drawer_upper_slide",
+     "drawer_lower_slide"
+    ],
+    "type": "prismatic",
+    "parent": "base",
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "children": [
+     "drawer_upper",
+     "drawer_lower"
+    ],
+    "origins_m": [
+     [
+      0.18,
+      0.13,
+      0.19
+     ],
+     [
+      0.18,
+      0.13,
+      0.068
+     ]
+    ]
+   },
+   "why": "The simulation starts the joint there; unknown means the CAD pose. One answer applies to each of the 2.",
+   "targets": [
+    "drawer_upper_slide",
+    "drawer_lower_slide"
+   ],
+   "asked_by": "mcp",
+   "answer": "0",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "agent.vial_caps_separate",
+   "asked_by": "agent",
+   "part": "kinematics",
+   "kind": "confirm",
+   "question": "Each vial is modelled as one rigid body: the vial (cap_13) together with the cap on top of it (TB-51-044). Is the cap taken off the vial in the tasks you want to simulate, so that each cap should be its own free object? (yes: 4 separate cap bodies are made; no: vial and cap stay one body)",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "context": {
+    "vials": [
+     "vial_1",
+     "vial_2",
+     "vial_3",
+     "vial_4"
+    ],
+    "vial_part": "cap_13 (r 13.75 mm, 52 mm high)",
+    "cap_part": "TB-51-044 (r 12 mm, 12 mm high)"
+   },
+   "why": "A cap that is taken off must be a separate free body in the simulation; otherwise it is welded to its vial.",
+   "patch": [
+    {
+     "op": "set",
+     "path": "/bodies/4/select",
+     "value": [
+      {
+       "id": "occ:0:1:1:1/0:1:1:1:9/0:1:1:29:1"
+      }
+     ]
+    },
+    {
+     "op": "set",
+     "path": "/bodies/5/select",
+     "value": [
+      {
+       "id": "occ:0:1:1:1/0:1:1:1:10/0:1:1:29:1"
+      }
+     ]
+    },
+    {
+     "op": "set",
+     "path": "/bodies/6/select",
+     "value": [
+      {
+       "id": "occ:0:1:1:1/0:1:1:1:11/0:1:1:29:1"
+      }
+     ]
+    },
+    {
+     "op": "set",
+     "path": "/bodies/7/select",
+     "value": [
+      {
+       "id": "occ:0:1:1:1/0:1:1:1:12/0:1:1:29:1"
+      }
+     ]
+    },
+    {
+     "op": "add",
+     "path": "/bodies/-",
+     "value": {
+      "name": "vial_cap_1",
+      "select": [
+       {
+        "id": "occ:0:1:1:1/0:1:1:1:9/0:1:1:29:2"
+       }
+      ],
+      "detachable": true,
+      "status": "confirmed",
+      "evidence": [
+       {
+        "kind": "assembly",
+        "ref": "TB-51-2570/TB-51-6460#1/TB-51-044",
+        "text": "cap on top of vial_1"
+       },
+       {
+        "kind": "interview",
+        "ref": "agent.vial_caps_separate",
+        "text": "the cap is taken off the vial in use"
+       }
+      ]
+     }
+    },
+    {
+     "op": "add",
+     "path": "/bodies/-",
+     "value": {
+      "name": "vial_cap_2",
+      "select": [
+       {
+        "id": "occ:0:1:1:1/0:1:1:1:10/0:1:1:29:2"
+       }
+      ],
+      "detachable": true,
+      "status": "confirmed",
+      "evidence": [
+       {
+        "kind": "assembly",
+        "ref": "TB-51-2570/TB-51-6460#2/TB-51-044",
+        "text": "cap on top of vial_2"
+       },
+       {
+        "kind": "interview",
+        "ref": "agent.vial_caps_separate",
+        "text": "the cap is taken off the vial in use"
+       }
+      ]
+     }
+    },
+    {
+     "op": "add",
+     "path": "/bodies/-",
+     "value": {
+      "name": "vial_cap_3",
+      "select": [
+       {
+        "id": "occ:0:1:1:1/0:1:1:1:11/0:1:1:29:2"
+       }
+      ],
+      "detachable": true,
+      "status": "confirmed",
+      "evidence": [
+       {
+        "kind": "assembly",
+        "ref": "TB-51-2570/TB-51-6460#3/TB-51-044",
+        "text": "cap on top of vial_3"
+       },
+       {
+        "kind": "interview",
+        "ref": "agent.vial_caps_separate",
+        "text": "the cap is taken off the vial in use"
+       }
+      ]
+     }
+    },
+    {
+     "op": "add",
+     "path": "/bodies/-",
+     "value": {
+      "name": "vial_cap_4",
+      "select": [
+       {
+        "id": "occ:0:1:1:1/0:1:1:1:12/0:1:1:29:2"
+       }
+      ],
+      "detachable": true,
+      "status": "confirmed",
+      "evidence": [
+       {
+        "kind": "assembly",
+        "ref": "TB-51-2570/TB-51-6460#4/TB-51-044",
+        "text": "cap on top of vial_4"
+       },
+       {
+        "kind": "interview",
+        "ref": "agent.vial_caps_separate",
+        "text": "the cap is taken off the vial in use"
+       }
+      ]
+     }
+    }
+   ],
+   "answer": "no",
+   "text": "",
+   "answered_by": "user"
+  }
+ ]
+}

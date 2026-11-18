@@ -1,0 +1,290 @@
+{
+ "schema": "rigid_interview.v1",
+ "part": "dynamics",
+ "round": 0,
+ "contract_path": "work\\contract.json",
+ "contract_sha256": "dbfd61a49d24d0b2797766cfd14b35075203edae7a20c9bf9e8d32b2d655d9e6",
+ "note": "For each question write the value in `answer`; `text` is your own words, optional but recommended (kept as evidence). choice: one of `options`; confirm: \"yes\" or \"no\"; number: one number in `unit`; numbers: a list in the order of `fields`; text: free text (`text` alone is enough). \"unknown\" leaves the value unknown and it is not asked again. Leave `answer` and `text` empty to skip. Return kinematics.json and dynamics.json together. This entire dynamics interview is optional; leave all answer slots empty if these values are unavailable. Masses are for EACH named body, not the sum of the group. Drawer mass excludes the separate rack and vials; rack mass excludes vials. Vial mass includes its closure and any contents present in the intended simulation; state the fill condition in text, or leave the mass unknown. If grouped members differ, answer unknown and describe each member and value in text. If the drawers are passive, answer passive to actuation and leave effort_velocity blank to avoid conflicting answers. Supply a common density only if it is applicable to bodies without individual masses or densities; the STEP does not establish materials or a common density. Do not guess a material or contents mass.",
+ "questions": [
+  {
+   "id": "bodies[drawer_upper+1].mass_kg",
+   "rule": "mass",
+   "part": "dynamics",
+   "path": [
+    "/bodies/1/mass_kg",
+    "/bodies/2/mass_kg"
+   ],
+   "kind": "number",
+   "question": "What is the mass of each of these 2 bodies (drawer_upper, drawer_lower; parts 'ISO10642-M4x12', 'ISO10642-M4x30', 'TB-51-025', ...)?",
+   "unit": "kg",
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "count": 2,
+    "names": [
+     "drawer_upper",
+     "drawer_lower"
+    ],
+    "part_names": [
+     "ISO10642-M4x12",
+     "ISO10642-M4x30",
+     "TB-51-025",
+     "TB-51-031",
+     "TB-51-037",
+     "cover_05",
+     "element_C8",
+     "item_H9",
+     "piece_G7",
+     "sheet_18",
+     "unit_H8"
+    ],
+    "leaves": 27,
+    "bbox_size_m": [
+     0.356,
+     0.324,
+     0.111
+    ]
+   },
+   "why": "Otherwise its mass and inertia are CAD volume x density, an assumption; with the mass the inertia is scaled to it. One answer applies to each of the 2.",
+   "targets": [
+    "drawer_upper",
+    "drawer_lower"
+   ],
+   "asked_by": "mcp",
+   "answer": "",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "bodies[rack].mass_kg",
+   "rule": "mass",
+   "part": "dynamics",
+   "path": "/bodies/3/mass_kg",
+   "kind": "number",
+   "question": "What is the total mass of body 'rack'?",
+   "unit": "kg",
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "leaves": 1,
+    "leaf_names": [
+     "detail_F3"
+    ],
+    "bbox_size_m": [
+     0.28,
+     0.16,
+     0.043
+    ]
+   },
+   "why": "Otherwise its mass and inertia are CAD volume x density, an assumption; with the mass the inertia is scaled to it.",
+   "target": "rack",
+   "asked_by": "mcp",
+   "answer": "",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "bodies[vial_1+3].mass_kg",
+   "rule": "mass",
+   "part": "dynamics",
+   "path": [
+    "/bodies/4/mass_kg",
+    "/bodies/5/mass_kg",
+    "/bodies/6/mass_kg",
+    "/bodies/7/mass_kg"
+   ],
+   "kind": "number",
+   "question": "What is the mass of each of these 4 bodies (vial_1, vial_2, ...; parts 'TB-51-044', 'cap_13')?",
+   "unit": "kg",
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "count": 4,
+    "names": [
+     "vial_1",
+     "vial_2",
+     "vial_3",
+     "vial_4"
+    ],
+    "part_names": [
+     "TB-51-044",
+     "cap_13"
+    ],
+    "leaves": 2,
+    "bbox_size_m": [
+     0.0275,
+     0.0275,
+     0.064
+    ]
+   },
+   "why": "Otherwise its mass and inertia are CAD volume x density, an assumption; with the mass the inertia is scaled to it. One answer applies to each of the 4.",
+   "targets": [
+    "vial_1",
+    "vial_2",
+    "vial_3",
+    "vial_4"
+   ],
+   "asked_by": "mcp",
+   "answer": "",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "joints[drawer_upper_slide+1].actuated",
+   "rule": "actuated",
+   "part": "dynamics",
+   "path": [
+    "/joints/0/actuated",
+    "/joints/1/actuated"
+   ],
+   "kind": "choice",
+   "question": "Is each of these 2 joints (drawer_upper_slide, drawer_lower_slide) driven by an actuator (motor, cylinder, controller), or does it move only when something pushes it (hand, gravity, contact)?",
+   "options": [
+    "actuated",
+    "passive"
+   ],
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "count": 2,
+    "names": [
+     "drawer_upper_slide",
+     "drawer_lower_slide"
+    ],
+    "type": "prismatic",
+    "parent": "base",
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "children": [
+     "drawer_upper",
+     "drawer_lower"
+    ],
+    "origins_m": [
+     [
+      0.18,
+      0.14,
+      0.1925
+     ],
+     [
+      0.18,
+      0.14,
+      0.0695
+     ]
+    ]
+   },
+   "why": "A passive joint is written without actuator force (effort 0); an actuated one gets its force and speed limits. One answer applies to each of the 2.",
+   "targets": [
+    "drawer_upper_slide",
+    "drawer_lower_slide"
+   ],
+   "asked_by": "mcp",
+   "answer": "",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "joints[drawer_upper_slide+1].effort_velocity",
+   "rule": "effort_velocity",
+   "part": "dynamics",
+   "path": [
+    "/joints/0/limits",
+    "/joints/1/limits"
+   ],
+   "kind": "numbers",
+   "question": "If each of these 2 joints (drawer_upper_slide, drawer_lower_slide) is actuated: what are its maximum force (torque) and maximum speed?",
+   "fields": [
+    "effort",
+    "velocity"
+   ],
+   "unit": "N, m/s",
+   "current": {
+    "value": [
+     null,
+     null
+    ],
+    "status": "pending"
+   },
+   "context": {
+    "count": 2,
+    "names": [
+     "drawer_upper_slide",
+     "drawer_lower_slide"
+    ],
+    "type": "prismatic",
+    "parent": "base",
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "children": [
+     "drawer_upper",
+     "drawer_lower"
+    ],
+    "origins_m": [
+     [
+      0.18,
+      0.14,
+      0.1925
+     ],
+     [
+      0.18,
+      0.14,
+      0.0695
+     ]
+    ]
+   },
+   "why": "They become the URDF effort and velocity limits; unknown means effort 0 and velocity 1000 (no limit), not hardware data. One answer applies to each of the 2.",
+   "targets": [
+    "drawer_upper_slide",
+    "drawer_lower_slide"
+   ],
+   "asked_by": "mcp",
+   "answer": "",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "defaults.density_kg_m3",
+   "rule": "density",
+   "part": "dynamics",
+   "path": "/defaults/density_kg_m3",
+   "kind": "number",
+   "question": "What is the density of the material of bodies without their own density or mass?",
+   "unit": "kg/m^3",
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "bodies": [
+     "base",
+     "drawer_upper",
+     "drawer_lower",
+     "rack",
+     "vial_1",
+     "vial_2",
+     "vial_3",
+     "vial_4"
+    ]
+   },
+   "why": "Masses and inertias are volume x density; without an answer 2700 kg/m^3 (aluminium) is assumed.",
+   "target": null,
+   "asked_by": "mcp",
+   "answer": "",
+   "text": "",
+   "answered_by": "user"
+  }
+ ]
+}

@@ -1,0 +1,1604 @@
+{
+ "schema": "rigid_applied.v2",
+ "round": 0,
+ "contract_path": "work\\contract.json",
+ "version": 4,
+ "new_version": true,
+ "answers": [
+  {
+   "question_id": "up_axis",
+   "part": "kinematics",
+   "kind": "choice",
+   "answer": "+Z",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/up_axis/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "work/inventory/inventory.json: foot_18, cover_22, cover_16",
+       "text": "Four foot_18 cylinders support the underside of cover_22: feet occupy z=-0.012..0 m, the bottom panel z=0..0.008 m, enclosure walls z=0.008..0.140 m, and the lid z=0.140..0.150 m. Rack wells and standing tubes extend along Z above the bottom. This strongly supports +Z against gravity; confirmation still required."
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "work/inventory/inventory.json: foot_18, cover_22, cover_16",
+       "text": "Four foot_18 cylinders support the underside of cover_22: feet occupy z=-0.012..0 m, the bottom panel z=0..0.008 m, enclosure walls z=0.008..0.140 m, and the lid z=0.140..0.150 m. Rack wells and standing tubes extend along Z above the bottom. This strongly supports +Z against gravity; confirmation still required."
+      },
+      {
+       "kind": "interview",
+       "ref": "up_axis",
+       "text": "+Z"
+      }
+     ]
+    },
+    {
+     "path": "/up_axis/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "bodies[lid].status",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/bodies/1/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:2 (A-64-6510)",
+       "text": "The lid subassembly comprises cover_16, peripheral bracket_G4, two handle stems unit_F8 and crossbar rod_08, front contact plate_E1, and four fasteners. These 10 leaves move as one lid; the handle has no modeled pivot or clearance for independent motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "plate_E7 in both A-64-1450 occurrences; work/surfaces.json",
+       "text": "The two plate_E7 horizontal hinge leaves rest on the lid at z=0.150 m and match the lid fastener placements. Add them to the lid rather than grouping each complete hinge assembly as its own body (12 lid leaves total)."
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:2 (A-64-6510)",
+       "text": "The lid subassembly comprises cover_16, peripheral bracket_G4, two handle stems unit_F8 and crossbar rod_08, front contact plate_E1, and four fasteners. These 10 leaves move as one lid; the handle has no modeled pivot or clearance for independent motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "plate_E7 in both A-64-1450 occurrences; work/surfaces.json",
+       "text": "The two plate_E7 horizontal hinge leaves rest on the lid at z=0.150 m and match the lid fastener placements. Add them to the lid rather than grouping each complete hinge assembly as its own body (12 lid leaves total)."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[lid].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/1/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "bodies[rack].status",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/bodies/2/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-033; work/surfaces.json; work/rack.png",
+       "text": "One solid is a 0.240 x 0.100 m rack with 12 blind cylindrical wells and two upright slotted lifting handles. Its bottom rests at z=0.008 m on the housing floor. It has clearance around all sides and no modeled fastener, guide or hinge to the enclosure: infer a lift-out free object, not a prismatic joint. Removability requires human confirmation."
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-033; work/surfaces.json; work/rack.png",
+       "text": "One solid is a 0.240 x 0.100 m rack with 12 blind cylindrical wells and two upright slotted lifting handles. Its bottom rests at z=0.008 m on the housing floor. It has clearance around all sides and no modeled fastener, guide or hinge to the enclosure: infer a lift-out free object, not a prismatic joint. Removability requires human confirmation."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[rack].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/2/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "bodies[rack].detachable",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/bodies/2/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-033; work/surfaces.json; work/rack.png",
+       "text": "One solid is a 0.240 x 0.100 m rack with 12 blind cylindrical wells and two upright slotted lifting handles. Its bottom rests at z=0.008 m on the housing floor. It has clearance around all sides and no modeled fastener, guide or hinge to the enclosure: infer a lift-out free object, not a prismatic joint. Removability requires human confirmation."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[rack].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "A-64-033; work/surfaces.json; work/rack.png",
+       "text": "One solid is a 0.240 x 0.100 m rack with 12 blind cylindrical wells and two upright slotted lifting handles. Its bottom rests at z=0.008 m on the housing floor. It has clearance around all sides and no modeled fastener, guide or hinge to the enclosure: infer a lift-out free object, not a prismatic joint. Removability requires human confirmation."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[rack].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[rack].detachable",
+       "text": "yes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "bodies[tube_01+11].status",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/bodies/3/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:6",
+       "text": "A-64-2420 at STEP x=0.050, y=0.080 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.050, y=0.080 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:6",
+       "text": "A-64-2420 at STEP x=0.050, y=0.080 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.050, y=0.080 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/3/status",
+     "before": "inferred",
+     "after": "confirmed"
+    },
+    {
+     "path": "/bodies/4/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:7",
+       "text": "A-64-2420 at STEP x=0.050, y=0.120 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.050, y=0.120 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:7",
+       "text": "A-64-2420 at STEP x=0.050, y=0.120 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.050, y=0.120 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/4/status",
+     "before": "inferred",
+     "after": "confirmed"
+    },
+    {
+     "path": "/bodies/5/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:8",
+       "text": "A-64-2420 at STEP x=0.090, y=0.080 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.090, y=0.080 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:8",
+       "text": "A-64-2420 at STEP x=0.090, y=0.080 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.090, y=0.080 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/5/status",
+     "before": "inferred",
+     "after": "confirmed"
+    },
+    {
+     "path": "/bodies/6/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:9",
+       "text": "A-64-2420 at STEP x=0.090, y=0.120 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.090, y=0.120 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:9",
+       "text": "A-64-2420 at STEP x=0.090, y=0.120 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.090, y=0.120 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/6/status",
+     "before": "inferred",
+     "after": "confirmed"
+    },
+    {
+     "path": "/bodies/7/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:10",
+       "text": "A-64-2420 at STEP x=0.130, y=0.080 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.130, y=0.080 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:10",
+       "text": "A-64-2420 at STEP x=0.130, y=0.080 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.130, y=0.080 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/7/status",
+     "before": "inferred",
+     "after": "confirmed"
+    },
+    {
+     "path": "/bodies/8/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:11",
+       "text": "A-64-2420 at STEP x=0.130, y=0.120 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.130, y=0.120 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:11",
+       "text": "A-64-2420 at STEP x=0.130, y=0.120 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.130, y=0.120 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/8/status",
+     "before": "inferred",
+     "after": "confirmed"
+    },
+    {
+     "path": "/bodies/9/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:12",
+       "text": "A-64-2420 at STEP x=0.170, y=0.080 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.170, y=0.080 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:12",
+       "text": "A-64-2420 at STEP x=0.170, y=0.080 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.170, y=0.080 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/9/status",
+     "before": "inferred",
+     "after": "confirmed"
+    },
+    {
+     "path": "/bodies/10/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:13",
+       "text": "A-64-2420 at STEP x=0.170, y=0.120 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.170, y=0.120 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:13",
+       "text": "A-64-2420 at STEP x=0.170, y=0.120 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.170, y=0.120 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/10/status",
+     "before": "inferred",
+     "after": "confirmed"
+    },
+    {
+     "path": "/bodies/11/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:14",
+       "text": "A-64-2420 at STEP x=0.210, y=0.080 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.210, y=0.080 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:14",
+       "text": "A-64-2420 at STEP x=0.210, y=0.080 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.210, y=0.080 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/11/status",
+     "before": "inferred",
+     "after": "confirmed"
+    },
+    {
+     "path": "/bodies/12/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:15",
+       "text": "A-64-2420 at STEP x=0.210, y=0.120 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.210, y=0.120 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:15",
+       "text": "A-64-2420 at STEP x=0.210, y=0.120 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.210, y=0.120 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/12/status",
+     "before": "inferred",
+     "after": "confirmed"
+    },
+    {
+     "path": "/bodies/13/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:16",
+       "text": "A-64-2420 at STEP x=0.250, y=0.080 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.250, y=0.080 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:16",
+       "text": "A-64-2420 at STEP x=0.250, y=0.080 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.250, y=0.080 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/13/status",
+     "before": "inferred",
+     "after": "confirmed"
+    },
+    {
+     "path": "/bodies/14/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:17",
+       "text": "A-64-2420 at STEP x=0.250, y=0.120 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.250, y=0.120 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:17",
+       "text": "A-64-2420 at STEP x=0.250, y=0.120 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.250, y=0.120 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/14/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "bodies[tube_01+11].detachable",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/bodies/3/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:6",
+       "text": "A-64-2420 at STEP x=0.050, y=0.080 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.050, y=0.080 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:6",
+       "text": "A-64-2420 at STEP x=0.050, y=0.080 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.050, y=0.080 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].detachable",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/4/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:7",
+       "text": "A-64-2420 at STEP x=0.050, y=0.120 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.050, y=0.120 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:7",
+       "text": "A-64-2420 at STEP x=0.050, y=0.120 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.050, y=0.120 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].detachable",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/5/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:8",
+       "text": "A-64-2420 at STEP x=0.090, y=0.080 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.090, y=0.080 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:8",
+       "text": "A-64-2420 at STEP x=0.090, y=0.080 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.090, y=0.080 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].detachable",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/6/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:9",
+       "text": "A-64-2420 at STEP x=0.090, y=0.120 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.090, y=0.120 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:9",
+       "text": "A-64-2420 at STEP x=0.090, y=0.120 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.090, y=0.120 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].detachable",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/7/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:10",
+       "text": "A-64-2420 at STEP x=0.130, y=0.080 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.130, y=0.080 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:10",
+       "text": "A-64-2420 at STEP x=0.130, y=0.080 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.130, y=0.080 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].detachable",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/8/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:11",
+       "text": "A-64-2420 at STEP x=0.130, y=0.120 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.130, y=0.120 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:11",
+       "text": "A-64-2420 at STEP x=0.130, y=0.120 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.130, y=0.120 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].detachable",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/9/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:12",
+       "text": "A-64-2420 at STEP x=0.170, y=0.080 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.170, y=0.080 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:12",
+       "text": "A-64-2420 at STEP x=0.170, y=0.080 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.170, y=0.080 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].detachable",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/10/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:13",
+       "text": "A-64-2420 at STEP x=0.170, y=0.120 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.170, y=0.120 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:13",
+       "text": "A-64-2420 at STEP x=0.170, y=0.120 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.170, y=0.120 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].detachable",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/11/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:14",
+       "text": "A-64-2420 at STEP x=0.210, y=0.080 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.210, y=0.080 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:14",
+       "text": "A-64-2420 at STEP x=0.210, y=0.080 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.210, y=0.080 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].detachable",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/12/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:15",
+       "text": "A-64-2420 at STEP x=0.210, y=0.120 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.210, y=0.120 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:15",
+       "text": "A-64-2420 at STEP x=0.210, y=0.120 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.210, y=0.120 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].detachable",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/13/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:16",
+       "text": "A-64-2420 at STEP x=0.250, y=0.080 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.250, y=0.080 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:16",
+       "text": "A-64-2420 at STEP x=0.250, y=0.080 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.250, y=0.080 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].detachable",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/14/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:17",
+       "text": "A-64-2420 at STEP x=0.250, y=0.120 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.250, y=0.120 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:17",
+       "text": "A-64-2420 at STEP x=0.250, y=0.120 m consists of SBX546-80 (radius 0.0085 m, length 0.100 m) plus A-64-034 cap (radius 0.010 m, length 0.015 m). Infer one capped tube rigid body for removal as a unit; independent cap removal is explicitly pending agent_review.cap_and_other_motion."
+      },
+      {
+       "kind": "geometry",
+       "ref": "A-64-033 mating well; work/surfaces.json",
+       "text": "Tube bottom z=0.013 m coincides with the blind well floor z=0.013 m, and radius 0.0085 m fits a radius 0.009 m well at x=0.250, y=0.120 m with 0.0005 m radial clearance. No fastener or joint attaches the tube to the rack: infer detachable free object. Identical CAD definition does not establish identical contents."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[tube_01+11].detachable",
+       "text": "yes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "default_body",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/bodies/0/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:1 (A-64-5460)",
+       "text": "The bottom, four enclosure walls, four feet, front catch block piece_F8 and 12 enclosure fasteners form a connected housing subassembly (22 leaves). Infer these are rigidly attached in normal use."
+      },
+      {
+       "kind": "geometry",
+       "ref": "item_15 and XG645-28 in both A-64-1450 occurrences; work/surfaces.json",
+       "text": "Both item_15 vertical hinge leaves lie against the rear housing wall at y=0.200 m and the enclosure fasteners coincide with them. Group these leaves and their coaxial pins with base (4 further leaves). Pin spin/withdrawal is not treated as an independent operating DOF; confirm any service operation separately."
+      },
+      {
+       "kind": "design",
+       "ref": "agent_review.base_support",
+       "text": "The default-body representation holds the enclosure fixed to the world provisionally. CAD shows feet but no bench anchor; whether the whole device should slide/tip is pending an interview answer."
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:1 (A-64-5460)",
+       "text": "The bottom, four enclosure walls, four feet, front catch block piece_F8 and 12 enclosure fasteners form a connected housing subassembly (22 leaves). Infer these are rigidly attached in normal use."
+      },
+      {
+       "kind": "geometry",
+       "ref": "item_15 and XG645-28 in both A-64-1450 occurrences; work/surfaces.json",
+       "text": "Both item_15 vertical hinge leaves lie against the rear housing wall at y=0.200 m and the enclosure fasteners coincide with them. Group these leaves and their coaxial pins with base (4 further leaves). Pin spin/withdrawal is not treated as an independent operating DOF; confirm any service operation separately."
+      },
+      {
+       "kind": "design",
+       "ref": "agent_review.base_support",
+       "text": "The default-body representation holds the enclosure fixed to the world provisionally. CAD shows feet but no bench anchor; whether the whole device should slide/tip is pending an interview answer."
+      },
+      {
+       "kind": "interview",
+       "ref": "default_body",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/0/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "joints[lid_hinge].status",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/joints/0/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "work/surfaces.json: item_15 face 7, plate_E7 face 7, XG645-28 face 0; inventory occurrence matrices",
+       "text": "Both hinge pairs have radius 0.0016 m bores surrounding radius 0.0015 m pins. Applying their world translations (+0.040 m or +0.220 m in X) leaves the same common axis parallel X at y=0.204 m, z=0.148 m. One point on that line is (0.150,0.204,0.148) m. The two hinges constrain the same lid, so use one equivalent revolute joint rather than two graph edges."
+      },
+      {
+       "kind": "geometry",
+       "ref": "work/assembly.png; cover_16 and front handle placements",
+       "text": "Choose axis -X, matching the analytic cylinder direction: positive right-handed rotation raises the front edge (y near 0) from the displayed STEP pose. Joint coordinate zero denotes the STEP placement only; no operating limit or home angle is implied. The enclosure and lid geometry indicate bounded lid motion rather than unlimited rotation, but neither stop angle nor operational travel is specified."
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "work/surfaces.json: item_15 face 7, plate_E7 face 7, XG645-28 face 0; inventory occurrence matrices",
+       "text": "Both hinge pairs have radius 0.0016 m bores surrounding radius 0.0015 m pins. Applying their world translations (+0.040 m or +0.220 m in X) leaves the same common axis parallel X at y=0.204 m, z=0.148 m. One point on that line is (0.150,0.204,0.148) m. The two hinges constrain the same lid, so use one equivalent revolute joint rather than two graph edges."
+      },
+      {
+       "kind": "geometry",
+       "ref": "work/assembly.png; cover_16 and front handle placements",
+       "text": "Choose axis -X, matching the analytic cylinder direction: positive right-handed rotation raises the front edge (y near 0) from the displayed STEP pose. Joint coordinate zero denotes the STEP placement only; no operating limit or home angle is implied. The enclosure and lid geometry indicate bounded lid motion rather than unlimited rotation, but neither stop angle nor operational travel is specified."
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[lid_hinge].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/joints/0/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "joints[lid_hinge].limits",
+   "part": "kinematics",
+   "kind": "numbers",
+   "answer": [
+    0,
+    1.75
+   ],
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/joints/0/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "work/surfaces.json: item_15 face 7, plate_E7 face 7, XG645-28 face 0; inventory occurrence matrices",
+       "text": "Both hinge pairs have radius 0.0016 m bores surrounding radius 0.0015 m pins. Applying their world translations (+0.040 m or +0.220 m in X) leaves the same common axis parallel X at y=0.204 m, z=0.148 m. One point on that line is (0.150,0.204,0.148) m. The two hinges constrain the same lid, so use one equivalent revolute joint rather than two graph edges."
+      },
+      {
+       "kind": "geometry",
+       "ref": "work/assembly.png; cover_16 and front handle placements",
+       "text": "Choose axis -X, matching the analytic cylinder direction: positive right-handed rotation raises the front edge (y near 0) from the displayed STEP pose. Joint coordinate zero denotes the STEP placement only; no operating limit or home angle is implied. The enclosure and lid geometry indicate bounded lid motion rather than unlimited rotation, but neither stop angle nor operational travel is specified."
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[lid_hinge].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "work/surfaces.json: item_15 face 7, plate_E7 face 7, XG645-28 face 0; inventory occurrence matrices",
+       "text": "Both hinge pairs have radius 0.0016 m bores surrounding radius 0.0015 m pins. Applying their world translations (+0.040 m or +0.220 m in X) leaves the same common axis parallel X at y=0.204 m, z=0.148 m. One point on that line is (0.150,0.204,0.148) m. The two hinges constrain the same lid, so use one equivalent revolute joint rather than two graph edges."
+      },
+      {
+       "kind": "geometry",
+       "ref": "work/assembly.png; cover_16 and front handle placements",
+       "text": "Choose axis -X, matching the analytic cylinder direction: positive right-handed rotation raises the front edge (y near 0) from the displayed STEP pose. Joint coordinate zero denotes the STEP placement only; no operating limit or home angle is implied. The enclosure and lid geometry indicate bounded lid motion rather than unlimited rotation, but neither stop angle nor operational travel is specified."
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[lid_hinge].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[lid_hinge].limits",
+       "text": "[0, 1.75]"
+      }
+     ]
+    },
+    {
+     "path": "/joints/0/limits/lower",
+     "before": null,
+     "after": 0.0
+    },
+    {
+     "path": "/joints/0/limits/upper",
+     "before": null,
+     "after": 1.75
+    }
+   ]
+  },
+  {
+   "question_id": "joints[lid_hinge].home",
+   "part": "kinematics",
+   "kind": "number",
+   "answer": 0,
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/joints/0/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "work/surfaces.json: item_15 face 7, plate_E7 face 7, XG645-28 face 0; inventory occurrence matrices",
+       "text": "Both hinge pairs have radius 0.0016 m bores surrounding radius 0.0015 m pins. Applying their world translations (+0.040 m or +0.220 m in X) leaves the same common axis parallel X at y=0.204 m, z=0.148 m. One point on that line is (0.150,0.204,0.148) m. The two hinges constrain the same lid, so use one equivalent revolute joint rather than two graph edges."
+      },
+      {
+       "kind": "geometry",
+       "ref": "work/assembly.png; cover_16 and front handle placements",
+       "text": "Choose axis -X, matching the analytic cylinder direction: positive right-handed rotation raises the front edge (y near 0) from the displayed STEP pose. Joint coordinate zero denotes the STEP placement only; no operating limit or home angle is implied. The enclosure and lid geometry indicate bounded lid motion rather than unlimited rotation, but neither stop angle nor operational travel is specified."
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[lid_hinge].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[lid_hinge].limits",
+       "text": "[0, 1.75]"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "work/surfaces.json: item_15 face 7, plate_E7 face 7, XG645-28 face 0; inventory occurrence matrices",
+       "text": "Both hinge pairs have radius 0.0016 m bores surrounding radius 0.0015 m pins. Applying their world translations (+0.040 m or +0.220 m in X) leaves the same common axis parallel X at y=0.204 m, z=0.148 m. One point on that line is (0.150,0.204,0.148) m. The two hinges constrain the same lid, so use one equivalent revolute joint rather than two graph edges."
+      },
+      {
+       "kind": "geometry",
+       "ref": "work/assembly.png; cover_16 and front handle placements",
+       "text": "Choose axis -X, matching the analytic cylinder direction: positive right-handed rotation raises the front edge (y near 0) from the displayed STEP pose. Joint coordinate zero denotes the STEP placement only; no operating limit or home angle is implied. The enclosure and lid geometry indicate bounded lid motion rather than unlimited rotation, but neither stop angle nor operational travel is specified."
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[lid_hinge].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[lid_hinge].limits",
+       "text": "[0, 1.75]"
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[lid_hinge].home",
+       "text": "0"
+      }
+     ]
+    },
+    {
+     "path": "/joints/0/home",
+     "before": null,
+     "after": 0.0
+    }
+   ]
+  },
+  {
+   "question_id": "agent.cap_and_other_motion",
+   "part": "kinematics",
+   "kind": "text",
+   "answer": "Caps stay on their tubes. The front catch (piece_F8, plate_E1) and the lid handle are fixed and do not move separately. No missing motion.",
+   "text": "Caps stay on their tubes. The front catch (piece_F8, plate_E1) and the lid handle are fixed and do not move separately. No missing motion.",
+   "answered_by": "",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/agent_review/cap_and_other_motion",
+     "before": null,
+     "after": "Caps stay on their tubes. The front catch (piece_F8, plate_E1) and the lid handle are fixed and do not move separately. No missing motion."
+    },
+    {
+     "path": "/interview",
+     "before": null,
+     "after": [
+      {
+       "question_id": "agent.cap_and_other_motion",
+       "question": "During the operations this simulation must support, do the A-64-034 caps stay on their SBX546-80 tubes, or must they be manipulated separately? If separate, describe how they open (for example, pull off, screw off, or hinge) and which tubes this applies to. Also describe any other independent motion or removable object missing from the proposed grouping, especially the front catch piece_F8/plate_E1 or the lid handle. If none, say so.",
+       "answer": "Caps stay on their tubes. The front catch (piece_F8, plate_E1) and the lid handle are fixed and do not move separately. No missing motion.",
+       "text": "Caps stay on their tubes. The front catch (piece_F8, plate_E1) and the lid handle are fixed and do not move separately. No missing motion."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "agent.functional_requirements",
+   "part": "kinematics",
+   "kind": "text",
+   "answer": "no additional spaces",
+   "text": "no additional spaces",
+   "answered_by": "",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/agent_review/functional_requirements",
+     "before": null,
+     "after": "no additional spaces"
+    },
+    {
+     "path": "/interview",
+     "before": [
+      {
+       "question_id": "agent.cap_and_other_motion",
+       "question": "During the operations this simulation must support, do the A-64-034 caps stay on their SBX546-80 tubes, or must they be manipulated separately? If separate, describe how they open (for example, pull off, screw off, or hinge) and which tubes this applies to. Also describe any other independent motion or removable object missing from the proposed grouping, especially the front catch piece_F8/plate_E1 or the lid handle. If none, say so.",
+       "answer": "Caps stay on their tubes. The front catch (piece_F8, plate_E1) and the lid handle are fixed and do not move separately. No missing motion.",
+       "text": "Caps stay on their tubes. The front catch (piece_F8, plate_E1) and the lid handle are fixed and do not move separately. No missing motion."
+      }
+     ],
+     "after": [
+      {
+       "question_id": "agent.cap_and_other_motion",
+       "question": "During the operations this simulation must support, do the A-64-034 caps stay on their SBX546-80 tubes, or must they be manipulated separately? If separate, describe how they open (for example, pull off, screw off, or hinge) and which tubes this applies to. Also describe any other independent motion or removable object missing from the proposed grouping, especially the front catch piece_F8/plate_E1 or the lid handle. If none, say so.",
+       "answer": "Caps stay on their tubes. The front catch (piece_F8, plate_E1) and the lid handle are fixed and do not move separately. No missing motion.",
+       "text": "Caps stay on their tubes. The front catch (piece_F8, plate_E1) and the lid handle are fixed and do not move separately. No missing motion."
+      },
+      {
+       "question_id": "agent.functional_requirements",
+       "question": "The proposed model preserves the enclosure cavity, all 12 blind tube wells and their floors, both rack grip slots, the lid handle opening, and the lid hinge bores. Are any additional spaces needed for insertion or access, particularly inside the tubes? The STEP tube and cap shapes are solid cylinders with no internal bore. If open-tube access is required, give the inner diameter, usable depth and bottom position if known (in metres), or write unknown for unavailable dimensions. Say no additional spaces if the listed spaces are sufficient.",
+       "answer": "no additional spaces",
+       "text": "no additional spaces"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "agent.base_support",
+   "part": "kinematics",
+   "kind": "choice",
+   "answer": "fixed",
+   "text": "",
+   "answered_by": "",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/agent_review/base_support",
+     "before": null,
+     "after": "fixed"
+    },
+    {
+     "path": "/interview",
+     "before": [
+      {
+       "question_id": "agent.cap_and_other_motion",
+       "question": "During the operations this simulation must support, do the A-64-034 caps stay on their SBX546-80 tubes, or must they be manipulated separately? If separate, describe how they open (for example, pull off, screw off, or hinge) and which tubes this applies to. Also describe any other independent motion or removable object missing from the proposed grouping, especially the front catch piece_F8/plate_E1 or the lid handle. If none, say so.",
+       "answer": "Caps stay on their tubes. The front catch (piece_F8, plate_E1) and the lid handle are fixed and do not move separately. No missing motion.",
+       "text": "Caps stay on their tubes. The front catch (piece_F8, plate_E1) and the lid handle are fixed and do not move separately. No missing motion."
+      },
+      {
+       "question_id": "agent.functional_requirements",
+       "question": "The proposed model preserves the enclosure cavity, all 12 blind tube wells and their floors, both rack grip slots, the lid handle opening, and the lid hinge bores. Are any additional spaces needed for insertion or access, particularly inside the tubes? The STEP tube and cap shapes are solid cylinders with no internal bore. If open-tube access is required, give the inner diameter, usable depth and bottom position if known (in metres), or write unknown for unavailable dimensions. Say no additional spaces if the listed spaces are sufficient.",
+       "answer": "no additional spaces",
+       "text": "no additional spaces"
+      }
+     ],
+     "after": [
+      {
+       "question_id": "agent.cap_and_other_motion",
+       "question": "During the operations this simulation must support, do the A-64-034 caps stay on their SBX546-80 tubes, or must they be manipulated separately? If separate, describe how they open (for example, pull off, screw off, or hinge) and which tubes this applies to. Also describe any other independent motion or removable object missing from the proposed grouping, especially the front catch piece_F8/plate_E1 or the lid handle. If none, say so.",
+       "answer": "Caps stay on their tubes. The front catch (piece_F8, plate_E1) and the lid handle are fixed and do not move separately. No missing motion.",
+       "text": "Caps stay on their tubes. The front catch (piece_F8, plate_E1) and the lid handle are fixed and do not move separately. No missing motion."
+      },
+      {
+       "question_id": "agent.functional_requirements",
+       "question": "The proposed model preserves the enclosure cavity, all 12 blind tube wells and their floors, both rack grip slots, the lid handle opening, and the lid hinge bores. Are any additional spaces needed for insertion or access, particularly inside the tubes? The STEP tube and cap shapes are solid cylinders with no internal bore. If open-tube access is required, give the inner diameter, usable depth and bottom position if known (in metres), or write unknown for unavailable dimensions. Say no additional spaces if the listed spaces are sufficient.",
+       "answer": "no additional spaces",
+       "text": "no additional spaces"
+      },
+      {
+       "question_id": "agent.base_support",
+       "question": "Should the enclosure be held fixed to the world in this simulation, or should the complete device be free to slide and tip on its four feet? CAD shows feet but no attachment to a bench. Choose fixed or free.",
+       "answer": "fixed",
+       "text": "fixed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "bodies[lid].mass_kg",
+   "part": "dynamics",
+   "kind": "number",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "bodies[rack].mass_kg",
+   "part": "dynamics",
+   "kind": "number",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "bodies[tube_01+11].mass_kg",
+   "part": "dynamics",
+   "kind": "number",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "joints[lid_hinge].actuated",
+   "part": "dynamics",
+   "kind": "choice",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "joints[lid_hinge].effort_velocity",
+   "part": "dynamics",
+   "kind": "numbers",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "defaults.density_kg_m3",
+   "part": "dynamics",
+   "kind": "number",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "agent.contents",
+   "part": "dynamics",
+   "kind": "text",
+   "answer": null,
+   "text": "",
+   "answered_by": "",
+   "status": "skipped"
+  },
+  {
+   "question_id": "agent.free_base_mass",
+   "part": "dynamics",
+   "kind": "number",
+   "answer": null,
+   "text": "",
+   "answered_by": "",
+   "status": "skipped"
+  }
+ ],
+ "follow_up": [],
+ "names": {
+  "bodies": [
+   "base",
+   "lid",
+   "rack",
+   "tube_01",
+   "tube_02",
+   "tube_03",
+   "tube_04",
+   "tube_05",
+   "tube_06",
+   "tube_07",
+   "tube_08",
+   "tube_09",
+   "tube_10",
+   "tube_11",
+   "tube_12"
+  ],
+  "joints": [
+   "lid_hinge"
+  ]
+ },
+ "contract_errors": []
+}

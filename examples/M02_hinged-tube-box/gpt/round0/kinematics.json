@@ -1,0 +1,604 @@
+{
+ "schema": "rigid_interview.v1",
+ "part": "kinematics",
+ "round": 0,
+ "contract_path": "work\\contract.json",
+ "contract_sha256": "bfe7df0fb502776252a9a70635aa9bcbf117f78169ea17c6736789711c97ac1e",
+ "note": "For each question write the value in `answer`; `text` is your own words, optional but recommended (kept as evidence). choice: one of `options`; confirm: \"yes\" or \"no\"; number: one number in `unit`; numbers: a list in the order of `fields`; text: free text (`text` alone is enough). \"unknown\" leaves the value unknown and it is not asked again. Leave `answer` and `text` empty to skip. Return kinematics.json and dynamics.json together. Please complete this kinematics file. This is a proposal to review: for a no answer, describe the correction in text; do not edit question IDs, paths, patches or contract hashes. Use unknown when you do not know. ",
+ "questions": [
+  {
+   "id": "up_axis",
+   "rule": "up_axis",
+   "part": "kinematics",
+   "path": "/up_axis",
+   "kind": "choice",
+   "question": "Which axis of the CAD model points up (against gravity)?",
+   "options": [
+    "+Z",
+    "-Z",
+    "+Y",
+    "-Y",
+    "+X",
+    "-X"
+   ],
+   "current": {
+    "value": "+Z",
+    "status": "inferred"
+   },
+   "context": {
+    "model": {
+     "leaves": 63,
+     "leaf_names": [
+      "A-64-033",
+      "A-64-034",
+      "DIN7991-M4x12",
+      "DIN7991-M4x8",
+      "SBX546-80",
+      "XG645-28",
+      "bracket_G4",
+      "cover_16",
+      "cover_22",
+      "cover_28",
+      "foot_18",
+      "item_15"
+     ],
+     "bbox_size_m": [
+      0.3,
+      0.254,
+      0.1665
+     ]
+    }
+   },
+   "why": "The package is turned so that this axis becomes +Z, the simulator's up; without an answer +Z is assumed.",
+   "target": null,
+   "asked_by": "mcp",
+   "answer": "+Z",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "bodies[lid].status",
+   "rule": "body",
+   "part": "kinematics",
+   "path": "/bodies/1/status",
+   "kind": "confirm",
+   "question": "Do these parts move together as one rigid body 'lid'?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "current": {
+    "value": "inferred",
+    "status": "inferred"
+   },
+   "context": {
+    "leaves": 12,
+    "leaf_names": [
+     "DIN7991-M4x8",
+     "bracket_G4",
+     "cover_16",
+     "plate_E1",
+     "plate_E7",
+     "rod_08",
+     "unit_F8"
+    ],
+    "bbox_size_m": [
+     0.3,
+     0.254,
+     0.0175
+    ]
+   },
+   "why": "Yes confirms the body; no marks it pending, and the agent must regroup its parts.",
+   "target": "lid",
+   "asked_by": "mcp",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "bodies[rack].status",
+   "rule": "body",
+   "part": "kinematics",
+   "path": "/bodies/2/status",
+   "kind": "confirm",
+   "question": "Do these parts move together as one rigid body 'rack'?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "current": {
+    "value": "inferred",
+    "status": "inferred"
+   },
+   "context": {
+    "leaves": 1,
+    "leaf_names": [
+     "A-64-033"
+    ],
+    "bbox_size_m": [
+     0.24,
+     0.1,
+     0.12
+    ]
+   },
+   "why": "Yes confirms the body; no marks it pending, and the agent must regroup its parts.",
+   "target": "rack",
+   "asked_by": "mcp",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "bodies[rack].detachable",
+   "rule": "detachable",
+   "part": "kinematics",
+   "path": "/bodies/2/detachable",
+   "kind": "confirm",
+   "question": "Is 'rack' taken out or lifted off in use (a free object)?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "current": {
+    "value": true,
+    "status": "inferred"
+   },
+   "context": {
+    "leaves": 1,
+    "leaf_names": [
+     "A-64-033"
+    ],
+    "bbox_size_m": [
+     0.24,
+     0.1,
+     0.12
+    ]
+   },
+   "why": "A detachable body is a free object in the simulation; otherwise it stays attached.",
+   "target": "rack",
+   "asked_by": "mcp",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "bodies[tube_01+11].status",
+   "rule": "body",
+   "part": "kinematics",
+   "path": [
+    "/bodies/3/status",
+    "/bodies/4/status",
+    "/bodies/5/status",
+    "/bodies/6/status",
+    "/bodies/7/status",
+    "/bodies/8/status",
+    "/bodies/9/status",
+    "/bodies/10/status",
+    "/bodies/11/status",
+    "/bodies/12/status",
+    "/bodies/13/status",
+    "/bodies/14/status"
+   ],
+   "kind": "confirm",
+   "question": "Do the parts of each of these 12 bodies (tube_01, tube_02, ...; parts 'A-64-034', 'SBX546-80') move together as one rigid body?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "current": {
+    "value": "inferred",
+    "status": "inferred"
+   },
+   "context": {
+    "count": 12,
+    "names": [
+     "tube_01",
+     "tube_02",
+     "tube_03",
+     "tube_04",
+     "tube_05",
+     "tube_06",
+     "tube_07",
+     "tube_08",
+     "tube_09",
+     "tube_10",
+     "tube_11",
+     "tube_12"
+    ],
+    "part_names": [
+     "A-64-034",
+     "SBX546-80"
+    ],
+    "leaves": 2,
+    "bbox_size_m": [
+     0.02,
+     0.02,
+     0.115
+    ]
+   },
+   "why": "Yes confirms the body; no marks it pending, and the agent must regroup its parts. One answer applies to each of the 12.",
+   "targets": [
+    "tube_01",
+    "tube_02",
+    "tube_03",
+    "tube_04",
+    "tube_05",
+    "tube_06",
+    "tube_07",
+    "tube_08",
+    "tube_09",
+    "tube_10",
+    "tube_11",
+    "tube_12"
+   ],
+   "asked_by": "mcp",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "bodies[tube_01+11].detachable",
+   "rule": "detachable",
+   "part": "kinematics",
+   "path": [
+    "/bodies/3/detachable",
+    "/bodies/4/detachable",
+    "/bodies/5/detachable",
+    "/bodies/6/detachable",
+    "/bodies/7/detachable",
+    "/bodies/8/detachable",
+    "/bodies/9/detachable",
+    "/bodies/10/detachable",
+    "/bodies/11/detachable",
+    "/bodies/12/detachable",
+    "/bodies/13/detachable",
+    "/bodies/14/detachable"
+   ],
+   "kind": "confirm",
+   "question": "Is each of these 12 bodies (tube_01, tube_02, ...; parts 'A-64-034', 'SBX546-80') taken out or lifted off in use (a free object)?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "current": {
+    "value": true,
+    "status": "inferred"
+   },
+   "context": {
+    "count": 12,
+    "names": [
+     "tube_01",
+     "tube_02",
+     "tube_03",
+     "tube_04",
+     "tube_05",
+     "tube_06",
+     "tube_07",
+     "tube_08",
+     "tube_09",
+     "tube_10",
+     "tube_11",
+     "tube_12"
+    ],
+    "part_names": [
+     "A-64-034",
+     "SBX546-80"
+    ],
+    "leaves": 2,
+    "bbox_size_m": [
+     0.02,
+     0.02,
+     0.115
+    ]
+   },
+   "why": "A detachable body is a free object in the simulation; otherwise it stays attached. One answer applies to each of the 12.",
+   "targets": [
+    "tube_01",
+    "tube_02",
+    "tube_03",
+    "tube_04",
+    "tube_05",
+    "tube_06",
+    "tube_07",
+    "tube_08",
+    "tube_09",
+    "tube_10",
+    "tube_11",
+    "tube_12"
+   ],
+   "asked_by": "mcp",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "default_body",
+   "rule": "default_body",
+   "part": "kinematics",
+   "path": "/bodies/0/status",
+   "kind": "confirm",
+   "question": "Do all remaining parts stay fixed together as 'base' (none of them moves on its own)?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "current": {
+    "value": "inferred",
+    "status": "inferred"
+   },
+   "context": {
+    "leaves": 26,
+    "leaf_names": [
+     "DIN7991-M4x12",
+     "DIN7991-M4x8",
+     "XG645-28",
+     "cover_22",
+     "cover_28",
+     "foot_18",
+     "item_15",
+     "piece_F8",
+     "plate_F6",
+     "plate_F7",
+     "plate_G5"
+    ],
+    "bbox_size_m": [
+     0.3,
+     0.207,
+     0.163
+    ]
+   },
+   "why": "Yes confirms the fixed default body; no marks it pending, and the agent must split out what moves.",
+   "target": "base",
+   "asked_by": "mcp",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "joints[lid_hinge].status",
+   "rule": "joint",
+   "part": "kinematics",
+   "path": "/joints/0/status",
+   "kind": "confirm",
+   "question": "Is joint 'lid_hinge' right: 'lid' turns on 'base' (revolute) along/about axis [-1, 0, 0] through [0.15, 0.204, 0.148] m?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "current": {
+    "value": "inferred",
+    "status": "inferred"
+   },
+   "context": {
+    "type": "revolute",
+    "parent": "base",
+    "child": "lid",
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "origin_m": [
+     0.15,
+     0.204,
+     0.148
+    ]
+   },
+   "why": "Yes confirms the joint; no marks it pending, and the agent must correct it.",
+   "target": "lid_hinge",
+   "asked_by": "mcp",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "joints[lid_hinge].limits",
+   "rule": "limits",
+   "part": "kinematics",
+   "path": "/joints/0/limits",
+   "kind": "numbers",
+   "question": "What are the lower and upper limits of joint 'lid_hinge', measured from the CAD pose? Positive turns right-handed about axis [-1, 0, 0] (thumb along the axis).",
+   "fields": [
+    "lower",
+    "upper"
+   ],
+   "unit": "rad",
+   "current": {
+    "value": [
+     null,
+     null
+    ],
+    "status": "pending"
+   },
+   "context": {
+    "type": "revolute",
+    "parent": "base",
+    "child": "lid",
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "origin_m": [
+     0.15,
+     0.204,
+     0.148
+    ]
+   },
+   "why": "Until both are known the joint is written as a fixed (locked) joint; with them it moves in that range.",
+   "target": "lid_hinge",
+   "asked_by": "mcp",
+   "answer": [
+    0,
+    1.75
+   ],
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "joints[lid_hinge].home",
+   "rule": "home",
+   "part": "kinematics",
+   "path": "/joints/0/home",
+   "kind": "number",
+   "question": "Where does joint 'lid_hinge' rest at the start (0 = as drawn in the CAD)? Positive turns right-handed about axis [-1, 0, 0] (thumb along the axis).",
+   "unit": "rad",
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "type": "revolute",
+    "parent": "base",
+    "child": "lid",
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "origin_m": [
+     0.15,
+     0.204,
+     0.148
+    ]
+   },
+   "why": "The simulation starts the joint there; unknown means the CAD pose.",
+   "target": "lid_hinge",
+   "asked_by": "mcp",
+   "answer": 0,
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "agent.cap_and_other_motion",
+   "asked_by": "agent",
+   "part": "kinematics",
+   "kind": "text",
+   "question": "During the operations this simulation must support, do the A-64-034 caps stay on their SBX546-80 tubes, or must they be manipulated separately? If separate, describe how they open (for example, pull off, screw off, or hinge) and which tubes this applies to. Also describe any other independent motion or removable object missing from the proposed grouping, especially the front catch piece_F8/plate_E1 or the lid handle. If none, say so.",
+   "fields": [
+    "cap_operation_and_any_missing_motion"
+   ],
+   "patch": [
+    {
+     "op": "set",
+     "path": "/agent_review/cap_and_other_motion"
+    }
+   ],
+   "answer": "Caps stay on their tubes. The front catch (piece_F8, plate_E1) and the lid handle are fixed and do not move separately. No missing motion.",
+   "text": "Caps stay on their tubes. The front catch (piece_F8, plate_E1) and the lid handle are fixed and do not move separately. No missing motion.",
+   "answered_by": ""
+  },
+  {
+   "id": "agent.functional_requirements",
+   "asked_by": "agent",
+   "part": "kinematics",
+   "kind": "text",
+   "question": "The proposed model preserves the enclosure cavity, all 12 blind tube wells and their floors, both rack grip slots, the lid handle opening, and the lid hinge bores. Are any additional spaces needed for insertion or access, particularly inside the tubes? The STEP tube and cap shapes are solid cylinders with no internal bore. If open-tube access is required, give the inner diameter, usable depth and bottom position if known (in metres), or write unknown for unavailable dimensions. Say no additional spaces if the listed spaces are sufficient.",
+   "fields": [
+    "additional_spaces_or_no_additional_spaces"
+   ],
+   "patch": [
+    {
+     "op": "set",
+     "path": "/agent_review/functional_requirements"
+    }
+   ],
+   "answer": "no additional spaces",
+   "text": "no additional spaces",
+   "answered_by": ""
+  },
+  {
+   "id": "agent.base_support",
+   "asked_by": "agent",
+   "part": "kinematics",
+   "kind": "choice",
+   "question": "Should the enclosure be held fixed to the world in this simulation, or should the complete device be free to slide and tip on its four feet? CAD shows feet but no attachment to a bench. Choose fixed or free.",
+   "options": [
+    "fixed",
+    "free"
+   ],
+   "patch": [
+    {
+     "op": "set",
+     "path": "/agent_review/base_support"
+    }
+   ],
+   "answer": "fixed",
+   "text": "",
+   "answered_by": ""
+  }
+ ],
+ "device_context": {
+  "proposal": "63 CAD leaves grouped into base (26), lid (12), one removable rack (1), and 12 individually removable capped tubes (2 leaves each). All groupings, detachability and the +Z up direction are inferred from CAD and require your review.",
+  "coordinates": "Coordinates are in the original STEP frame, in metres. The front/handle side is y=0; the rear hinge axis is y=0.204, z=0.148 m. Four feet are below z=0. Tube rows are y=0.080 and 0.120 m; columns are x=0.050, 0.090, 0.130, 0.170, 0.210, 0.250 m.",
+  "joint_reference": "The single lid joint combines both coaxial hinges. Axis is -X; positive right-handed rotation opens the front edge upward. Treat the displayed STEP placement as joint coordinate zero for limits and home answers. This reference does not assert that zero is a limit or the desired home. Angles requested by generated questions are in radians (degrees multiplied by pi/180). Limits and home are unknown.",
+  "images": {
+   "assembled": "../work/assembly.png",
+   "lid_hidden_for_inspection": "../work/inside.png",
+   "rack": "../work/rack.png",
+   "hinges": "../work/hinges.png"
+  },
+  "tube_locations": [
+   {
+    "body": "tube_01",
+    "x_m": 0.05,
+    "y_m": 0.08
+   },
+   {
+    "body": "tube_02",
+    "x_m": 0.05,
+    "y_m": 0.12
+   },
+   {
+    "body": "tube_03",
+    "x_m": 0.09,
+    "y_m": 0.08
+   },
+   {
+    "body": "tube_04",
+    "x_m": 0.09,
+    "y_m": 0.12
+   },
+   {
+    "body": "tube_05",
+    "x_m": 0.13,
+    "y_m": 0.08
+   },
+   {
+    "body": "tube_06",
+    "x_m": 0.13,
+    "y_m": 0.12
+   },
+   {
+    "body": "tube_07",
+    "x_m": 0.17,
+    "y_m": 0.08
+   },
+   {
+    "body": "tube_08",
+    "x_m": 0.17,
+    "y_m": 0.12
+   },
+   {
+    "body": "tube_09",
+    "x_m": 0.21,
+    "y_m": 0.08
+   },
+   {
+    "body": "tube_10",
+    "x_m": 0.21,
+    "y_m": 0.12
+   },
+   {
+    "body": "tube_11",
+    "x_m": 0.25,
+    "y_m": 0.08
+   },
+   {
+    "body": "tube_12",
+    "x_m": 0.25,
+    "y_m": 0.12
+   }
+  ]
+ }
+}

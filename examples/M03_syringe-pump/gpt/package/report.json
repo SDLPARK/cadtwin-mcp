@@ -1,0 +1,7443 @@
+{
+ "schema": "rigid_report.v1",
+ "variant": "contract",
+ "package": "contract",
+ "isaac_runtime_tested": false,
+ "checks_passed": false,
+ "checks_failed": [
+  "coupling_motor_shaft_bore",
+  "left_drive_bearing_bore",
+  "saddle_drive_shaft_bore",
+  "carriage_front_guide_bore",
+  "carriage_center_drive_bore",
+  "carriage_rear_guide_bore",
+  "clamp_pin_bore"
+ ],
+ "counts": {
+  "leaf_occurrences": 28,
+  "part_definitions": 19,
+  "leaves_used": 28,
+  "excluded_leaves": 0,
+  "leaves_without_faces": 0,
+  "bodies": 6,
+  "articulations": 2,
+  "moving_joints": 4,
+  "fixed_joints": 0,
+  "locked_pending_joints": 3,
+  "visual_triangles": 5664,
+  "collision_pieces": 163,
+  "collision_triangles": 5474,
+  "hulls_capped": 31,
+  "max_hull_vertices": 59,
+  "hulls_over_64_triangles": 32,
+  "degenerate_pieces_dropped": 0,
+  "total_mass_kg": 1.761493770878879,
+  "open_shell_leaves": 0,
+  "parts_meshed_face_by_face": 0,
+  "faces_skipped": 0
+ },
+ "up_axis": {
+  "axis": "+Z",
+  "assumed": false,
+  "rotation": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "bodies": {
+  "base": {
+   "leaves": 19,
+   "default": true,
+   "detachable": false,
+   "leaf_names": [
+    "DIN912-M4x12",
+    "PN502-37",
+    "SBX520-16",
+    "SK-17-026",
+    "SK-17-033",
+    "SK-17-037",
+    "SK-17-052",
+    "body_A2",
+    "detail_C8",
+    "holder_05",
+    "piece_10"
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "SK-17-4570 except part_07 and item_26",
+     "text": "Plate, four feet, motor housing, end supports, two guide rods, syringe saddle, hinge post/pin and their six mounting screws form the stationary structure. Only the coaxial coupling and long center shaft are separated from this CAD subassembly. Fixed structure is inferred, not expert-confirmed."
+    },
+    {
+     "kind": "geometry",
+     "ref": "piece_10",
+     "text": "One CAD solid combines the 40 x 42 x 42 mm motor housing at x=1..41 mm and the radius 2.5 mm shaft stub at x=41..61 mm. The leaf cannot be selected as separate housing and rotor through the contract. Retain it in base; axial rotation of its symmetric stub has no visible effect. It is not evidence that the external drive shaft is fixed."
+    },
+    {
+     "kind": "interview",
+     "ref": "default_body",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.syringe_retention",
+     "text": "- barrel_retention: the saddle supports it from below and the closed clamp holds it down; the flange also locates it along X. - plunger_push_or_capture: the upright only pushes the thumb pad. - plunger_spin_and_withdrawal: it does not spin, and it stays inside the barrel. - release_sequence: open the clamp upward, then lift the syringe out of the saddle."
+    }
+   ],
+   "frame_origin_world_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_kg": 1.4695931248226908,
+   "com_world_m": [
+    0.15479478602143099,
+    0.0405385757746037,
+    0.021888177008278532
+   ],
+   "inertia_kg_m2": [
+    [
+     0.001353330284736683,
+     -5.5566532137453056e-05,
+     -0.0005716797800794974
+    ],
+    [
+     -5.5566532137453056e-05,
+     0.01393517930889146,
+     -2.7311452743407305e-05
+    ],
+    [
+     -0.0005716797800794974,
+     -2.7311452743407305e-05,
+     0.013634151212614902
+    ]
+   ],
+   "density_kg_m3": 2700.0,
+   "density_assumed": true,
+   "visual_triangles": 3240,
+   "collision_method": "convex_decomposition",
+   "collision_pieces": 33,
+   "collision_triangles": 2448,
+   "open_shell_leaves": 0,
+   "mass_note": null,
+   "rgba": [
+    0.9,
+    0.40499999999999997,
+    0.40499999999999997,
+    1.0
+   ]
+  },
+  "drive_shaft": {
+   "leaves": 2,
+   "default": false,
+   "detachable": false,
+   "leaf_names": [
+    "item_26",
+    "part_07"
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "SK-17-4570/part_07 and item_26; work/geometry.json",
+     "text": "Coupling outer radius 10 mm spans x=61..80 mm; the center shaft radius 4 mm spans x=80..268 mm. Both are coaxial with the motor stub at y=40,z=31 mm and meet at x=80 mm. They are inferred to rotate together. Thread lead, handedness, and any slip/compliance are absent from the geometry."
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[drive_shaft].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.drive_transmission",
+     "text": "coupling: yes, a lead screw (the shaft turns inside a nut in the carriage crosshead). signed travel per revolution: unknown. rotational stops: none."
+    }
+   ],
+   "frame_origin_world_m": [
+    0.08,
+    0.04,
+    0.031
+   ],
+   "mass_kg": 0.04062385606375331,
+   "com_world_m": [
+    0.13550558542569296,
+    0.04,
+    0.031000000000000003
+   ],
+   "inertia_kg_m2": [
+    [
+     1.0067888582322042e-06,
+     2.5125611106298216e-21,
+     -6.158719444671253e-22
+    ],
+    [
+     2.5125611106298216e-21,
+     0.0001777625819438391,
+     1.3958672836832342e-22
+    ],
+    [
+     -6.158719444671253e-22,
+     1.3958672836832342e-22,
+     0.00017776258194383907
+    ]
+   ],
+   "density_kg_m3": 2700.0,
+   "density_assumed": true,
+   "visual_triangles": 428,
+   "collision_method": "convex_decomposition",
+   "collision_pieces": 8,
+   "collision_triangles": 326,
+   "open_shell_leaves": 0,
+   "mass_note": null,
+   "rgba": [
+    0.40499999999999997,
+    0.54943902,
+    0.9,
+    1.0
+   ]
+  },
+  "carriage": {
+   "leaves": 4,
+   "default": false,
+   "detachable": false,
+   "leaf_names": [
+    "DIN912-M4x8",
+    "SBX366-67",
+    "SK-17-041"
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "SK-17-5710/SK-17-4620",
+     "text": "Four-leaf subassembly contains SK-17-041, SBX366-67 and two DIN912-M4x8 screws. The upright is mounted to the crosshead by those screws; these four parts are one translating body."
+    },
+    {
+     "kind": "geometry",
+     "ref": "SK-17-041; SK-17-026; SK-17-033",
+     "text": "Three through bores in the crosshead have radius 4.2 mm along X at (y,z)=(20,31),(40,31),(60,31) mm. Outer bores mate with two fixed radius 4 mm X guide rods; their spacing prevents crosshead rotation."
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[carriage].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.drive_transmission",
+     "text": "coupling: yes, a lead screw (the shaft turns inside a nut in the carriage crosshead). signed travel per revolution: unknown. rotational stops: none."
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.syringe_retention",
+     "text": "- barrel_retention: the saddle supports it from below and the closed clamp holds it down; the flange also locates it along X. - plunger_push_or_capture: the upright only pushes the thumb pad. - plunger_spin_and_withdrawal: it does not spin, and it stays inside the barrel. - release_sequence: open the clamp upward, then lift the syringe out of the saddle."
+    }
+   ],
+   "frame_origin_world_m": [
+    0.131,
+    0.04,
+    0.031
+   ],
+   "mass_kg": 0.21941495148224993,
+   "com_world_m": [
+    0.12882193511986506,
+    0.04000000000000001,
+    0.05108244424440012
+   ],
+   "inertia_kg_m2": [
+    [
+     0.0001820680883587854,
+     2.069555847380995e-19,
+     1.1669149895601251e-05
+    ],
+    [
+     2.069555847380995e-19,
+     0.0001516044531316129,
+     1.0040525744863729e-19
+    ],
+    [
+     1.1669149895601251e-05,
+     1.0040525744863729e-19,
+     5.82269714561851e-05
+    ]
+   ],
+   "density_kg_m3": 2700.0,
+   "density_assumed": true,
+   "visual_triangles": 1036,
+   "collision_method": "convex_decomposition",
+   "collision_pieces": 18,
+   "collision_triangles": 876,
+   "open_shell_leaves": 0,
+   "mass_note": null,
+   "rgba": [
+    0.6938780400000002,
+    0.9,
+    0.40499999999999997,
+    1.0
+   ]
+  },
+  "syringe_clamp": {
+   "leaves": 1,
+   "default": false,
+   "detachable": false,
+   "leaf_names": [
+    "unit_E8"
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "SK-17-6640/unit_E8 and SK-17-4570/detail_C8",
+     "text": "Clamp arm unit_E8 has a radius 2.1 mm through bore along X at y=66,z=106 mm, coaxial with fixed radius 2 mm pin detail_C8. The arm crosses above the syringe saddle. This is consistent with a hinged retaining arm, not an independent floating plate."
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[syringe_clamp].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.syringe_retention",
+     "text": "- barrel_retention: the saddle supports it from below and the closed clamp holds it down; the flange also locates it along X. - plunger_push_or_capture: the upright only pushes the thumb pad. - plunger_spin_and_withdrawal: it does not spin, and it stays inside the barrel. - release_sequence: open the clamp upward, then lift the syringe out of the saddle."
+    }
+   ],
+   "frame_origin_world_m": [
+    0.225,
+    0.066,
+    0.106
+   ],
+   "mass_kg": 0.01284414132626679,
+   "com_world_m": [
+    0.22500000000000006,
+    0.044091645610864046,
+    0.10600000000000001
+   ],
+   "inertia_kg_m2": [
+    [
+     2.1551036418370607e-06,
+     5.3601303693436193e-20,
+     0.0
+    ],
+    [
+     5.3601303693436193e-20,
+     3.860865742156819e-07,
+     -1.2368458195099398e-36
+    ],
+    [
+     0.0,
+     -1.2368458195099398e-36,
+     2.462600699239142e-06
+    ]
+   ],
+   "density_kg_m3": 2700.0,
+   "density_assumed": true,
+   "visual_triangles": 228,
+   "collision_method": "convex_decomposition",
+   "collision_pieces": 4,
+   "collision_triangles": 132,
+   "open_shell_leaves": 0,
+   "mass_note": null,
+   "rgba": [
+    0.9,
+    0.40499999999999997,
+    0.8383170600000005,
+    1.0
+   ]
+  },
+  "syringe_barrel": {
+   "leaves": 1,
+   "default": false,
+   "detachable": true,
+   "leaf_names": [
+    "SK-17-043"
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "SK-17-1680/SK-17-043 and SK-17-4570/SK-17-037",
+     "text": "Hollow barrel outer radius 7.5 mm and bore radius 6.2 mm share the X axis y=40,z=95 mm. It rests in a matching radius 7.6 mm saddle with an opening arm above. A flange at x=185.5..188 mm and lack of a bolted attachment support removal of the syringe after opening the clamp. Retention while clamped is pending expert description."
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[syringe_barrel].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[syringe_barrel].detachable",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.syringe_retention",
+     "text": "- barrel_retention: the saddle supports it from below and the closed clamp holds it down; the flange also locates it along X. - plunger_push_or_capture: the upright only pushes the thumb pad. - plunger_spin_and_withdrawal: it does not spin, and it stays inside the barrel. - release_sequence: open the clamp upward, then lift the syringe out of the saddle."
+    }
+   ],
+   "frame_origin_world_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_kg": 0.014539042696960498,
+   "com_world_m": [
+    0.21937137267444348,
+    0.039999999999999994,
+    0.09499999999999999
+   ],
+   "inertia_kg_m2": [
+    [
+     8.570410096514786e-07,
+     -5.583469134732937e-21,
+     -1.0050244442519286e-20
+    ],
+    [
+     -5.583469134732937e-21,
+     1.0022292975391558e-05,
+     -1.1166938269465874e-21
+    ],
+    [
+     -1.0050244442519286e-20,
+     -1.1166938269465874e-21,
+     1.0022292975391585e-05
+    ]
+   ],
+   "density_kg_m3": 2700.0,
+   "density_assumed": true,
+   "visual_triangles": 304,
+   "collision_method": "primitives",
+   "collision_pieces": 96,
+   "collision_triangles": 1298,
+   "open_shell_leaves": 0,
+   "mass_note": null,
+   "rgba": [
+    0.40499999999999997,
+    0.9,
+    0.8172439199999997,
+    1.0
+   ]
+  },
+  "syringe_plunger": {
+   "leaves": 1,
+   "default": false,
+   "detachable": false,
+   "leaf_names": [
+    "SK-17-049"
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "SK-17-1680/SK-17-049",
+     "text": "Separate CAD leaf has a radius 6 mm piston at x=196..199 mm inside the radius 6.2 mm barrel bore, a radius 2 mm rod at x=139..196 mm, and a radius 8 mm thumb pad at x=136..139 mm. It must translate relative to the barrel, so the two leaves of SK-17-1680 cannot form one rigid body. The thumb pad merely meets the carriage upright at x=136 mm; no rigid attachment to the carriage is shown."
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[syringe_plunger].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.syringe_retention",
+     "text": "- barrel_retention: the saddle supports it from below and the closed clamp holds it down; the flange also locates it along X. - plunger_push_or_capture: the upright only pushes the thumb pad. - plunger_spin_and_withdrawal: it does not spin, and it stays inside the barrel. - release_sequence: open the clamp upward, then lift the syringe out of the saddle."
+    }
+   ],
+   "frame_origin_world_m": [
+    0.196,
+    0.04,
+    0.095
+   ],
+   "mass_kg": 0.004478654486957617,
+   "com_world_m": [
+    0.16272727272727272,
+    0.04000000000000001,
+    0.095
+   ],
+   "inertia_kg_m2": [
+    [
+     7.24727726071325e-08,
+     8.862454950598583e-22,
+     -5.583469134732937e-22
+    ],
+    [
+     8.862454950598583e-22,
+     2.749967882338863e-06,
+     -6.979336418416164e-23
+    ],
+    [
+     -5.583469134732937e-22,
+     -6.979336418416164e-23,
+     2.749967882338865e-06
+    ]
+   ],
+   "density_kg_m3": 2700.0,
+   "density_assumed": true,
+   "visual_triangles": 428,
+   "collision_method": "convex_decomposition",
+   "collision_pieces": 4,
+   "collision_triangles": 394,
+   "open_shell_leaves": 0,
+   "mass_note": null,
+   "rgba": [
+    0.9,
+    0.6728048999999989,
+    0.40499999999999997,
+    1.0
+   ]
+  }
+ },
+ "joints": [
+  {
+   "name": "drive_rotation",
+   "type": "continuous",
+   "parent": "base",
+   "child": "drive_shaft",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "origin_m": [
+    0.08,
+    0.04,
+    0.031
+   ],
+   "limits": {
+    "lower": null,
+    "upper": null,
+    "effort": null,
+    "velocity": null
+   },
+   "home": 0.0,
+   "actuated": null,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "part_07 / item_26 / piece_10 / SBX520-16",
+     "text": "All drive cylinders and the radius 4.5 mm bearing-support hole share the X axis y=40,z=31 mm. Axial rotation is inferred. Continuous is a proposal based on motor/shaft geometry; absence of a modeled stop does not establish actual travel restrictions. Expert must confirm the type. +X is a coordinate sign convention, not an inferred motor command direction."
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[drive_rotation].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[drive_rotation].home",
+     "text": "0"
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.drive_transmission",
+     "text": "coupling: yes, a lead screw (the shaft turns inside a nut in the carriage crosshead). signed travel per revolution: unknown. rotational stops: none."
+    }
+   ],
+   "locked_pending": false,
+   "urdf_type": "continuous"
+  },
+  {
+   "name": "carriage_slide",
+   "type": "prismatic",
+   "parent": "base",
+   "child": "carriage",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "origin_m": [
+    0.131,
+    0.04,
+    0.031
+   ],
+   "limits": {
+    "lower": null,
+    "upper": null,
+    "effort": null,
+    "velocity": null,
+    "status": "pending"
+   },
+   "home": 0.0,
+   "actuated": null,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "SK-17-041 through bores and SK-17-026 / SK-17-033",
+     "text": "Two parallel fixed X guide rods constrain carriage motion to translation along X. The drive-shaft/carriage transmission is not specified by a smooth cylindrical shaft model. This joint is an independent DOF until the expert identifies any mechanical coupling; no pitch, coupling ratio, drive or travel range is invented."
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[carriage_slide].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[carriage_slide].home",
+     "text": "0"
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.drive_transmission",
+     "text": "coupling: yes, a lead screw (the shaft turns inside a nut in the carriage crosshead). signed travel per revolution: unknown. rotational stops: none."
+    }
+   ],
+   "locked_pending": true,
+   "urdf_type": "fixed"
+  },
+  {
+   "name": "clamp_hinge",
+   "type": "revolute",
+   "parent": "base",
+   "child": "syringe_clamp",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "origin_m": [
+    0.225,
+    0.066,
+    0.106
+   ],
+   "limits": {
+    "lower": null,
+    "upper": null,
+    "effort": null,
+    "velocity": null,
+    "status": "pending"
+   },
+   "home": 0.0,
+   "actuated": null,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "detail_C8 and unit_E8 cylindrical surfaces",
+     "text": "Fixed radius 2 mm pin spans x=214..236 mm and matching radius 2.1 mm clamp bore spans x=216..234 mm on y=66,z=106 mm. Rotational axis and a point on it are measured directly. Opening range and home angle are unknown."
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[clamp_hinge].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[clamp_hinge].home",
+     "text": "0"
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.syringe_retention",
+     "text": "- barrel_retention: the saddle supports it from below and the closed clamp holds it down; the flange also locates it along X. - plunger_push_or_capture: the upright only pushes the thumb pad. - plunger_spin_and_withdrawal: it does not spin, and it stays inside the barrel. - release_sequence: open the clamp upward, then lift the syringe out of the saddle."
+    }
+   ],
+   "locked_pending": true,
+   "urdf_type": "fixed"
+  },
+  {
+   "name": "plunger_slide",
+   "type": "prismatic",
+   "parent": "syringe_barrel",
+   "child": "syringe_plunger",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "origin_m": [
+    0.196,
+    0.04,
+    0.095
+   ],
+   "limits": {
+    "lower": null,
+    "upper": null,
+    "effort": null,
+    "velocity": null,
+    "status": "pending"
+   },
+   "home": 0.0,
+   "actuated": null,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "SK-17-043 / SK-17-049 coaxial barrel and piston surfaces",
+     "text": "Coaxial piston and barrel imply axial X translation. Barrel is the detachable articulation root; plunger remains a separate child, not welded to carriage. Possible free spin or complete plunger withdrawal and the contact/retention policy need expert input. The proposed prismatic reduction does not assert that an unkeyed piston cannot spin."
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[plunger_slide].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[plunger_slide].home",
+     "text": "0"
+    },
+    {
+     "kind": "interview",
+     "ref": "agent.syringe_retention",
+     "text": "- barrel_retention: the saddle supports it from below and the closed clamp holds it down; the flange also locates it along X. - plunger_push_or_capture: the upright only pushes the thumb pad. - plunger_spin_and_withdrawal: it does not spin, and it stays inside the barrel. - release_sequence: open the clamp upward, then lift the syringe out of the saddle."
+    }
+   ],
+   "locked_pending": true,
+   "urdf_type": "fixed"
+  }
+ ],
+ "functional_spaces": [
+  {
+   "name": "coupling_motor_shaft_bore",
+   "kind": "void",
+   "body": "drive_shaft",
+   "probes": 125,
+   "pieces_checked": 8,
+   "basis": "Measured coupling bore radius 2.5 mm, x=61..80 mm, receives motor shaft stub. Probe radius and end positions are inset 0.05 mm from CAD boundaries for numerical testing, not asserted mechanical clearance.",
+   "points_m": [
+    [
+     0.061995,
+     0.04,
+     0.031
+    ],
+    [
+     0.066247,
+     0.04,
+     0.031
+    ],
+    [
+     0.0705,
+     0.04,
+     0.031
+    ],
+    [
+     0.074752,
+     0.04,
+     0.031
+    ],
+    [
+     0.079005,
+     0.04,
+     0.031
+    ],
+    [
+     0.061995,
+     0.04,
+     0.029898
+    ],
+    [
+     0.066247,
+     0.04,
+     0.029898
+    ],
+    [
+     0.0705,
+     0.04,
+     0.029898
+    ],
+    [
+     0.074752,
+     0.04,
+     0.029898
+    ],
+    [
+     0.079005,
+     0.04,
+     0.029898
+    ],
+    [
+     0.061995,
+     0.040551,
+     0.030045
+    ],
+    [
+     0.066247,
+     0.040551,
+     0.030045
+    ],
+    [
+     0.0705,
+     0.040551,
+     0.030045
+    ],
+    [
+     0.074752,
+     0.040551,
+     0.030045
+    ],
+    [
+     0.079005,
+     0.040551,
+     0.030045
+    ],
+    [
+     0.061995,
+     0.040955,
+     0.030449
+    ],
+    [
+     0.066247,
+     0.040955,
+     0.030449
+    ],
+    [
+     0.0705,
+     0.040955,
+     0.030449
+    ],
+    [
+     0.074752,
+     0.040955,
+     0.030449
+    ],
+    [
+     0.079005,
+     0.040955,
+     0.030449
+    ],
+    [
+     0.061995,
+     0.041102,
+     0.031
+    ],
+    [
+     0.066247,
+     0.041102,
+     0.031
+    ],
+    [
+     0.0705,
+     0.041102,
+     0.031
+    ],
+    [
+     0.074752,
+     0.041102,
+     0.031
+    ],
+    [
+     0.079005,
+     0.041102,
+     0.031
+    ],
+    [
+     0.061995,
+     0.040955,
+     0.031551
+    ],
+    [
+     0.066247,
+     0.040955,
+     0.031551
+    ],
+    [
+     0.0705,
+     0.040955,
+     0.031551
+    ],
+    [
+     0.074752,
+     0.040955,
+     0.031551
+    ],
+    [
+     0.079005,
+     0.040955,
+     0.031551
+    ],
+    [
+     0.061995,
+     0.040551,
+     0.031955
+    ],
+    [
+     0.066247,
+     0.040551,
+     0.031955
+    ],
+    [
+     0.0705,
+     0.040551,
+     0.031955
+    ],
+    [
+     0.074752,
+     0.040551,
+     0.031955
+    ],
+    [
+     0.079005,
+     0.040551,
+     0.031955
+    ],
+    [
+     0.061995,
+     0.04,
+     0.032102
+    ],
+    [
+     0.066247,
+     0.04,
+     0.032102
+    ],
+    [
+     0.0705,
+     0.04,
+     0.032102
+    ],
+    [
+     0.074752,
+     0.04,
+     0.032102
+    ],
+    [
+     0.079005,
+     0.04,
+     0.032102
+    ],
+    [
+     0.061995,
+     0.039449,
+     0.031955
+    ],
+    [
+     0.066247,
+     0.039449,
+     0.031955
+    ],
+    [
+     0.0705,
+     0.039449,
+     0.031955
+    ],
+    [
+     0.074752,
+     0.039449,
+     0.031955
+    ],
+    [
+     0.079005,
+     0.039449,
+     0.031955
+    ],
+    [
+     0.061995,
+     0.039045,
+     0.031551
+    ],
+    [
+     0.066247,
+     0.039045,
+     0.031551
+    ],
+    [
+     0.0705,
+     0.039045,
+     0.031551
+    ],
+    [
+     0.074752,
+     0.039045,
+     0.031551
+    ],
+    [
+     0.079005,
+     0.039045,
+     0.031551
+    ],
+    [
+     0.061995,
+     0.038898,
+     0.031
+    ],
+    [
+     0.066247,
+     0.038898,
+     0.031
+    ],
+    [
+     0.0705,
+     0.038898,
+     0.031
+    ],
+    [
+     0.074752,
+     0.038898,
+     0.031
+    ],
+    [
+     0.079005,
+     0.038898,
+     0.031
+    ],
+    [
+     0.061995,
+     0.039045,
+     0.030449
+    ],
+    [
+     0.066247,
+     0.039045,
+     0.030449
+    ],
+    [
+     0.0705,
+     0.039045,
+     0.030449
+    ],
+    [
+     0.074752,
+     0.039045,
+     0.030449
+    ],
+    [
+     0.079005,
+     0.039045,
+     0.030449
+    ],
+    [
+     0.061995,
+     0.039449,
+     0.030045
+    ],
+    [
+     0.066247,
+     0.039449,
+     0.030045
+    ],
+    [
+     0.0705,
+     0.039449,
+     0.030045
+    ],
+    [
+     0.074752,
+     0.039449,
+     0.030045
+    ],
+    [
+     0.079005,
+     0.039449,
+     0.030045
+    ],
+    [
+     0.061995,
+     0.04,
+     0.028795
+    ],
+    [
+     0.066247,
+     0.04,
+     0.028795
+    ],
+    [
+     0.0705,
+     0.04,
+     0.028795
+    ],
+    [
+     0.074752,
+     0.04,
+     0.028795
+    ],
+    [
+     0.079005,
+     0.04,
+     0.028795
+    ],
+    [
+     0.061995,
+     0.041102,
+     0.02909
+    ],
+    [
+     0.066247,
+     0.041102,
+     0.02909
+    ],
+    [
+     0.0705,
+     0.041102,
+     0.02909
+    ],
+    [
+     0.074752,
+     0.041102,
+     0.02909
+    ],
+    [
+     0.079005,
+     0.041102,
+     0.02909
+    ],
+    [
+     0.061995,
+     0.04191,
+     0.029898
+    ],
+    [
+     0.066247,
+     0.04191,
+     0.029898
+    ],
+    [
+     0.0705,
+     0.04191,
+     0.029898
+    ],
+    [
+     0.074752,
+     0.04191,
+     0.029898
+    ],
+    [
+     0.079005,
+     0.04191,
+     0.029898
+    ],
+    [
+     0.061995,
+     0.042205,
+     0.031
+    ],
+    [
+     0.066247,
+     0.042205,
+     0.031
+    ],
+    [
+     0.0705,
+     0.042205,
+     0.031
+    ],
+    [
+     0.074752,
+     0.042205,
+     0.031
+    ],
+    [
+     0.079005,
+     0.042205,
+     0.031
+    ],
+    [
+     0.061995,
+     0.04191,
+     0.032102
+    ],
+    [
+     0.066247,
+     0.04191,
+     0.032102
+    ],
+    [
+     0.0705,
+     0.04191,
+     0.032102
+    ],
+    [
+     0.074752,
+     0.04191,
+     0.032102
+    ],
+    [
+     0.079005,
+     0.04191,
+     0.032102
+    ],
+    [
+     0.061995,
+     0.041102,
+     0.03291
+    ],
+    [
+     0.066247,
+     0.041102,
+     0.03291
+    ],
+    [
+     0.0705,
+     0.041102,
+     0.03291
+    ],
+    [
+     0.074752,
+     0.041102,
+     0.03291
+    ],
+    [
+     0.079005,
+     0.041102,
+     0.03291
+    ],
+    [
+     0.061995,
+     0.04,
+     0.033205
+    ],
+    [
+     0.066247,
+     0.04,
+     0.033205
+    ],
+    [
+     0.0705,
+     0.04,
+     0.033205
+    ],
+    [
+     0.074752,
+     0.04,
+     0.033205
+    ],
+    [
+     0.079005,
+     0.04,
+     0.033205
+    ],
+    [
+     0.061995,
+     0.038898,
+     0.03291
+    ],
+    [
+     0.066247,
+     0.038898,
+     0.03291
+    ],
+    [
+     0.0705,
+     0.038898,
+     0.03291
+    ],
+    [
+     0.074752,
+     0.038898,
+     0.03291
+    ],
+    [
+     0.079005,
+     0.038898,
+     0.03291
+    ],
+    [
+     0.061995,
+     0.03809,
+     0.032102
+    ],
+    [
+     0.066247,
+     0.03809,
+     0.032102
+    ],
+    [
+     0.0705,
+     0.03809,
+     0.032102
+    ],
+    [
+     0.074752,
+     0.03809,
+     0.032102
+    ],
+    [
+     0.079005,
+     0.03809,
+     0.032102
+    ],
+    [
+     0.061995,
+     0.037795,
+     0.031
+    ],
+    [
+     0.066247,
+     0.037795,
+     0.031
+    ],
+    [
+     0.0705,
+     0.037795,
+     0.031
+    ],
+    [
+     0.074752,
+     0.037795,
+     0.031
+    ],
+    [
+     0.079005,
+     0.037795,
+     0.031
+    ],
+    [
+     0.061995,
+     0.03809,
+     0.029898
+    ],
+    [
+     0.066247,
+     0.03809,
+     0.029898
+    ],
+    [
+     0.0705,
+     0.03809,
+     0.029898
+    ],
+    [
+     0.074752,
+     0.03809,
+     0.029898
+    ],
+    [
+     0.079005,
+     0.03809,
+     0.029898
+    ],
+    [
+     0.061995,
+     0.038898,
+     0.02909
+    ],
+    [
+     0.066247,
+     0.038898,
+     0.02909
+    ],
+    [
+     0.0705,
+     0.038898,
+     0.02909
+    ],
+    [
+     0.074752,
+     0.038898,
+     0.02909
+    ],
+    [
+     0.079005,
+     0.038898,
+     0.02909
+    ]
+   ],
+   "blocked": 10,
+   "blocked_indices": [
+    85,
+    86,
+    87,
+    88,
+    89,
+    95,
+    96,
+    97,
+    98,
+    99
+   ],
+   "passed": false
+  },
+  {
+   "name": "left_drive_bearing_bore",
+   "kind": "void",
+   "body": "base",
+   "probes": 125,
+   "pieces_checked": 33,
+   "basis": "Measured radius 4.5 mm through bore at x=80..90 mm in SBX520-16 receives the rotating center shaft. Probes inset 0.05 mm.",
+   "points_m": [
+    [
+     0.080545,
+     0.04,
+     0.031
+    ],
+    [
+     0.082772,
+     0.04,
+     0.031
+    ],
+    [
+     0.085,
+     0.04,
+     0.031
+    ],
+    [
+     0.087228,
+     0.04,
+     0.031
+    ],
+    [
+     0.089455,
+     0.04,
+     0.031
+    ],
+    [
+     0.080545,
+     0.04,
+     0.028998
+    ],
+    [
+     0.082772,
+     0.04,
+     0.028998
+    ],
+    [
+     0.085,
+     0.04,
+     0.028998
+    ],
+    [
+     0.087228,
+     0.04,
+     0.028998
+    ],
+    [
+     0.089455,
+     0.04,
+     0.028998
+    ],
+    [
+     0.080545,
+     0.041001,
+     0.029266
+    ],
+    [
+     0.082772,
+     0.041001,
+     0.029266
+    ],
+    [
+     0.085,
+     0.041001,
+     0.029266
+    ],
+    [
+     0.087228,
+     0.041001,
+     0.029266
+    ],
+    [
+     0.089455,
+     0.041001,
+     0.029266
+    ],
+    [
+     0.080545,
+     0.041734,
+     0.029999
+    ],
+    [
+     0.082772,
+     0.041734,
+     0.029999
+    ],
+    [
+     0.085,
+     0.041734,
+     0.029999
+    ],
+    [
+     0.087228,
+     0.041734,
+     0.029999
+    ],
+    [
+     0.089455,
+     0.041734,
+     0.029999
+    ],
+    [
+     0.080545,
+     0.042002,
+     0.031
+    ],
+    [
+     0.082772,
+     0.042002,
+     0.031
+    ],
+    [
+     0.085,
+     0.042002,
+     0.031
+    ],
+    [
+     0.087228,
+     0.042002,
+     0.031
+    ],
+    [
+     0.089455,
+     0.042002,
+     0.031
+    ],
+    [
+     0.080545,
+     0.041734,
+     0.032001
+    ],
+    [
+     0.082772,
+     0.041734,
+     0.032001
+    ],
+    [
+     0.085,
+     0.041734,
+     0.032001
+    ],
+    [
+     0.087228,
+     0.041734,
+     0.032001
+    ],
+    [
+     0.089455,
+     0.041734,
+     0.032001
+    ],
+    [
+     0.080545,
+     0.041001,
+     0.032734
+    ],
+    [
+     0.082772,
+     0.041001,
+     0.032734
+    ],
+    [
+     0.085,
+     0.041001,
+     0.032734
+    ],
+    [
+     0.087228,
+     0.041001,
+     0.032734
+    ],
+    [
+     0.089455,
+     0.041001,
+     0.032734
+    ],
+    [
+     0.080545,
+     0.04,
+     0.033002
+    ],
+    [
+     0.082772,
+     0.04,
+     0.033002
+    ],
+    [
+     0.085,
+     0.04,
+     0.033002
+    ],
+    [
+     0.087228,
+     0.04,
+     0.033002
+    ],
+    [
+     0.089455,
+     0.04,
+     0.033002
+    ],
+    [
+     0.080545,
+     0.038999,
+     0.032734
+    ],
+    [
+     0.082772,
+     0.038999,
+     0.032734
+    ],
+    [
+     0.085,
+     0.038999,
+     0.032734
+    ],
+    [
+     0.087228,
+     0.038999,
+     0.032734
+    ],
+    [
+     0.089455,
+     0.038999,
+     0.032734
+    ],
+    [
+     0.080545,
+     0.038266,
+     0.032001
+    ],
+    [
+     0.082772,
+     0.038266,
+     0.032001
+    ],
+    [
+     0.085,
+     0.038266,
+     0.032001
+    ],
+    [
+     0.087228,
+     0.038266,
+     0.032001
+    ],
+    [
+     0.089455,
+     0.038266,
+     0.032001
+    ],
+    [
+     0.080545,
+     0.037998,
+     0.031
+    ],
+    [
+     0.082772,
+     0.037998,
+     0.031
+    ],
+    [
+     0.085,
+     0.037998,
+     0.031
+    ],
+    [
+     0.087228,
+     0.037998,
+     0.031
+    ],
+    [
+     0.089455,
+     0.037998,
+     0.031
+    ],
+    [
+     0.080545,
+     0.038266,
+     0.029999
+    ],
+    [
+     0.082772,
+     0.038266,
+     0.029999
+    ],
+    [
+     0.085,
+     0.038266,
+     0.029999
+    ],
+    [
+     0.087228,
+     0.038266,
+     0.029999
+    ],
+    [
+     0.089455,
+     0.038266,
+     0.029999
+    ],
+    [
+     0.080545,
+     0.038999,
+     0.029266
+    ],
+    [
+     0.082772,
+     0.038999,
+     0.029266
+    ],
+    [
+     0.085,
+     0.038999,
+     0.029266
+    ],
+    [
+     0.087228,
+     0.038999,
+     0.029266
+    ],
+    [
+     0.089455,
+     0.038999,
+     0.029266
+    ],
+    [
+     0.080545,
+     0.04,
+     0.026995
+    ],
+    [
+     0.082772,
+     0.04,
+     0.026995
+    ],
+    [
+     0.085,
+     0.04,
+     0.026995
+    ],
+    [
+     0.087228,
+     0.04,
+     0.026995
+    ],
+    [
+     0.089455,
+     0.04,
+     0.026995
+    ],
+    [
+     0.080545,
+     0.042002,
+     0.027532
+    ],
+    [
+     0.082772,
+     0.042002,
+     0.027532
+    ],
+    [
+     0.085,
+     0.042002,
+     0.027532
+    ],
+    [
+     0.087228,
+     0.042002,
+     0.027532
+    ],
+    [
+     0.089455,
+     0.042002,
+     0.027532
+    ],
+    [
+     0.080545,
+     0.043468,
+     0.028998
+    ],
+    [
+     0.082772,
+     0.043468,
+     0.028998
+    ],
+    [
+     0.085,
+     0.043468,
+     0.028998
+    ],
+    [
+     0.087228,
+     0.043468,
+     0.028998
+    ],
+    [
+     0.089455,
+     0.043468,
+     0.028998
+    ],
+    [
+     0.080545,
+     0.044005,
+     0.031
+    ],
+    [
+     0.082772,
+     0.044005,
+     0.031
+    ],
+    [
+     0.085,
+     0.044005,
+     0.031
+    ],
+    [
+     0.087228,
+     0.044005,
+     0.031
+    ],
+    [
+     0.089455,
+     0.044005,
+     0.031
+    ],
+    [
+     0.080545,
+     0.043468,
+     0.033002
+    ],
+    [
+     0.082772,
+     0.043468,
+     0.033002
+    ],
+    [
+     0.085,
+     0.043468,
+     0.033002
+    ],
+    [
+     0.087228,
+     0.043468,
+     0.033002
+    ],
+    [
+     0.089455,
+     0.043468,
+     0.033002
+    ],
+    [
+     0.080545,
+     0.042003,
+     0.034468
+    ],
+    [
+     0.082772,
+     0.042003,
+     0.034468
+    ],
+    [
+     0.085,
+     0.042003,
+     0.034468
+    ],
+    [
+     0.087228,
+     0.042003,
+     0.034468
+    ],
+    [
+     0.089455,
+     0.042003,
+     0.034468
+    ],
+    [
+     0.080545,
+     0.04,
+     0.035005
+    ],
+    [
+     0.082772,
+     0.04,
+     0.035005
+    ],
+    [
+     0.085,
+     0.04,
+     0.035005
+    ],
+    [
+     0.087228,
+     0.04,
+     0.035005
+    ],
+    [
+     0.089455,
+     0.04,
+     0.035005
+    ],
+    [
+     0.080545,
+     0.037998,
+     0.034468
+    ],
+    [
+     0.082772,
+     0.037998,
+     0.034468
+    ],
+    [
+     0.085,
+     0.037998,
+     0.034468
+    ],
+    [
+     0.087228,
+     0.037998,
+     0.034468
+    ],
+    [
+     0.089455,
+     0.037998,
+     0.034468
+    ],
+    [
+     0.080545,
+     0.036532,
+     0.033003
+    ],
+    [
+     0.082772,
+     0.036532,
+     0.033003
+    ],
+    [
+     0.085,
+     0.036532,
+     0.033003
+    ],
+    [
+     0.087228,
+     0.036532,
+     0.033003
+    ],
+    [
+     0.089455,
+     0.036532,
+     0.033003
+    ],
+    [
+     0.080545,
+     0.035995,
+     0.031
+    ],
+    [
+     0.082772,
+     0.035995,
+     0.031
+    ],
+    [
+     0.085,
+     0.035995,
+     0.031
+    ],
+    [
+     0.087228,
+     0.035995,
+     0.031
+    ],
+    [
+     0.089455,
+     0.035995,
+     0.031
+    ],
+    [
+     0.080545,
+     0.036532,
+     0.028998
+    ],
+    [
+     0.082772,
+     0.036532,
+     0.028998
+    ],
+    [
+     0.085,
+     0.036532,
+     0.028998
+    ],
+    [
+     0.087228,
+     0.036532,
+     0.028998
+    ],
+    [
+     0.089455,
+     0.036532,
+     0.028998
+    ],
+    [
+     0.080545,
+     0.037998,
+     0.027532
+    ],
+    [
+     0.082772,
+     0.037998,
+     0.027532
+    ],
+    [
+     0.085,
+     0.037998,
+     0.027532
+    ],
+    [
+     0.087228,
+     0.037998,
+     0.027532
+    ],
+    [
+     0.089455,
+     0.037998,
+     0.027532
+    ]
+   ],
+   "blocked": 40,
+   "blocked_indices": [
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124
+   ],
+   "passed": false
+  },
+  {
+   "name": "saddle_drive_shaft_bore",
+   "kind": "void",
+   "body": "base",
+   "probes": 125,
+   "pieces_checked": 33,
+   "basis": "Measured radius 4.5 mm through bore in SK-17-037 at x=200..250 mm receives the drive shaft below the syringe saddle. Probes inset 0.05 mm.",
+   "points_m": [
+    [
+     0.202545,
+     0.04,
+     0.031
+    ],
+    [
+     0.213772,
+     0.04,
+     0.031
+    ],
+    [
+     0.225,
+     0.04,
+     0.031
+    ],
+    [
+     0.236228,
+     0.04,
+     0.031
+    ],
+    [
+     0.247455,
+     0.04,
+     0.031
+    ],
+    [
+     0.202545,
+     0.04,
+     0.028998
+    ],
+    [
+     0.213772,
+     0.04,
+     0.028998
+    ],
+    [
+     0.225,
+     0.04,
+     0.028998
+    ],
+    [
+     0.236228,
+     0.04,
+     0.028998
+    ],
+    [
+     0.247455,
+     0.04,
+     0.028998
+    ],
+    [
+     0.202545,
+     0.041001,
+     0.029266
+    ],
+    [
+     0.213772,
+     0.041001,
+     0.029266
+    ],
+    [
+     0.225,
+     0.041001,
+     0.029266
+    ],
+    [
+     0.236228,
+     0.041001,
+     0.029266
+    ],
+    [
+     0.247455,
+     0.041001,
+     0.029266
+    ],
+    [
+     0.202545,
+     0.041734,
+     0.029999
+    ],
+    [
+     0.213772,
+     0.041734,
+     0.029999
+    ],
+    [
+     0.225,
+     0.041734,
+     0.029999
+    ],
+    [
+     0.236228,
+     0.041734,
+     0.029999
+    ],
+    [
+     0.247455,
+     0.041734,
+     0.029999
+    ],
+    [
+     0.202545,
+     0.042002,
+     0.031
+    ],
+    [
+     0.213772,
+     0.042002,
+     0.031
+    ],
+    [
+     0.225,
+     0.042002,
+     0.031
+    ],
+    [
+     0.236228,
+     0.042002,
+     0.031
+    ],
+    [
+     0.247455,
+     0.042002,
+     0.031
+    ],
+    [
+     0.202545,
+     0.041734,
+     0.032001
+    ],
+    [
+     0.213772,
+     0.041734,
+     0.032001
+    ],
+    [
+     0.225,
+     0.041734,
+     0.032001
+    ],
+    [
+     0.236228,
+     0.041734,
+     0.032001
+    ],
+    [
+     0.247455,
+     0.041734,
+     0.032001
+    ],
+    [
+     0.202545,
+     0.041001,
+     0.032734
+    ],
+    [
+     0.213772,
+     0.041001,
+     0.032734
+    ],
+    [
+     0.225,
+     0.041001,
+     0.032734
+    ],
+    [
+     0.236228,
+     0.041001,
+     0.032734
+    ],
+    [
+     0.247455,
+     0.041001,
+     0.032734
+    ],
+    [
+     0.202545,
+     0.04,
+     0.033002
+    ],
+    [
+     0.213772,
+     0.04,
+     0.033002
+    ],
+    [
+     0.225,
+     0.04,
+     0.033002
+    ],
+    [
+     0.236228,
+     0.04,
+     0.033002
+    ],
+    [
+     0.247455,
+     0.04,
+     0.033002
+    ],
+    [
+     0.202545,
+     0.038999,
+     0.032734
+    ],
+    [
+     0.213772,
+     0.038999,
+     0.032734
+    ],
+    [
+     0.225,
+     0.038999,
+     0.032734
+    ],
+    [
+     0.236228,
+     0.038999,
+     0.032734
+    ],
+    [
+     0.247455,
+     0.038999,
+     0.032734
+    ],
+    [
+     0.202545,
+     0.038266,
+     0.032001
+    ],
+    [
+     0.213772,
+     0.038266,
+     0.032001
+    ],
+    [
+     0.225,
+     0.038266,
+     0.032001
+    ],
+    [
+     0.236228,
+     0.038266,
+     0.032001
+    ],
+    [
+     0.247455,
+     0.038266,
+     0.032001
+    ],
+    [
+     0.202545,
+     0.037998,
+     0.031
+    ],
+    [
+     0.213772,
+     0.037998,
+     0.031
+    ],
+    [
+     0.225,
+     0.037998,
+     0.031
+    ],
+    [
+     0.236228,
+     0.037998,
+     0.031
+    ],
+    [
+     0.247455,
+     0.037998,
+     0.031
+    ],
+    [
+     0.202545,
+     0.038266,
+     0.029999
+    ],
+    [
+     0.213772,
+     0.038266,
+     0.029999
+    ],
+    [
+     0.225,
+     0.038266,
+     0.029999
+    ],
+    [
+     0.236228,
+     0.038266,
+     0.029999
+    ],
+    [
+     0.247455,
+     0.038266,
+     0.029999
+    ],
+    [
+     0.202545,
+     0.038999,
+     0.029266
+    ],
+    [
+     0.213772,
+     0.038999,
+     0.029266
+    ],
+    [
+     0.225,
+     0.038999,
+     0.029266
+    ],
+    [
+     0.236228,
+     0.038999,
+     0.029266
+    ],
+    [
+     0.247455,
+     0.038999,
+     0.029266
+    ],
+    [
+     0.202545,
+     0.04,
+     0.026995
+    ],
+    [
+     0.213772,
+     0.04,
+     0.026995
+    ],
+    [
+     0.225,
+     0.04,
+     0.026995
+    ],
+    [
+     0.236228,
+     0.04,
+     0.026995
+    ],
+    [
+     0.247455,
+     0.04,
+     0.026995
+    ],
+    [
+     0.202545,
+     0.042002,
+     0.027532
+    ],
+    [
+     0.213772,
+     0.042002,
+     0.027532
+    ],
+    [
+     0.225,
+     0.042002,
+     0.027532
+    ],
+    [
+     0.236228,
+     0.042002,
+     0.027532
+    ],
+    [
+     0.247455,
+     0.042002,
+     0.027532
+    ],
+    [
+     0.202545,
+     0.043468,
+     0.028998
+    ],
+    [
+     0.213772,
+     0.043468,
+     0.028998
+    ],
+    [
+     0.225,
+     0.043468,
+     0.028998
+    ],
+    [
+     0.236228,
+     0.043468,
+     0.028998
+    ],
+    [
+     0.247455,
+     0.043468,
+     0.028998
+    ],
+    [
+     0.202545,
+     0.044005,
+     0.031
+    ],
+    [
+     0.213772,
+     0.044005,
+     0.031
+    ],
+    [
+     0.225,
+     0.044005,
+     0.031
+    ],
+    [
+     0.236228,
+     0.044005,
+     0.031
+    ],
+    [
+     0.247455,
+     0.044005,
+     0.031
+    ],
+    [
+     0.202545,
+     0.043468,
+     0.033002
+    ],
+    [
+     0.213772,
+     0.043468,
+     0.033002
+    ],
+    [
+     0.225,
+     0.043468,
+     0.033002
+    ],
+    [
+     0.236228,
+     0.043468,
+     0.033002
+    ],
+    [
+     0.247455,
+     0.043468,
+     0.033002
+    ],
+    [
+     0.202545,
+     0.042003,
+     0.034468
+    ],
+    [
+     0.213772,
+     0.042003,
+     0.034468
+    ],
+    [
+     0.225,
+     0.042003,
+     0.034468
+    ],
+    [
+     0.236228,
+     0.042003,
+     0.034468
+    ],
+    [
+     0.247455,
+     0.042003,
+     0.034468
+    ],
+    [
+     0.202545,
+     0.04,
+     0.035005
+    ],
+    [
+     0.213772,
+     0.04,
+     0.035005
+    ],
+    [
+     0.225,
+     0.04,
+     0.035005
+    ],
+    [
+     0.236228,
+     0.04,
+     0.035005
+    ],
+    [
+     0.247455,
+     0.04,
+     0.035005
+    ],
+    [
+     0.202545,
+     0.037998,
+     0.034468
+    ],
+    [
+     0.213772,
+     0.037998,
+     0.034468
+    ],
+    [
+     0.225,
+     0.037998,
+     0.034468
+    ],
+    [
+     0.236228,
+     0.037998,
+     0.034468
+    ],
+    [
+     0.247455,
+     0.037998,
+     0.034468
+    ],
+    [
+     0.202545,
+     0.036532,
+     0.033003
+    ],
+    [
+     0.213772,
+     0.036532,
+     0.033003
+    ],
+    [
+     0.225,
+     0.036532,
+     0.033003
+    ],
+    [
+     0.236228,
+     0.036532,
+     0.033003
+    ],
+    [
+     0.247455,
+     0.036532,
+     0.033003
+    ],
+    [
+     0.202545,
+     0.035995,
+     0.031
+    ],
+    [
+     0.213772,
+     0.035995,
+     0.031
+    ],
+    [
+     0.225,
+     0.035995,
+     0.031
+    ],
+    [
+     0.236228,
+     0.035995,
+     0.031
+    ],
+    [
+     0.247455,
+     0.035995,
+     0.031
+    ],
+    [
+     0.202545,
+     0.036532,
+     0.028998
+    ],
+    [
+     0.213772,
+     0.036532,
+     0.028998
+    ],
+    [
+     0.225,
+     0.036532,
+     0.028998
+    ],
+    [
+     0.236228,
+     0.036532,
+     0.028998
+    ],
+    [
+     0.247455,
+     0.036532,
+     0.028998
+    ],
+    [
+     0.202545,
+     0.037998,
+     0.027532
+    ],
+    [
+     0.213772,
+     0.037998,
+     0.027532
+    ],
+    [
+     0.225,
+     0.037998,
+     0.027532
+    ],
+    [
+     0.236228,
+     0.037998,
+     0.027532
+    ],
+    [
+     0.247455,
+     0.037998,
+     0.027532
+    ]
+   ],
+   "blocked": 45,
+   "blocked_indices": [
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    100,
+    101,
+    102,
+    103,
+    104,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119
+   ],
+   "passed": false
+  },
+  {
+   "name": "carriage_front_guide_bore",
+   "kind": "void",
+   "body": "carriage",
+   "probes": 125,
+   "pieces_checked": 18,
+   "basis": "Measured radius 4.2 mm X bore in SK-17-041 at x=116..146 mm receives guide rod SK-17-026. Probes inset 0.05 mm.",
+   "points_m": [
+    [
+     0.117545,
+     0.02,
+     0.031
+    ],
+    [
+     0.124273,
+     0.02,
+     0.031
+    ],
+    [
+     0.131,
+     0.02,
+     0.031
+    ],
+    [
+     0.137728,
+     0.02,
+     0.031
+    ],
+    [
+     0.144455,
+     0.02,
+     0.031
+    ],
+    [
+     0.117545,
+     0.02,
+     0.029132
+    ],
+    [
+     0.124273,
+     0.02,
+     0.029132
+    ],
+    [
+     0.131,
+     0.02,
+     0.029132
+    ],
+    [
+     0.137728,
+     0.02,
+     0.029132
+    ],
+    [
+     0.144455,
+     0.02,
+     0.029132
+    ],
+    [
+     0.117545,
+     0.020934,
+     0.029383
+    ],
+    [
+     0.124273,
+     0.020934,
+     0.029383
+    ],
+    [
+     0.131,
+     0.020934,
+     0.029383
+    ],
+    [
+     0.137728,
+     0.020934,
+     0.029383
+    ],
+    [
+     0.144455,
+     0.020934,
+     0.029383
+    ],
+    [
+     0.117545,
+     0.021617,
+     0.030066
+    ],
+    [
+     0.124273,
+     0.021617,
+     0.030066
+    ],
+    [
+     0.131,
+     0.021617,
+     0.030066
+    ],
+    [
+     0.137728,
+     0.021617,
+     0.030066
+    ],
+    [
+     0.144455,
+     0.021617,
+     0.030066
+    ],
+    [
+     0.117545,
+     0.021868,
+     0.031
+    ],
+    [
+     0.124273,
+     0.021868,
+     0.031
+    ],
+    [
+     0.131,
+     0.021868,
+     0.031
+    ],
+    [
+     0.137728,
+     0.021868,
+     0.031
+    ],
+    [
+     0.144455,
+     0.021868,
+     0.031
+    ],
+    [
+     0.117545,
+     0.021617,
+     0.031934
+    ],
+    [
+     0.124273,
+     0.021617,
+     0.031934
+    ],
+    [
+     0.131,
+     0.021617,
+     0.031934
+    ],
+    [
+     0.137728,
+     0.021617,
+     0.031934
+    ],
+    [
+     0.144455,
+     0.021617,
+     0.031934
+    ],
+    [
+     0.117545,
+     0.020934,
+     0.032617
+    ],
+    [
+     0.124273,
+     0.020934,
+     0.032617
+    ],
+    [
+     0.131,
+     0.020934,
+     0.032617
+    ],
+    [
+     0.137728,
+     0.020934,
+     0.032617
+    ],
+    [
+     0.144455,
+     0.020934,
+     0.032617
+    ],
+    [
+     0.117545,
+     0.02,
+     0.032868
+    ],
+    [
+     0.124273,
+     0.02,
+     0.032868
+    ],
+    [
+     0.131,
+     0.02,
+     0.032868
+    ],
+    [
+     0.137728,
+     0.02,
+     0.032868
+    ],
+    [
+     0.144455,
+     0.02,
+     0.032868
+    ],
+    [
+     0.117545,
+     0.019066,
+     0.032617
+    ],
+    [
+     0.124273,
+     0.019066,
+     0.032617
+    ],
+    [
+     0.131,
+     0.019066,
+     0.032617
+    ],
+    [
+     0.137728,
+     0.019066,
+     0.032617
+    ],
+    [
+     0.144455,
+     0.019066,
+     0.032617
+    ],
+    [
+     0.117545,
+     0.018383,
+     0.031934
+    ],
+    [
+     0.124273,
+     0.018383,
+     0.031934
+    ],
+    [
+     0.131,
+     0.018383,
+     0.031934
+    ],
+    [
+     0.137728,
+     0.018383,
+     0.031934
+    ],
+    [
+     0.144455,
+     0.018383,
+     0.031934
+    ],
+    [
+     0.117545,
+     0.018132,
+     0.031
+    ],
+    [
+     0.124273,
+     0.018132,
+     0.031
+    ],
+    [
+     0.131,
+     0.018132,
+     0.031
+    ],
+    [
+     0.137728,
+     0.018132,
+     0.031
+    ],
+    [
+     0.144455,
+     0.018132,
+     0.031
+    ],
+    [
+     0.117545,
+     0.018383,
+     0.030066
+    ],
+    [
+     0.124273,
+     0.018383,
+     0.030066
+    ],
+    [
+     0.131,
+     0.018383,
+     0.030066
+    ],
+    [
+     0.137728,
+     0.018383,
+     0.030066
+    ],
+    [
+     0.144455,
+     0.018383,
+     0.030066
+    ],
+    [
+     0.117545,
+     0.019066,
+     0.029383
+    ],
+    [
+     0.124273,
+     0.019066,
+     0.029383
+    ],
+    [
+     0.131,
+     0.019066,
+     0.029383
+    ],
+    [
+     0.137728,
+     0.019066,
+     0.029383
+    ],
+    [
+     0.144455,
+     0.019066,
+     0.029383
+    ],
+    [
+     0.117545,
+     0.02,
+     0.027265
+    ],
+    [
+     0.124273,
+     0.02,
+     0.027265
+    ],
+    [
+     0.131,
+     0.02,
+     0.027265
+    ],
+    [
+     0.137728,
+     0.02,
+     0.027265
+    ],
+    [
+     0.144455,
+     0.02,
+     0.027265
+    ],
+    [
+     0.117545,
+     0.021868,
+     0.027765
+    ],
+    [
+     0.124273,
+     0.021868,
+     0.027765
+    ],
+    [
+     0.131,
+     0.021868,
+     0.027765
+    ],
+    [
+     0.137728,
+     0.021868,
+     0.027765
+    ],
+    [
+     0.144455,
+     0.021868,
+     0.027765
+    ],
+    [
+     0.117545,
+     0.023235,
+     0.029132
+    ],
+    [
+     0.124273,
+     0.023235,
+     0.029132
+    ],
+    [
+     0.131,
+     0.023235,
+     0.029132
+    ],
+    [
+     0.137728,
+     0.023235,
+     0.029132
+    ],
+    [
+     0.144455,
+     0.023235,
+     0.029132
+    ],
+    [
+     0.117545,
+     0.023735,
+     0.031
+    ],
+    [
+     0.124273,
+     0.023735,
+     0.031
+    ],
+    [
+     0.131,
+     0.023735,
+     0.031
+    ],
+    [
+     0.137728,
+     0.023735,
+     0.031
+    ],
+    [
+     0.144455,
+     0.023735,
+     0.031
+    ],
+    [
+     0.117545,
+     0.023235,
+     0.032868
+    ],
+    [
+     0.124273,
+     0.023235,
+     0.032868
+    ],
+    [
+     0.131,
+     0.023235,
+     0.032868
+    ],
+    [
+     0.137728,
+     0.023235,
+     0.032868
+    ],
+    [
+     0.144455,
+     0.023235,
+     0.032868
+    ],
+    [
+     0.117545,
+     0.021868,
+     0.034235
+    ],
+    [
+     0.124273,
+     0.021868,
+     0.034235
+    ],
+    [
+     0.131,
+     0.021868,
+     0.034235
+    ],
+    [
+     0.137728,
+     0.021868,
+     0.034235
+    ],
+    [
+     0.144455,
+     0.021868,
+     0.034235
+    ],
+    [
+     0.117545,
+     0.02,
+     0.034735
+    ],
+    [
+     0.124273,
+     0.02,
+     0.034735
+    ],
+    [
+     0.131,
+     0.02,
+     0.034735
+    ],
+    [
+     0.137728,
+     0.02,
+     0.034735
+    ],
+    [
+     0.144455,
+     0.02,
+     0.034735
+    ],
+    [
+     0.117545,
+     0.018133,
+     0.034235
+    ],
+    [
+     0.124273,
+     0.018133,
+     0.034235
+    ],
+    [
+     0.131,
+     0.018133,
+     0.034235
+    ],
+    [
+     0.137728,
+     0.018133,
+     0.034235
+    ],
+    [
+     0.144455,
+     0.018133,
+     0.034235
+    ],
+    [
+     0.117545,
+     0.016765,
+     0.032868
+    ],
+    [
+     0.124273,
+     0.016765,
+     0.032868
+    ],
+    [
+     0.131,
+     0.016765,
+     0.032868
+    ],
+    [
+     0.137728,
+     0.016765,
+     0.032868
+    ],
+    [
+     0.144455,
+     0.016765,
+     0.032868
+    ],
+    [
+     0.117545,
+     0.016265,
+     0.031
+    ],
+    [
+     0.124273,
+     0.016265,
+     0.031
+    ],
+    [
+     0.131,
+     0.016265,
+     0.031
+    ],
+    [
+     0.137728,
+     0.016265,
+     0.031
+    ],
+    [
+     0.144455,
+     0.016265,
+     0.031
+    ],
+    [
+     0.117545,
+     0.016765,
+     0.029133
+    ],
+    [
+     0.124273,
+     0.016765,
+     0.029133
+    ],
+    [
+     0.131,
+     0.016765,
+     0.029133
+    ],
+    [
+     0.137728,
+     0.016765,
+     0.029133
+    ],
+    [
+     0.144455,
+     0.016765,
+     0.029133
+    ],
+    [
+     0.117545,
+     0.018132,
+     0.027765
+    ],
+    [
+     0.124273,
+     0.018132,
+     0.027765
+    ],
+    [
+     0.131,
+     0.018132,
+     0.027765
+    ],
+    [
+     0.137728,
+     0.018132,
+     0.027765
+    ],
+    [
+     0.144455,
+     0.018132,
+     0.027765
+    ]
+   ],
+   "blocked": 35,
+   "blocked_indices": [
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    115,
+    116,
+    117,
+    118,
+    119
+   ],
+   "passed": false
+  },
+  {
+   "name": "carriage_center_drive_bore",
+   "kind": "void",
+   "body": "carriage",
+   "probes": 125,
+   "pieces_checked": 18,
+   "basis": "Measured radius 4.2 mm X bore in SK-17-041 at x=116..146 mm receives center shaft item_26. Probes inset 0.05 mm; preserve even if later a screw transmission is specified.",
+   "points_m": [
+    [
+     0.117545,
+     0.04,
+     0.031
+    ],
+    [
+     0.124273,
+     0.04,
+     0.031
+    ],
+    [
+     0.131,
+     0.04,
+     0.031
+    ],
+    [
+     0.137728,
+     0.04,
+     0.031
+    ],
+    [
+     0.144455,
+     0.04,
+     0.031
+    ],
+    [
+     0.117545,
+     0.04,
+     0.029132
+    ],
+    [
+     0.124273,
+     0.04,
+     0.029132
+    ],
+    [
+     0.131,
+     0.04,
+     0.029132
+    ],
+    [
+     0.137728,
+     0.04,
+     0.029132
+    ],
+    [
+     0.144455,
+     0.04,
+     0.029132
+    ],
+    [
+     0.117545,
+     0.040934,
+     0.029383
+    ],
+    [
+     0.124273,
+     0.040934,
+     0.029383
+    ],
+    [
+     0.131,
+     0.040934,
+     0.029383
+    ],
+    [
+     0.137728,
+     0.040934,
+     0.029383
+    ],
+    [
+     0.144455,
+     0.040934,
+     0.029383
+    ],
+    [
+     0.117545,
+     0.041617,
+     0.030066
+    ],
+    [
+     0.124273,
+     0.041617,
+     0.030066
+    ],
+    [
+     0.131,
+     0.041617,
+     0.030066
+    ],
+    [
+     0.137728,
+     0.041617,
+     0.030066
+    ],
+    [
+     0.144455,
+     0.041617,
+     0.030066
+    ],
+    [
+     0.117545,
+     0.041868,
+     0.031
+    ],
+    [
+     0.124273,
+     0.041868,
+     0.031
+    ],
+    [
+     0.131,
+     0.041868,
+     0.031
+    ],
+    [
+     0.137728,
+     0.041868,
+     0.031
+    ],
+    [
+     0.144455,
+     0.041868,
+     0.031
+    ],
+    [
+     0.117545,
+     0.041617,
+     0.031934
+    ],
+    [
+     0.124273,
+     0.041617,
+     0.031934
+    ],
+    [
+     0.131,
+     0.041617,
+     0.031934
+    ],
+    [
+     0.137728,
+     0.041617,
+     0.031934
+    ],
+    [
+     0.144455,
+     0.041617,
+     0.031934
+    ],
+    [
+     0.117545,
+     0.040934,
+     0.032617
+    ],
+    [
+     0.124273,
+     0.040934,
+     0.032617
+    ],
+    [
+     0.131,
+     0.040934,
+     0.032617
+    ],
+    [
+     0.137728,
+     0.040934,
+     0.032617
+    ],
+    [
+     0.144455,
+     0.040934,
+     0.032617
+    ],
+    [
+     0.117545,
+     0.04,
+     0.032868
+    ],
+    [
+     0.124273,
+     0.04,
+     0.032868
+    ],
+    [
+     0.131,
+     0.04,
+     0.032868
+    ],
+    [
+     0.137728,
+     0.04,
+     0.032868
+    ],
+    [
+     0.144455,
+     0.04,
+     0.032868
+    ],
+    [
+     0.117545,
+     0.039066,
+     0.032617
+    ],
+    [
+     0.124273,
+     0.039066,
+     0.032617
+    ],
+    [
+     0.131,
+     0.039066,
+     0.032617
+    ],
+    [
+     0.137728,
+     0.039066,
+     0.032617
+    ],
+    [
+     0.144455,
+     0.039066,
+     0.032617
+    ],
+    [
+     0.117545,
+     0.038383,
+     0.031934
+    ],
+    [
+     0.124273,
+     0.038383,
+     0.031934
+    ],
+    [
+     0.131,
+     0.038383,
+     0.031934
+    ],
+    [
+     0.137728,
+     0.038383,
+     0.031934
+    ],
+    [
+     0.144455,
+     0.038383,
+     0.031934
+    ],
+    [
+     0.117545,
+     0.038132,
+     0.031
+    ],
+    [
+     0.124273,
+     0.038132,
+     0.031
+    ],
+    [
+     0.131,
+     0.038132,
+     0.031
+    ],
+    [
+     0.137728,
+     0.038132,
+     0.031
+    ],
+    [
+     0.144455,
+     0.038132,
+     0.031
+    ],
+    [
+     0.117545,
+     0.038383,
+     0.030066
+    ],
+    [
+     0.124273,
+     0.038383,
+     0.030066
+    ],
+    [
+     0.131,
+     0.038383,
+     0.030066
+    ],
+    [
+     0.137728,
+     0.038383,
+     0.030066
+    ],
+    [
+     0.144455,
+     0.038383,
+     0.030066
+    ],
+    [
+     0.117545,
+     0.039066,
+     0.029383
+    ],
+    [
+     0.124273,
+     0.039066,
+     0.029383
+    ],
+    [
+     0.131,
+     0.039066,
+     0.029383
+    ],
+    [
+     0.137728,
+     0.039066,
+     0.029383
+    ],
+    [
+     0.144455,
+     0.039066,
+     0.029383
+    ],
+    [
+     0.117545,
+     0.04,
+     0.027265
+    ],
+    [
+     0.124273,
+     0.04,
+     0.027265
+    ],
+    [
+     0.131,
+     0.04,
+     0.027265
+    ],
+    [
+     0.137728,
+     0.04,
+     0.027265
+    ],
+    [
+     0.144455,
+     0.04,
+     0.027265
+    ],
+    [
+     0.117545,
+     0.041868,
+     0.027765
+    ],
+    [
+     0.124273,
+     0.041868,
+     0.027765
+    ],
+    [
+     0.131,
+     0.041868,
+     0.027765
+    ],
+    [
+     0.137728,
+     0.041868,
+     0.027765
+    ],
+    [
+     0.144455,
+     0.041868,
+     0.027765
+    ],
+    [
+     0.117545,
+     0.043235,
+     0.029132
+    ],
+    [
+     0.124273,
+     0.043235,
+     0.029132
+    ],
+    [
+     0.131,
+     0.043235,
+     0.029132
+    ],
+    [
+     0.137728,
+     0.043235,
+     0.029132
+    ],
+    [
+     0.144455,
+     0.043235,
+     0.029132
+    ],
+    [
+     0.117545,
+     0.043735,
+     0.031
+    ],
+    [
+     0.124273,
+     0.043735,
+     0.031
+    ],
+    [
+     0.131,
+     0.043735,
+     0.031
+    ],
+    [
+     0.137728,
+     0.043735,
+     0.031
+    ],
+    [
+     0.144455,
+     0.043735,
+     0.031
+    ],
+    [
+     0.117545,
+     0.043235,
+     0.032868
+    ],
+    [
+     0.124273,
+     0.043235,
+     0.032868
+    ],
+    [
+     0.131,
+     0.043235,
+     0.032868
+    ],
+    [
+     0.137728,
+     0.043235,
+     0.032868
+    ],
+    [
+     0.144455,
+     0.043235,
+     0.032868
+    ],
+    [
+     0.117545,
+     0.041868,
+     0.034235
+    ],
+    [
+     0.124273,
+     0.041868,
+     0.034235
+    ],
+    [
+     0.131,
+     0.041868,
+     0.034235
+    ],
+    [
+     0.137728,
+     0.041868,
+     0.034235
+    ],
+    [
+     0.144455,
+     0.041868,
+     0.034235
+    ],
+    [
+     0.117545,
+     0.04,
+     0.034735
+    ],
+    [
+     0.124273,
+     0.04,
+     0.034735
+    ],
+    [
+     0.131,
+     0.04,
+     0.034735
+    ],
+    [
+     0.137728,
+     0.04,
+     0.034735
+    ],
+    [
+     0.144455,
+     0.04,
+     0.034735
+    ],
+    [
+     0.117545,
+     0.038132,
+     0.034235
+    ],
+    [
+     0.124273,
+     0.038132,
+     0.034235
+    ],
+    [
+     0.131,
+     0.038132,
+     0.034235
+    ],
+    [
+     0.137728,
+     0.038132,
+     0.034235
+    ],
+    [
+     0.144455,
+     0.038132,
+     0.034235
+    ],
+    [
+     0.117545,
+     0.036765,
+     0.032868
+    ],
+    [
+     0.124273,
+     0.036765,
+     0.032868
+    ],
+    [
+     0.131,
+     0.036765,
+     0.032868
+    ],
+    [
+     0.137728,
+     0.036765,
+     0.032868
+    ],
+    [
+     0.144455,
+     0.036765,
+     0.032868
+    ],
+    [
+     0.117545,
+     0.036265,
+     0.031
+    ],
+    [
+     0.124273,
+     0.036265,
+     0.031
+    ],
+    [
+     0.131,
+     0.036265,
+     0.031
+    ],
+    [
+     0.137728,
+     0.036265,
+     0.031
+    ],
+    [
+     0.144455,
+     0.036265,
+     0.031
+    ],
+    [
+     0.117545,
+     0.036765,
+     0.029133
+    ],
+    [
+     0.124273,
+     0.036765,
+     0.029133
+    ],
+    [
+     0.131,
+     0.036765,
+     0.029133
+    ],
+    [
+     0.137728,
+     0.036765,
+     0.029133
+    ],
+    [
+     0.144455,
+     0.036765,
+     0.029133
+    ],
+    [
+     0.117545,
+     0.038132,
+     0.027765
+    ],
+    [
+     0.124273,
+     0.038132,
+     0.027765
+    ],
+    [
+     0.131,
+     0.038132,
+     0.027765
+    ],
+    [
+     0.137728,
+     0.038132,
+     0.027765
+    ],
+    [
+     0.144455,
+     0.038132,
+     0.027765
+    ]
+   ],
+   "blocked": 40,
+   "blocked_indices": [
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124
+   ],
+   "passed": false
+  },
+  {
+   "name": "carriage_rear_guide_bore",
+   "kind": "void",
+   "body": "carriage",
+   "probes": 125,
+   "pieces_checked": 18,
+   "basis": "Measured radius 4.2 mm X bore in SK-17-041 at x=116..146 mm receives guide rod SK-17-033. Probes inset 0.05 mm.",
+   "points_m": [
+    [
+     0.117545,
+     0.06,
+     0.031
+    ],
+    [
+     0.124273,
+     0.06,
+     0.031
+    ],
+    [
+     0.131,
+     0.06,
+     0.031
+    ],
+    [
+     0.137728,
+     0.06,
+     0.031
+    ],
+    [
+     0.144455,
+     0.06,
+     0.031
+    ],
+    [
+     0.117545,
+     0.06,
+     0.029132
+    ],
+    [
+     0.124273,
+     0.06,
+     0.029132
+    ],
+    [
+     0.131,
+     0.06,
+     0.029132
+    ],
+    [
+     0.137728,
+     0.06,
+     0.029132
+    ],
+    [
+     0.144455,
+     0.06,
+     0.029132
+    ],
+    [
+     0.117545,
+     0.060934,
+     0.029383
+    ],
+    [
+     0.124273,
+     0.060934,
+     0.029383
+    ],
+    [
+     0.131,
+     0.060934,
+     0.029383
+    ],
+    [
+     0.137728,
+     0.060934,
+     0.029383
+    ],
+    [
+     0.144455,
+     0.060934,
+     0.029383
+    ],
+    [
+     0.117545,
+     0.061617,
+     0.030066
+    ],
+    [
+     0.124273,
+     0.061617,
+     0.030066
+    ],
+    [
+     0.131,
+     0.061617,
+     0.030066
+    ],
+    [
+     0.137728,
+     0.061617,
+     0.030066
+    ],
+    [
+     0.144455,
+     0.061617,
+     0.030066
+    ],
+    [
+     0.117545,
+     0.061868,
+     0.031
+    ],
+    [
+     0.124273,
+     0.061868,
+     0.031
+    ],
+    [
+     0.131,
+     0.061868,
+     0.031
+    ],
+    [
+     0.137728,
+     0.061868,
+     0.031
+    ],
+    [
+     0.144455,
+     0.061868,
+     0.031
+    ],
+    [
+     0.117545,
+     0.061617,
+     0.031934
+    ],
+    [
+     0.124273,
+     0.061617,
+     0.031934
+    ],
+    [
+     0.131,
+     0.061617,
+     0.031934
+    ],
+    [
+     0.137728,
+     0.061617,
+     0.031934
+    ],
+    [
+     0.144455,
+     0.061617,
+     0.031934
+    ],
+    [
+     0.117545,
+     0.060934,
+     0.032617
+    ],
+    [
+     0.124273,
+     0.060934,
+     0.032617
+    ],
+    [
+     0.131,
+     0.060934,
+     0.032617
+    ],
+    [
+     0.137728,
+     0.060934,
+     0.032617
+    ],
+    [
+     0.144455,
+     0.060934,
+     0.032617
+    ],
+    [
+     0.117545,
+     0.06,
+     0.032868
+    ],
+    [
+     0.124273,
+     0.06,
+     0.032868
+    ],
+    [
+     0.131,
+     0.06,
+     0.032868
+    ],
+    [
+     0.137728,
+     0.06,
+     0.032868
+    ],
+    [
+     0.144455,
+     0.06,
+     0.032868
+    ],
+    [
+     0.117545,
+     0.059066,
+     0.032617
+    ],
+    [
+     0.124273,
+     0.059066,
+     0.032617
+    ],
+    [
+     0.131,
+     0.059066,
+     0.032617
+    ],
+    [
+     0.137728,
+     0.059066,
+     0.032617
+    ],
+    [
+     0.144455,
+     0.059066,
+     0.032617
+    ],
+    [
+     0.117545,
+     0.058383,
+     0.031934
+    ],
+    [
+     0.124273,
+     0.058383,
+     0.031934
+    ],
+    [
+     0.131,
+     0.058383,
+     0.031934
+    ],
+    [
+     0.137728,
+     0.058383,
+     0.031934
+    ],
+    [
+     0.144455,
+     0.058383,
+     0.031934
+    ],
+    [
+     0.117545,
+     0.058132,
+     0.031
+    ],
+    [
+     0.124273,
+     0.058132,
+     0.031
+    ],
+    [
+     0.131,
+     0.058132,
+     0.031
+    ],
+    [
+     0.137728,
+     0.058132,
+     0.031
+    ],
+    [
+     0.144455,
+     0.058132,
+     0.031
+    ],
+    [
+     0.117545,
+     0.058383,
+     0.030066
+    ],
+    [
+     0.124273,
+     0.058383,
+     0.030066
+    ],
+    [
+     0.131,
+     0.058383,
+     0.030066
+    ],
+    [
+     0.137728,
+     0.058383,
+     0.030066
+    ],
+    [
+     0.144455,
+     0.058383,
+     0.030066
+    ],
+    [
+     0.117545,
+     0.059066,
+     0.029383
+    ],
+    [
+     0.124273,
+     0.059066,
+     0.029383
+    ],
+    [
+     0.131,
+     0.059066,
+     0.029383
+    ],
+    [
+     0.137728,
+     0.059066,
+     0.029383
+    ],
+    [
+     0.144455,
+     0.059066,
+     0.029383
+    ],
+    [
+     0.117545,
+     0.06,
+     0.027265
+    ],
+    [
+     0.124273,
+     0.06,
+     0.027265
+    ],
+    [
+     0.131,
+     0.06,
+     0.027265
+    ],
+    [
+     0.137728,
+     0.06,
+     0.027265
+    ],
+    [
+     0.144455,
+     0.06,
+     0.027265
+    ],
+    [
+     0.117545,
+     0.061868,
+     0.027765
+    ],
+    [
+     0.124273,
+     0.061868,
+     0.027765
+    ],
+    [
+     0.131,
+     0.061868,
+     0.027765
+    ],
+    [
+     0.137728,
+     0.061868,
+     0.027765
+    ],
+    [
+     0.144455,
+     0.061868,
+     0.027765
+    ],
+    [
+     0.117545,
+     0.063235,
+     0.029132
+    ],
+    [
+     0.124273,
+     0.063235,
+     0.029132
+    ],
+    [
+     0.131,
+     0.063235,
+     0.029132
+    ],
+    [
+     0.137728,
+     0.063235,
+     0.029132
+    ],
+    [
+     0.144455,
+     0.063235,
+     0.029132
+    ],
+    [
+     0.117545,
+     0.063735,
+     0.031
+    ],
+    [
+     0.124273,
+     0.063735,
+     0.031
+    ],
+    [
+     0.131,
+     0.063735,
+     0.031
+    ],
+    [
+     0.137728,
+     0.063735,
+     0.031
+    ],
+    [
+     0.144455,
+     0.063735,
+     0.031
+    ],
+    [
+     0.117545,
+     0.063235,
+     0.032868
+    ],
+    [
+     0.124273,
+     0.063235,
+     0.032868
+    ],
+    [
+     0.131,
+     0.063235,
+     0.032868
+    ],
+    [
+     0.137728,
+     0.063235,
+     0.032868
+    ],
+    [
+     0.144455,
+     0.063235,
+     0.032868
+    ],
+    [
+     0.117545,
+     0.061868,
+     0.034235
+    ],
+    [
+     0.124273,
+     0.061868,
+     0.034235
+    ],
+    [
+     0.131,
+     0.061868,
+     0.034235
+    ],
+    [
+     0.137728,
+     0.061868,
+     0.034235
+    ],
+    [
+     0.144455,
+     0.061868,
+     0.034235
+    ],
+    [
+     0.117545,
+     0.06,
+     0.034735
+    ],
+    [
+     0.124273,
+     0.06,
+     0.034735
+    ],
+    [
+     0.131,
+     0.06,
+     0.034735
+    ],
+    [
+     0.137728,
+     0.06,
+     0.034735
+    ],
+    [
+     0.144455,
+     0.06,
+     0.034735
+    ],
+    [
+     0.117545,
+     0.058132,
+     0.034235
+    ],
+    [
+     0.124273,
+     0.058132,
+     0.034235
+    ],
+    [
+     0.131,
+     0.058132,
+     0.034235
+    ],
+    [
+     0.137728,
+     0.058132,
+     0.034235
+    ],
+    [
+     0.144455,
+     0.058132,
+     0.034235
+    ],
+    [
+     0.117545,
+     0.056765,
+     0.032868
+    ],
+    [
+     0.124273,
+     0.056765,
+     0.032868
+    ],
+    [
+     0.131,
+     0.056765,
+     0.032868
+    ],
+    [
+     0.137728,
+     0.056765,
+     0.032868
+    ],
+    [
+     0.144455,
+     0.056765,
+     0.032868
+    ],
+    [
+     0.117545,
+     0.056265,
+     0.031
+    ],
+    [
+     0.124273,
+     0.056265,
+     0.031
+    ],
+    [
+     0.131,
+     0.056265,
+     0.031
+    ],
+    [
+     0.137728,
+     0.056265,
+     0.031
+    ],
+    [
+     0.144455,
+     0.056265,
+     0.031
+    ],
+    [
+     0.117545,
+     0.056765,
+     0.029133
+    ],
+    [
+     0.124273,
+     0.056765,
+     0.029133
+    ],
+    [
+     0.131,
+     0.056765,
+     0.029133
+    ],
+    [
+     0.137728,
+     0.056765,
+     0.029133
+    ],
+    [
+     0.144455,
+     0.056765,
+     0.029133
+    ],
+    [
+     0.117545,
+     0.058132,
+     0.027765
+    ],
+    [
+     0.124273,
+     0.058132,
+     0.027765
+    ],
+    [
+     0.131,
+     0.058132,
+     0.027765
+    ],
+    [
+     0.137728,
+     0.058132,
+     0.027765
+    ],
+    [
+     0.144455,
+     0.058132,
+     0.027765
+    ]
+   ],
+   "blocked": 30,
+   "blocked_indices": [
+    65,
+    66,
+    67,
+    68,
+    69,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    115,
+    116,
+    117,
+    118,
+    119
+   ],
+   "passed": false
+  },
+  {
+   "name": "syringe_saddle_channel",
+   "kind": "void",
+   "body": "base",
+   "probes": 125,
+   "pieces_checked": 33,
+   "basis": "SK-17-037 has a measured radius 7.6 mm concave saddle on the barrel axis at x=200..250 mm. Preserve the lower circular cradle and the open region above it; do not bridge it with a hull. Probes inset 0.05 mm from CAD boundaries.",
+   "points_m": [
+    [
+     0.202545,
+     0.04,
+     0.095
+    ],
+    [
+     0.213772,
+     0.04,
+     0.095
+    ],
+    [
+     0.225,
+     0.04,
+     0.095
+    ],
+    [
+     0.236228,
+     0.04,
+     0.095
+    ],
+    [
+     0.247455,
+     0.04,
+     0.095
+    ],
+    [
+     0.202545,
+     0.04,
+     0.091602
+    ],
+    [
+     0.213772,
+     0.04,
+     0.091602
+    ],
+    [
+     0.225,
+     0.04,
+     0.091602
+    ],
+    [
+     0.236228,
+     0.04,
+     0.091602
+    ],
+    [
+     0.247455,
+     0.04,
+     0.091602
+    ],
+    [
+     0.202545,
+     0.041699,
+     0.092058
+    ],
+    [
+     0.213772,
+     0.041699,
+     0.092058
+    ],
+    [
+     0.225,
+     0.041699,
+     0.092058
+    ],
+    [
+     0.236228,
+     0.041699,
+     0.092058
+    ],
+    [
+     0.247455,
+     0.041699,
+     0.092058
+    ],
+    [
+     0.202545,
+     0.042942,
+     0.093301
+    ],
+    [
+     0.213772,
+     0.042942,
+     0.093301
+    ],
+    [
+     0.225,
+     0.042942,
+     0.093301
+    ],
+    [
+     0.236228,
+     0.042942,
+     0.093301
+    ],
+    [
+     0.247455,
+     0.042942,
+     0.093301
+    ],
+    [
+     0.202545,
+     0.043398,
+     0.095
+    ],
+    [
+     0.213772,
+     0.043398,
+     0.095
+    ],
+    [
+     0.225,
+     0.043398,
+     0.095
+    ],
+    [
+     0.236228,
+     0.043398,
+     0.095
+    ],
+    [
+     0.247455,
+     0.043398,
+     0.095
+    ],
+    [
+     0.202545,
+     0.042942,
+     0.096699
+    ],
+    [
+     0.213772,
+     0.042942,
+     0.096699
+    ],
+    [
+     0.225,
+     0.042942,
+     0.096699
+    ],
+    [
+     0.236228,
+     0.042942,
+     0.096699
+    ],
+    [
+     0.247455,
+     0.042942,
+     0.096699
+    ],
+    [
+     0.202545,
+     0.041699,
+     0.097942
+    ],
+    [
+     0.213772,
+     0.041699,
+     0.097942
+    ],
+    [
+     0.225,
+     0.041699,
+     0.097942
+    ],
+    [
+     0.236228,
+     0.041699,
+     0.097942
+    ],
+    [
+     0.247455,
+     0.041699,
+     0.097942
+    ],
+    [
+     0.202545,
+     0.04,
+     0.098398
+    ],
+    [
+     0.213772,
+     0.04,
+     0.098398
+    ],
+    [
+     0.225,
+     0.04,
+     0.098398
+    ],
+    [
+     0.236228,
+     0.04,
+     0.098398
+    ],
+    [
+     0.247455,
+     0.04,
+     0.098398
+    ],
+    [
+     0.202545,
+     0.038301,
+     0.097942
+    ],
+    [
+     0.213772,
+     0.038301,
+     0.097942
+    ],
+    [
+     0.225,
+     0.038301,
+     0.097942
+    ],
+    [
+     0.236228,
+     0.038301,
+     0.097942
+    ],
+    [
+     0.247455,
+     0.038301,
+     0.097942
+    ],
+    [
+     0.202545,
+     0.037058,
+     0.096699
+    ],
+    [
+     0.213772,
+     0.037058,
+     0.096699
+    ],
+    [
+     0.225,
+     0.037058,
+     0.096699
+    ],
+    [
+     0.236228,
+     0.037058,
+     0.096699
+    ],
+    [
+     0.247455,
+     0.037058,
+     0.096699
+    ],
+    [
+     0.202545,
+     0.036602,
+     0.095
+    ],
+    [
+     0.213772,
+     0.036602,
+     0.095
+    ],
+    [
+     0.225,
+     0.036602,
+     0.095
+    ],
+    [
+     0.236228,
+     0.036602,
+     0.095
+    ],
+    [
+     0.247455,
+     0.036602,
+     0.095
+    ],
+    [
+     0.202545,
+     0.037058,
+     0.093301
+    ],
+    [
+     0.213772,
+     0.037058,
+     0.093301
+    ],
+    [
+     0.225,
+     0.037058,
+     0.093301
+    ],
+    [
+     0.236228,
+     0.037058,
+     0.093301
+    ],
+    [
+     0.247455,
+     0.037058,
+     0.093301
+    ],
+    [
+     0.202545,
+     0.038301,
+     0.092058
+    ],
+    [
+     0.213772,
+     0.038301,
+     0.092058
+    ],
+    [
+     0.225,
+     0.038301,
+     0.092058
+    ],
+    [
+     0.236228,
+     0.038301,
+     0.092058
+    ],
+    [
+     0.247455,
+     0.038301,
+     0.092058
+    ],
+    [
+     0.202545,
+     0.04,
+     0.088205
+    ],
+    [
+     0.213772,
+     0.04,
+     0.088205
+    ],
+    [
+     0.225,
+     0.04,
+     0.088205
+    ],
+    [
+     0.236228,
+     0.04,
+     0.088205
+    ],
+    [
+     0.247455,
+     0.04,
+     0.088205
+    ],
+    [
+     0.202545,
+     0.043398,
+     0.089115
+    ],
+    [
+     0.213772,
+     0.043398,
+     0.089115
+    ],
+    [
+     0.225,
+     0.043398,
+     0.089115
+    ],
+    [
+     0.236228,
+     0.043398,
+     0.089115
+    ],
+    [
+     0.247455,
+     0.043398,
+     0.089115
+    ],
+    [
+     0.202545,
+     0.045885,
+     0.091602
+    ],
+    [
+     0.213772,
+     0.045885,
+     0.091602
+    ],
+    [
+     0.225,
+     0.045885,
+     0.091602
+    ],
+    [
+     0.236228,
+     0.045885,
+     0.091602
+    ],
+    [
+     0.247455,
+     0.045885,
+     0.091602
+    ],
+    [
+     0.202545,
+     0.046795,
+     0.095
+    ],
+    [
+     0.213772,
+     0.046795,
+     0.095
+    ],
+    [
+     0.225,
+     0.046795,
+     0.095
+    ],
+    [
+     0.236228,
+     0.046795,
+     0.095
+    ],
+    [
+     0.247455,
+     0.046795,
+     0.095
+    ],
+    [
+     0.202545,
+     0.045885,
+     0.098398
+    ],
+    [
+     0.213772,
+     0.045885,
+     0.098398
+    ],
+    [
+     0.225,
+     0.045885,
+     0.098398
+    ],
+    [
+     0.236228,
+     0.045885,
+     0.098398
+    ],
+    [
+     0.247455,
+     0.045885,
+     0.098398
+    ],
+    [
+     0.202545,
+     0.043398,
+     0.100885
+    ],
+    [
+     0.213772,
+     0.043398,
+     0.100885
+    ],
+    [
+     0.225,
+     0.043398,
+     0.100885
+    ],
+    [
+     0.236228,
+     0.043398,
+     0.100885
+    ],
+    [
+     0.247455,
+     0.043398,
+     0.100885
+    ],
+    [
+     0.202545,
+     0.04,
+     0.101795
+    ],
+    [
+     0.213772,
+     0.04,
+     0.101795
+    ],
+    [
+     0.225,
+     0.04,
+     0.101795
+    ],
+    [
+     0.236228,
+     0.04,
+     0.101795
+    ],
+    [
+     0.247455,
+     0.04,
+     0.101795
+    ],
+    [
+     0.202545,
+     0.036602,
+     0.100885
+    ],
+    [
+     0.213772,
+     0.036602,
+     0.100885
+    ],
+    [
+     0.225,
+     0.036602,
+     0.100885
+    ],
+    [
+     0.236228,
+     0.036602,
+     0.100885
+    ],
+    [
+     0.247455,
+     0.036602,
+     0.100885
+    ],
+    [
+     0.202545,
+     0.034115,
+     0.098398
+    ],
+    [
+     0.213772,
+     0.034115,
+     0.098398
+    ],
+    [
+     0.225,
+     0.034115,
+     0.098398
+    ],
+    [
+     0.236228,
+     0.034115,
+     0.098398
+    ],
+    [
+     0.247455,
+     0.034115,
+     0.098398
+    ],
+    [
+     0.202545,
+     0.033205,
+     0.095
+    ],
+    [
+     0.213772,
+     0.033205,
+     0.095
+    ],
+    [
+     0.225,
+     0.033205,
+     0.095
+    ],
+    [
+     0.236228,
+     0.033205,
+     0.095
+    ],
+    [
+     0.247455,
+     0.033205,
+     0.095
+    ],
+    [
+     0.202545,
+     0.034115,
+     0.091602
+    ],
+    [
+     0.213772,
+     0.034115,
+     0.091602
+    ],
+    [
+     0.225,
+     0.034115,
+     0.091602
+    ],
+    [
+     0.236228,
+     0.034115,
+     0.091602
+    ],
+    [
+     0.247455,
+     0.034115,
+     0.091602
+    ],
+    [
+     0.202545,
+     0.036602,
+     0.089115
+    ],
+    [
+     0.213772,
+     0.036602,
+     0.089115
+    ],
+    [
+     0.225,
+     0.036602,
+     0.089115
+    ],
+    [
+     0.236228,
+     0.036602,
+     0.089115
+    ],
+    [
+     0.247455,
+     0.036602,
+     0.089115
+    ]
+   ],
+   "blocked": 0,
+   "blocked_indices": [],
+   "passed": true
+  },
+  {
+   "name": "clamp_pin_bore",
+   "kind": "void",
+   "body": "syringe_clamp",
+   "probes": 125,
+   "pieces_checked": 4,
+   "basis": "Measured radius 2.1 mm X hinge bore in unit_E8 at x=216..234 mm receives the fixed hinge pin. Probes inset 0.05 mm.",
+   "points_m": [
+    [
+     0.216945,
+     0.066,
+     0.106
+    ],
+    [
+     0.220973,
+     0.066,
+     0.106
+    ],
+    [
+     0.225,
+     0.066,
+     0.106
+    ],
+    [
+     0.229028,
+     0.066,
+     0.106
+    ],
+    [
+     0.233055,
+     0.066,
+     0.106
+    ],
+    [
+     0.216945,
+     0.066,
+     0.105077
+    ],
+    [
+     0.220973,
+     0.066,
+     0.105077
+    ],
+    [
+     0.225,
+     0.066,
+     0.105077
+    ],
+    [
+     0.229028,
+     0.066,
+     0.105077
+    ],
+    [
+     0.233055,
+     0.066,
+     0.105077
+    ],
+    [
+     0.216945,
+     0.066461,
+     0.105201
+    ],
+    [
+     0.220973,
+     0.066461,
+     0.105201
+    ],
+    [
+     0.225,
+     0.066461,
+     0.105201
+    ],
+    [
+     0.229028,
+     0.066461,
+     0.105201
+    ],
+    [
+     0.233055,
+     0.066461,
+     0.105201
+    ],
+    [
+     0.216945,
+     0.066799,
+     0.105539
+    ],
+    [
+     0.220973,
+     0.066799,
+     0.105539
+    ],
+    [
+     0.225,
+     0.066799,
+     0.105539
+    ],
+    [
+     0.229028,
+     0.066799,
+     0.105539
+    ],
+    [
+     0.233055,
+     0.066799,
+     0.105539
+    ],
+    [
+     0.216945,
+     0.066923,
+     0.106
+    ],
+    [
+     0.220973,
+     0.066923,
+     0.106
+    ],
+    [
+     0.225,
+     0.066923,
+     0.106
+    ],
+    [
+     0.229028,
+     0.066923,
+     0.106
+    ],
+    [
+     0.233055,
+     0.066923,
+     0.106
+    ],
+    [
+     0.216945,
+     0.066799,
+     0.106461
+    ],
+    [
+     0.220973,
+     0.066799,
+     0.106461
+    ],
+    [
+     0.225,
+     0.066799,
+     0.106461
+    ],
+    [
+     0.229028,
+     0.066799,
+     0.106461
+    ],
+    [
+     0.233055,
+     0.066799,
+     0.106461
+    ],
+    [
+     0.216945,
+     0.066461,
+     0.106799
+    ],
+    [
+     0.220973,
+     0.066461,
+     0.106799
+    ],
+    [
+     0.225,
+     0.066461,
+     0.106799
+    ],
+    [
+     0.229028,
+     0.066461,
+     0.106799
+    ],
+    [
+     0.233055,
+     0.066461,
+     0.106799
+    ],
+    [
+     0.216945,
+     0.066,
+     0.106922
+    ],
+    [
+     0.220973,
+     0.066,
+     0.106922
+    ],
+    [
+     0.225,
+     0.066,
+     0.106922
+    ],
+    [
+     0.229028,
+     0.066,
+     0.106922
+    ],
+    [
+     0.233055,
+     0.066,
+     0.106922
+    ],
+    [
+     0.216945,
+     0.065539,
+     0.106799
+    ],
+    [
+     0.220973,
+     0.065539,
+     0.106799
+    ],
+    [
+     0.225,
+     0.065539,
+     0.106799
+    ],
+    [
+     0.229028,
+     0.065539,
+     0.106799
+    ],
+    [
+     0.233055,
+     0.065539,
+     0.106799
+    ],
+    [
+     0.216945,
+     0.065201,
+     0.106461
+    ],
+    [
+     0.220973,
+     0.065201,
+     0.106461
+    ],
+    [
+     0.225,
+     0.065201,
+     0.106461
+    ],
+    [
+     0.229028,
+     0.065201,
+     0.106461
+    ],
+    [
+     0.233055,
+     0.065201,
+     0.106461
+    ],
+    [
+     0.216945,
+     0.065078,
+     0.106
+    ],
+    [
+     0.220973,
+     0.065078,
+     0.106
+    ],
+    [
+     0.225,
+     0.065078,
+     0.106
+    ],
+    [
+     0.229028,
+     0.065078,
+     0.106
+    ],
+    [
+     0.233055,
+     0.065078,
+     0.106
+    ],
+    [
+     0.216945,
+     0.065201,
+     0.105539
+    ],
+    [
+     0.220973,
+     0.065201,
+     0.105539
+    ],
+    [
+     0.225,
+     0.065201,
+     0.105539
+    ],
+    [
+     0.229028,
+     0.065201,
+     0.105539
+    ],
+    [
+     0.233055,
+     0.065201,
+     0.105539
+    ],
+    [
+     0.216945,
+     0.065539,
+     0.105201
+    ],
+    [
+     0.220973,
+     0.065539,
+     0.105201
+    ],
+    [
+     0.225,
+     0.065539,
+     0.105201
+    ],
+    [
+     0.229028,
+     0.065539,
+     0.105201
+    ],
+    [
+     0.233055,
+     0.065539,
+     0.105201
+    ],
+    [
+     0.216945,
+     0.066,
+     0.104155
+    ],
+    [
+     0.220973,
+     0.066,
+     0.104155
+    ],
+    [
+     0.225,
+     0.066,
+     0.104155
+    ],
+    [
+     0.229028,
+     0.066,
+     0.104155
+    ],
+    [
+     0.233055,
+     0.066,
+     0.104155
+    ],
+    [
+     0.216945,
+     0.066923,
+     0.104402
+    ],
+    [
+     0.220973,
+     0.066923,
+     0.104402
+    ],
+    [
+     0.225,
+     0.066923,
+     0.104402
+    ],
+    [
+     0.229028,
+     0.066923,
+     0.104402
+    ],
+    [
+     0.233055,
+     0.066923,
+     0.104402
+    ],
+    [
+     0.216945,
+     0.067598,
+     0.105077
+    ],
+    [
+     0.220973,
+     0.067598,
+     0.105077
+    ],
+    [
+     0.225,
+     0.067598,
+     0.105077
+    ],
+    [
+     0.229028,
+     0.067598,
+     0.105077
+    ],
+    [
+     0.233055,
+     0.067598,
+     0.105077
+    ],
+    [
+     0.216945,
+     0.067845,
+     0.106
+    ],
+    [
+     0.220973,
+     0.067845,
+     0.106
+    ],
+    [
+     0.225,
+     0.067845,
+     0.106
+    ],
+    [
+     0.229028,
+     0.067845,
+     0.106
+    ],
+    [
+     0.233055,
+     0.067845,
+     0.106
+    ],
+    [
+     0.216945,
+     0.067598,
+     0.106922
+    ],
+    [
+     0.220973,
+     0.067598,
+     0.106922
+    ],
+    [
+     0.225,
+     0.067598,
+     0.106922
+    ],
+    [
+     0.229028,
+     0.067598,
+     0.106922
+    ],
+    [
+     0.233055,
+     0.067598,
+     0.106922
+    ],
+    [
+     0.216945,
+     0.066923,
+     0.107598
+    ],
+    [
+     0.220973,
+     0.066923,
+     0.107598
+    ],
+    [
+     0.225,
+     0.066923,
+     0.107598
+    ],
+    [
+     0.229028,
+     0.066923,
+     0.107598
+    ],
+    [
+     0.233055,
+     0.066923,
+     0.107598
+    ],
+    [
+     0.216945,
+     0.066,
+     0.107845
+    ],
+    [
+     0.220973,
+     0.066,
+     0.107845
+    ],
+    [
+     0.225,
+     0.066,
+     0.107845
+    ],
+    [
+     0.229028,
+     0.066,
+     0.107845
+    ],
+    [
+     0.233055,
+     0.066,
+     0.107845
+    ],
+    [
+     0.216945,
+     0.065078,
+     0.107598
+    ],
+    [
+     0.220973,
+     0.065078,
+     0.107598
+    ],
+    [
+     0.225,
+     0.065078,
+     0.107598
+    ],
+    [
+     0.229028,
+     0.065078,
+     0.107598
+    ],
+    [
+     0.233055,
+     0.065078,
+     0.107598
+    ],
+    [
+     0.216945,
+     0.064402,
+     0.106922
+    ],
+    [
+     0.220973,
+     0.064402,
+     0.106922
+    ],
+    [
+     0.225,
+     0.064402,
+     0.106922
+    ],
+    [
+     0.229028,
+     0.064402,
+     0.106922
+    ],
+    [
+     0.233055,
+     0.064402,
+     0.106922
+    ],
+    [
+     0.216945,
+     0.064155,
+     0.106
+    ],
+    [
+     0.220973,
+     0.064155,
+     0.106
+    ],
+    [
+     0.225,
+     0.064155,
+     0.106
+    ],
+    [
+     0.229028,
+     0.064155,
+     0.106
+    ],
+    [
+     0.233055,
+     0.064155,
+     0.106
+    ],
+    [
+     0.216945,
+     0.064402,
+     0.105078
+    ],
+    [
+     0.220973,
+     0.064402,
+     0.105078
+    ],
+    [
+     0.225,
+     0.064402,
+     0.105078
+    ],
+    [
+     0.229028,
+     0.064402,
+     0.105078
+    ],
+    [
+     0.233055,
+     0.064402,
+     0.105078
+    ],
+    [
+     0.216945,
+     0.065078,
+     0.104402
+    ],
+    [
+     0.220973,
+     0.065078,
+     0.104402
+    ],
+    [
+     0.225,
+     0.065078,
+     0.104402
+    ],
+    [
+     0.229028,
+     0.065078,
+     0.104402
+    ],
+    [
+     0.233055,
+     0.065078,
+     0.104402
+    ]
+   ],
+   "blocked": 40,
+   "blocked_indices": [
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124
+   ],
+   "passed": false
+  },
+  {
+   "name": "syringe_barrel_lumen",
+   "kind": "void",
+   "body": "syringe_barrel",
+   "probes": 125,
+   "pieces_checked": 96,
+   "basis": "Measured radius 6.2 mm bore through SK-17-043 at x=185.5..266 mm receives piston and contents. Preserve the entire lumen, both mouths and the flange opening; the other-body piston may occupy it. Probes inset 0.05 mm.",
+   "points_m": [
+    [
+     0.18957,
+     0.04,
+     0.095
+    ],
+    [
+     0.20766,
+     0.04,
+     0.095
+    ],
+    [
+     0.22575,
+     0.04,
+     0.095
+    ],
+    [
+     0.24384,
+     0.04,
+     0.095
+    ],
+    [
+     0.26193,
+     0.04,
+     0.095
+    ],
+    [
+     0.18957,
+     0.04,
+     0.092232
+    ],
+    [
+     0.20766,
+     0.04,
+     0.092232
+    ],
+    [
+     0.22575,
+     0.04,
+     0.092232
+    ],
+    [
+     0.24384,
+     0.04,
+     0.092232
+    ],
+    [
+     0.26193,
+     0.04,
+     0.092232
+    ],
+    [
+     0.18957,
+     0.041384,
+     0.092603
+    ],
+    [
+     0.20766,
+     0.041384,
+     0.092603
+    ],
+    [
+     0.22575,
+     0.041384,
+     0.092603
+    ],
+    [
+     0.24384,
+     0.041384,
+     0.092603
+    ],
+    [
+     0.26193,
+     0.041384,
+     0.092603
+    ],
+    [
+     0.18957,
+     0.042397,
+     0.093616
+    ],
+    [
+     0.20766,
+     0.042397,
+     0.093616
+    ],
+    [
+     0.22575,
+     0.042397,
+     0.093616
+    ],
+    [
+     0.24384,
+     0.042397,
+     0.093616
+    ],
+    [
+     0.26193,
+     0.042397,
+     0.093616
+    ],
+    [
+     0.18957,
+     0.042768,
+     0.095
+    ],
+    [
+     0.20766,
+     0.042768,
+     0.095
+    ],
+    [
+     0.22575,
+     0.042768,
+     0.095
+    ],
+    [
+     0.24384,
+     0.042768,
+     0.095
+    ],
+    [
+     0.26193,
+     0.042768,
+     0.095
+    ],
+    [
+     0.18957,
+     0.042397,
+     0.096384
+    ],
+    [
+     0.20766,
+     0.042397,
+     0.096384
+    ],
+    [
+     0.22575,
+     0.042397,
+     0.096384
+    ],
+    [
+     0.24384,
+     0.042397,
+     0.096384
+    ],
+    [
+     0.26193,
+     0.042397,
+     0.096384
+    ],
+    [
+     0.18957,
+     0.041384,
+     0.097397
+    ],
+    [
+     0.20766,
+     0.041384,
+     0.097397
+    ],
+    [
+     0.22575,
+     0.041384,
+     0.097397
+    ],
+    [
+     0.24384,
+     0.041384,
+     0.097397
+    ],
+    [
+     0.26193,
+     0.041384,
+     0.097397
+    ],
+    [
+     0.18957,
+     0.04,
+     0.097768
+    ],
+    [
+     0.20766,
+     0.04,
+     0.097768
+    ],
+    [
+     0.22575,
+     0.04,
+     0.097768
+    ],
+    [
+     0.24384,
+     0.04,
+     0.097768
+    ],
+    [
+     0.26193,
+     0.04,
+     0.097768
+    ],
+    [
+     0.18957,
+     0.038616,
+     0.097397
+    ],
+    [
+     0.20766,
+     0.038616,
+     0.097397
+    ],
+    [
+     0.22575,
+     0.038616,
+     0.097397
+    ],
+    [
+     0.24384,
+     0.038616,
+     0.097397
+    ],
+    [
+     0.26193,
+     0.038616,
+     0.097397
+    ],
+    [
+     0.18957,
+     0.037603,
+     0.096384
+    ],
+    [
+     0.20766,
+     0.037603,
+     0.096384
+    ],
+    [
+     0.22575,
+     0.037603,
+     0.096384
+    ],
+    [
+     0.24384,
+     0.037603,
+     0.096384
+    ],
+    [
+     0.26193,
+     0.037603,
+     0.096384
+    ],
+    [
+     0.18957,
+     0.037232,
+     0.095
+    ],
+    [
+     0.20766,
+     0.037232,
+     0.095
+    ],
+    [
+     0.22575,
+     0.037232,
+     0.095
+    ],
+    [
+     0.24384,
+     0.037232,
+     0.095
+    ],
+    [
+     0.26193,
+     0.037232,
+     0.095
+    ],
+    [
+     0.18957,
+     0.037603,
+     0.093616
+    ],
+    [
+     0.20766,
+     0.037603,
+     0.093616
+    ],
+    [
+     0.22575,
+     0.037603,
+     0.093616
+    ],
+    [
+     0.24384,
+     0.037603,
+     0.093616
+    ],
+    [
+     0.26193,
+     0.037603,
+     0.093616
+    ],
+    [
+     0.18957,
+     0.038616,
+     0.092603
+    ],
+    [
+     0.20766,
+     0.038616,
+     0.092603
+    ],
+    [
+     0.22575,
+     0.038616,
+     0.092603
+    ],
+    [
+     0.24384,
+     0.038616,
+     0.092603
+    ],
+    [
+     0.26193,
+     0.038616,
+     0.092603
+    ],
+    [
+     0.18957,
+     0.04,
+     0.089465
+    ],
+    [
+     0.20766,
+     0.04,
+     0.089465
+    ],
+    [
+     0.22575,
+     0.04,
+     0.089465
+    ],
+    [
+     0.24384,
+     0.04,
+     0.089465
+    ],
+    [
+     0.26193,
+     0.04,
+     0.089465
+    ],
+    [
+     0.18957,
+     0.042768,
+     0.090207
+    ],
+    [
+     0.20766,
+     0.042768,
+     0.090207
+    ],
+    [
+     0.22575,
+     0.042768,
+     0.090207
+    ],
+    [
+     0.24384,
+     0.042768,
+     0.090207
+    ],
+    [
+     0.26193,
+     0.042768,
+     0.090207
+    ],
+    [
+     0.18957,
+     0.044793,
+     0.092232
+    ],
+    [
+     0.20766,
+     0.044793,
+     0.092232
+    ],
+    [
+     0.22575,
+     0.044793,
+     0.092232
+    ],
+    [
+     0.24384,
+     0.044793,
+     0.092232
+    ],
+    [
+     0.26193,
+     0.044793,
+     0.092232
+    ],
+    [
+     0.18957,
+     0.045535,
+     0.095
+    ],
+    [
+     0.20766,
+     0.045535,
+     0.095
+    ],
+    [
+     0.22575,
+     0.045535,
+     0.095
+    ],
+    [
+     0.24384,
+     0.045535,
+     0.095
+    ],
+    [
+     0.26193,
+     0.045535,
+     0.095
+    ],
+    [
+     0.18957,
+     0.044793,
+     0.097768
+    ],
+    [
+     0.20766,
+     0.044793,
+     0.097768
+    ],
+    [
+     0.22575,
+     0.044793,
+     0.097768
+    ],
+    [
+     0.24384,
+     0.044793,
+     0.097768
+    ],
+    [
+     0.26193,
+     0.044793,
+     0.097768
+    ],
+    [
+     0.18957,
+     0.042768,
+     0.099793
+    ],
+    [
+     0.20766,
+     0.042768,
+     0.099793
+    ],
+    [
+     0.22575,
+     0.042768,
+     0.099793
+    ],
+    [
+     0.24384,
+     0.042768,
+     0.099793
+    ],
+    [
+     0.26193,
+     0.042768,
+     0.099793
+    ],
+    [
+     0.18957,
+     0.04,
+     0.100535
+    ],
+    [
+     0.20766,
+     0.04,
+     0.100535
+    ],
+    [
+     0.22575,
+     0.04,
+     0.100535
+    ],
+    [
+     0.24384,
+     0.04,
+     0.100535
+    ],
+    [
+     0.26193,
+     0.04,
+     0.100535
+    ],
+    [
+     0.18957,
+     0.037232,
+     0.099793
+    ],
+    [
+     0.20766,
+     0.037232,
+     0.099793
+    ],
+    [
+     0.22575,
+     0.037232,
+     0.099793
+    ],
+    [
+     0.24384,
+     0.037232,
+     0.099793
+    ],
+    [
+     0.26193,
+     0.037232,
+     0.099793
+    ],
+    [
+     0.18957,
+     0.035207,
+     0.097768
+    ],
+    [
+     0.20766,
+     0.035207,
+     0.097768
+    ],
+    [
+     0.22575,
+     0.035207,
+     0.097768
+    ],
+    [
+     0.24384,
+     0.035207,
+     0.097768
+    ],
+    [
+     0.26193,
+     0.035207,
+     0.097768
+    ],
+    [
+     0.18957,
+     0.034465,
+     0.095
+    ],
+    [
+     0.20766,
+     0.034465,
+     0.095
+    ],
+    [
+     0.22575,
+     0.034465,
+     0.095
+    ],
+    [
+     0.24384,
+     0.034465,
+     0.095
+    ],
+    [
+     0.26193,
+     0.034465,
+     0.095
+    ],
+    [
+     0.18957,
+     0.035207,
+     0.092233
+    ],
+    [
+     0.20766,
+     0.035207,
+     0.092233
+    ],
+    [
+     0.22575,
+     0.035207,
+     0.092233
+    ],
+    [
+     0.24384,
+     0.035207,
+     0.092233
+    ],
+    [
+     0.26193,
+     0.035207,
+     0.092233
+    ],
+    [
+     0.18957,
+     0.037232,
+     0.090207
+    ],
+    [
+     0.20766,
+     0.037232,
+     0.090207
+    ],
+    [
+     0.22575,
+     0.037232,
+     0.090207
+    ],
+    [
+     0.24384,
+     0.037232,
+     0.090207
+    ],
+    [
+     0.26193,
+     0.037232,
+     0.090207
+    ]
+   ],
+   "blocked": 0,
+   "blocked_indices": [],
+   "passed": true
+  }
+ ],
+ "pending": [
+  "joint drive_rotation: effort/velocity unknown, written as effort 0 and velocity 1000 (no limit)",
+  "joint carriage_slide: limits unknown, written as a fixed joint",
+  "joint carriage_slide: effort/velocity unknown (not written: fixed joint)",
+  "joint clamp_hinge: limits unknown, written as a fixed joint",
+  "joint clamp_hinge: effort/velocity unknown (not written: fixed joint)",
+  "joint plunger_slide: limits unknown, written as a fixed joint",
+  "joint plunger_slide: effort/velocity unknown (not written: fixed joint)"
+ ],
+ "assumptions": [
+  "density 2700.0 kg/m^3 (aluminium) for bodies without a density",
+  "contact and joint friction and restitution are simulator defaults (not asked)",
+  "1 moving joint without a known velocity (drive_rotation): URDF velocity 1000 is a no-limit value for simulators, not hardware data (0 would stop the joint in Isaac Sim)",
+  "1 moving joint without a known effort (drive_rotation): URDF effort 0, not hardware data"
+ ],
+ "issues": [],
+ "issue_count": 0,
+ "questions": [
+  {
+   "id": "bodies[drive_shaft].mass_kg",
+   "rule": "mass",
+   "part": "dynamics",
+   "path": "/bodies/1/mass_kg",
+   "kind": "number",
+   "question": "What is the total mass of body 'drive_shaft'?",
+   "unit": "kg",
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "leaves": 2,
+    "leaf_names": [
+     "item_26",
+     "part_07"
+    ],
+    "bbox_size_m": [
+     0.207,
+     0.02,
+     0.02
+    ]
+   },
+   "why": "Otherwise its mass and inertia are CAD volume x density, an assumption; with the mass the inertia is scaled to it.",
+   "target": "drive_shaft",
+   "asked_by": "mcp"
+  },
+  {
+   "id": "bodies[carriage].mass_kg",
+   "rule": "mass",
+   "part": "dynamics",
+   "path": "/bodies/2/mass_kg",
+   "kind": "number",
+   "question": "What is the total mass of body 'carriage'?",
+   "unit": "kg",
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "leaves": 4,
+    "leaf_names": [
+     "DIN912-M4x8",
+     "SBX366-67",
+     "SK-17-041"
+    ],
+    "bbox_size_m": [
+     0.03,
+     0.06,
+     0.087
+    ]
+   },
+   "why": "Otherwise its mass and inertia are CAD volume x density, an assumption; with the mass the inertia is scaled to it.",
+   "target": "carriage",
+   "asked_by": "mcp"
+  },
+  {
+   "id": "bodies[syringe_clamp].mass_kg",
+   "rule": "mass",
+   "part": "dynamics",
+   "path": "/bodies/3/mass_kg",
+   "kind": "number",
+   "question": "What is the total mass of body 'syringe_clamp'?",
+   "unit": "kg",
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "leaves": 1,
+    "leaf_names": [
+     "unit_E8"
+    ],
+    "bbox_size_m": [
+     0.018,
+     0.047,
+     0.006
+    ]
+   },
+   "why": "Otherwise its mass and inertia are CAD volume x density, an assumption; with the mass the inertia is scaled to it.",
+   "target": "syringe_clamp",
+   "asked_by": "mcp"
+  },
+  {
+   "id": "bodies[syringe_barrel].mass_kg",
+   "rule": "mass",
+   "part": "dynamics",
+   "path": "/bodies/4/mass_kg",
+   "kind": "number",
+   "question": "What is the total mass of body 'syringe_barrel'?",
+   "unit": "kg",
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "leaves": 1,
+    "leaf_names": [
+     "SK-17-043"
+    ],
+    "bbox_size_m": [
+     0.0805,
+     0.023,
+     0.023
+    ]
+   },
+   "why": "Otherwise its mass and inertia are CAD volume x density, an assumption; with the mass the inertia is scaled to it.",
+   "target": "syringe_barrel",
+   "asked_by": "mcp"
+  },
+  {
+   "id": "bodies[syringe_plunger].mass_kg",
+   "rule": "mass",
+   "part": "dynamics",
+   "path": "/bodies/5/mass_kg",
+   "kind": "number",
+   "question": "What is the total mass of body 'syringe_plunger'?",
+   "unit": "kg",
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "leaves": 1,
+    "leaf_names": [
+     "SK-17-049"
+    ],
+    "bbox_size_m": [
+     0.063,
+     0.016,
+     0.016
+    ]
+   },
+   "why": "Otherwise its mass and inertia are CAD volume x density, an assumption; with the mass the inertia is scaled to it.",
+   "target": "syringe_plunger",
+   "asked_by": "mcp"
+  },
+  {
+   "id": "joints[drive_rotation].actuated",
+   "rule": "actuated",
+   "part": "dynamics",
+   "path": "/joints/0/actuated",
+   "kind": "choice",
+   "question": "Is joint 'drive_rotation' driven by an actuator (motor, cylinder, controller), or does it move only when something pushes it (hand, gravity, contact)?",
+   "options": [
+    "actuated",
+    "passive"
+   ],
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "type": "continuous",
+    "parent": "base",
+    "child": "drive_shaft",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "origin_m": [
+     0.08,
+     0.04,
+     0.031
+    ]
+   },
+   "why": "A passive joint is written without actuator force (effort 0); an actuated one gets its force and speed limits.",
+   "target": "drive_rotation",
+   "asked_by": "mcp"
+  },
+  {
+   "id": "joints[drive_rotation].effort_velocity",
+   "rule": "effort_velocity",
+   "part": "dynamics",
+   "path": "/joints/0/limits",
+   "kind": "numbers",
+   "question": "If joint 'drive_rotation' is actuated: what are its maximum force (torque) and maximum speed?",
+   "fields": [
+    "effort",
+    "velocity"
+   ],
+   "unit": "N*m, rad/s",
+   "current": {
+    "value": [
+     null,
+     null
+    ],
+    "status": "pending"
+   },
+   "context": {
+    "type": "continuous",
+    "parent": "base",
+    "child": "drive_shaft",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "origin_m": [
+     0.08,
+     0.04,
+     0.031
+    ]
+   },
+   "why": "They become the URDF effort and velocity limits; unknown means effort 0 and velocity 1000 (no limit), not hardware data.",
+   "target": "drive_rotation",
+   "asked_by": "mcp"
+  },
+  {
+   "id": "joints[carriage_slide].actuated",
+   "rule": "actuated",
+   "part": "dynamics",
+   "path": "/joints/1/actuated",
+   "kind": "choice",
+   "question": "Is joint 'carriage_slide' driven by an actuator (motor, cylinder, controller), or does it move only when something pushes it (hand, gravity, contact)?",
+   "options": [
+    "actuated",
+    "passive"
+   ],
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "type": "prismatic",
+    "parent": "base",
+    "child": "carriage",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "origin_m": [
+     0.131,
+     0.04,
+     0.031
+    ]
+   },
+   "why": "A passive joint is written without actuator force (effort 0); an actuated one gets its force and speed limits.",
+   "target": "carriage_slide",
+   "asked_by": "mcp"
+  },
+  {
+   "id": "joints[carriage_slide].effort_velocity",
+   "rule": "effort_velocity",
+   "part": "dynamics",
+   "path": "/joints/1/limits",
+   "kind": "numbers",
+   "question": "If joint 'carriage_slide' is actuated: what are its maximum force (torque) and maximum speed?",
+   "fields": [
+    "effort",
+    "velocity"
+   ],
+   "unit": "N, m/s",
+   "current": {
+    "value": [
+     null,
+     null
+    ],
+    "status": "pending"
+   },
+   "context": {
+    "type": "prismatic",
+    "parent": "base",
+    "child": "carriage",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "origin_m": [
+     0.131,
+     0.04,
+     0.031
+    ]
+   },
+   "why": "They become the URDF effort and velocity limits; unknown means effort 0 and velocity 1000 (no limit), not hardware data.",
+   "target": "carriage_slide",
+   "asked_by": "mcp"
+  },
+  {
+   "id": "joints[clamp_hinge].actuated",
+   "rule": "actuated",
+   "part": "dynamics",
+   "path": "/joints/2/actuated",
+   "kind": "choice",
+   "question": "Is joint 'clamp_hinge' driven by an actuator (motor, cylinder, controller), or does it move only when something pushes it (hand, gravity, contact)?",
+   "options": [
+    "actuated",
+    "passive"
+   ],
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "type": "revolute",
+    "parent": "base",
+    "child": "syringe_clamp",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "origin_m": [
+     0.225,
+     0.066,
+     0.106
+    ]
+   },
+   "why": "A passive joint is written without actuator force (effort 0); an actuated one gets its force and speed limits.",
+   "target": "clamp_hinge",
+   "asked_by": "mcp"
+  },
+  {
+   "id": "joints[clamp_hinge].effort_velocity",
+   "rule": "effort_velocity",
+   "part": "dynamics",
+   "path": "/joints/2/limits",
+   "kind": "numbers",
+   "question": "If joint 'clamp_hinge' is actuated: what are its maximum force (torque) and maximum speed?",
+   "fields": [
+    "effort",
+    "velocity"
+   ],
+   "unit": "N*m, rad/s",
+   "current": {
+    "value": [
+     null,
+     null
+    ],
+    "status": "pending"
+   },
+   "context": {
+    "type": "revolute",
+    "parent": "base",
+    "child": "syringe_clamp",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "origin_m": [
+     0.225,
+     0.066,
+     0.106
+    ]
+   },
+   "why": "They become the URDF effort and velocity limits; unknown means effort 0 and velocity 1000 (no limit), not hardware data.",
+   "target": "clamp_hinge",
+   "asked_by": "mcp"
+  },
+  {
+   "id": "joints[plunger_slide].actuated",
+   "rule": "actuated",
+   "part": "dynamics",
+   "path": "/joints/3/actuated",
+   "kind": "choice",
+   "question": "Is joint 'plunger_slide' driven by an actuator (motor, cylinder, controller), or does it move only when something pushes it (hand, gravity, contact)?",
+   "options": [
+    "actuated",
+    "passive"
+   ],
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "type": "prismatic",
+    "parent": "syringe_barrel",
+    "child": "syringe_plunger",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "origin_m": [
+     0.196,
+     0.04,
+     0.095
+    ]
+   },
+   "why": "A passive joint is written without actuator force (effort 0); an actuated one gets its force and speed limits.",
+   "target": "plunger_slide",
+   "asked_by": "mcp"
+  },
+  {
+   "id": "joints[plunger_slide].effort_velocity",
+   "rule": "effort_velocity",
+   "part": "dynamics",
+   "path": "/joints/3/limits",
+   "kind": "numbers",
+   "question": "If joint 'plunger_slide' is actuated: what are its maximum force (torque) and maximum speed?",
+   "fields": [
+    "effort",
+    "velocity"
+   ],
+   "unit": "N, m/s",
+   "current": {
+    "value": [
+     null,
+     null
+    ],
+    "status": "pending"
+   },
+   "context": {
+    "type": "prismatic",
+    "parent": "syringe_barrel",
+    "child": "syringe_plunger",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "origin_m": [
+     0.196,
+     0.04,
+     0.095
+    ]
+   },
+   "why": "They become the URDF effort and velocity limits; unknown means effort 0 and velocity 1000 (no limit), not hardware data.",
+   "target": "plunger_slide",
+   "asked_by": "mcp"
+  },
+  {
+   "id": "defaults.density_kg_m3",
+   "rule": "density",
+   "part": "dynamics",
+   "path": "/defaults/density_kg_m3",
+   "kind": "number",
+   "question": "What is the density of the material of bodies without their own density or mass?",
+   "unit": "kg/m^3",
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "bodies": [
+     "base",
+     "drive_shaft",
+     "carriage",
+     "syringe_clamp",
+     "syringe_barrel",
+     "syringe_plunger"
+    ]
+   },
+   "why": "Masses and inertias are volume x density; without an answer 2700 kg/m^3 (aluminium) is assumed.",
+   "target": null,
+   "asked_by": "mcp"
+  }
+ ],
+ "contract": {
+  "bodies": 6,
+  "joints": 4,
+  "spaces": 9,
+  "leaves_in_bodies": 28,
+  "default_body_leaves": 19,
+  "excluded": 0,
+  "unassigned": 0,
+  "unusable": 0,
+  "unmatched_identifiers": 0,
+  "status_counts": {
+   "confirmed": 9
+  },
+  "evidence_counts": {
+   "geometry": 11,
+   "interview": 26,
+   "assembly": 1
+  },
+  "up_axis": "+Z",
+  "pending": [
+   "joint carriage_slide: limits",
+   "joint clamp_hinge: limits",
+   "joint plunger_slide: limits"
+  ],
+  "confirmed": true,
+  "history": {
+   "versions": 0,
+   "log_entries": 0,
+   "questions": 0,
+   "agent_versions": 0,
+   "human_versions": 0,
+   "human_changed_paths": 0,
+   "last_actor": null,
+   "question_list": []
+  }
+ },
+ "tessellation": {
+  "linear_deflection_m": 0.0002,
+  "relative_deflection": 0.002,
+  "angular_deflection_rad": 0.35
+ },
+ "convex_decomposition": {
+  "tool": "CoACD (Wei et al., SIGGRAPH 2022)",
+  "version": "1.0.14",
+  "parameters": {
+   "threshold": 0.05,
+   "max_convex_hull": -1,
+   "preprocess_mode": "auto",
+   "preprocess_resolution": 50,
+   "resolution": 2000,
+   "mcts_nodes": 20,
+   "mcts_iterations": 150,
+   "mcts_max_depth": 3,
+   "pca": false,
+   "merge": true,
+   "decimate": false,
+   "max_ch_vertex": 256,
+   "extrude": false,
+   "extrude_margin": 0.01,
+   "apx_mode": "ch",
+   "seed": 0,
+   "real_metric": false
+  },
+  "timeout_s": 1800.0,
+  "workers": 3,
+  "part_definitions": 18,
+  "solids": 18,
+  "fallbacks": 0,
+  "seconds": 62.115,
+  "cpu_seconds": 125.736,
+  "wall_seconds": 25.609,
+  "per_solid": [
+   {
+    "part_id": "part:0:1:1:10",
+    "solid": 1,
+    "triangles": 140,
+    "pieces": 1,
+    "seconds": 0.042,
+    "cpu_seconds": 0.344,
+    "fallback": null
+   },
+   {
+    "part_id": "part:0:1:1:11",
+    "solid": 1,
+    "triangles": 204,
+    "pieces": 5,
+    "seconds": 11.867,
+    "cpu_seconds": 20.156,
+    "fallback": null
+   },
+   {
+    "part_id": "part:0:1:1:12",
+    "solid": 1,
+    "triangles": 12,
+    "pieces": 1,
+    "seconds": 0.101,
+    "cpu_seconds": 0.812,
+    "fallback": null
+   },
+   {
+    "part_id": "part:0:1:1:13",
+    "solid": 1,
+    "triangles": 140,
+    "pieces": 1,
+    "seconds": 0.123,
+    "cpu_seconds": 0.766,
+    "fallback": null
+   },
+   {
+    "part_id": "part:0:1:1:14",
+    "solid": 1,
+    "triangles": 140,
+    "pieces": 1,
+    "seconds": 0.459,
+    "cpu_seconds": 0.953,
+    "fallback": null
+   },
+   {
+    "part_id": "part:0:1:1:15",
+    "solid": 1,
+    "triangles": 284,
+    "pieces": 2,
+    "seconds": 3.593,
+    "cpu_seconds": 4.703,
+    "fallback": null
+   },
+   {
+    "part_id": "part:0:1:1:17",
+    "solid": 1,
+    "triangles": 456,
+    "pieces": 11,
+    "seconds": 12.599,
+    "cpu_seconds": 31.547,
+    "fallback": null
+   },
+   {
+    "part_id": "part:0:1:1:18",
+    "solid": 1,
+    "triangles": 12,
+    "pieces": 1,
+    "seconds": 0.314,
+    "cpu_seconds": 1.0,
+    "fallback": null
+   },
+   {
+    "part_id": "part:0:1:1:19",
+    "solid": 1,
+    "triangles": 284,
+    "pieces": 3,
+    "seconds": 6.195,
+    "cpu_seconds": 7.938,
+    "fallback": null
+   },
+   {
+    "part_id": "part:0:1:1:21",
+    "solid": 1,
+    "triangles": 228,
+    "pieces": 4,
+    "seconds": 3.734,
+    "cpu_seconds": 7.125,
+    "fallback": null
+   },
+   {
+    "part_id": "part:0:1:1:24",
+    "solid": 1,
+    "triangles": 428,
+    "pieces": 4,
+    "seconds": 5.538,
+    "cpu_seconds": 9.391,
+    "fallback": null
+   },
+   {
+    "part_id": "part:0:1:1:3",
+    "solid": 1,
+    "triangles": 12,
+    "pieces": 1,
+    "seconds": 0.112,
+    "cpu_seconds": 0.547,
+    "fallback": null
+   },
+   {
+    "part_id": "part:0:1:1:4",
+    "solid": 1,
+    "triangles": 156,
+    "pieces": 2,
+    "seconds": 2.445,
+    "cpu_seconds": 4.688,
+    "fallback": null
+   },
+   {
+    "part_id": "part:0:1:1:5",
+    "solid": 1,
+    "triangles": 288,
+    "pieces": 7,
+    "seconds": 10.134,
+    "cpu_seconds": 24.891,
+    "fallback": null
+   },
+   {
+    "part_id": "part:0:1:1:6",
+    "solid": 1,
+    "triangles": 140,
+    "pieces": 1,
+    "seconds": 0.042,
+    "cpu_seconds": 0.266,
+    "fallback": null
+   },
+   {
+    "part_id": "part:0:1:1:7",
+    "solid": 1,
+    "triangles": 160,
+    "pieces": 4,
+    "seconds": 4.496,
+    "cpu_seconds": 9.453,
+    "fallback": null
+   },
+   {
+    "part_id": "part:0:1:1:8",
+    "solid": 1,
+    "triangles": 12,
+    "pieces": 1,
+    "seconds": 0.277,
+    "cpu_seconds": 0.922,
+    "fallback": null
+   },
+   {
+    "part_id": "part:0:1:1:9",
+    "solid": 1,
+    "triangles": 140,
+    "pieces": 1,
+    "seconds": 0.044,
+    "cpu_seconds": 0.234,
+    "fallback": null
+   }
+  ]
+ },
+ "build_seconds": 28.781,
+ "provenance": {
+  "code": {
+   "cadtwin": "0.1.0",
+   "git_commit": null,
+   "git_commit_date": null,
+   "git_dirty": null
+  },
+  "created_at": "2026-10-28T19:02:16+09:00",
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "packages": {
+   "fastmcp": "2.14.5",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "cadquery-ocp": "7.9.3.1.1",
+   "trimesh": "5.1.0",
+   "rtree": "1.4.1",
+   "coacd": "1.0.14",
+   "matplotlib": "3.11.2"
+  },
+  "inputs": {
+   "inventory": {
+    "path": "work\\inventory\\inventory.json",
+    "sha256": "69dce4bf8b33b9753b3b3915021ac14c3026750db013e445217fd58c7f516c91"
+   },
+   "contract": {
+    "path": "work\\contract_final.json",
+    "sha256": "8ad050bd3def900eb821283a18012638e858b51a30b1d0e4574eba3ed1208426"
+   }
+  }
+ }
+}

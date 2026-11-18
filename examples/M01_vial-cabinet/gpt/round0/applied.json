@@ -1,0 +1,1003 @@
+{
+ "schema": "rigid_applied.v2",
+ "round": 0,
+ "contract_path": "work\\contract.json",
+ "version": 3,
+ "new_version": true,
+ "answers": [
+  {
+   "question_id": "up_axis",
+   "part": "kinematics",
+   "kind": "choice",
+   "answer": "+Z",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/up_axis/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "TB-51-1560/HFS170-42; detail_F3; XG213-10",
+       "text": "Four feet sit below the cabinet bottom, at Z=-12..0 mm; cabinet bottom is Z=0..10 mm. Drawer floors and rack support upright vials whose axes are parallel to Z, and the three blind wells open at the maximum Z surface. These jointly indicate +Z against gravity; interview confirmation remains required."
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "TB-51-1560/HFS170-42; detail_F3; XG213-10",
+       "text": "Four feet sit below the cabinet bottom, at Z=-12..0 mm; cabinet bottom is Z=0..10 mm. Drawer floors and rack support upright vials whose axes are parallel to Z, and the three blind wells open at the maximum Z surface. These jointly indicate +Z against gravity; interview confirmation remains required."
+      },
+      {
+       "kind": "interview",
+       "ref": "up_axis",
+       "text": "+Z"
+      }
+     ]
+    },
+    {
+     "path": "/up_axis/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "bodies[drawer_upper+1].status",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/bodies/1/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:6",
+       "text": "TB-51-4520 contains drawer bottom, walls, front, three-piece pull handle and their fasteners; these are one rigid moving assembly."
+      },
+      {
+       "kind": "geometry",
+       "ref": "occ:0:1:1:1/0:1:1:1:2/0:1:1:12:2; occ:0:1:1:1/0:1:1:1:3/0:1:1:15:2",
+       "text": "Both rectangular TB-51-025 inner guide bars adjoin the drawer sides and drawer-side screw axes; attach them to this drawer, while the enclosing C channels stay with base. Channels run along STEP Y."
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:6",
+       "text": "TB-51-4520 contains drawer bottom, walls, front, three-piece pull handle and their fasteners; these are one rigid moving assembly."
+      },
+      {
+       "kind": "geometry",
+       "ref": "occ:0:1:1:1/0:1:1:1:2/0:1:1:12:2; occ:0:1:1:1/0:1:1:1:3/0:1:1:15:2",
+       "text": "Both rectangular TB-51-025 inner guide bars adjoin the drawer sides and drawer-side screw axes; attach them to this drawer, while the enclosing C channels stay with base. Channels run along STEP Y."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[drawer_upper+1].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/1/status",
+     "before": "inferred",
+     "after": "confirmed"
+    },
+    {
+     "path": "/bodies/2/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:7",
+       "text": "TB-51-4520 contains drawer bottom, walls, front, three-piece pull handle and their fasteners; these are one rigid moving assembly."
+      },
+      {
+       "kind": "geometry",
+       "ref": "occ:0:1:1:1/0:1:1:1:4/0:1:1:12:2; occ:0:1:1:1/0:1:1:1:5/0:1:1:15:2",
+       "text": "Both rectangular TB-51-025 inner guide bars adjoin the drawer sides and drawer-side screw axes; attach them to this drawer, while the enclosing C channels stay with base. Channels run along STEP Y."
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:7",
+       "text": "TB-51-4520 contains drawer bottom, walls, front, three-piece pull handle and their fasteners; these are one rigid moving assembly."
+      },
+      {
+       "kind": "geometry",
+       "ref": "occ:0:1:1:1/0:1:1:1:4/0:1:1:12:2; occ:0:1:1:1/0:1:1:1:5/0:1:1:15:2",
+       "text": "Both rectangular TB-51-025 inner guide bars adjoin the drawer sides and drawer-side screw axes; attach them to this drawer, while the enclosing C channels stay with base. Channels run along STEP Y."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[drawer_upper+1].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/2/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "bodies[rack].status",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/bodies/3/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "occ:0:1:1:1/0:1:1:1:8",
+       "text": "detail_F3 is a separate one-solid insert: 280 x 160 mm floor, 3 mm thick at Z=23..26 mm, with three 40 mm high parallel dividers. It rests on the lower drawer floor at Z=23 mm and has no modeled fastener to it; infer a lift-out four-lane insert, requiring confirmation."
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "occ:0:1:1:1/0:1:1:1:8",
+       "text": "detail_F3 is a separate one-solid insert: 280 x 160 mm floor, 3 mm thick at Z=23..26 mm, with three 40 mm high parallel dividers. It rests on the lower drawer floor at Z=23 mm and has no modeled fastener to it; infer a lift-out four-lane insert, requiring confirmation."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[rack].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/3/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "bodies[rack].detachable",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/bodies/3/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "occ:0:1:1:1/0:1:1:1:8",
+       "text": "detail_F3 is a separate one-solid insert: 280 x 160 mm floor, 3 mm thick at Z=23..26 mm, with three 40 mm high parallel dividers. It rests on the lower drawer floor at Z=23 mm and has no modeled fastener to it; infer a lift-out four-lane insert, requiring confirmation."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[rack].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "occ:0:1:1:1/0:1:1:1:8",
+       "text": "detail_F3 is a separate one-solid insert: 280 x 160 mm floor, 3 mm thick at Z=23..26 mm, with three 40 mm high parallel dividers. It rests on the lower drawer floor at Z=23 mm and has no modeled fastener to it; infer a lift-out four-lane insert, requiring confirmation."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[rack].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[rack].detachable",
+       "text": "yes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "bodies[vial_1+3].status",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/bodies/4/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:9",
+       "text": "TB-51-6460 consists of coaxial cap_13 (diameter 27.5 mm, height 52 mm) and TB-51-044 (diameter 24 mm, height 12 mm). Treat the assembled vial and closure as one carried rigid object; independent closure handling is asked in the interview."
+      },
+      {
+       "kind": "geometry",
+       "ref": "occ:0:1:1:1/0:1:1:1:9",
+       "text": "This assembly rests at Z=26 mm on one rack lane, with no modeled fastener or kinematic connection. Infer that it can be lifted out independently. The STEP models both components as filled cylinders and does not encode contents or a cap thread."
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:9",
+       "text": "TB-51-6460 consists of coaxial cap_13 (diameter 27.5 mm, height 52 mm) and TB-51-044 (diameter 24 mm, height 12 mm). Treat the assembled vial and closure as one carried rigid object; independent closure handling is asked in the interview."
+      },
+      {
+       "kind": "geometry",
+       "ref": "occ:0:1:1:1/0:1:1:1:9",
+       "text": "This assembly rests at Z=26 mm on one rack lane, with no modeled fastener or kinematic connection. Infer that it can be lifted out independently. The STEP models both components as filled cylinders and does not encode contents or a cap thread."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[vial_1+3].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/4/status",
+     "before": "inferred",
+     "after": "confirmed"
+    },
+    {
+     "path": "/bodies/5/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:10",
+       "text": "TB-51-6460 consists of coaxial cap_13 (diameter 27.5 mm, height 52 mm) and TB-51-044 (diameter 24 mm, height 12 mm). Treat the assembled vial and closure as one carried rigid object; independent closure handling is asked in the interview."
+      },
+      {
+       "kind": "geometry",
+       "ref": "occ:0:1:1:1/0:1:1:1:10",
+       "text": "This assembly rests at Z=26 mm on one rack lane, with no modeled fastener or kinematic connection. Infer that it can be lifted out independently. The STEP models both components as filled cylinders and does not encode contents or a cap thread."
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:10",
+       "text": "TB-51-6460 consists of coaxial cap_13 (diameter 27.5 mm, height 52 mm) and TB-51-044 (diameter 24 mm, height 12 mm). Treat the assembled vial and closure as one carried rigid object; independent closure handling is asked in the interview."
+      },
+      {
+       "kind": "geometry",
+       "ref": "occ:0:1:1:1/0:1:1:1:10",
+       "text": "This assembly rests at Z=26 mm on one rack lane, with no modeled fastener or kinematic connection. Infer that it can be lifted out independently. The STEP models both components as filled cylinders and does not encode contents or a cap thread."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[vial_1+3].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/5/status",
+     "before": "inferred",
+     "after": "confirmed"
+    },
+    {
+     "path": "/bodies/6/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:11",
+       "text": "TB-51-6460 consists of coaxial cap_13 (diameter 27.5 mm, height 52 mm) and TB-51-044 (diameter 24 mm, height 12 mm). Treat the assembled vial and closure as one carried rigid object; independent closure handling is asked in the interview."
+      },
+      {
+       "kind": "geometry",
+       "ref": "occ:0:1:1:1/0:1:1:1:11",
+       "text": "This assembly rests at Z=26 mm on one rack lane, with no modeled fastener or kinematic connection. Infer that it can be lifted out independently. The STEP models both components as filled cylinders and does not encode contents or a cap thread."
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:11",
+       "text": "TB-51-6460 consists of coaxial cap_13 (diameter 27.5 mm, height 52 mm) and TB-51-044 (diameter 24 mm, height 12 mm). Treat the assembled vial and closure as one carried rigid object; independent closure handling is asked in the interview."
+      },
+      {
+       "kind": "geometry",
+       "ref": "occ:0:1:1:1/0:1:1:1:11",
+       "text": "This assembly rests at Z=26 mm on one rack lane, with no modeled fastener or kinematic connection. Infer that it can be lifted out independently. The STEP models both components as filled cylinders and does not encode contents or a cap thread."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[vial_1+3].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/6/status",
+     "before": "inferred",
+     "after": "confirmed"
+    },
+    {
+     "path": "/bodies/7/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:12",
+       "text": "TB-51-6460 consists of coaxial cap_13 (diameter 27.5 mm, height 52 mm) and TB-51-044 (diameter 24 mm, height 12 mm). Treat the assembled vial and closure as one carried rigid object; independent closure handling is asked in the interview."
+      },
+      {
+       "kind": "geometry",
+       "ref": "occ:0:1:1:1/0:1:1:1:12",
+       "text": "This assembly rests at Z=26 mm on one rack lane, with no modeled fastener or kinematic connection. Infer that it can be lifted out independently. The STEP models both components as filled cylinders and does not encode contents or a cap thread."
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:12",
+       "text": "TB-51-6460 consists of coaxial cap_13 (diameter 27.5 mm, height 52 mm) and TB-51-044 (diameter 24 mm, height 12 mm). Treat the assembled vial and closure as one carried rigid object; independent closure handling is asked in the interview."
+      },
+      {
+       "kind": "geometry",
+       "ref": "occ:0:1:1:1/0:1:1:1:12",
+       "text": "This assembly rests at Z=26 mm on one rack lane, with no modeled fastener or kinematic connection. Infer that it can be lifted out independently. The STEP models both components as filled cylinders and does not encode contents or a cap thread."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[vial_1+3].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/7/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "bodies[vial_1+3].detachable",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/bodies/4/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:9",
+       "text": "TB-51-6460 consists of coaxial cap_13 (diameter 27.5 mm, height 52 mm) and TB-51-044 (diameter 24 mm, height 12 mm). Treat the assembled vial and closure as one carried rigid object; independent closure handling is asked in the interview."
+      },
+      {
+       "kind": "geometry",
+       "ref": "occ:0:1:1:1/0:1:1:1:9",
+       "text": "This assembly rests at Z=26 mm on one rack lane, with no modeled fastener or kinematic connection. Infer that it can be lifted out independently. The STEP models both components as filled cylinders and does not encode contents or a cap thread."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[vial_1+3].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:9",
+       "text": "TB-51-6460 consists of coaxial cap_13 (diameter 27.5 mm, height 52 mm) and TB-51-044 (diameter 24 mm, height 12 mm). Treat the assembled vial and closure as one carried rigid object; independent closure handling is asked in the interview."
+      },
+      {
+       "kind": "geometry",
+       "ref": "occ:0:1:1:1/0:1:1:1:9",
+       "text": "This assembly rests at Z=26 mm on one rack lane, with no modeled fastener or kinematic connection. Infer that it can be lifted out independently. The STEP models both components as filled cylinders and does not encode contents or a cap thread."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[vial_1+3].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[vial_1+3].detachable",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/5/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:10",
+       "text": "TB-51-6460 consists of coaxial cap_13 (diameter 27.5 mm, height 52 mm) and TB-51-044 (diameter 24 mm, height 12 mm). Treat the assembled vial and closure as one carried rigid object; independent closure handling is asked in the interview."
+      },
+      {
+       "kind": "geometry",
+       "ref": "occ:0:1:1:1/0:1:1:1:10",
+       "text": "This assembly rests at Z=26 mm on one rack lane, with no modeled fastener or kinematic connection. Infer that it can be lifted out independently. The STEP models both components as filled cylinders and does not encode contents or a cap thread."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[vial_1+3].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:10",
+       "text": "TB-51-6460 consists of coaxial cap_13 (diameter 27.5 mm, height 52 mm) and TB-51-044 (diameter 24 mm, height 12 mm). Treat the assembled vial and closure as one carried rigid object; independent closure handling is asked in the interview."
+      },
+      {
+       "kind": "geometry",
+       "ref": "occ:0:1:1:1/0:1:1:1:10",
+       "text": "This assembly rests at Z=26 mm on one rack lane, with no modeled fastener or kinematic connection. Infer that it can be lifted out independently. The STEP models both components as filled cylinders and does not encode contents or a cap thread."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[vial_1+3].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[vial_1+3].detachable",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/6/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:11",
+       "text": "TB-51-6460 consists of coaxial cap_13 (diameter 27.5 mm, height 52 mm) and TB-51-044 (diameter 24 mm, height 12 mm). Treat the assembled vial and closure as one carried rigid object; independent closure handling is asked in the interview."
+      },
+      {
+       "kind": "geometry",
+       "ref": "occ:0:1:1:1/0:1:1:1:11",
+       "text": "This assembly rests at Z=26 mm on one rack lane, with no modeled fastener or kinematic connection. Infer that it can be lifted out independently. The STEP models both components as filled cylinders and does not encode contents or a cap thread."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[vial_1+3].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:11",
+       "text": "TB-51-6460 consists of coaxial cap_13 (diameter 27.5 mm, height 52 mm) and TB-51-044 (diameter 24 mm, height 12 mm). Treat the assembled vial and closure as one carried rigid object; independent closure handling is asked in the interview."
+      },
+      {
+       "kind": "geometry",
+       "ref": "occ:0:1:1:1/0:1:1:1:11",
+       "text": "This assembly rests at Z=26 mm on one rack lane, with no modeled fastener or kinematic connection. Infer that it can be lifted out independently. The STEP models both components as filled cylinders and does not encode contents or a cap thread."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[vial_1+3].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[vial_1+3].detachable",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/7/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:12",
+       "text": "TB-51-6460 consists of coaxial cap_13 (diameter 27.5 mm, height 52 mm) and TB-51-044 (diameter 24 mm, height 12 mm). Treat the assembled vial and closure as one carried rigid object; independent closure handling is asked in the interview."
+      },
+      {
+       "kind": "geometry",
+       "ref": "occ:0:1:1:1/0:1:1:1:12",
+       "text": "This assembly rests at Z=26 mm on one rack lane, with no modeled fastener or kinematic connection. Infer that it can be lifted out independently. The STEP models both components as filled cylinders and does not encode contents or a cap thread."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[vial_1+3].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:12",
+       "text": "TB-51-6460 consists of coaxial cap_13 (diameter 27.5 mm, height 52 mm) and TB-51-044 (diameter 24 mm, height 12 mm). Treat the assembled vial and closure as one carried rigid object; independent closure handling is asked in the interview."
+      },
+      {
+       "kind": "geometry",
+       "ref": "occ:0:1:1:1/0:1:1:1:12",
+       "text": "This assembly rests at Z=26 mm on one rack lane, with no modeled fastener or kinematic connection. Infer that it can be lifted out independently. The STEP models both components as filled cylinders and does not encode contents or a cap thread."
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[vial_1+3].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "bodies[vial_1+3].detachable",
+       "text": "yes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "default_body",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/bodies/0/evidence",
+     "before": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:1",
+       "text": "TB-51-1560 groups the cabinet panels, shelf, four feet and cabinet screws. The outer C channels of all four slide assemblies remain on the cabinet."
+      },
+      {
+       "kind": "geometry",
+       "ref": "work/inspect_geometry.py; work/overview.png",
+       "text": "Six cabinet panels bound two forward-open compartments. Outer guide channels align with the cabinet side screws; the separate inner bars align with drawer side screws. The top three-well holder is provisionally included; its attachment is not established by CAD and is asked separately."
+      }
+     ],
+     "after": [
+      {
+       "kind": "assembly",
+       "ref": "occ:0:1:1:1/0:1:1:1:1",
+       "text": "TB-51-1560 groups the cabinet panels, shelf, four feet and cabinet screws. The outer C channels of all four slide assemblies remain on the cabinet."
+      },
+      {
+       "kind": "geometry",
+       "ref": "work/inspect_geometry.py; work/overview.png",
+       "text": "Six cabinet panels bound two forward-open compartments. Outer guide channels align with the cabinet side screws; the separate inner bars align with drawer side screws. The top three-well holder is provisionally included; its attachment is not established by CAD and is asked separately."
+      },
+      {
+       "kind": "interview",
+       "ref": "default_body",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/bodies/0/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "joints[drawer_upper_slide+1].status",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "yes",
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/joints/0/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "TB-51-019 / part_F3 / TB-51-025; work/inspect_geometry.py",
+       "text": "Opposed 250 mm long C channels contain separate rectangular inner bars, with 0.5 mm cross-section clearances. Their only unconstrained guide direction is STEP Y. Drawer handles project toward negative Y, chosen as positive opening travel. CAD pose is the displacement reference only, not an asserted home or travel stop; limits and actuation are unknown."
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "TB-51-019 / part_F3 / TB-51-025; work/inspect_geometry.py",
+       "text": "Opposed 250 mm long C channels contain separate rectangular inner bars, with 0.5 mm cross-section clearances. Their only unconstrained guide direction is STEP Y. Drawer handles project toward negative Y, chosen as positive opening travel. CAD pose is the displacement reference only, not an asserted home or travel stop; limits and actuation are unknown."
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[drawer_upper_slide+1].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/joints/0/status",
+     "before": "inferred",
+     "after": "confirmed"
+    },
+    {
+     "path": "/joints/1/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "TB-51-019 / part_F3 / TB-51-025; work/inspect_geometry.py",
+       "text": "Opposed 250 mm long C channels contain separate rectangular inner bars, with 0.5 mm cross-section clearances. Their only unconstrained guide direction is STEP Y. Drawer handles project toward negative Y, chosen as positive opening travel. CAD pose is the displacement reference only, not an asserted home or travel stop; limits and actuation are unknown."
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "TB-51-019 / part_F3 / TB-51-025; work/inspect_geometry.py",
+       "text": "Opposed 250 mm long C channels contain separate rectangular inner bars, with 0.5 mm cross-section clearances. Their only unconstrained guide direction is STEP Y. Drawer handles project toward negative Y, chosen as positive opening travel. CAD pose is the displacement reference only, not an asserted home or travel stop; limits and actuation are unknown."
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[drawer_upper_slide+1].status",
+       "text": "yes"
+      }
+     ]
+    },
+    {
+     "path": "/joints/1/status",
+     "before": "inferred",
+     "after": "confirmed"
+    }
+   ]
+  },
+  {
+   "question_id": "joints[drawer_upper_slide+1].limits",
+   "part": "kinematics",
+   "kind": "numbers",
+   "answer": [
+    0.0,
+    0.2
+   ],
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/joints/0/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "TB-51-019 / part_F3 / TB-51-025; work/inspect_geometry.py",
+       "text": "Opposed 250 mm long C channels contain separate rectangular inner bars, with 0.5 mm cross-section clearances. Their only unconstrained guide direction is STEP Y. Drawer handles project toward negative Y, chosen as positive opening travel. CAD pose is the displacement reference only, not an asserted home or travel stop; limits and actuation are unknown."
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[drawer_upper_slide+1].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "TB-51-019 / part_F3 / TB-51-025; work/inspect_geometry.py",
+       "text": "Opposed 250 mm long C channels contain separate rectangular inner bars, with 0.5 mm cross-section clearances. Their only unconstrained guide direction is STEP Y. Drawer handles project toward negative Y, chosen as positive opening travel. CAD pose is the displacement reference only, not an asserted home or travel stop; limits and actuation are unknown."
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[drawer_upper_slide+1].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[drawer_upper_slide+1].limits",
+       "text": "[0.0, 0.2]"
+      }
+     ]
+    },
+    {
+     "path": "/joints/0/limits/lower",
+     "before": null,
+     "after": 0.0
+    },
+    {
+     "path": "/joints/0/limits/upper",
+     "before": null,
+     "after": 0.2
+    },
+    {
+     "path": "/joints/1/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "TB-51-019 / part_F3 / TB-51-025; work/inspect_geometry.py",
+       "text": "Opposed 250 mm long C channels contain separate rectangular inner bars, with 0.5 mm cross-section clearances. Their only unconstrained guide direction is STEP Y. Drawer handles project toward negative Y, chosen as positive opening travel. CAD pose is the displacement reference only, not an asserted home or travel stop; limits and actuation are unknown."
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[drawer_upper_slide+1].status",
+       "text": "yes"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "TB-51-019 / part_F3 / TB-51-025; work/inspect_geometry.py",
+       "text": "Opposed 250 mm long C channels contain separate rectangular inner bars, with 0.5 mm cross-section clearances. Their only unconstrained guide direction is STEP Y. Drawer handles project toward negative Y, chosen as positive opening travel. CAD pose is the displacement reference only, not an asserted home or travel stop; limits and actuation are unknown."
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[drawer_upper_slide+1].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[drawer_upper_slide+1].limits",
+       "text": "[0.0, 0.2]"
+      }
+     ]
+    },
+    {
+     "path": "/joints/1/limits/lower",
+     "before": null,
+     "after": 0.0
+    },
+    {
+     "path": "/joints/1/limits/upper",
+     "before": null,
+     "after": 0.2
+    }
+   ]
+  },
+  {
+   "question_id": "joints[drawer_upper_slide+1].home",
+   "part": "kinematics",
+   "kind": "number",
+   "answer": 0,
+   "text": "",
+   "answered_by": "user",
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/joints/0/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "TB-51-019 / part_F3 / TB-51-025; work/inspect_geometry.py",
+       "text": "Opposed 250 mm long C channels contain separate rectangular inner bars, with 0.5 mm cross-section clearances. Their only unconstrained guide direction is STEP Y. Drawer handles project toward negative Y, chosen as positive opening travel. CAD pose is the displacement reference only, not an asserted home or travel stop; limits and actuation are unknown."
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[drawer_upper_slide+1].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[drawer_upper_slide+1].limits",
+       "text": "[0.0, 0.2]"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "TB-51-019 / part_F3 / TB-51-025; work/inspect_geometry.py",
+       "text": "Opposed 250 mm long C channels contain separate rectangular inner bars, with 0.5 mm cross-section clearances. Their only unconstrained guide direction is STEP Y. Drawer handles project toward negative Y, chosen as positive opening travel. CAD pose is the displacement reference only, not an asserted home or travel stop; limits and actuation are unknown."
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[drawer_upper_slide+1].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[drawer_upper_slide+1].limits",
+       "text": "[0.0, 0.2]"
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[drawer_upper_slide+1].home",
+       "text": "0"
+      }
+     ]
+    },
+    {
+     "path": "/joints/0/home",
+     "before": null,
+     "after": 0.0
+    },
+    {
+     "path": "/joints/1/evidence",
+     "before": [
+      {
+       "kind": "geometry",
+       "ref": "TB-51-019 / part_F3 / TB-51-025; work/inspect_geometry.py",
+       "text": "Opposed 250 mm long C channels contain separate rectangular inner bars, with 0.5 mm cross-section clearances. Their only unconstrained guide direction is STEP Y. Drawer handles project toward negative Y, chosen as positive opening travel. CAD pose is the displacement reference only, not an asserted home or travel stop; limits and actuation are unknown."
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[drawer_upper_slide+1].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[drawer_upper_slide+1].limits",
+       "text": "[0.0, 0.2]"
+      }
+     ],
+     "after": [
+      {
+       "kind": "geometry",
+       "ref": "TB-51-019 / part_F3 / TB-51-025; work/inspect_geometry.py",
+       "text": "Opposed 250 mm long C channels contain separate rectangular inner bars, with 0.5 mm cross-section clearances. Their only unconstrained guide direction is STEP Y. Drawer handles project toward negative Y, chosen as positive opening travel. CAD pose is the displacement reference only, not an asserted home or travel stop; limits and actuation are unknown."
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[drawer_upper_slide+1].status",
+       "text": "yes"
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[drawer_upper_slide+1].limits",
+       "text": "[0.0, 0.2]"
+      },
+      {
+       "kind": "interview",
+       "ref": "joints[drawer_upper_slide+1].home",
+       "text": "0"
+      }
+     ]
+    },
+    {
+     "path": "/joints/1/home",
+     "before": null,
+     "after": 0.0
+    }
+   ]
+  },
+  {
+   "question_id": "agent.top_holder_removable",
+   "part": "kinematics",
+   "kind": "confirm",
+   "answer": "no",
+   "text": "The three-hole holder is fixed on top of the cabinet. Only the insert and the four vials are removable.",
+   "answered_by": null,
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/interview",
+     "before": null,
+     "after": [
+      {
+       "question_id": "agent.top_holder_removable",
+       "question": "Can the three-well block XG213-10 on top of the cabinet (X=230..350, Y=20..80, Z=260..300 mm) be lifted off as a separate object during normal use? Answer yes for removable, no for fixed to the cabinet, or unknown. A yes moves its CAD part and well collision spaces into one detachable body.",
+       "answer": "no",
+       "text": "The three-hole holder is fixed on top of the cabinet. Only the insert and the four vials are removable."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "agent.additional_motion_or_removal",
+   "part": "kinematics",
+   "kind": "text",
+   "answer": "None beyond those. Each vial and its cap are one piece; the cap is not removed separately. The drawers stay on their rails (0 to 200 mm travel, 50 mm engagement at the end) and are not taken off. Keep the three holder holes and the four insert cells open for picking and placing the vials.",
+   "text": "None beyond those. Each vial and its cap are one piece; the cap is not removed separately. The drawers stay on their rails (0 to 200 mm travel, 50 mm engagement at the end) and are not taken off. Keep the three holder holes and the four insert cells open for picking and placing the vials.",
+   "answered_by": null,
+   "status": "applied",
+   "changes": [
+    {
+     "path": "/agent_answers/additional_motion_or_removal",
+     "before": null,
+     "after": "None beyond those. Each vial and its cap are one piece; the cap is not removed separately. The drawers stay on their rails (0 to 200 mm travel, 50 mm engagement at the end) and are not taken off. Keep the three holder holes and the four insert cells open for picking and placing the vials."
+    },
+    {
+     "path": "/interview",
+     "before": [
+      {
+       "question_id": "agent.top_holder_removable",
+       "question": "Can the three-well block XG213-10 on top of the cabinet (X=230..350, Y=20..80, Z=260..300 mm) be lifted off as a separate object during normal use? Answer yes for removable, no for fixed to the cabinet, or unknown. A yes moves its CAD part and well collision spaces into one detachable body.",
+       "answer": "no",
+       "text": "The three-hole holder is fixed on top of the cabinet. Only the insert and the four vials are removable."
+      }
+     ],
+     "after": [
+      {
+       "question_id": "agent.top_holder_removable",
+       "question": "Can the three-well block XG213-10 on top of the cabinet (X=230..350, Y=20..80, Z=260..300 mm) be lifted off as a separate object during normal use? Answer yes for removable, no for fixed to the cabinet, or unknown. A yes moves its CAD part and well collision spaces into one detachable body.",
+       "answer": "no",
+       "text": "The three-hole holder is fixed on top of the cabinet. Only the insert and the four vials are removable."
+      },
+      {
+       "question_id": "agent.additional_motion_or_removal",
+       "question": "Beyond the two sliding drawers, lift-out four-lane rack, and four removable assembled vials, what else moves independently or can be removed during normal operation? In particular, are the small top cylinders TB-51-044 separate removable vial closures, and can a drawer be released completely from its rails? Describe any such part, how it moves or detaches, and any other required insertion space; otherwise answer none. Do not treat screw disassembly for maintenance as normal operation.",
+       "answer": "None beyond those. Each vial and its cap are one piece; the cap is not removed separately. The drawers stay on their rails (0 to 200 mm travel, 50 mm engagement at the end) and are not taken off. Keep the three holder holes and the four insert cells open for picking and placing the vials.",
+       "text": "None beyond those. Each vial and its cap are one piece; the cap is not removed separately. The drawers stay on their rails (0 to 200 mm travel, 50 mm engagement at the end) and are not taken off. Keep the three holder holes and the four insert cells open for picking and placing the vials."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "bodies[drawer_upper+1].mass_kg",
+   "part": "dynamics",
+   "kind": "number",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "bodies[rack].mass_kg",
+   "part": "dynamics",
+   "kind": "number",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "bodies[vial_1+3].mass_kg",
+   "part": "dynamics",
+   "kind": "number",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "joints[drawer_upper_slide+1].actuated",
+   "part": "dynamics",
+   "kind": "choice",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "joints[drawer_upper_slide+1].effort_velocity",
+   "part": "dynamics",
+   "kind": "numbers",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  },
+  {
+   "question_id": "defaults.density_kg_m3",
+   "part": "dynamics",
+   "kind": "number",
+   "answer": "",
+   "text": "",
+   "answered_by": "user",
+   "status": "skipped"
+  }
+ ],
+ "follow_up": [],
+ "names": {
+  "bodies": [
+   "base",
+   "drawer_upper",
+   "drawer_lower",
+   "rack",
+   "vial_1",
+   "vial_2",
+   "vial_3",
+   "vial_4"
+  ],
+  "joints": [
+   "drawer_upper_slide",
+   "drawer_lower_slide"
+  ]
+ },
+ "contract_errors": []
+}

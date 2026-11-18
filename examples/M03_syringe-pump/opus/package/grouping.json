@@ -1,0 +1,133 @@
+{
+ "schema": "rigid_grouping.v1",
+ "step_file": "M03.step",
+ "length_unit": "m",
+ "bodies": [
+  {
+   "name": "base",
+   "parts": [
+    "SK-17-5710/SK-17-4570/PN502-37",
+    "SK-17-5710/SK-17-4570/holder_05",
+    "SK-17-5710/SK-17-4570/detail_C8",
+    "SK-17-5710/SK-17-4570/SK-17-052#1",
+    "SK-17-5710/SK-17-4570/SK-17-052#2",
+    "SK-17-5710/SK-17-4570/SK-17-052#3",
+    "SK-17-5710/SK-17-4570/SK-17-052#4",
+    "SK-17-5710/SK-17-4570/DIN912-M4x12#1",
+    "SK-17-5710/SK-17-4570/DIN912-M4x12#2",
+    "SK-17-5710/SK-17-4570/DIN912-M4x12#3",
+    "SK-17-5710/SK-17-4570/DIN912-M4x12#4",
+    "SK-17-5710/SK-17-4570/piece_10",
+    "SK-17-5710/SK-17-4570/DIN912-M4x12#5",
+    "SK-17-5710/SK-17-4570/DIN912-M4x12#6",
+    "SK-17-5710/SK-17-4570/SBX520-16",
+    "SK-17-5710/SK-17-4570/body_A2",
+    "SK-17-5710/SK-17-4570/SK-17-026",
+    "SK-17-5710/SK-17-4570/SK-17-033",
+    "SK-17-5710/SK-17-4570/SK-17-037"
+   ]
+  },
+  {
+   "name": "lead_screw",
+   "parts": [
+    "SK-17-5710/SK-17-4570/part_07",
+    "SK-17-5710/SK-17-4570/item_26"
+   ]
+  },
+  {
+   "name": "carriage",
+   "parts": [
+    "SK-17-5710/SK-17-4620/SK-17-041",
+    "SK-17-5710/SK-17-4620/SBX366-67",
+    "SK-17-5710/SK-17-4620/DIN912-M4x8#1",
+    "SK-17-5710/SK-17-4620/DIN912-M4x8#2"
+   ]
+  },
+  {
+   "name": "clamp_arm",
+   "parts": [
+    "SK-17-5710/SK-17-6640/unit_E8"
+   ]
+  },
+  {
+   "name": "syringe_barrel",
+   "parts": [
+    "SK-17-5710/SK-17-1680/SK-17-043"
+   ],
+   "detachable": true
+  },
+  {
+   "name": "plunger",
+   "parts": [
+    "SK-17-5710/SK-17-1680/SK-17-049"
+   ]
+  }
+ ],
+ "excluded": [],
+ "joints": [
+  {
+   "name": "lead_screw_spin",
+   "type": "continuous",
+   "parent": "base",
+   "child": "lead_screw",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "origin": [
+    0.08,
+    0.04,
+    0.031
+   ]
+  },
+  {
+   "name": "carriage_slide",
+   "type": "prismatic",
+   "parent": "base",
+   "child": "carriage",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "origin": [
+    0.131,
+    0.04,
+    0.031
+   ]
+  },
+  {
+   "name": "clamp_hinge",
+   "type": "revolute",
+   "parent": "base",
+   "child": "clamp_arm",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "origin": [
+    0.225,
+    0.066,
+    0.106
+   ]
+  },
+  {
+   "name": "plunger_slide",
+   "type": "prismatic",
+   "parent": "syringe_barrel",
+   "child": "plunger",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "origin": [
+    0.1675,
+    0.04,
+    0.095
+   ]
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "module": "M02",
+ "model": "gpt",
+ "model_id": "gpt-6.1-sol",
+ "client": "Codex CLI 0.164.0",
+ "effort": "high",
+ "sessions": [
+  {
+   "round": 0,
+   "minutes": 8.3,
+   "cost_usd": 0.4098,
+   "turns": 1,
+   "prepared_ahead": true
+  },
+  {
+   "round": 1,
+   "minutes": 2.0,
+   "cost_usd": 0.3404,
+   "turns": 1,
+   "prepared_ahead": false
+  }
+ ],
+ "cost_usd_total": 0.7502,
+ "cost_basis": "API prices: Claude Code's own cost; GPT from per-request Codex tokens at OpenAI's published gpt-6.1-sol prices (2026-10-28)",
+ "questions": {
+  "round0": {
+   "kinematics": 13,
+   "from_mcp": 10,
+   "from_agent": 3,
+   "dynamics": 8
+  }
+ },
+ "answers": {
+  "inferred_confirmed": 8,
+  "inferred_changed": 0,
+  "pending_filled": 2,
+  "pending_unknown": 0,
+  "agent_questions": 3
+ },
+ "answer_seconds": 116.7,
+ "answer_seconds_note": "terminal timestamps, one question counted at most 300 s",
+ "package": {
+  "bodies": 15,
+  "moving_joints": 1,
+  "visual_triangles": 12464,
+  "collision_pieces": 173,
+  "collision_triangles": 10400,
+  "functional_spaces": 30,
+  "checks_failed": [
+   "rack_well_x050_y080",
+   "rack_well_x050_y120",
+   "rack_well_x090_y080",
+   "rack_well_x090_y120",
+   "rack_well_x130_y080",
+   "rack_well_x130_y120",
+   "rack_well_x170_y080",
+   "rack_well_x170_y120",
+   "rack_well_x210_y080",
+   "rack_well_x210_y120",
+   "rack_well_x250_y080",
+   "rack_well_x250_y120",
+   "rack_left_grip_slot",
+   "rack_right_grip_slot",
+   "lid_hinge_bore_70",
+   "lid_hinge_bore_250"
+  ]
+ },
+ "isaac_rest": {
+  "simulator": "Isaac Sim 6.1, CPU PhysX 120 Hz, 2 s at rest, joints free",
+  "max_body_move_mm": 50.051,
+  "unstable": false
+ },
+ "against_truth": {
+  "pair_f1": 1.0,
+  "bodies": "15/15",
+  "joints_found": "1/1",
+  "detachable_found": "13/13",
+  "made_up_values": 0,
+  "open_spaces": "2/16",
+  "blocked_spaces": [
+   "tube_hole_01",
+   "tube_hole_02",
+   "tube_hole_03",
+   "tube_hole_04",
+   "tube_hole_05",
+   "tube_hole_06",
+   "tube_hole_07",
+   "tube_hole_08",
+   "tube_hole_09",
+   "tube_hole_10",
+   "tube_hole_11",
+   "tube_hole_12",
+   "rack_grip_left",
+   "rack_grip_right"
+  ]
+ }
+}

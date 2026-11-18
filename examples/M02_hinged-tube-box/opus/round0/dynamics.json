@@ -1,0 +1,261 @@
+{
+ "schema": "rigid_interview.v1",
+ "part": "dynamics",
+ "round": 0,
+ "contract_path": "work\\contract.json",
+ "contract_sha256": "3cd6393f09b49b51b3fd596fcfe459e1dc8574d4dcaa9ce9eefe96a8c7620029",
+ "note": "For each question write the value in `answer`; `text` is your own words, optional but recommended (kept as evidence). choice: one of `options`; confirm: \"yes\" or \"no\"; number: one number in `unit`; numbers: a list in the order of `fields`; text: free text (`text` alone is enough). \"unknown\" leaves the value unknown and it is not asked again. Leave `answer` and `text` empty to skip. Return kinematics.json and dynamics.json together.",
+ "questions": [
+  {
+   "id": "bodies[lid].mass_kg",
+   "rule": "mass",
+   "part": "dynamics",
+   "path": "/bodies/1/mass_kg",
+   "kind": "number",
+   "question": "What is the total mass of body 'lid'?",
+   "unit": "kg",
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "leaves": 12,
+    "leaf_names": [
+     "DIN7991-M4x8",
+     "bracket_G4",
+     "cover_16",
+     "plate_E1",
+     "plate_E7",
+     "rod_08",
+     "unit_F8"
+    ],
+    "bbox_size_m": [
+     0.3,
+     0.254,
+     0.0175
+    ]
+   },
+   "why": "Otherwise its mass and inertia are CAD volume x density, an assumption; with the mass the inertia is scaled to it.",
+   "target": "lid",
+   "asked_by": "mcp",
+   "answer": "",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "bodies[rack].mass_kg",
+   "rule": "mass",
+   "part": "dynamics",
+   "path": "/bodies/2/mass_kg",
+   "kind": "number",
+   "question": "What is the total mass of body 'rack'?",
+   "unit": "kg",
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "leaves": 1,
+    "leaf_names": [
+     "A-64-033"
+    ],
+    "bbox_size_m": [
+     0.24,
+     0.1,
+     0.12
+    ]
+   },
+   "why": "Otherwise its mass and inertia are CAD volume x density, an assumption; with the mass the inertia is scaled to it.",
+   "target": "rack",
+   "asked_by": "mcp",
+   "answer": "",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "bodies[tube_01+11].mass_kg",
+   "rule": "mass",
+   "part": "dynamics",
+   "path": [
+    "/bodies/3/mass_kg",
+    "/bodies/4/mass_kg",
+    "/bodies/5/mass_kg",
+    "/bodies/6/mass_kg",
+    "/bodies/7/mass_kg",
+    "/bodies/8/mass_kg",
+    "/bodies/9/mass_kg",
+    "/bodies/10/mass_kg",
+    "/bodies/11/mass_kg",
+    "/bodies/12/mass_kg",
+    "/bodies/13/mass_kg",
+    "/bodies/14/mass_kg"
+   ],
+   "kind": "number",
+   "question": "What is the mass of each of these 12 bodies (tube_01, tube_02, ...; parts 'A-64-034', 'SBX546-80')?",
+   "unit": "kg",
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "count": 12,
+    "names": [
+     "tube_01",
+     "tube_02",
+     "tube_03",
+     "tube_04",
+     "tube_05",
+     "tube_06",
+     "tube_07",
+     "tube_08",
+     "tube_09",
+     "tube_10",
+     "tube_11",
+     "tube_12"
+    ],
+    "part_names": [
+     "A-64-034",
+     "SBX546-80"
+    ],
+    "leaves": 2,
+    "bbox_size_m": [
+     0.02,
+     0.02,
+     0.115
+    ]
+   },
+   "why": "Otherwise its mass and inertia are CAD volume x density, an assumption; with the mass the inertia is scaled to it. One answer applies to each of the 12.",
+   "targets": [
+    "tube_01",
+    "tube_02",
+    "tube_03",
+    "tube_04",
+    "tube_05",
+    "tube_06",
+    "tube_07",
+    "tube_08",
+    "tube_09",
+    "tube_10",
+    "tube_11",
+    "tube_12"
+   ],
+   "asked_by": "mcp",
+   "answer": "",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "joints[lid_hinge].actuated",
+   "rule": "actuated",
+   "part": "dynamics",
+   "path": "/joints/0/actuated",
+   "kind": "choice",
+   "question": "Is joint 'lid_hinge' driven by an actuator (motor, cylinder, controller), or does it move only when something pushes it (hand, gravity, contact)?",
+   "options": [
+    "actuated",
+    "passive"
+   ],
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "type": "revolute",
+    "parent": "base",
+    "child": "lid",
+    "axis": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "origin_m": [
+     0.15,
+     0.204,
+     0.148
+    ]
+   },
+   "why": "A passive joint is written without actuator force (effort 0); an actuated one gets its force and speed limits.",
+   "target": "lid_hinge",
+   "asked_by": "mcp",
+   "answer": "",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "joints[lid_hinge].effort_velocity",
+   "rule": "effort_velocity",
+   "part": "dynamics",
+   "path": "/joints/0/limits",
+   "kind": "numbers",
+   "question": "If joint 'lid_hinge' is actuated: what are its maximum force (torque) and maximum speed?",
+   "fields": [
+    "effort",
+    "velocity"
+   ],
+   "unit": "N*m, rad/s",
+   "current": {
+    "value": [
+     null,
+     null
+    ],
+    "status": "pending"
+   },
+   "context": {
+    "type": "revolute",
+    "parent": "base",
+    "child": "lid",
+    "axis": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "origin_m": [
+     0.15,
+     0.204,
+     0.148
+    ]
+   },
+   "why": "They become the URDF effort and velocity limits; unknown means effort 0 and velocity 1000 (no limit), not hardware data.",
+   "target": "lid_hinge",
+   "asked_by": "mcp",
+   "answer": "",
+   "text": "",
+   "answered_by": "user"
+  },
+  {
+   "id": "defaults.density_kg_m3",
+   "rule": "density",
+   "part": "dynamics",
+   "path": "/defaults/density_kg_m3",
+   "kind": "number",
+   "question": "What is the density of the material of bodies without their own density or mass?",
+   "unit": "kg/m^3",
+   "current": {
+    "value": null,
+    "status": "pending"
+   },
+   "context": {
+    "bodies": [
+     "base",
+     "lid",
+     "rack",
+     "tube_01",
+     "tube_02",
+     "tube_03",
+     "tube_04",
+     "tube_05",
+     "tube_06",
+     "tube_07",
+     "tube_08",
+     "tube_09"
+    ]
+   },
+   "why": "Masses and inertias are volume x density; without an answer 2700 kg/m^3 (aluminium) is assumed.",
+   "target": null,
+   "asked_by": "mcp",
+   "answer": "",
+   "text": "",
+   "answered_by": "user"
+  }
+ ]
+}

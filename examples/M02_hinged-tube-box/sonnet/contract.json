@@ -1,0 +1,1152 @@
+{
+ "schema": "rigid_contract.v2",
+ "step_sha256": "e4a4a431a18021823ec01967e920eb3c3d8dcfe8d69f4aae2c76bef63e9e5e23",
+ "up_axis": {
+  "axis": "+Z",
+  "status": "confirmed",
+  "evidence": [
+   {
+    "kind": "geometry",
+    "ref": "A-64-5460/foot_18",
+    "text": "four feet occupy z=-12..0 mm under the box floor (cover_22 at z=0..8); the lid (cover_16) is at z=140..150 on top"
+   },
+   {
+    "kind": "geometry",
+    "ref": "A-64-1450/XG645-28",
+    "text": "hinge and lid handle sit at the top (z=139..152), the screw heads under the floor point down (-Z)"
+   },
+   {
+    "kind": "interview",
+    "ref": "up_axis",
+    "text": "+Z"
+   }
+  ]
+ },
+ "default_body": "base",
+ "bodies": [
+  {
+   "name": "lid",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:2"
+    },
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:3/0:1:1:19:2"
+    },
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:4/0:1:1:19:2"
+    }
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "A-64-1550/A-64-6510",
+     "text": "sub-assembly with cover_16 (lid plate), bracket_G4, handle (rod_08 + 2 unit_F8), catch plate_E1 and four M4x8 screws"
+    },
+    {
+     "kind": "geometry",
+     "ref": "A-64-1450/plate_E7",
+     "text": "the two plate_E7 hinge leaves lie on the lid (z=145..152) and are screwed to it by the M4x8 screws of A-64-6510 (x=66..74 and 246..254, y=174..198)"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[lid].status",
+     "text": "yes"
+    }
+   ]
+  },
+  {
+   "name": "rack",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:5"
+    }
+   ],
+   "detachable": true,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "part_name",
+     "ref": "A-64-1550/A-64-033",
+     "text": "single plate with 12 blind wells (r=9 mm, z=13..48 mm) in 6x2 grid, two end tabs; has no fasteners in the CAD, rests on the box floor (z=8)"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[rack].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[rack_mount].status",
+     "text": "The rack is not attached to the box. It stands loose on the box floor and can be lifted out, so it should not be a fixed joint."
+    }
+   ],
+   "collision": {
+    "method": "primitives",
+    "primitives": [
+     {
+      "shape": "difference",
+      "stock": {
+       "shape": "box",
+       "min_m": [
+        0.03,
+        0.05,
+        0.008
+       ],
+       "max_m": [
+        0.07,
+        0.1,
+        0.048
+       ]
+      },
+      "cutter": {
+       "shape": "cylinder",
+       "center_m": [
+        0.05,
+        0.08,
+        0.0315
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "radius_m": 0.009,
+       "length_m": 0.037
+      }
+     },
+     {
+      "shape": "difference",
+      "stock": {
+       "shape": "box",
+       "min_m": [
+        0.03,
+        0.1,
+        0.008
+       ],
+       "max_m": [
+        0.07,
+        0.15,
+        0.048
+       ]
+      },
+      "cutter": {
+       "shape": "cylinder",
+       "center_m": [
+        0.05,
+        0.12,
+        0.0315
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "radius_m": 0.009,
+       "length_m": 0.037
+      }
+     },
+     {
+      "shape": "difference",
+      "stock": {
+       "shape": "box",
+       "min_m": [
+        0.07,
+        0.05,
+        0.008
+       ],
+       "max_m": [
+        0.11,
+        0.1,
+        0.048
+       ]
+      },
+      "cutter": {
+       "shape": "cylinder",
+       "center_m": [
+        0.09,
+        0.08,
+        0.0315
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "radius_m": 0.009,
+       "length_m": 0.037
+      }
+     },
+     {
+      "shape": "difference",
+      "stock": {
+       "shape": "box",
+       "min_m": [
+        0.07,
+        0.1,
+        0.008
+       ],
+       "max_m": [
+        0.11,
+        0.15,
+        0.048
+       ]
+      },
+      "cutter": {
+       "shape": "cylinder",
+       "center_m": [
+        0.09,
+        0.12,
+        0.0315
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "radius_m": 0.009,
+       "length_m": 0.037
+      }
+     },
+     {
+      "shape": "difference",
+      "stock": {
+       "shape": "box",
+       "min_m": [
+        0.11,
+        0.05,
+        0.008
+       ],
+       "max_m": [
+        0.15,
+        0.1,
+        0.048
+       ]
+      },
+      "cutter": {
+       "shape": "cylinder",
+       "center_m": [
+        0.13,
+        0.08,
+        0.0315
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "radius_m": 0.009,
+       "length_m": 0.037
+      }
+     },
+     {
+      "shape": "difference",
+      "stock": {
+       "shape": "box",
+       "min_m": [
+        0.11,
+        0.1,
+        0.008
+       ],
+       "max_m": [
+        0.15,
+        0.15,
+        0.048
+       ]
+      },
+      "cutter": {
+       "shape": "cylinder",
+       "center_m": [
+        0.13,
+        0.12,
+        0.0315
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "radius_m": 0.009,
+       "length_m": 0.037
+      }
+     },
+     {
+      "shape": "difference",
+      "stock": {
+       "shape": "box",
+       "min_m": [
+        0.15,
+        0.05,
+        0.008
+       ],
+       "max_m": [
+        0.19,
+        0.1,
+        0.048
+       ]
+      },
+      "cutter": {
+       "shape": "cylinder",
+       "center_m": [
+        0.17,
+        0.08,
+        0.0315
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "radius_m": 0.009,
+       "length_m": 0.037
+      }
+     },
+     {
+      "shape": "difference",
+      "stock": {
+       "shape": "box",
+       "min_m": [
+        0.15,
+        0.1,
+        0.008
+       ],
+       "max_m": [
+        0.19,
+        0.15,
+        0.048
+       ]
+      },
+      "cutter": {
+       "shape": "cylinder",
+       "center_m": [
+        0.17,
+        0.12,
+        0.0315
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "radius_m": 0.009,
+       "length_m": 0.037
+      }
+     },
+     {
+      "shape": "difference",
+      "stock": {
+       "shape": "box",
+       "min_m": [
+        0.19,
+        0.05,
+        0.008
+       ],
+       "max_m": [
+        0.23,
+        0.1,
+        0.048
+       ]
+      },
+      "cutter": {
+       "shape": "cylinder",
+       "center_m": [
+        0.21,
+        0.08,
+        0.0315
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "radius_m": 0.009,
+       "length_m": 0.037
+      }
+     },
+     {
+      "shape": "difference",
+      "stock": {
+       "shape": "box",
+       "min_m": [
+        0.19,
+        0.1,
+        0.008
+       ],
+       "max_m": [
+        0.23,
+        0.15,
+        0.048
+       ]
+      },
+      "cutter": {
+       "shape": "cylinder",
+       "center_m": [
+        0.21,
+        0.12,
+        0.0315
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "radius_m": 0.009,
+       "length_m": 0.037
+      }
+     },
+     {
+      "shape": "difference",
+      "stock": {
+       "shape": "box",
+       "min_m": [
+        0.23,
+        0.05,
+        0.008
+       ],
+       "max_m": [
+        0.27,
+        0.1,
+        0.048
+       ]
+      },
+      "cutter": {
+       "shape": "cylinder",
+       "center_m": [
+        0.25,
+        0.08,
+        0.0315
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "radius_m": 0.009,
+       "length_m": 0.037
+      }
+     },
+     {
+      "shape": "difference",
+      "stock": {
+       "shape": "box",
+       "min_m": [
+        0.23,
+        0.1,
+        0.008
+       ],
+       "max_m": [
+        0.27,
+        0.15,
+        0.048
+       ]
+      },
+      "cutter": {
+       "shape": "cylinder",
+       "center_m": [
+        0.25,
+        0.12,
+        0.0315
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "radius_m": 0.009,
+       "length_m": 0.037
+      }
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.03,
+       0.08,
+       0.048
+      ],
+      "max_m": [
+       0.036,
+       0.12,
+       0.128
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.264,
+       0.08,
+       0.048
+      ],
+      "max_m": [
+       0.27,
+       0.12,
+       0.128
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "tube_c1r1",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:6"
+    }
+   ],
+   "detachable": true,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "A-64-1550/A-64-2420 (#1)",
+     "text": "tube SBX546-80 (r=8.5 mm, z=13..113) with cap A-64-034 (r=10 mm, z=113..128); stands in a rack well at x=50, y=80 mm with no fastener, so it can be lifted out"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].detachable",
+     "text": "yes"
+    }
+   ]
+  },
+  {
+   "name": "tube_c1r2",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:7"
+    }
+   ],
+   "detachable": true,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "A-64-1550/A-64-2420 (#2)",
+     "text": "tube SBX546-80 (r=8.5 mm, z=13..113) with cap A-64-034 (r=10 mm, z=113..128); stands in a rack well at x=50, y=120 mm with no fastener, so it can be lifted out"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].detachable",
+     "text": "yes"
+    }
+   ]
+  },
+  {
+   "name": "tube_c2r1",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:8"
+    }
+   ],
+   "detachable": true,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "A-64-1550/A-64-2420 (#3)",
+     "text": "tube SBX546-80 (r=8.5 mm, z=13..113) with cap A-64-034 (r=10 mm, z=113..128); stands in a rack well at x=90, y=80 mm with no fastener, so it can be lifted out"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].detachable",
+     "text": "yes"
+    }
+   ]
+  },
+  {
+   "name": "tube_c2r2",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:9"
+    }
+   ],
+   "detachable": true,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "A-64-1550/A-64-2420 (#4)",
+     "text": "tube SBX546-80 (r=8.5 mm, z=13..113) with cap A-64-034 (r=10 mm, z=113..128); stands in a rack well at x=90, y=120 mm with no fastener, so it can be lifted out"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].detachable",
+     "text": "yes"
+    }
+   ]
+  },
+  {
+   "name": "tube_c3r1",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:10"
+    }
+   ],
+   "detachable": true,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "A-64-1550/A-64-2420 (#5)",
+     "text": "tube SBX546-80 (r=8.5 mm, z=13..113) with cap A-64-034 (r=10 mm, z=113..128); stands in a rack well at x=130, y=80 mm with no fastener, so it can be lifted out"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].detachable",
+     "text": "yes"
+    }
+   ]
+  },
+  {
+   "name": "tube_c3r2",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:11"
+    }
+   ],
+   "detachable": true,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "A-64-1550/A-64-2420 (#6)",
+     "text": "tube SBX546-80 (r=8.5 mm, z=13..113) with cap A-64-034 (r=10 mm, z=113..128); stands in a rack well at x=130, y=120 mm with no fastener, so it can be lifted out"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].detachable",
+     "text": "yes"
+    }
+   ]
+  },
+  {
+   "name": "tube_c4r1",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:12"
+    }
+   ],
+   "detachable": true,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "A-64-1550/A-64-2420 (#7)",
+     "text": "tube SBX546-80 (r=8.5 mm, z=13..113) with cap A-64-034 (r=10 mm, z=113..128); stands in a rack well at x=170, y=80 mm with no fastener, so it can be lifted out"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].detachable",
+     "text": "yes"
+    }
+   ]
+  },
+  {
+   "name": "tube_c4r2",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:13"
+    }
+   ],
+   "detachable": true,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "A-64-1550/A-64-2420 (#8)",
+     "text": "tube SBX546-80 (r=8.5 mm, z=13..113) with cap A-64-034 (r=10 mm, z=113..128); stands in a rack well at x=170, y=120 mm with no fastener, so it can be lifted out"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].detachable",
+     "text": "yes"
+    }
+   ]
+  },
+  {
+   "name": "tube_c5r1",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:14"
+    }
+   ],
+   "detachable": true,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "A-64-1550/A-64-2420 (#9)",
+     "text": "tube SBX546-80 (r=8.5 mm, z=13..113) with cap A-64-034 (r=10 mm, z=113..128); stands in a rack well at x=210, y=80 mm with no fastener, so it can be lifted out"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].detachable",
+     "text": "yes"
+    }
+   ]
+  },
+  {
+   "name": "tube_c5r2",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:15"
+    }
+   ],
+   "detachable": true,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "A-64-1550/A-64-2420 (#10)",
+     "text": "tube SBX546-80 (r=8.5 mm, z=13..113) with cap A-64-034 (r=10 mm, z=113..128); stands in a rack well at x=210, y=120 mm with no fastener, so it can be lifted out"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].detachable",
+     "text": "yes"
+    }
+   ]
+  },
+  {
+   "name": "tube_c6r1",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:16"
+    }
+   ],
+   "detachable": true,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "A-64-1550/A-64-2420 (#11)",
+     "text": "tube SBX546-80 (r=8.5 mm, z=13..113) with cap A-64-034 (r=10 mm, z=113..128); stands in a rack well at x=250, y=80 mm with no fastener, so it can be lifted out"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].detachable",
+     "text": "yes"
+    }
+   ]
+  },
+  {
+   "name": "tube_c6r2",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:17"
+    }
+   ],
+   "detachable": true,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "assembly",
+     "ref": "A-64-1550/A-64-2420 (#12)",
+     "text": "tube SBX546-80 (r=8.5 mm, z=13..113) with cap A-64-034 (r=10 mm, z=113..128); stands in a rack well at x=250, y=120 mm with no fastener, so it can be lifted out"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "bodies[tube_c1r1+11].detachable",
+     "text": "yes"
+    }
+   ]
+  },
+  {
+   "name": "base",
+   "select": [],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "interview",
+     "ref": "default_body",
+     "text": "yes"
+    }
+   ]
+  }
+ ],
+ "excluded": [],
+ "joints": [
+  {
+   "name": "lid_hinge",
+   "type": "revolute",
+   "parent": "base",
+   "child": "lid",
+   "origin_m": [
+    0.15,
+    0.204,
+    0.148
+   ],
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "limits": {
+    "lower": 0.0,
+    "upper": 1.8327,
+    "effort": null,
+    "velocity": null
+   },
+   "home": 0.0,
+   "actuated": null,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "A-64-1450/XG645-28 (x2)",
+     "text": "two hinge pins (r=1.5 mm) along X at y=204 mm, z=148 mm (x=40..80 and 220..260) through knuckles of item_15 (screwed to the back wall plate_F7) and plate_E7 (on the lid)"
+    },
+    {
+     "kind": "geometry",
+     "ref": "lid_hinge axis sign",
+     "text": "axis -X chosen so that positive rotation lifts the front of the lid (assumption: opening is positive); the lid hangs at y<204 from the hinge"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[lid_hinge].status",
+     "text": "yes"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[lid_hinge].limits",
+     "text": "[0, 1.8327]"
+    },
+    {
+     "kind": "interview",
+     "ref": "joints[lid_hinge].home",
+     "text": "0"
+    }
+   ]
+  }
+ ],
+ "functional_spaces": [
+  {
+   "name": "well_c1r1",
+   "body": "rack",
+   "kind": "void",
+   "basis": "blind well r=9 mm, z=13..48 mm, receives the tube SBX546-80 (r=8.5 mm)",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.05,
+     0.08,
+     0.0305
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.0085,
+    "length_m": 0.034
+   }
+  },
+  {
+   "name": "well_c1r2",
+   "body": "rack",
+   "kind": "void",
+   "basis": "blind well r=9 mm, z=13..48 mm, receives the tube SBX546-80 (r=8.5 mm)",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.05,
+     0.12,
+     0.0305
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.0085,
+    "length_m": 0.034
+   }
+  },
+  {
+   "name": "well_c2r1",
+   "body": "rack",
+   "kind": "void",
+   "basis": "blind well r=9 mm, z=13..48 mm, receives the tube SBX546-80 (r=8.5 mm)",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.09,
+     0.08,
+     0.0305
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.0085,
+    "length_m": 0.034
+   }
+  },
+  {
+   "name": "well_c2r2",
+   "body": "rack",
+   "kind": "void",
+   "basis": "blind well r=9 mm, z=13..48 mm, receives the tube SBX546-80 (r=8.5 mm)",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.09,
+     0.12,
+     0.0305
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.0085,
+    "length_m": 0.034
+   }
+  },
+  {
+   "name": "well_c3r1",
+   "body": "rack",
+   "kind": "void",
+   "basis": "blind well r=9 mm, z=13..48 mm, receives the tube SBX546-80 (r=8.5 mm)",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.13,
+     0.08,
+     0.0305
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.0085,
+    "length_m": 0.034
+   }
+  },
+  {
+   "name": "well_c3r2",
+   "body": "rack",
+   "kind": "void",
+   "basis": "blind well r=9 mm, z=13..48 mm, receives the tube SBX546-80 (r=8.5 mm)",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.13,
+     0.12,
+     0.0305
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.0085,
+    "length_m": 0.034
+   }
+  },
+  {
+   "name": "well_c4r1",
+   "body": "rack",
+   "kind": "void",
+   "basis": "blind well r=9 mm, z=13..48 mm, receives the tube SBX546-80 (r=8.5 mm)",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.16999999999999998,
+     0.08,
+     0.0305
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.0085,
+    "length_m": 0.034
+   }
+  },
+  {
+   "name": "well_c4r2",
+   "body": "rack",
+   "kind": "void",
+   "basis": "blind well r=9 mm, z=13..48 mm, receives the tube SBX546-80 (r=8.5 mm)",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.16999999999999998,
+     0.12,
+     0.0305
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.0085,
+    "length_m": 0.034
+   }
+  },
+  {
+   "name": "well_c5r1",
+   "body": "rack",
+   "kind": "void",
+   "basis": "blind well r=9 mm, z=13..48 mm, receives the tube SBX546-80 (r=8.5 mm)",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.21000000000000002,
+     0.08,
+     0.0305
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.0085,
+    "length_m": 0.034
+   }
+  },
+  {
+   "name": "well_c5r2",
+   "body": "rack",
+   "kind": "void",
+   "basis": "blind well r=9 mm, z=13..48 mm, receives the tube SBX546-80 (r=8.5 mm)",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.21000000000000002,
+     0.12,
+     0.0305
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.0085,
+    "length_m": 0.034
+   }
+  },
+  {
+   "name": "well_c6r1",
+   "body": "rack",
+   "kind": "void",
+   "basis": "blind well r=9 mm, z=13..48 mm, receives the tube SBX546-80 (r=8.5 mm)",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.25,
+     0.08,
+     0.0305
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.0085,
+    "length_m": 0.034
+   }
+  },
+  {
+   "name": "well_c6r2",
+   "body": "rack",
+   "kind": "void",
+   "basis": "blind well r=9 mm, z=13..48 mm, receives the tube SBX546-80 (r=8.5 mm)",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.25,
+     0.12,
+     0.0305
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "radius_m": 0.0085,
+    "length_m": 0.034
+   }
+  }
+ ],
+ "collision": {
+  "default": "convex_decomposition",
+  "omit_select": [],
+  "omit_below_extent_m": null,
+  "max_hull_vertices": 64
+ },
+ "defaults": {
+  "density_kg_m3": null
+ },
+ "visual": {
+  "linear_deflection_m": 0.0002,
+  "relative_deflection": 0.002,
+  "angular_deflection_rad": 0.35
+ },
+ "budget": {
+  "max_collision_elements": null
+ }
+}

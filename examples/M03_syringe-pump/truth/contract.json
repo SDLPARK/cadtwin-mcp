@@ -1,0 +1,584 @@
+{
+ "schema": "rigid_contract.v2",
+ "step_sha256": "89e338be9ae0f192e9057e3568d49e2af279e70484f99270944bcdfc0b7e0b2a",
+ "default_body": "frame",
+ "bodies": [
+  {
+   "name": "frame",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:1"
+    },
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:2"
+    },
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:3"
+    },
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:4"
+    },
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:5"
+    },
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:6"
+    },
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:7"
+    },
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:8"
+    },
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:9"
+    },
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:10"
+    },
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:11"
+    },
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:12"
+    },
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:13"
+    },
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:14"
+    },
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:15"
+    },
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:16"
+    },
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:17"
+    },
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:18"
+    },
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:19"
+    },
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:20"
+    },
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:1/0:1:1:2:21"
+    }
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "design",
+     "ref": "selfmade_truth/M05/M05_design.py",
+     "text": "base, motor, coupling and lead screw (locked: coupled to the pusher), end plates, rods, cradle, post, pin, feet, screws"
+    }
+   ],
+   "density_kg_m3": 2700,
+   "collision": {
+    "method": "primitives",
+    "primitives": [
+     {
+      "shape": "box",
+      "min_m": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "max_m": [
+       0.3,
+       0.08,
+       0.01
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.001,
+       0.019,
+       0.01
+      ],
+      "max_m": [
+       0.041,
+       0.061,
+       0.052000000000000005
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.08,
+       0.01,
+       0.01
+      ],
+      "max_m": [
+       0.09,
+       0.07,
+       0.055
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.27,
+       0.01,
+       0.01
+      ],
+      "max_m": [
+       0.28,
+       0.07,
+       0.055
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.09,
+       0.016,
+       0.027
+      ],
+      "max_m": [
+       0.27,
+       0.024,
+       0.035
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.09,
+       0.056,
+       0.027
+      ],
+      "max_m": [
+       0.27,
+       0.064,
+       0.035
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.061,
+       0.03,
+       0.021
+      ],
+      "max_m": [
+       0.08600000000000001,
+       0.05,
+       0.041
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.08700000000000001,
+       0.036000000000000004,
+       0.027
+      ],
+      "max_m": [
+       0.267,
+       0.044,
+       0.035
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.2,
+       0.025,
+       0.01
+      ],
+      "max_m": [
+       0.25,
+       0.055,
+       0.0874
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.2,
+       0.025,
+       0.0874
+      ],
+      "max_m": [
+       0.25,
+       0.0324,
+       0.09
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.2,
+       0.0476,
+       0.0874
+      ],
+      "max_m": [
+       0.25,
+       0.055,
+       0.09
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.215,
+       0.0645,
+       0.01
+      ],
+      "max_m": [
+       0.23500000000000001,
+       0.07,
+       0.10300000000000001
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "pusher",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:2/0:1:1:16:1"
+    },
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:2/0:1:1:16:2"
+    },
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:2/0:1:1:16:3"
+    },
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:2/0:1:1:16:4"
+    }
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "design",
+     "ref": "selfmade_truth/M05/M05_design.py",
+     "text": "pusher block riding on the rods and its arm"
+    }
+   ],
+   "density_kg_m3": 2700
+  },
+  {
+   "name": "lever",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:3/0:1:1:20:1"
+    }
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "design",
+     "ref": "selfmade_truth/M05/M05_design.py",
+     "text": "clamp lever on the pivot pin"
+    }
+   ],
+   "density_kg_m3": 2700
+  },
+  {
+   "name": "barrel",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:4/0:1:1:22:1"
+    }
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "design",
+     "ref": "selfmade_truth/M05/M05_design.py",
+     "text": "syringe barrel, removable (with its plunger as a child)"
+    }
+   ],
+   "detachable": true,
+   "density_kg_m3": 1050,
+   "collision": {
+    "method": "primitives",
+    "primitives": [
+     {
+      "shape": "box",
+      "min_m": [
+       0.1855,
+       0.0285,
+       0.0835
+      ],
+      "max_m": [
+       0.188,
+       0.051500000000000004,
+       0.0888
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.1855,
+       0.0285,
+       0.1012
+      ],
+      "max_m": [
+       0.188,
+       0.051500000000000004,
+       0.1065
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.1855,
+       0.0285,
+       0.0888
+      ],
+      "max_m": [
+       0.188,
+       0.0338,
+       0.1012
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.1855,
+       0.046200000000000005,
+       0.0888
+      ],
+      "max_m": [
+       0.188,
+       0.051500000000000004,
+       0.1012
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.188,
+       0.0325,
+       0.08750000000000001
+      ],
+      "max_m": [
+       0.266,
+       0.0338,
+       0.10250000000000001
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.188,
+       0.046200000000000005,
+       0.08750000000000001
+      ],
+      "max_m": [
+       0.266,
+       0.0475,
+       0.10250000000000001
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.188,
+       0.0338,
+       0.08750000000000001
+      ],
+      "max_m": [
+       0.266,
+       0.046200000000000005,
+       0.0888
+      ]
+     },
+     {
+      "shape": "box",
+      "min_m": [
+       0.188,
+       0.0338,
+       0.1012
+      ],
+      "max_m": [
+       0.266,
+       0.046200000000000005,
+       0.10250000000000001
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "plunger",
+   "select": [
+    {
+     "id": "occ:0:1:1:1/0:1:1:1:4/0:1:1:22:2"
+    }
+   ],
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "design",
+     "ref": "selfmade_truth/M05/M05_design.py",
+     "text": "plunger sliding in the barrel"
+    }
+   ],
+   "density_kg_m3": 1050
+  }
+ ],
+ "excluded": [],
+ "joints": [
+  {
+   "name": "j_pusher",
+   "type": "prismatic",
+   "parent": "frame",
+   "child": "pusher",
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "limits": {
+    "lower": -0.025,
+    "upper": 0.046,
+    "effort": null,
+    "velocity": null
+   },
+   "home": 0.0,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "design",
+     "ref": "selfmade_truth/M05/M05_design.py",
+     "text": "block on two rods along x, driven by the lead screw"
+    }
+   ]
+  },
+  {
+   "name": "j_clamp",
+   "type": "revolute",
+   "parent": "frame",
+   "child": "lever",
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "limits": {
+    "lower": 0.0,
+    "upper": 1.5707963267948966,
+    "effort": null,
+    "velocity": null
+   },
+   "home": 0.0,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "design",
+     "ref": "selfmade_truth/M05/M05_design.py",
+     "text": "lever on a pin along x at y=66, z=106; swings up to release the barrel"
+    }
+   ],
+   "origin_m": [
+    0.225,
+    0.066,
+    0.106
+   ]
+  },
+  {
+   "name": "j_plunger",
+   "type": "prismatic",
+   "parent": "barrel",
+   "child": "plunger",
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "limits": {
+    "lower": 0.0,
+    "upper": 0.046,
+    "effort": null,
+    "velocity": null
+   },
+   "home": 0.0,
+   "status": "confirmed",
+   "evidence": [
+    {
+     "kind": "design",
+     "ref": "selfmade_truth/M05/M05_design.py",
+     "text": "plunger slides in the barrel bore along x"
+    }
+   ]
+  }
+ ],
+ "functional_spaces": [
+  {
+   "name": "cradle_saddle",
+   "body": "frame",
+   "kind": "void",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.225,
+     0.04,
+     0.095
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "radius_m": 0.007,
+    "length_m": 0.046
+   },
+   "basis": "half-round groove the barrel lies in (a convex hull would fill it)"
+  },
+  {
+   "name": "barrel_bore",
+   "body": "barrel",
+   "kind": "void",
+   "shape": {
+    "shape": "cylinder",
+    "center_m": [
+     0.24,
+     0.04,
+     0.095
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "radius_m": 0.0058,
+    "length_m": 0.04
+   },
+   "basis": "inside the barrel (where the plunger moves)"
+  },
+  {
+   "name": "pusher_path",
+   "body": "frame",
+   "kind": "void",
+   "shape": {
+    "shape": "box",
+    "min_m": [
+     0.092,
+     0.027,
+     0.036000000000000004
+    ],
+    "max_m": [
+     0.114,
+     0.053,
+     0.10400000000000001
+    ]
+   },
+   "basis": "passage of the pusher arm (the frame's collision shape must not block it)"
+  }
+ ],
+ "collision": {
+  "default": "convex_hull_per_solid"
+ }
+}

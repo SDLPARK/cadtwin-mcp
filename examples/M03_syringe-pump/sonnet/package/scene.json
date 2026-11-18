@@ -1,0 +1,117 @@
+{
+ "schema": "scene.v1",
+ "frame": "package frame: the STEP world frame turned so that up_axis is +Z, metres",
+ "up_axis": {
+  "axis": "+Z",
+  "assumed": false,
+  "rotation": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "articulations": [
+  {
+   "name": "base",
+   "urdf": "base.urdf",
+   "fixed_base": true,
+   "pose_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "bodies": [
+    "base",
+    "leadscrew",
+    "carriage",
+    "clamp"
+   ],
+   "joints": [
+    "leadscrew_spin",
+    "carriage_slide",
+    "clamp_hinge"
+   ],
+   "locked_pending": [
+    "carriage_slide"
+   ]
+  },
+  {
+   "name": "syringe",
+   "urdf": "syringe.urdf",
+   "fixed_base": false,
+   "pose_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "bodies": [
+    "syringe"
+   ],
+   "joints": [],
+   "locked_pending": []
+  }
+ ]
+}
