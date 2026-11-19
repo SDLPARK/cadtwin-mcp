@@ -1,5 +1,3 @@
-"""One flat metrics row per model and variant, for CSV/JSONL tables."""
-
 from __future__ import annotations
 
 import csv

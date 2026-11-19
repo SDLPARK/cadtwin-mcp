@@ -1,5 +1,3 @@
-"""Meshes, mass properties and convex decompositions of part definitions."""
-
 from __future__ import annotations
 
 import hashlib
@@ -206,7 +204,7 @@ class _Worker:
         try:
             while True:
                 self.replies.put((self, pickle.load(self.process.stdout)))
-        except Exception:  # noqa: BLE001 - end of stream: the worker exited or was stopped
+        except Exception:  # noqa: BLE001
             self.replies.put((self, ("exit", self.process.wait())))
 
     def ask(self, request: tuple) -> None:

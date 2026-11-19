@@ -1,5 +1,3 @@
-"""Part meshing in the worker process: the normal path, the face-by-face fallback, parts that never finish."""
-
 from pathlib import Path
 
 import psutil

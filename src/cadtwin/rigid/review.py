@@ -1,5 +1,3 @@
-"""Offline review page of a built package."""
-
 from __future__ import annotations
 
 import base64
@@ -142,7 +140,6 @@ def _box(box: dict, rotation: np.ndarray) -> list:
 
 
 def _changes(extras: dict, rotation: np.ndarray) -> dict | None:
-    """Listed changes, and leaves added or gone against compare_inventory_path (world bounds within 0.1 mm)."""
     from .select import Index
 
     listed = read_json(extras["revisions_path"]) if extras.get("revisions_path") else None

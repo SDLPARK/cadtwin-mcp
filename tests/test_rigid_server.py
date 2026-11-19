@@ -1,5 +1,3 @@
-"""The rigid MCP server, in memory and over a real stdio transport."""
-
 import asyncio
 import json
 import os

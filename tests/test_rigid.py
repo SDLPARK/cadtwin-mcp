@@ -1,5 +1,3 @@
-"""Contract resolution, package building, the up axis, selectors and versions on the synthetic hinged box."""
-
 import copy
 import json
 import math

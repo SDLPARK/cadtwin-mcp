@@ -1,5 +1,3 @@
-"""Bodies that would not stay as drawn: open-surface parts, bodies touching nothing, free bodies not held up."""
-
 from __future__ import annotations
 
 import numpy as np
@@ -115,7 +113,6 @@ def _unsupported(index: Index, parts: dict, plan: Plan, body, cache, up: np.ndar
 
 
 def findings(inventory: dict, plan: Plan, cache=None) -> dict:
-    """The support check needs the up axis and a cache; `checked` lists what was checked."""
     index = Index(inventory)
     parts = {p["part_id"]: p for p in inventory["parts"]}
     broken = {}

@@ -1,5 +1,3 @@
-"""Small task functions the job tests run inside real worker processes."""
-
 import os
 import time
 

@@ -1,5 +1,3 @@
-"""Truth functional-space probes on the collisions of any URDF."""
-
 from __future__ import annotations
 
 import xml.etree.ElementTree as ET

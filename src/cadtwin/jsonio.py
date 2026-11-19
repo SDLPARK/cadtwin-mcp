@@ -1,5 +1,3 @@
-"""Atomic JSON files, SHA-256 digests and output-folder checks shared by every module."""
-
 from __future__ import annotations
 
 import hashlib

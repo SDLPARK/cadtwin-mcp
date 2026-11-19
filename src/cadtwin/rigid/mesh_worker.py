@@ -1,5 +1,3 @@
-"""Mesh worker for GeometryCache: pickled requests and replies over stdio."""
-
 import os
 import pickle
 import sys
@@ -45,7 +43,7 @@ def main() -> None:
                 send(("pieces", pieces, time.perf_counter() - wall, time.process_time() - cpu))
             else:
                 send(("error", f"unknown request {kind!r}"))
-        except Exception as exc:  # noqa: BLE001 - reported to the caller
+        except Exception as exc:  # noqa: BLE001
             send(("error", f"{type(exc).__name__}: {exc}"))
 
 

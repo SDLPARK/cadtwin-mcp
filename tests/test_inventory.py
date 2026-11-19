@@ -1,5 +1,3 @@
-"""STEP inventory on real OCP-written fixtures."""
-
 import re
 from pathlib import Path
 from unittest.mock import patch

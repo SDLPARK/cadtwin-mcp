@@ -1,5 +1,3 @@
-"""The MCP code (src/cadtwin) never depends on the evaluation (eval/cadtwin_eval)."""
-
 from pathlib import Path
 
 SRC = Path(__file__).resolve().parents[1] / "src" / "cadtwin"

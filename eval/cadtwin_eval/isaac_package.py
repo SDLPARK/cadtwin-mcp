@@ -1,5 +1,3 @@
-"""Self-contained Isaac Sim job folders for the evaluation bench."""
-
 from __future__ import annotations
 
 import re

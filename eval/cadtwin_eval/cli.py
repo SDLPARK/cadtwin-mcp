@@ -104,7 +104,7 @@ def run(manifest_path: Path, out: Path, cache: Path | None, variants: list[str] 
             if not contract:
                 rows.append(failure_row(name, kind, "contract", "no contract yet", status="no_contract"))
             _log(log, model=name, event="done", seconds=round(time.monotonic() - started, 1))
-        except Exception as exc:  # noqa: BLE001 - one model's failure must not stop the batch
+        except Exception as exc:  # noqa: BLE001
             rows.append(failure_row(name, kind, "-", f"{type(exc).__name__}: {exc}"))
             _log(log, model=name, event="failed", error=str(exc), traceback=traceback.format_exc()[-2000:])
         with (out / "metrics.jsonl").open("w", encoding="utf-8") as stream:

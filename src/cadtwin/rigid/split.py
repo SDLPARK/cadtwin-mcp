@@ -1,5 +1,3 @@
-"""Cut a CAD leaf into pieces, only after the user's yes (contract ``splits``)."""
-
 from __future__ import annotations
 
 import json

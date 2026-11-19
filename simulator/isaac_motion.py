@@ -1,65 +1,3 @@
-"""Motion videos of cadtwin packages in Isaac Sim 6.1 (headless; one job file, one video per entry). No cadtwin import.
-
-    python.sh isaac_motion.py --job job.json --out <dir> --ffmpeg <ffmpeg> [--no-video]
-    python isaac_motion.py --job job.json --selftest    (no Isaac Sim: checks the arm entries and prints a summary)
-    python isaac_motion.py --rejudge <entry>_timeline.json job.json    (no Isaac Sim: the rows of a stored run, judged again)
-
-The exit code is 1 when an entry did not run to its end or a row of its report failed (`failed_entries`, `failed_rows`).
-
-Per entry, on a fresh stage (CPU PhysX, 120 Hz): the package's URDFs as the bench imports them, a floor, lights, one camera.
-Every moving joint gets a position drive (the bench's drive_hold_gains, test values, not actuator data) holding its home.
-Test: 1 s rest; then each moving joint in turn (in groups of up to 6 when there are more than 8) goes to its upper limit,
-holds, goes to its lower limit, holds and returns home (3.6 s); a continuous joint turns once. Loose (detachable) bodies
-are left to gravity. Recorded at 30 Hz, replayed through the camera (Replicator rgb), H.264.
-
-An entry may be a whole system: several packages with a `pose_m` each, `boxes` ({name, size_m, pose_m}: a module without
-a package, drawn as a static box), `assets` ({name, usd, pose_m}: a robot as Isaac Sim provides it, `usd` relative to
-Isaac/Robots under the assets root or --assets-root; it is shown in place with its physics off) and `moves` ({urdf, joint,
-from, to, start_s, seconds}: the joints follow these instead of the test above, as flow/system.py writes them from the
-workflow).
-
-A joint of a URDF that follows another (`<mimic>`) gets no drive of its own: it is coupled to its leader in PhysX (by the
-importer, else by this script), and the report says how far it went for every move of its leader. A drive target of the
-job may carry `effort` (the model's limit): the drive then pushes no harder than that (`limit` "model"), else with the
-test gains (`limit` "test"). An entry may further have `waves` ({urdf, joint, amplitude, frequency_hz, phase_deg, ramp_s,
-start_s, seconds}: the joint swings about where it stands, value + amplitude * env * sin(2 pi f tau + phase); `planned_s`
-when the job was cut and the plan's wave is longer), `items` (loose bodies), `attach` ({item, to: {urdf, link} | {item},
-t0, t1, at}: the item goes with that body from t0 to t1, its collision off, and is left to gravity after; `at` is where
-the plan has the item at t0), `sets` ({item, t, pose}: an item set over without a motion) and `expect` ({row, item, t,
-pose}: where an item must be once it was set down). The report then has `drives` and `carries`, every row with `ok` and,
-where it failed, `why` in plain words (the tolerances are the constants below GRASP):
-  moves       the signed travel of the joint over the move, turn after turn, against to - from (`travel`, `error`,
-              `reached`); a move or wave the run did not play is a row too (`ran` false, with the reason)
-  waves       over the whole wave: half its spread and its cycles against the same of the command (`achieved`,
-              `achieved_hz`, `cycles`); two slides at right angles a quarter period apart are judged as one circle too
-              (`orbit`: radius, out_of_round, turns with their sign); `not_run_s` is what a cut job left of the plan
-  mimic       the signed travel of a follower against multiplier times that of its leader
-  infeasible  a move or wave that asks a joint for more than its velocity limit at its peak
-  attach      whether the item was where the plan has it at t0 (`against` plan), else only that it rested and stood as
-              at its start (`against` start, and `note` says the plan gave no place)
-  expect      where the item stands SET_WAIT_S after the row and whether it rests there; `held` when it is fixed to a
-              body then (its place is that body's: kinematic)
-`apart` of an entry ([{urdf, link, item}]) names contacts that are not simulated: a body that works on an item standing
-on another one, where the simple shape of that other item cannot say whether they meet. The result repeats them.
-`level` is per row: dynamic when its joint is driven within its model's effort limit, else kinematic.
-
-An entry with `arm` ({name, usd, pose_m, joints, frames, kinematics}: the pose of the arm's base, rows [t, joint values,
-gripper drive] that are linear in between, and the `kinematics` of its robot.json; `usd` lies under the folder `assets`
-next to the job file, else under the assets root), `items` ({id, shape, size_m, mass_kg, pose_m}: a cylinder [diameter,
-height] or a box [w, d, h], pose = the centre of its bottom face) and `holds` ({item, link, t0, t1, pose}) is a transfer
-(CPU PhysX at 960 Hz, 1 s of rest first). The items are loose bodies on the collision shapes of the packages. The arm is
-not simulated: its links are drawn where the frames put them. Each finger carries a pad on a slide along the closing
-direction, driven to the finger with a force limit. During a hold the gripper closes until the pads are held back (it
-stalls on the item, as a gripper with a force limit does), friction carries the item, and from t1 the gripper follows the
-frames again and the item is left to gravity. The report has per hold `gripped` (the item goes with the link),
-`slip_mm` and `turn_deg` (how far its pose changes in the frame of the link), `set_down_error_mm`, `tilt_deg` and
-`at_rest` (where it stands SET_WAIT_S after it is let go, or just before something takes it again, against where the plan
-sets it down), `result` (carried, not gripped, slipped, not set down in its place), `ok` and `why`; the last pose of every
-item, and the link and joint names found in the arm's USD. GRASP (or `grasp` in the arm) holds the pad and solver values:
-test values, not device data.
-
-<entry>_timeline.json holds what was recorded and what `judge` needs to make these rows again without Isaac Sim.
-"""
 import argparse
 import hashlib
 import json
@@ -87,7 +25,7 @@ ap.add_argument("--no-video", "--no-render", action="store_true", help="physics 
 ap.add_argument("--assets-root", default="", help="where Isaac/Robots lies (default: the assets root Isaac Sim is set up with)")
 ap.add_argument("--selftest", action="store_true", help="check the arm entries of the job without Isaac Sim")
 ap.add_argument("--rejudge", nargs=2, metavar=("TIMELINE", "JOB"), help="judge a stored <entry>_timeline.json again, without Isaac Sim")
-MAIN = __name__ == "__main__"  # imported (the tests): the functions only, no job and no run
+MAIN = __name__ == "__main__"
 args, _ = ap.parse_known_args(None if MAIN else [])
 if args.rejudge:
     args.job = args.rejudge[1]
@@ -100,37 +38,32 @@ OUT = Path(args.out).resolve()
 if args.out and not (args.selftest or args.rejudge):
     OUT.mkdir(parents=True, exist_ok=True)
 T0 = time.monotonic()
-# the runner as it is run (this file, line ends aside): a result says which runner moved and judged it
 RUNNER = hashlib.sha256(Path(__file__).read_bytes().replace(bytes([13, 10]), bytes([10]))).hexdigest()[:12]
-# `of`: the versions the job was made from
 REPORT = {"schema": "motion_isaac.v1", "job": JOB.get("name"), "of": JOB.get("of"), "runner": RUNNER, "status": "starting", "entries": {}}
-KEEP = ("row", "operation", "module", "turn_of")  # what a move or a wave of the job says about itself goes into its row as it is
+KEEP = ("row", "operation", "module", "turn_of")
 REST, SEG, END_REST, GROUP = 1.0, 3.6, 0.5, 6
 GAINS = JOB["drive_hold_gains"] if args.job else None
 G = 9.81
-# the physical grasp of an arm entry: solver, friction and pad drive as in the earlier arm work (arm_261104), test values
 GRASP = {"hz": 960, "solver": "TGS", "position_iterations": 16, "velocity_iterations": 2, "pad_position_iterations": 32,
          "contact_offset_m": 0.001, "rest_offset_m": 0.0, "static_friction": 0.5, "dynamic_friction": 0.4,
          "max_depenetration_m_s": 0.05, "min_mass_kg": 0.002, "pad_mass_kg": 0.02, "pad_size_m": [0.004, 0.02, 0.03],
          "stiffness_n_m": 20000.0, "damping_n_s_m": 40.0, "max_force_n": 5.0, "travel_m": 0.008, "stall_m": 0.0008,
          "finger_speed_m_s": 0.1}
-# What a row may be off by. Each value lies between what the good rows of the run of 2026-11-16 (check_261116d: 56 moves,
-# 2 holds, 11 attach, 6 expect, one orbit) show and what its known failures show; test values, not device data.
-MOVE_SETTLE_S = 0.3   # a move is read this long after its end, or when the joint's next move starts
-MOVE_TOL_M = 0.0005   # 52 of its 54 slides ended within 0.01 mm of the travel asked; a door asked for 1.57 times its speed limit was 3.8 mm short
-MOVE_TOL_RAD = 0.035  # its turning joint stood 0.8 and 0.9 deg from a whole turn then (its drive settles in 0.1 s); it had lost a turn, 6.28 rad
-MOVE_TOL_PART = 0.05  # and never more than this part of the travel asked: a joint that stands still always fails
-UNWRAP_RAD = 2.5      # a joint that turns further between two samples cannot be followed turn by turn (0.49 rad there)
-SPEED_OVER = 1.01     # a peak speed is over the limit from here: the plan rounds its times to 1 ms (four slides there were at 1.005)
-WAVE_PROBE, WAVE_MIN = 16, 8  # values of a wave's joint a period: recorded, and needed to count cycles, turns and their direction
-WAVE_AMP_TOL = 0.10   # amplitude and radius: its orbit ran 3.5 to 4.8 % under the 2 mm asked
-WAVE_ROUND_TOL = 0.10  # the radius of a circle may leave its mean by this part of the radius asked: 1.9 % there, 60 % for a line
-WAVE_COUNT_TOL = 0.01  # cycles and turns, and never less than one: 25.00 Hz for 25 there
-HOLD_SLIP_MM, HOLD_TURN_DEG = 2.0, 2.0  # a held item in the link's frame: 0.98 mm and 0.002 deg while carried there, 8.3 mm when it stopped short
-PLACE_MM, PLACE_DEG = 2.0, 2.0  # an item at its place: its items settled 0.2 mm and 0.02 deg off, the one set down wrong stood 10.0 mm high
-SET_WAIT_S = 0.5      # a set-down is read this long after it
-REPLAY_MM = 5.0       # the selftest's replay, where nothing falls: an item keeps the clearance it is let go with (1 mm a hold there)
-REST_S, REST_MM, REST_DEG = 0.2, 0.2, 0.5  # at rest: so little over so long (a standing item 0.00 mm, one just let go 0.19 mm)
+MOVE_SETTLE_S = 0.3
+MOVE_TOL_M = 0.0005
+MOVE_TOL_RAD = 0.035
+MOVE_TOL_PART = 0.05
+UNWRAP_RAD = 2.5
+SPEED_OVER = 1.01
+WAVE_PROBE, WAVE_MIN = 16, 8
+WAVE_AMP_TOL = 0.10
+WAVE_ROUND_TOL = 0.10
+WAVE_COUNT_TOL = 0.01
+HOLD_SLIP_MM, HOLD_TURN_DEG = 2.0, 2.0
+PLACE_MM, PLACE_DEG = 2.0, 2.0
+SET_WAIT_S = 0.5
+REPLAY_MM = 5.0
+REST_S, REST_MM, REST_DEG = 0.2, 0.2, 0.5
 
 
 def save(**kv):
@@ -146,8 +79,6 @@ def smooth(s):
 
 
 def key(name):
-    """A joint or link name as it can be compared between the URDF and the stage the importer makes. The importer writes
-    a name that is no identifier as tn__<its letters, digits and underscores>_<a code for what it left out>."""
     s = str(name)
     if s.startswith("tn__") and "_" in s[4:]:
         s = s[4:].rsplit("_", 1)[0]
@@ -155,8 +86,6 @@ def key(name):
 
 
 def find_joints(names, lims):
-    """URDF joint name -> the index of its joint in the stage. `names`: per joint of the stage (prim name, name of body 0,
-    name of body 1). By name; where no name or more than one fits, by the two bodies the joint connects."""
     out = {}
     for n, lim in lims.items():
         ends = (key(lim.get("parent")), key(lim.get("child")))
@@ -169,7 +98,6 @@ def find_joints(names, lims):
 
 
 def wave_rate(w, tau, h):
-    """The speed of a wave tau seconds into it (central difference over 2 h)."""
     return (wave_at(w, tau + h) - wave_at(w, tau - h)) / (2 * h)
 
 
@@ -188,7 +116,6 @@ def urdf_limits(urdf):
 
 
 def wave_at(w, tau):
-    """How far a wave has swung the joint tau seconds into it (0 outside it)."""
     if not 0.0 <= tau <= w["seconds"]:
         return 0.0
     ramp = w.get("ramp_s") or 0.0
@@ -197,34 +124,27 @@ def wave_at(w, tau):
 
 
 def fixed_row(attach, item, t):
-    """The `attach` row an item goes by at plan time t, or None."""
     return next((x for x in attach if x["item"] == item and x["t0"] <= t and (x["t1"] is None or t < x["t1"])), None)
 
 
 def fixed_to(attach, item, t):
-    """What an item goes with at plan time t: {urdf, link}, {item} or None."""
     return (fixed_row(attach, item, t) or {}).get("to")
 
 
 def upto(t, x):
-    """The last sample at or before time x."""
     return max(int(np.searchsorted(t, x + 1e-6)) - 1, 0)
 
 
 def since(t, x):
-    """The first sample at or after time x."""
     return min(int(np.searchsorted(t, x - 1e-6)), len(t) - 1)
 
 
 def angle(R):
-    """The angle of a rotation matrix in degrees (from its skew part too: exact near zero)."""
     v = [R[2, 1] - R[1, 2], R[0, 2] - R[2, 0], R[1, 0] - R[0, 1]]
     return math.degrees(math.atan2(float(np.linalg.norm(v)) / 2, float(np.trace(R) - 1) / 2))
 
 
 def joint_path(R, axis, turning):
-    """The value of a joint at each of its relative poses R (n x 4 x 4, child in parent), counted from the first: metres
-    along its axis, or radians about it turn after turn. `axis` is the URDF's, in the child's frame."""
     R, a = np.asarray(R, float), np.asarray(axis, float) / np.linalg.norm(axis)
     if not turning:
         return (R[:, :3, 3] - R[0, :3, 3]) @ (R[0, :3, :3] @ a)
@@ -234,8 +154,6 @@ def joint_path(R, axis, turning):
 
 
 def arrived(got, step, want, turning):
-    """Whether a joint went as far as it was asked and the way it was asked: (ok, why not). `got`: its signed travel,
-    `step`: the most it went between two samples."""
     unit, tol = ("rad", MOVE_TOL_RAD) if turning else ("m", MOVE_TOL_M)
     tol = max(min(tol, MOVE_TOL_PART * abs(want)), 1e-5)
     if turning and step > UNWRAP_RAD:
@@ -247,8 +165,6 @@ def arrived(got, step, want, turning):
 
 
 def too_fast(entry, limit):
-    """The moves and waves that ask a joint for more than its velocity limit (`limit`: "<urdf>/<joint>" -> the limit).
-    A move follows `smooth`: at its middle it is pi/2 times as fast as on average; a wave peaks at 2 pi f amplitude."""
     out = []
     for kind in ("moves", "waves"):
         for v in entry.get(kind) or []:
@@ -265,8 +181,6 @@ def too_fast(entry, limit):
 
 
 def swing(tau, x, w):
-    """A wave as it went, from the joint's values x at tau seconds into it: half its spread at full swing, and its cycles
-    (a cycle counts when it passes a quarter of the amplitude on both sides of its middle)."""
     ramp = w.get("ramp_s") or 0.0
     full = (tau >= ramp) & (tau <= w["seconds"] - ramp)
     full = full if full.any() else ~full
@@ -276,8 +190,6 @@ def swing(tau, x, w):
 
 
 def circle(tau, x, y, w):
-    """Two waves at right angles as one path: its mean radius at full swing, the most the radius leaves that mean, and
-    its turns from x towards y (counted where it is a tenth of the amplitude out, never over a jump of a quarter turn)."""
     ramp = w.get("ramp_s") or 0.0
     full = (tau >= ramp) & (tau <= w["seconds"] - ramp)
     full = full if full.any() else ~full
@@ -289,8 +201,6 @@ def circle(tau, x, y, w):
 
 
 def orbits(waves, J, rel):
-    """Pairs (i, j) of waves that draw a circle together: two slides of one model, one carried by the other, at right
-    angles, with the same amplitude, frequency and time and a quarter period apart."""
     out = []
     for a, wa in enumerate(waves):
         for b in range(a + 1, len(waves)):
@@ -301,7 +211,7 @@ def orbits(waves, J, rel):
                     or (ja.get("type"), jb.get("type")) != ("prismatic", "prismatic"):
                 continue
             inner = (kb, jb, ja) if ja["child"] == jb["parent"] else (ka, ja, jb) if jb["child"] == ja["parent"] else None
-            if inner:  # both axes in the frame of the body the two slides share
+            if inner:
                 k, j, o = inner
                 u, v = (np.asarray(x["axis"], float) / np.linalg.norm(x["axis"]) for x in (o, j))
                 if abs(u @ (np.asarray(rel[k][0], float)[:3, :3] @ v if rel.get(k) else v)) < 0.02:
@@ -310,7 +220,6 @@ def orbits(waves, J, rel):
 
 
 def plan_end(entry):
-    """The last moment of an entry's plan (after the rest)."""
     ends = [entry.get("seconds") or 0.0] + [v["start_s"] + v["seconds"] for v in (entry.get("moves") or []) + (entry.get("waves") or [])] \
         + [x[k] for x in entry.get("attach") or [] for k in ("t0", "t1") if x.get(k) is not None] \
         + [x["t"] + SET_WAIT_S for x in (entry.get("sets") or []) + (entry.get("expect") or [])]
@@ -318,8 +227,6 @@ def plan_end(entry):
 
 
 def off(P, goal, kind=None):
-    """How far a 4x4 pose is from where it should be: mm, the tilt of its upright in degrees, and its turn about the
-    upright (None for a cylinder or an item of no known shape; a box may stand half a turn round, a square one a quarter)."""
     P, goal = np.asarray(P, float), np.asarray(goal, float)
     R, turn = goal[:3, :3].T @ P[:3, :3], None
     if kind and kind.get("shape") != "cylinder":
@@ -330,9 +237,6 @@ def off(P, goal, kind=None):
 
 
 def placed(t, M, at, goal, kind=None, rest=True, mm=PLACE_MM):
-    """An item at plan time `at` against the 4x4 `goal`, from its poses M at times t: `error_mm`, `tilt_deg`, `yaw_deg`
-    (see `off`) against `mm` and PLACE_DEG, and with `rest` whether it has come to rest (`at_rest`: over the REST_S
-    before it stays within REST_MM and REST_DEG of where it is then). `ok`, and `why` when not."""
     i = upto(t, at)
     j = min(since(t, t[i] - REST_S), i)
     (err, tilt, turn), now = off(M[i], goal, kind), M[j:i + 1]
@@ -347,9 +251,6 @@ def placed(t, M, at, goal, kind=None, rest=True, mm=PLACE_MM):
 
 
 def set_down(t, poses, x, later, attach=(), kind=None):
-    """One `expect` from the item's 4x4 poses at plan times t: where it stands SET_WAIT_S after the row (or just before
-    something takes it again at `later`) against where the plan puts it, and whether it rests there (see `placed`). An
-    item that is fixed to a body at that moment is `held`: its place is that body's, and no rest is asked of it."""
     row = {"row": x.get("row"), "item": x["item"], "t": x["t"]}
     if poses is None:
         return {**row, "error_mm": None, "tilt_deg": None, "ok": False, "why": "the run has no such item"}
@@ -384,7 +285,6 @@ def prim_name(s):
 
 
 def origin(xyz, rpy):
-    """A position and roll, pitch, yaw (URDF) as a 4x4."""
     (sr, sp, sy), (cr, cp, cy) = np.sin(rpy), np.cos(rpy)
     m = np.eye(4)
     m[:3, :3] = [[cy * cp, cy * sp * sr - sy * cr, cy * sp * cr + sy * sr],
@@ -395,7 +295,6 @@ def origin(xyz, rpy):
 
 
 def quat(R):
-    """Rotation matrix -> quaternion (w, x, y, z), from its largest component (safe at half turns)."""
     d = [R[0, 0] + R[1, 1] + R[2, 2], R[0, 0] - R[1, 1] - R[2, 2], R[1, 1] - R[0, 0] - R[2, 2], R[2, 2] - R[0, 0] - R[1, 1]]
     q = np.array([[1 + d[0], R[2, 1] - R[1, 2], R[0, 2] - R[2, 0], R[1, 0] - R[0, 1]],
                   [R[2, 1] - R[1, 2], 1 + d[1], R[0, 1] + R[1, 0], R[0, 2] + R[2, 0]],
@@ -405,7 +304,6 @@ def quat(R):
 
 
 def arm_chain(kin):
-    """Every joint of the arm and its tool, parent before child; the tool's mount and the TCP are fixed joints (child `tcp`)."""
     tool = kin.get("tool") or {}
     js = [*kin["joints"], *([{"name": "tool_mount", "type": "fixed", **tool["mount"]}] if tool.get("mount") else []),
           *(tool.get("joints") or []),
@@ -423,7 +321,6 @@ def arm_chain(kin):
 
 
 def arm_fk(chain, base, value):
-    """Joint values {name: value} -> {link: 4x4 in the arm's base frame}; a follower takes the value of its mimic joint."""
     P = {base: np.eye(4)}
     for j in chain:
         m = j.get("mimic")
@@ -439,12 +336,6 @@ def arm_fk(chain, base, value):
 
 
 def arm_model(arm):
-    """An arm of the job as the functions here need it: its joints, its frames as arrays and its two finger pads.
-
-    A finger is a tool link that shifts without turning as the drive closes. Its pad is a 4x4 in the link frame: x = the
-    closing direction, z = the tool axis, origin = the middle of the pad face. The faces end at the TCP and stand
-    `opening_mm.at_closed` apart on the tool axis when the drive is closed. Their length and width are those the tool
-    states (`pads_mm` of the tool: the same the plan of the arm holds an item with), else those of GRASP."""
     kin = arm["kinematics"]
     tool, F, chain = kin.get("tool") or {}, np.asarray(arm["frames"], float), arm_chain(kin)
     pads = tool.get("pads_mm") or {}
@@ -477,7 +368,6 @@ def drive_at(A, t):
 
 
 def arm_at(A, t, grip=None):
-    """Link poses in the world at plan time t (the frames are linear in between); `grip` replaces the frames' drive value."""
     v = {n: float(np.interp(t, A["t"], A["q"][:, k])) for k, n in enumerate(A["names"])}
     if grip is not None:
         v[A["drive"]] = grip
@@ -485,23 +375,17 @@ def arm_at(A, t, grip=None):
 
 
 def pad_gap(A, P):
-    """Distance between the two pad faces for the link poses P."""
     (f0, T0), (f1, T1) = A["pads"].items()
     W = P[f0] @ T0
     return float(((P[f1] @ T1)[:3, 3] - W[:3, 3]) @ W[:3, 0])
 
 
 def grip_step(A, g, want, lag, dg):
-    """The drive value one step on: toward `want` by at most dg, but no further closed while the pads are held back."""
     step = float(np.clip(want - g, -dg, dg))
     return g if step * (A["closed"] - A["open"]) > 0 and lag >= A["grasp"]["stall_m"] else g + step
 
 
 def hold_metrics(t, link, item, hold, t_end, kind=None, mm=PLACE_MM):
-    """One hold from 4x4 poses at plan times t. The item must go with the link (`gripped`: at least half as far), keep
-    its pose in the frame of the link (`slip_mm`, `turn_deg`: the most it shifts and turns there, against HOLD_SLIP_MM
-    and HOLD_TURN_DEG) and end where the plan sets it down (`set_down_error_mm`, `tilt_deg`, `at_rest` as in `placed`,
-    SET_WAIT_S after it is let go or just before something takes it again at t_end)."""
     i0 = since(t, hold["t0"])
     i1 = max(upto(t, hold["t1"]), i0)
     T = np.linalg.inv(link[i0:i1 + 1]) @ item[i0:i1 + 1]
@@ -521,7 +405,6 @@ def hold_metrics(t, link, item, hold, t_end, kind=None, mm=PLACE_MM):
 
 
 def transfer_report(entry, t, poses, mm=PLACE_MM):
-    """The items and holds of an arm entry from poses {name: 4x4 per time} at plan times t (t = 0: the rest is over)."""
     hs = sorted(entry.get("holds") or [], key=lambda h: h["t0"])
     items, holds, i0, kinds = {}, [], int(np.argmin(np.abs(t))), {i["id"]: i for i in entry.get("items") or []}
     for it in entry.get("items") or []:
@@ -540,10 +423,6 @@ def transfer_report(entry, t, poses, mm=PLACE_MM):
 
 
 def attach_rows(entry, t, poses, log=None):
-    """The `attach` rows of the plan, judged at their t0 (the item is fixed and carried from wherever it is then). With
-    `at` (where the plan has the item then) it must be there within PLACE_MM and PLACE_DEG; without it the row can only
-    ask that the item stands as at its start and, unless something carried it until then, rests, and `note` says so.
-    `log`: what the runner noted at the step it fixed each item (its pose then); else the last sample before t0 is read."""
     plan, items, rows = sorted(entry.get("attach") or [], key=lambda x: x["t0"]), {i["id"]: i for i in entry.get("items") or []}, []
     for x in plan if log is None else log:
         row, M, it = {"item": x["item"], "to": x["to"], "t0": x["t0"], "t1": x.get("t1")}, poses.get(f"item:{x['item']}"), items.get(x["item"])
@@ -570,7 +449,6 @@ def attach_rows(entry, t, poses, log=None):
 
 
 def expect_rows(entry, t, poses):
-    """The `expect` rows of the plan (see `set_down`); an item the run does not have is a failed row."""
     attach, items, rows = entry.get("attach") or [], {i["id"]: i for i in entry.get("items") or []}, []
     for x in entry.get("expect") or []:
         nxt = [y["t0"] for y in attach if y["item"] == x["item"] and y["t0"] > x["t"]] + \
@@ -580,9 +458,6 @@ def expect_rows(entry, t, poses):
 
 
 def joint_table(entry, rec):
-    """Every joint of the entry's URDFs as "<urdf>/<joint>" -> {type, parent, child, axis, velocity, mimic, ..}: from the
-    recording, else from the URDF files beside the job (the timeline of an earlier runner); what a URDF does not say is
-    taken from the job's drive targets."""
     out = {k: dict(v) for k, v in (rec.get("joints") or {}).items()}
     for u in entry.get("urdfs") or []:
         if not rec.get("joints") and (ROOT / u["urdf"]).is_file():
@@ -594,8 +469,6 @@ def joint_table(entry, rec):
 
 
 def drive_rows(entry, rec, tp, J):
-    """The `drives` of the report from the relative poses of every watched joint (`rel`, at plan times tp): a row per
-    move, wave and follower of the plan, the commands no drive can follow (`infeasible`), and the level of each row."""
     by = {f"{m['urdf']}/{m['name']}": m for m in rec.get("moving") or []}
     rel, lost, path, level = rec.get("rel") or {}, rec.get("not_found"), {}, {"model": "dynamic", "test": "kinematic"}
     led = rec["followers"] if "followers" in rec else [
@@ -607,7 +480,6 @@ def drive_rows(entry, rec, tp, J):
         return (J.get(k) or {}).get("type") != "prismatic"
 
     def idle(k, v):
-        """Why a move or wave of the plan was not played (None: it was)."""
         if k in by:
             return None if v["seconds"] > 0 else "it is given 0 s"
         j = J.get(k)
@@ -622,19 +494,14 @@ def drive_rows(entry, rec, tp, J):
         return path[k]
 
     def went(k, t0, t1, want):
-        """A joint between two plan times: (its signed travel, ok, why not)."""
         if line(k) is None:
             return (None, None, "the axis of this joint is not known (no URDF beside the job)") if rel.get(k) else \
                 (None, False, "nothing was recorded of this joint: the stage does not have both of its bodies")
-        i0, i1 = upto(tp, t0), upto(tp, t1)  # the last sample by each moment: the joint still rests at the first
+        i0, i1 = upto(tp, t0), upto(tp, t1)
         got = float(path[k][i1] - path[k][i0])
         return (got, *arrived(got, float(np.abs(np.diff(path[k][i0:i1 + 1])).max()) if i1 > i0 else 0.0, want, turning(k)))
 
     def follow(k, t0, t1, want, start, lead, src=None, test_s=None):
-        """The followers of joint k while it is sent `want`: each against what k itself went in that time, which is what
-        a coupling answers for. A leader that was not recorded (an earlier runner) is taken to have gone `want`, unless
-        the joint test (`test_s`: the seconds it gives the travel) asked it for more than its velocity limit: then the
-        row cannot tell. Neither can it when the leader stood still."""
         mine = [f for f in led if f"{f['urdf']}/{f['leader']}" == k]
         if not mine:
             return
@@ -659,7 +526,7 @@ def drive_rows(entry, rec, tp, J):
         k = f"{v['urdf']}/{v['joint']}"
         row, no = {"urdf": v["urdf"], "joint": v["joint"], "from": v["from"], "to": v["to"], "start_s": v["start_s"], "seconds": v["seconds"],
                    **{x: v[x] for x in KEEP if v.get(x) is not None}}, idle(k, v)
-        if v.get("turn_of") is not None:  # the job runs a part of a longer turn: the rest was not run and is not judged
+        if v.get("turn_of") is not None:
             row["not_run"] = round(v["turn_of"] - v["to"], 6)
         if no:
             D["moves"].append({**row, "ran": False, "error": None, "reached": False, "ok": False, "why": "not run: " + no})
@@ -673,7 +540,7 @@ def drive_rows(entry, rec, tp, J):
         follow(k, v["start_s"], t1, v["to"] - v["from"], v["start_s"], by[k], v)
     played = bool(used or entry.get("attach") or entry.get("sets") or entry.get("expect") or any(not idle(f"{w['urdf']}/{w['joint']}", w) for w in ws))
     for start, group in [] if played or entry.get("arm") else schedule(rec.get("moving") or [])[0]:
-        for m in group:  # the joint test: each follower while its leader goes to its upper limit
+        for m in group:
             if m["type"] != "continuous":
                 follow(f"{m['urdf']}/{m['name']}", start - REST, start - REST + 1.15, 0.98 * (m["upper"] - m["home"]), round(start - REST, 2), m, test_s=1.0)
     for n, w in enumerate(ws):
@@ -686,10 +553,10 @@ def drive_rows(entry, rec, tp, J):
             continue
         used.append(by[k]["limit"])
         row.update(limit=by[k]["limit"], level=level[by[k]["limit"]], achieved=None, achieved_hz=None)
-        if w.get("planned_s", w["seconds"]) > w["seconds"]:  # a job cut from a longer plan: the rest was not run and is not judged
+        if w.get("planned_s", w["seconds"]) > w["seconds"]:
             row.update(planned_s=w["planned_s"], not_run_s=round(w["planned_s"] - w["seconds"], 3))
         s, x = (rec.get("swings") or {}).get(str(n)), []
-        if s:  # the wave as the runner probed it; else as the samples of the recording have it
+        if s:
             x = np.unwrap(s["x"]) if turning(k) else np.asarray(s["x"], float)
             tau = s["t0"] + s["dt"] * np.arange(len(x)) - w["start_s"]
         elif line(k) is not None:
@@ -741,7 +608,6 @@ def drive_rows(entry, rec, tp, J):
 
 
 def notes(entry, rec):
-    """What the recording of an earlier runner leaves open when it is judged again."""
     fps = 1 / float(np.median(np.diff(rec["t"])))
     return [said for said, yes in (
         ("joints: axes and velocity limits are read from the URDF files beside the job, not from the run", "joints" not in rec),
@@ -753,9 +619,6 @@ def notes(entry, rec):
 
 
 def judge(entry, rec):
-    """What a run of an entry shows, from its recording alone (what the runner writes as <entry>_timeline.json): the
-    `drives`, `carries` and `transfer` of the report, every row with `ok` (None: this recording cannot tell) and, where
-    it failed, `why`; `notes` when the recording leaves something open."""
     tp, out = np.asarray(rec["t"], float) - rec.get("rest", REST), {}
     D = drive_rows(entry, rec, tp, joint_table(entry, rec))
     if D:
@@ -768,19 +631,18 @@ def judge(entry, rec):
         try:
             tr.update(transfer_report(entry, tp, rec["poses"]))
             A = arm_model(entry["arm"])
-            for h in tr["holds"]:  # in the middle of a hold: how far apart the pads stand, the drive value and the frames' value
+            for h in tr["holds"]:
                 if "t0" in h and rec.get("grip"):
                     i = int(np.argmin(np.abs(tp - (h["t0"] + h["t1"]) / 2)))
                     W0, W1 = (np.asarray(rec["poses"][f"pad:{f}"][i]) for f in A["pads"])
                     h.update(pad_gap_mm=round(float((W1[:3, 3] - W0[:3, 3]) @ W0[:3, 0]) * 1000, 2), drive=[rec["grip"][i], round(drive_at(A, tp[i]), 5)])
-        except Exception:  # noqa: BLE001 - the recorded poses are kept
+        except Exception:  # noqa: BLE001
             tr["error"] = traceback.format_exc()[-1500:]
     said = notes(entry, rec)
     return {**out, **({"notes": said} if said else {})}
 
 
 def tally(res):
-    """The rows of an entry's report per kind: how many passed, failed or could not be judged, and the failed ones in all."""
     D, K, T = (res.get(k) or {} for k in ("drives", "carries", "transfer"))
     rows = {"move": D.get("moves"), "wave": D.get("waves"), "mimic": D.get("mimic"), "command": D.get("infeasible"),
             "joint": [{"ok": False} for _ in D.get("not_found") or []], "attach": K.get("attach"), "expect": K.get("expect"), "hold": T.get("holds")}
@@ -790,12 +652,10 @@ def tally(res):
 
 
 def failed_entries(entries):
-    """The entries that did not run to their end or have a failed row."""
     return [n for n, e in entries.items() if e.get("status") != "complete" or e.get("failed_rows")]
 
 
 def selftest(entry):
-    """An arm entry without Isaac Sim: its frames, its finger pads, and each hold as if the item were fixed to its link."""
     A = arm_model(entry["arm"])
     t = np.unique(np.r_[np.arange(0.0, A["t"][-1] + 1e-9, 1 / args.fps), [h[k] for h in entry.get("holds") or [] for k in ("t0", "t1")]])
     P = [arm_at(A, x) for x in t]
@@ -821,7 +681,7 @@ def selftest(entry):
         now = arm_at(A, h["t0"])
         W = [now[f] @ T for f, T in A["pads"].items()]
         mid = np.linalg.inv(was[i0]) @ np.r_[(W[0][:3, 3] + W[1][:3, 3]) / 2, 1]
-        u, s = np.abs(was[i0][:3, :3].T @ W[0][:3, :3]), it["size_m"]  # the pad's axes (closing, width, length) in the item
+        u, s = np.abs(was[i0][:3, :3].T @ W[0][:3, :3]), it["size_m"]
         width = s[0] * math.hypot(u[0, 0], u[1, 0]) + s[1] * u[2, 0] if it["shape"] == "cylinder" else float(u[:, 0] @ np.asarray(s))
         half, off = (u[2, 1] * pw + u[2, 2] * pl) / 2, math.hypot(mid[0], mid[1])
         on = min(mid[2] + half, s[-1]) - max(mid[2] - half, 0.0)
@@ -840,7 +700,6 @@ def selftest(entry):
 
 
 def plantest(entry):
-    """The moves, waves and carries of an entry without Isaac Sim: are they well formed, and what would be played."""
     bad, names = [], {u["name"]: {h["name"]: h for h in u.get("drive_hold_targets") or []} for u in entry.get("urdfs") or []}
     items = {i["id"] for i in entry.get("items") or []}
     for v in (entry.get("moves") or []) + (entry.get("waves") or []):
@@ -862,7 +721,7 @@ def plantest(entry):
         if x["item"] not in items:
             bad.append(f"{x['item']}: no such item")
     led = {(u["name"], h["mimic"]["joint"]) for u in entry.get("urdfs") or [] for h in u.get("drive_hold_targets") or [] if h.get("mimic")}
-    fast = too_fast(entry, {f"{u}/{n}": h.get("velocity") for u, hs in names.items() for n, h in hs.items()})  # a failed row of the run, no fault of the plan's form
+    fast = too_fast(entry, {f"{u}/{n}": h.get("velocity") for u, hs in names.items() for n, h in hs.items()})
     return {"seconds": plan_end(entry), "moves": len(entry.get("moves") or []), "waves": len(entry.get("waves") or []),
             "followers": sum(1 for u in entry.get("urdfs") or [] for h in u.get("drive_hold_targets") or [] if h.get("mimic")),
             "leaders_moved": sum(1 for v in entry.get("moves") or [] if (v["urdf"], v["joint"]) in led),
@@ -891,7 +750,6 @@ if args.rejudge:
 
 
 def isaac():
-    """The job in Isaac Sim: every entry composed, played, recorded, judged and drawn."""
     global app, FAILED
     from isaacsim import SimulationApp
 
@@ -924,7 +782,6 @@ def isaac():
         return sorted(usd_dir.rglob("*.usd*"), key=lambda p: len(p.parts))[0].resolve()
 
     def add_items(stage, entry, bodies, gp):
-        """The items of an entry as loose bodies; returns the two helpers that make a body and its shape."""
         look = UsdShade.Material.Define(stage, "/World/GripMaterial")
         pm = UsdPhysics.MaterialAPI.Apply(look.GetPrim())
         pm.CreateStaticFrictionAttr(gp["static_friction"])
@@ -981,13 +838,12 @@ def isaac():
         return body, shape
 
     def add_arm(stage, entry, bodies, body, shape):
-        """An arm entry's finger pads on their carriers, and the arm's USD (inactive until the frames are drawn)."""
         arm = entry["arm"]
         A = arm_model(arm)
         gp, P0 = A["grasp"], arm_at(A, 0.0)
         UsdGeom.Xform.Define(stage, "/World/Grip")
         (th, pw, pl), jaws, pads, groups = gp["pad_size_m"], {}, {}, {}
-        for f, T in A["pads"].items():  # a kinematic carrier at the pad's place on the finger, the pad on a slide along x
+        for f, T in A["pads"].items():
             jaws[f], pads[f] = (f"/World/Grip/{prim_name(f)}_{k}" for k in ("jaw", "pad"))
             body(jaws[f], P0[f] @ T, True, 0.01, 0)
             body(pads[f], P0[f] @ T, False, gp["pad_mass_kg"], gp["pad_position_iterations"]).CreateDisableGravityAttr(True)
@@ -1001,10 +857,6 @@ def isaac():
                 rot(Gf.Quatf(1, 0, 0, 0))
             pj.CreateLowerLimitAttr(-gp["travel_m"])
             pj.CreateUpperLimitAttr(gp["travel_m"])
-            # The fingers of a gripper are geared together: what they hold stands in their middle. Two pads that each push
-            # with a force at its limit leave the item anywhere between them (job 760: 0.62 mm off the middle after the
-            # carry, one pad 1.49 mm back and the other 0.25). So the pads hold by their springs: the closing force is
-            # reached when they are held back by `stall_m`, and the limit of the drive lies beyond their travel.
             stiff = min(gp["stiffness_n_m"], gp["max_force_n"] / gp["stall_m"])
             dr = UsdPhysics.DriveAPI.Apply(pj.GetPrim(), "linear")
             dr.CreateTypeAttr("force")
@@ -1018,7 +870,7 @@ def isaac():
             rel = groups[nm].GetCollidersCollectionAPI().CreateIncludesRel()
             for p in paths:
                 rel.AddTarget(Sdf.Path(p))
-        first, second = (groups[prim_name(f)] for f in pads)  # the pads touch the items only
+        first, second = (groups[prim_name(f)] for f in pads)
         for a, b in ((first, groups["modules"]), (first, second), (second, groups["modules"])):
             a.CreateFilteredGroupsRel().AddTarget(b.GetPath())
         asset, links, path = {"usd": None}, {}, f"/World/{prim_name(arm['name'])}"
@@ -1039,7 +891,7 @@ def isaac():
             found = {p.GetName(): p for p in Usd.PrimRange(prim) if p.HasAPI(UsdPhysics.RigidBodyAPI)}
             joints = sorted({p.GetName() for p in Usd.PrimRange(prim) if p.IsA(UsdPhysics.Joint)})
             xc, off = UsdGeom.XformCache(), {}
-            for ln, M in arm_fk(A["chain"], A["base"], {}).items():  # every joint at 0, as the USD is authored
+            for ln, M in arm_fk(A["chain"], A["base"], {}).items():
                 p = found.get((names.get("links") or {}).get(ln) or ln)
                 if p:
                     W, M = npm(xc.GetLocalToWorldTransform(p)), A["pose"] @ M
@@ -1049,7 +901,7 @@ def isaac():
                          links_not_found=[j["child"] for j in A["chain"] if j["child"] not in links],
                          joints_not_found=[n for n in A["names"] if ((names.get("joints") or {}).get(n) or n) not in joints])
             prim.SetActive(False)
-        except Exception:  # noqa: BLE001 - the physics does not need the arm's USD
+        except Exception:  # noqa: BLE001
             asset["error"] = traceback.format_exc()[-1500:]
             if stage.GetPrimAtPath(path).IsValid():
                 stage.GetPrimAtPath(path).SetActive(False)
@@ -1089,7 +941,7 @@ def isaac():
             if p.HasAPI(UsdPhysics.RigidBodyAPI):
                 bodies.setdefault(p.GetName() if p.GetName() not in bodies else str(p.GetPath())[7:].replace("/", "."), str(p.GetPath()))
         placed, missing = [], []
-        for a in entry.get("assets") or []:  # a robot from Isaac Sim's own assets: shown where it stands, its physics off
+        for a in entry.get("assets") or []:
             try:
                 root = args.assets_root
                 if not root:
@@ -1135,10 +987,10 @@ def isaac():
         cam.CreateFocalLengthAttr(30.0)
         cam.CreateHorizontalApertureAttr(36.0)
         cam.CreateClippingRangeAttr(Gf.Vec2f(0.01, 50.0))
-        if grip:  # the camera frames the arm's sweep too
+        if grip:
             lo, hi = np.minimum(lo, grip["lo"]), np.maximum(hi, grip["hi"])
         c, e = (lo + hi) / 2, float(max(hi - lo))
-        s = e / 0.55  # the model fills about half of the frame
+        s = e / 0.55
         eye = c + np.array([0.60, -0.84, 0.50]) * s
         tgt = c + np.array([-0.02, -0.16, -0.06]) * s
         UsdGeom.Xformable(cam).AddTransformOp().Set(
@@ -1164,14 +1016,14 @@ def isaac():
                     continue
                 axis = "linear" if hold["type"] == "prismatic" else "angular"
                 home, mim = float(hold["target"]), lim.get("mimic") or hold.get("mimic")
-                if mim:  # a follower: coupled to its leader, no drive of its own
+                if mim:
                     lead, by = joints.get(key(mim["joint"])), "importer"
                     if not any(str(a).startswith("PhysxMimicJointAPI") for a in prim.GetAppliedSchemas()) and lead is not None:
                         tok = [f"rot{str(x.GetAttribute('physics:axis').Get() or 'X')}" for x in (prim, lead)]
                         api, by = PhysxSchema.PhysxMimicJointAPI.Apply(prim, tok[0]), "job"
                         api.CreateReferenceJointRel().SetTargets([lead.GetPath()])
                         api.CreateReferenceJointAxisAttr(tok[1])
-                        api.CreateGearingAttr(-float(mim["multiplier"]))  # PhysX: q + gearing * q_leader + offset = 0
+                        api.CreateGearingAttr(-float(mim["multiplier"]))
                         api.CreateOffsetAttr(-float(mim["offset"]) if axis == "linear" else -math.degrees(float(mim["offset"])))
                     for a in ("linear", "angular"):
                         if prim.HasAPI(UsdPhysics.DriveAPI, a):
@@ -1184,8 +1036,6 @@ def isaac():
                 typ = lim.get("type") or hold["type"]
                 drive = UsdPhysics.DriveAPI.Apply(prim, axis)
                 drive.CreateTypeAttr("force")
-                # a joint without ends is driven by its speed alone: a position target is read within one turn, so a
-                # target of more than a turn sends the joint back (job 760: 0.67 turns for 2)
                 drive.CreateStiffnessAttr(0.0 if typ == "continuous" else float(GAINS[f"{axis}_stiffness"]))
                 drive.CreateDampingAttr(float(GAINS[f"{axis}_damping"]))
                 drive.CreateMaxForceAttr(float(hold["effort"] if real else GAINS["max_force"]))
@@ -1196,7 +1046,7 @@ def isaac():
                     moving.append({"name": hold["name"], "urdf": item["name"], "path": str(prim.GetPath()), "axis": axis, "type": typ, "home": home,
                                    "lower": lim.get("lower"), "upper": lim.get("upper"), "limit": "model" if real else "test"})
         maps["apart"] = []
-        for x in entry.get("apart") or []:  # an item is a simple shape here: a body that works on what stands on it would push it
+        for x in entry.get("apart") or []:
             link, item = maps["links"].get((x["urdf"], key(x["link"]))), bodies.get(f"item:{x['item']}")
             if link and item:
                 UsdPhysics.FilteredPairsAPI.Apply(stage.GetPrimAtPath(item)).CreateFilteredPairsRel().AddTarget(Sdf.Path(link))
@@ -1217,7 +1067,6 @@ def isaac():
                                              **({"assets": placed} if placed else {}), **({"assets_missing": missing} if missing else {})}, grip, maps
 
     def rate(entry, grip):
-        """Physics steps per second: the grasp's with an arm, else enough for the fastest wave (16 steps a period)."""
         fast = max([w["frequency_hz"] for w in entry.get("waves") or []], default=0.0)
         return grip["A"]["grasp"]["hz"] if grip else max(args.hz, args.fps * math.ceil(16 * fast / args.fps))
 
@@ -1233,7 +1082,7 @@ def isaac():
     def run_entry(entry):
         name = entry["name"]
         res = {"name": name, "status": "starting"}
-        if entry.get("arm"):  # what is known stays in the report when a later step fails
+        if entry.get("arm"):
             REPORT["entries"][name] = res
         stage_path, bodies, moving, view, grip, maps = compose(entry)
         hz = rate(entry, grip)
@@ -1262,7 +1111,7 @@ def isaac():
         px = omni.physx.get_physx_interface()
         sim_if = omni.physx.get_physx_simulation_interface()
         plan, t_end = schedule(moving)
-        by = {(m["urdf"], m["name"]): m for m in moving}  # what the plan has beyond these is not played: `drive_rows` says so row by row
+        by = {(m["urdf"], m["name"]): m for m in moving}
         moves = [(REST + v["start_s"], v["seconds"], by[(v["urdf"], v["joint"])], v["from"], v["to"])
                  for v in entry.get("moves") or [] if (v["urdf"], v["joint"]) in by and v["seconds"] > 0]
         waves = [(REST + w["start_s"], w, by[(w["urdf"], w["joint"])]) for w in entry.get("waves") or []
@@ -1272,14 +1121,13 @@ def isaac():
         if played:
             plan, t_end = [], REST + plan_end(entry) + END_REST
         attr = {m["path"]: stage.GetPrimAtPath(m["path"]).GetAttribute(f"drive:{m['axis']}:physics:targetPosition") for m in moving}
-        # a joint that swings is sent its speed too: a position target alone lags and loses amplitude at the wave's frequency
         rate_attr = {m["path"]: UsdPhysics.DriveAPI(stage.GetPrimAtPath(m["path"]), m["axis"]).CreateTargetVelocityAttr() for _, _, m in waves}
         spin = {m["path"]: UsdPhysics.DriveAPI(stage.GetPrimAtPath(m["path"]), m["axis"]).CreateTargetVelocityAttr()
-                for m in moving if m["type"] == "continuous"}  # joints without ends: sent their speed at every step
-        base = {m["path"]: m["home"] for m in moving}  # where a joint is sent, before its waves
+                for m in moving if m["type"] == "continuous"}
+        base = {m["path"]: m["home"] for m in moving}
         swung = {m["path"] for _, _, m in waves}
         rec = {"t": [], "poses": {n: [] for n in bodies}, "rel": {}}
-        watch = {}  # (urdf, joint) -> the paths of its parent and child, for what the report measures
+        watch = {}
         for u, j in {(m["urdf"], m["name"]) for _, _, m, _, _ in moves} | {(m["urdf"], m["name"]) for _, _, m in waves} \
                 | {(f["urdf"], f[k]) for f in maps["followers"] for k in ("joint", "leader")}:
             lim = maps["joints"].get((u, j)) or {}
@@ -1309,7 +1157,6 @@ def isaac():
                     UsdPhysics.CollisionAPI(c).CreateCollisionEnabledAttr().Set(yes)
 
         def carry_items(tp):
-            """Every item that goes with something is set where that stands (its collision off); one that is let go is left to gravity."""
             now = {}
 
             def where(to):
@@ -1326,7 +1173,7 @@ def isaac():
                     if to and T is None:
                         fixed_log.append({"item": i, "to": to, "t0": round(tp, 3), "result": "no such body"})
                         to = None
-                    if to:  # fixed where it is; `attach_rows` judges that against where the plan has it (`at`)
+                    if to:
                         was = mat(px.get_rigidbody_transformation(ipath[i]))
                         rel[i] = np.linalg.inv(T) @ was
                         fixed_log.append({"item": i, "to": to, "t0": round(tp, 3), "t1": None, "result": "attached",
@@ -1350,7 +1197,7 @@ def isaac():
                     M[2, 3] += 0.0002
                     place(x["item"], M, still=True)
 
-        if grip:  # the fingers' carriers follow the frames after the rest; the drive value g stalls on what the pads meet
+        if grip:
             A, holds = grip["A"], entry.get("holds") or []
             plan, t_end = [], max(REST + A["t"][-1], REST + plan_end(entry)) + END_REST
             ops = {f: tuple(UsdGeom.Xformable(stage.GetPrimAtPath(p)).GetOrderedXformOps()[:2]) for f, p in grip["jaws"].items()}
@@ -1393,7 +1240,7 @@ def isaac():
             for pth, dq in turning.items():
                 if pth not in swung:
                     spin[pth].Set(math.degrees(dq))
-            for pth in swung:  # a joint with waves: where it is sent, and what its waves add at this moment
+            for pth in swung:
                 m = next(m for _, _, m in waves if m["path"] == pth)
                 q = base[pth] + sum(wave_at(w, t - start) for start, w, mm in waves if mm["path"] == pth)
                 dq = turning.get(pth, 0.0) + sum(wave_rate(w, t - start, 0.5 / hz) for start, w, mm in waves if mm["path"] == pth)
@@ -1402,7 +1249,7 @@ def isaac():
             if ipath:
                 carry_items(max(t - REST, 0.0))
             sim_if.flush_changes()
-            for (start, w, _), pr in zip(waves, probes, strict=True):  # every wave over its whole time, WAVE_PROBE values of its joint a period
+            for (start, w, _), pr in zip(waves, probes, strict=True):
                 if pr["pc"] and pr["axis"] and k % pr["every"] == 0 and start <= t <= start + w["seconds"]:
                     A_, B_ = (mat(px.get_rigidbody_transformation(x)) for x in pr["pc"])
                     M = np.linalg.inv(A_) @ B_
@@ -1430,9 +1277,9 @@ def isaac():
             app.update()
         plan_out = [[round(s, 2), [m["name"] for m in g]] for s, g in plan] or \
             [[round(s, 2), [f"{m['urdf']}/{m['name']}"]] for s, _, m, _, _ in moves]
-        if entry.get("windows"):  # a job cut out of a longer plan: which seconds of the plan it runs, one after the other
+        if entry.get("windows"):
             res["windows"] = entry["windows"]
-        if entry.get("owners"):  # which module of the design each articulation of the entry belongs to, as the job says it
+        if entry.get("owners"):
             res["owners"] = entry["owners"]
         if maps.get("apart"):
             res["apart"] = maps["apart"]
@@ -1441,7 +1288,6 @@ def isaac():
         rec.update(entry=name, rest=REST, hz=hz, moving=moving, followers=maps["followers"], not_found=maps["not_found"], attach=fixed_log,
                    joints={f"{u}/{n}": {k: v for k, v in j.items() if k != "urdf"} for (u, n), j in maps["joints"].items()},
                    swings={str(pr["n"]): {"t0": round(pr["t0"] - REST, 5), "dt": pr["every"] / hz, "x": np.round(pr["x"], 7).tolist()} for pr in probes if pr["x"]})
-        # written before it is judged: the recording stays whatever the judging does, and --rejudge reads it
         (OUT / f"{name}_timeline.json").write_text(json.dumps({**rec, "bodies": bodies, "view": view, "plan": plan_out, "seg_s": SEG, "gains": GAINS}),
                                                    encoding="utf-8")
         if grip:
@@ -1458,7 +1304,7 @@ def isaac():
 
             stage.GetPrimAtPath("/World/PhysicsScene").SetActive(False)
             drawn = dict(bodies)
-            if grip and grip["prim"]:  # the arm's USD comes in now; its links are placed like the bodies
+            if grip and grip["prim"]:
                 stage.GetPrimAtPath(grip["prim"]).SetActive(True)
                 for _ in range(20):
                     app.update()
@@ -1493,7 +1339,6 @@ def isaac():
                 if mp4.exists():
                     shutil.rmtree(frames, ignore_errors=True)
             res["video"] = mp4.name if mp4.exists() else None
-        # a joint of the job that the stage does not have, or a plan that was not played to its end
         res["status"] = "incomplete" if maps["not_found"] or stepped < n else "complete"
         return res
 
@@ -1501,7 +1346,7 @@ def isaac():
         save(entry=entry["name"], phase="start")
         try:
             REPORT["entries"][entry["name"]] = run_entry(entry)
-        except Exception:  # noqa: BLE001 - one entry failing keeps the others
+        except Exception:  # noqa: BLE001
             REPORT["entries"][entry["name"]] = {**REPORT["entries"].get(entry["name"], {}), "status": "failed",
                                                 "exception": traceback.format_exc()[-2500:]}
         save(entry=entry["name"], phase="done")
@@ -1523,7 +1368,7 @@ if MAIN:
     finally:
         if app is not None and not FAILED:
             app.close()
-        elif app is not None:  # an exit code a scheduler can see: an entry did not run to its end, or a row of its report failed
+        elif app is not None:
             sys.stdout.flush()
             os._exit(1)
     if FAILED:

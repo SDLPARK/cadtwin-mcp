@@ -1,5 +1,3 @@
-"""STEP inventory in metres: part BREPs, occurrences and world matrices."""
-
 from __future__ import annotations
 
 import math
@@ -32,7 +30,7 @@ def location_matrix(location):
         if not all(math.isfinite(v) for row in matrix for v in row):
             raise ValueError("location contains non-finite values")
         return matrix, None
-    except Exception as exc:  # noqa: BLE001 - recorded on the occurrence
+    except Exception as exc:  # noqa: BLE001
         return None, f"cannot read location: {exc}"
 
 
@@ -225,7 +223,7 @@ def inventory_step(step_path: Path, output_dir: Path,
                     part.update(_write_brep(shape, shape_dir / f"{definition_entry.replace(':', '_')}.brep"))
                     part["counts"] = _counts(shape)
                     part["bbox_local_m"] = bbox(shape)
-                except Exception as exc:  # noqa: BLE001 - recorded, the part is unusable
+                except Exception as exc:  # noqa: BLE001
                     part["error"] = str(exc)
                     errors.append({"code": "part_geometry", "part_id": part_id, "message": str(exc)})
         instance_name = _name(label)

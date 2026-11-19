@@ -1,5 +1,3 @@
-"""The Isaac Sim bench: job folders written offline, the bench script's pure functions, and collect."""
-
 import ast
 import csv
 import json

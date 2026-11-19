@@ -1,5 +1,3 @@
-"""Bodies that would not stay as drawn: open-surface parts, bodies touching nothing, free objects not held up."""
-
 import json
 
 import numpy as np

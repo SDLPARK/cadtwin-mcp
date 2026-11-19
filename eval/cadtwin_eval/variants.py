@@ -1,5 +1,3 @@
-"""Baselines from the contract's plan: leaf_links and single_hull."""
-
 from __future__ import annotations
 
 import copy

@@ -1,5 +1,3 @@
-"""Background jobs: one detached worker at a time, under a memory cap."""
-
 from __future__ import annotations
 
 import importlib
@@ -194,7 +192,7 @@ def _work(folder: Path) -> int:
         result = function(request["params"], lambda stage: status.update(stage=stage))
         status.update(status="succeeded", stage="done", result=result, finished_at=time.time())
         return 0
-    except Exception as exc:  # noqa: BLE001 - every failure becomes a reported status
+    except Exception as exc:  # noqa: BLE001
         traceback.print_exc()
         status.update(status="failed", stage="failed", finished_at=time.time(),
                       error={"code": getattr(exc, "code", type(exc).__name__), "message": str(exc)})

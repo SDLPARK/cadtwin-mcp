@@ -1,5 +1,3 @@
-"""Straight-line removal plans of detachable bodies, for the review page."""
-
 from __future__ import annotations
 
 import re

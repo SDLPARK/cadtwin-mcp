@@ -1,5 +1,3 @@
-"""URDF writing and mass-property aggregation (parallel-axis theorem)."""
-
 from __future__ import annotations
 
 import xml.etree.ElementTree as ET

@@ -1,5 +1,3 @@
-"""Scoring, truth probes, variants, groupings, the CLI, bundles and review videos."""
-
 import copy
 import csv
 import json

@@ -1,5 +1,3 @@
-"""Functional-space checks of a package."""
-
 from __future__ import annotations
 
 import math
@@ -15,7 +13,6 @@ SLACK = 1e-9
 
 
 class Pieces:
-    """Collision pieces with their bounds and hull planes, kept for all the checks of one package."""
 
     def __init__(self, pieces: list[tuple[set, trimesh.Trimesh]]):
         self.leaves = [leaves for leaves, _ in pieces]
@@ -34,7 +31,6 @@ class Pieces:
         return np.all(points @ planes[:, :3].T + planes[:, 3] <= INSIDE, axis=1)
 
     def box_distance(self, index: np.ndarray, points: np.ndarray) -> np.ndarray:
-        """(pieces, points): no point of a piece is nearer than its bounding box."""
         gap = np.maximum(np.maximum(self.low[index, None] - points, points - self.high[index, None]), 0.0)
         return np.linalg.norm(gap, axis=2)
 
@@ -74,8 +70,6 @@ def probe_points(spec: dict) -> np.ndarray:
 
 
 def check(space: dict, pieces: Pieces | list[tuple[set, trimesh.Trimesh]]) -> dict:
-    """A support space measures a piece only for the probes its bounding box is not farther from than the
-    distance already found, nearest boxes first; the result is that of measuring every piece."""
     pieces = pieces if isinstance(pieces, Pieces) else Pieces(pieces)
     points = probe_points(space)
     relevant = pieces.of(space["leaves"])

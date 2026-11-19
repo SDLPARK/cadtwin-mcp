@@ -1,5 +1,3 @@
-"""Seats: collision pieces are cut back from the items that stand in a device; what carries or holds them stays."""
-
 import math
 
 import numpy as np
@@ -22,8 +20,6 @@ def tube():
 
 
 def pocket(sectors):
-    """A block with a round pocket as a convex decomposition leaves it: a floor, and walls that each bridge their
-    part of the hole with a chord."""
     floor = collision.box(AT - [0.03, 0.03, 0.02], AT + [0.03, 0.03, 0.0])
     edges = np.linspace(0, 2 * math.pi, sectors + 1)
     walls = [collision.hull(AT + [[r * math.cos(t), r * math.sin(t), z] for z in (0.0, DEPTH) for t in span
@@ -32,7 +28,6 @@ def pocket(sectors):
 
 
 def surface(top=HEIGHT):
-    """Points on the item no further apart than 0.1 degree and 0.5 mm: a chord cannot pass between them."""
     turn = np.linspace(0, 2 * math.pi, 3600, endpoint=False)
     ring = np.column_stack([np.cos(turn), np.sin(turn)])
     rings = [(RADIUS, z) for z in np.arange(0.0, top + 1e-9, 0.0005)] + [(f * RADIUS, z) for z in (0.0, HEIGHT)
@@ -156,7 +151,6 @@ def test_seat_rows_are_checked(change, message):
 
 
 def sealed(inventory_path, drawn_item: bool) -> dict:
-    """The hinged box with one hull per solid: the hull of the base plate seals its pocket."""
     doc = good_contract(inventory_path)
     doc["collision"]["default"] = "convex_hull_per_solid"
     if not drawn_item:
@@ -230,7 +224,6 @@ def test_a_drawn_item_in_its_seat_fails_the_package(inventory_path, tmp_path):
 
 
 def drawn_pocket(hole):
-    """The drawn shape of the block of `pocket`: its hole a true circle of radius `hole`."""
     ring = trimesh.creation.annulus(r_min=hole, r_max=0.03, height=DEPTH, sections=360)
     ring.apply_translation(AT + [0.0, 0.0, DEPTH / 2])
     return trimesh.util.concatenate([ring, collision.box(AT - [0.03, 0.03, 0.02], AT + [0.03, 0.03, 0.0])])

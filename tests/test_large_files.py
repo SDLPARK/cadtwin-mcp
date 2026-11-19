@@ -1,5 +1,3 @@
-"""Opt-in inventory jobs on large STEP files listed in CADTWIN_LARGE_STEP_FILES."""
-
 import os
 import time
 from pathlib import Path

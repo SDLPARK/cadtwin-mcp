@@ -1,5 +1,3 @@
-"""Record which code and inputs produced a result, so published numbers can be traced to a code version."""
-
 from __future__ import annotations
 
 import datetime

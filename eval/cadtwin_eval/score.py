@@ -1,5 +1,3 @@
-"""Score a rigid grouping against a design truth (rigid_contract.v2 or rigid_grouping.v1)."""
-
 from __future__ import annotations
 
 import json

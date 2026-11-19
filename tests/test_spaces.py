@@ -1,5 +1,3 @@
-"""Functional-space checks give what testing every piece against every probe gives."""
-
 import numpy as np
 import trimesh
 

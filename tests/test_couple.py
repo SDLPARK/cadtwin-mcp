@@ -1,6 +1,3 @@
-"""Joints that follow another (mimic), orbits as two slides, what the CAD record decides, and how masses and drive
-values are labelled, on the synthetic hinged box."""
-
 import hashlib
 import json
 import math
@@ -25,7 +22,6 @@ def inventory_path(tmp_path_factory):
 
 
 def jaws(inventory_path, **second) -> dict:
-    """Two screws as the jaws of a gripper: `jaws` leads, `jaws (b)` slides the other way."""
     doc = good_contract(inventory_path)
     doc["collision"]["default"] = "convex_hull_per_solid"
     for name, center in (("jaw_a", SCREWS[0]), ("jaw_b", SCREWS[1])):
@@ -39,7 +35,6 @@ def jaws(inventory_path, **second) -> dict:
 
 
 def shaker(inventory_path, **more) -> dict:
-    """The lid on an orbit instead of its hinge."""
     doc = good_contract(inventory_path)
     doc["collision"]["default"] = "convex_hull_per_solid"
     doc["joints"][0] = {"name": "shake", "type": "orbit", "parent": "base", "child": "lid", "axis": [0, 0, 1],
@@ -162,7 +157,6 @@ RECORD = {"motions": [
 
 
 def recorded(inventory_path) -> dict:
-    """The contract as a session leaves it: the second jaw under another name that cites its motion, the orbit as a fixed joint."""
     doc = jaws(inventory_path)
     doc["joints"][1]["limits"] = {"lower": 0.0, "upper": 0.004}
     doc["joints"][2].update(name="second jaw", limits={"lower": -0.002, "upper": 0.0},

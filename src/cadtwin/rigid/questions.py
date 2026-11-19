@@ -1,5 +1,3 @@
-"""The interview (rigid_interview.v1): questions from a contract and their answers."""
-
 from __future__ import annotations
 
 import copy
@@ -223,8 +221,6 @@ FIELD_RULE = {"mass_kg": "mass", "density_kg_m3": "density"}
 
 
 def _reopened(row: dict, again) -> bool:
-    """An answer "unknown" whose question or rule is asked again; with "=<rule>" every answer of that rule is, because
-    a person changes a value that is already there."""
     qid = str(row.get("question_id"))
     match = MEMBER.match(qid)
     field = match[3] if match else qid.rsplit(".", 1)[-1]
@@ -539,7 +535,6 @@ def write_interview(inventory_path: Path, contract_path: Path, interview_dir: Pa
 
 
 def _unseen(row: dict) -> str | None:
-    """Why an answer is no person's word: the proposal left without a look, or filled in with no person there."""
     if row.get("answered_by") == "unattended":
         return "filled in without the person"
     return "the proposal, left as it was without a look" if row.get("answered_by") == "proposal" and not row.get("seen") else None
@@ -719,7 +714,6 @@ def _apply(doc: dict, question: dict, value, evidence: dict) -> None:
 
 
 def _lead(rows: list, leader: dict, rule: str) -> None:
-    """An answer about a joint also decides the same value of the joints that follow it (mimic)."""
     limits = leader.get("limits") or {}
     for row in rows:
         m = row.get("mimic") if isinstance(row.get("mimic"), dict) else None
@@ -799,7 +793,6 @@ NO_PERSON = ("unattended", "document")
 
 
 def _held(question: dict, doc: dict) -> bool:
-    """A person gave, confirmed or measured the value this question is about, and that is the last word on it."""
     for row in [*(doc.get("joints") or []), *(doc.get("bodies") or []), *(doc.get(k) for k in ("motions", "up_axis", "defaults"))]:
         said = [e for e in (row.get("evidence") or [] if isinstance(row, dict) else []) if isinstance(e, dict) and e.get("ref") == question["id"]]
         if said and said[-1].get("kind") in ("interview", "measurement") and said[-1].get("basis") != "assumed":

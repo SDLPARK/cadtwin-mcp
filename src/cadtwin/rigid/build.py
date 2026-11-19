@@ -1,5 +1,3 @@
-"""Build a static rigid-body package (URDF, meshes, scene, report) in a Z-up frame."""
-
 from __future__ import annotations
 
 import colorsys
@@ -42,8 +40,6 @@ CARRIER = "__orbit"
 
 
 def orbit_axes(normal) -> tuple[np.ndarray, np.ndarray]:
-    """The two slide directions of an orbit: u, the first of x, y, z not along the normal, laid into the plane of the
-    circle, and v = normal x u."""
     n = np.asarray(normal, float) / np.linalg.norm(normal)
     e = next(v for v in np.eye(3) if abs(float(v @ n)) < 0.9)
     u = e - (e @ n) * n
@@ -52,9 +48,6 @@ def orbit_axes(normal) -> tuple[np.ndarray, np.ndarray]:
 
 
 def orbit_joints(joint, mid: str) -> list[dict]:
-    """An orbit as two slides in series, parent -> mid along u and mid -> child along v: played as
-    u = r sin(2 pi f t + 90 deg), v = r sin(2 pi f t), the child goes round the circle without turning. The contract's
-    effort and velocity of an orbit are those of the drive behind it (N*m, rad/s); a slide gets force = torque / r."""
     r, hz = joint.orbit["radius_m"], joint.orbit["frequency_hz"]
     w, torque = 2 * math.pi * hz, joint.limits.get("effort")
     limits = {"lower": -ORBIT_ROOM * r, "upper": ORBIT_ROOM * r, "effort": None if torque is None else torque / r,
@@ -142,10 +135,6 @@ def build_package(inventory_path: Path, doc: dict, output_dir: Path, *, cache: G
                   contract_path: Path | None = None, progress: Callable[[str], None] = lambda _: None,
                   documents: dict | None = None, view: bool = False, seats: list | None = None,
                   seats_path: Path | str | None = None) -> dict:
-    """`documents`: the CAD record (couple.py); the masses of its parts and the drives of its motions are used, and a
-    motion of it the contract's joints do not carry fails a check (not for a `view`: a page of the CAD before any
-    joint is declared). `seats`: the items that stand in the device and are not drawn (seats.py, from `seats_path`);
-    the collision pieces are cut back from them, and a piece that still reaches into one fails a check."""
     empty_dir(output_dir)
     inventory = read_json(inventory_path)
     plan = resolved(doc, inventory, Index(inventory))
@@ -184,9 +173,6 @@ def _joints_without(names: list, what: str) -> str:
 
 
 def _dynamics(plan: Plan, written: list, locked: set, links: dict, masses: dict, documents: dict | None) -> dict:
-    """How far every mass and drive value of the package can be trusted: `source` (a document or the person),
-    `estimate` (the documents' or the contract's own number), `calculated` (worked out here, the formula in `from`)
-    or `assumed` (nothing was given). Per joint value: what the contract gives and what the model uses."""
     named = couple.motions(documents or {})
     rows = couple.joints_of([{"name": j.name, "evidence": j.evidence} for j in plan.joints], named)
     motion_of = {row["name"]: motion for motion, row in rows.items()}

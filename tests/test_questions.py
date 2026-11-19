@@ -1,5 +1,3 @@
-"""The two-part interview, its answers, conflicts and the follow-up round."""
-
 import copy
 import json
 

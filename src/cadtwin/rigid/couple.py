@@ -1,14 +1,3 @@
-"""What the CAD record decides for the contract and the package.
-
-The record is `documents.json` (written by the runner from the trace of the CAD, in the contract's units and the
-coordinates of the STEP file): `motions` ({name, type, with, axis, range, radius_m, frequency_hz, drive}) and `parts`
-({part, mass_kg, material, bought, simplified, url}). From it, without anybody having to remember it:
-- a motion that always moves `with` another: its joint follows the other's joint (`mimic`);
-- a motion of type `orbit`: its joint is an orbit joint with the radius and the frequency of the record;
-- the force (or torque) and the speed of a drive, where the joint gives none;
-- the mass of a part: the record's own, else its volume at the density of the material the record names.
-"""
-
 from __future__ import annotations
 
 import re
@@ -51,7 +40,6 @@ def density_of(material) -> float | None:
 
 
 def read(contract_path: Path, documents_path: Path | str | None = None) -> dict:
-    """The record that belongs to a contract: the file named, else documents.json next to the contract; {} without one."""
     path = Path(documents_path) if documents_path else Path(contract_path).with_name(DOCUMENTS)
     try:
         found = read_json(path)
@@ -65,8 +53,6 @@ def motions(documents: dict) -> dict:
 
 
 def joints_of(rows: list, named: dict) -> dict:
-    """The joint row of each motion of the record: the one with the motion's name, else the first row not taken that
-    names the motion in its document evidence."""
     rows = [r for r in rows or [] if isinstance(r, dict)]
     keys = {_norm(name): name for name in named}
     found = {keys[_norm(_name(r))]: r for r in rows if _norm(_name(r)) in keys}
@@ -82,7 +68,6 @@ def joints_of(rows: list, named: dict) -> dict:
 
 
 def leader_of(name: str, named: dict) -> str | None:
-    """The motion a motion moves with; when that one moves with another, the one that leads them all."""
     seen, lead = {name}, named[name].get("with")
     while lead in named and lead not in seen and named[lead].get("with") in named:
         seen.add(lead)
@@ -103,11 +88,6 @@ def _sign(row: dict, motion: dict) -> float:
 
 
 def mimic_for(lead: dict, follow: dict, lead_row: dict, follow_row: dict) -> dict:
-    """The record says the two motions go over the same share of their ranges, each along its own axis:
-    follower = k * leader + o with k = (follower range) / (leader range) and o = follower lower - k * leader lower
-    (k = 1, o = 0 without ranges: a rotation without ends). A joint counts along its own axis; where that points
-    against the axis of its motion in the record its value has the other sign, which turns the sign of k (and of o
-    for the follower)."""
     ours, theirs = _pair(follow.get("range")), _pair(lead.get("range"))
     k = (ours[1] - ours[0]) / (theirs[1] - theirs[0]) if ours and theirs else 1.0
     o = ours[0] - k * theirs[0] if ours and theirs else 0.0
@@ -123,8 +103,6 @@ def _cite(motion: dict, what: str) -> dict:
 
 
 def apply(doc: dict, documents: dict) -> list[str]:
-    """Write into the contract what the record decides and the contract does not say yet; what was written, in words.
-    `mimic: false` on a joint (the person's word that it is not coupled) and values already given stay."""
     named, notes = motions(documents), []
     rows = joints_of(doc.get("joints"), named)
     for name, motion in named.items():
@@ -153,8 +131,6 @@ def apply(doc: dict, documents: dict) -> list[str]:
 
 
 def missing(doc: dict, documents: dict) -> list[str]:
-    """Checks a package fails: a motion of the record that moves with another, or goes round an orbit, and that the
-    joints of the contract do not carry."""
     named, out = motions(documents), []
     rows = joints_of(doc.get("joints"), named)
     for name, motion in named.items():
@@ -171,7 +147,6 @@ def missing(doc: dict, documents: dict) -> list[str]:
 
 
 def apply_file(contract_path: Path, documents_path: Path | str | None = None) -> dict:
-    """`apply` on the contract file; a change is written and recorded as a version of the tool's own."""
     contract_path = Path(contract_path)
     documents = read(contract_path, documents_path)
     if not documents:
@@ -185,16 +160,12 @@ def apply_file(contract_path: Path, documents_path: Path | str | None = None) ->
 
 
 def part_facts(documents: dict) -> dict:
-    """{part name: {mass_kg, material, bought, simplified, url}} of the record (`parts`, else the older `masses`)."""
     rows = (documents or {}).get("parts") or [{**m, "bought": m.get("from_data_sheet")} for m in (documents or {}).get("masses") or []]
     return {r["part"]: r for r in rows if isinstance(r, dict) and r.get("part")}
 
 
 def leaf_density(fact: dict | None, volume: float | None, body_density: float | None, default: float | None,
                  fallback: float) -> tuple:
-    """(density, mass or None, basis, words) for one part: the record's own mass (`source` when it is a bought part with
-    its page, else `estimate`), the density the contract gives its body (`estimate`), its volume at the density of the
-    material the record names (`calculated`), the contract's default density (`estimate`), else `fallback` (`assumed`)."""
     fact = fact or {}
     mass = fact.get("mass_kg") if isinstance(fact.get("mass_kg"), (int, float)) and fact["mass_kg"] > 0 else None
     if mass:
@@ -212,14 +183,11 @@ def leaf_density(fact: dict | None, volume: float | None, body_density: float | 
 
 
 def weakest(shares: dict) -> str:
-    """The basis of a sum: the weakest one that carries at least a tenth of it."""
     total = sum(shares.values()) or 1.0
     return next((b for b in ORDER if shares.get(b, 0.0) >= 0.1 * total), max(shares, key=shares.get) if shares else "assumed")
 
 
 def row_basis(evidence, refs: tuple) -> tuple | None:
-    """How a value of a contract row is backed: (basis, words) from the evidence that names one of `refs`; the last
-    word on it decides: a person's answer, a measurement, or a value filled in with no person there."""
     rows = [e for e in evidence or [] if isinstance(e, dict)]
     said = [e for e in rows if str(e.get("ref") or "").endswith(refs) and (e.get("kind") in ("interview", "measurement") or e.get("basis") == "assumed")]
     if said and said[-1].get("basis") == "assumed":

@@ -1,5 +1,3 @@
-"""Synthetic STEP models: a nested assembly and the hinged box."""
-
 from __future__ import annotations
 
 import math

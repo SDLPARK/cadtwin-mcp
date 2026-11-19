@@ -1,5 +1,3 @@
-"""Convex collision pieces: hulls, boxes, voxel cuboids and declared primitives."""
-
 from __future__ import annotations
 
 import math
@@ -43,7 +41,6 @@ BOX_FACES = ((0, 2, 6), (6, 4, 0), (0, 4, 5), (5, 1, 0), (4, 6, 5), (5, 6, 7),
 
 
 def box(low, high) -> trimesh.Trimesh:
-    """The mesh hull(corners(low, high)) gives for low < high, without the hull computation."""
     return trimesh.Trimesh(np.round(np.array(corners(low, high), float), 9), BOX_FACES, process=False)
 
 

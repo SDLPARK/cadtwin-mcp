@@ -1,5 +1,3 @@
-"""Hand-written groupings (rigid_grouping.v1) read into a contract Plan."""
-
 from __future__ import annotations
 
 from cadtwin.rigid.contract import (

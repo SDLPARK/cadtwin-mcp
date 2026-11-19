@@ -1,5 +1,3 @@
-"""Shared start of the Isaac Sim bench script."""
-
 import argparse
 import json
 import os

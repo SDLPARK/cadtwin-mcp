@@ -1,5 +1,3 @@
-"""Resolve part identifiers to leaf occurrences of an inventory."""
-
 from __future__ import annotations
 
 import json

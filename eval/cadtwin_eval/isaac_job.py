@@ -1,5 +1,3 @@
-"""Isaac Sim bench job folders and the collection of their results."""
-
 from __future__ import annotations
 
 import json

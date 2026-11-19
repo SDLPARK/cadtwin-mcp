@@ -1,5 +1,3 @@
-"""Splits are drawn, asked and cut only after the user's yes."""
-
 import copy
 import math
 from pathlib import Path

@@ -1,5 +1,3 @@
-"""Isaac Sim rest bench; runs inside Isaac Sim, without cadtwin."""
-
 import contextlib
 import math
 import time
@@ -270,7 +268,7 @@ def physx_properties(articulation, count: int) -> dict:
             value = getattr(articulation, getter)()
             value = value.numpy() if hasattr(value, "numpy") else value
             out[key] = np.asarray(value, float).reshape(shape)[:count]
-        except Exception:  # noqa: BLE001 - recorded as unknown, not a failure
+        except Exception:  # noqa: BLE001
             out[key] = None
     return out
 
@@ -431,7 +429,7 @@ def articulation_readers(stage) -> tuple[list, list, str | None]:
         view = SimulationManager.get_physics_sim_view()
         if view is None:
             raise RuntimeError("no physics simulation view")
-    except Exception as exc:  # noqa: BLE001 - joint drift is then reported as unavailable
+    except Exception as exc:  # noqa: BLE001
         return [], [], f"{type(exc).__name__}: {exc}"
     readers, skipped = [], []
     for root in roots:
@@ -454,7 +452,7 @@ def articulation_readers(stage) -> tuple[list, list, str | None]:
 
             read()
             readers.append((root, names, kinds, read, physx_properties(articulation, len(names))))
-        except Exception as exc:  # noqa: BLE001 - one root that cannot be read does not hide the others
+        except Exception as exc:  # noqa: BLE001
             skipped.append(f"{root}: {type(exc).__name__}: {exc}")
     return readers, skipped, None
 
@@ -603,7 +601,7 @@ def timed_repeat(entry: dict, row: dict, number: int, warmup: bool) -> dict:
         if run["unstable"]:
             row["failure"] = UNSTABLE
         row["isaac_runtime_tested"] = True
-    except Exception as exc:  # noqa: BLE001 - every failure is a result
+    except Exception as exc:  # noqa: BLE001
         failed(run, exc)
         row["failure"] = "timeout" if isinstance(exc, TimeoutError) else run["error"]
     run["wall_s"] = round(time.monotonic() - started, 3)
@@ -619,7 +617,7 @@ def sampled_repeat(entry: dict, row: dict, number: int, held: bool, peaks: dict)
     try:
         peaks["held" if held else "free"] = rest(entry, run, started, held, sampled=True)
         row["isaac_runtime_tested"] = True
-    except Exception as exc:  # noqa: BLE001 - a failed static_drive_hold run is reported in its summary
+    except Exception as exc:  # noqa: BLE001
         failed(run, exc)
         if not held:
             row["drift_error"] = run["error"]

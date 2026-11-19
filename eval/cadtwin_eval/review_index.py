@@ -1,5 +1,3 @@
-"""One list page for a batch run: model, contract state, key counts and a link to each review page."""
-
 from __future__ import annotations
 
 import html

@@ -1,5 +1,3 @@
-"""Rigid-body contracts (rigid_contract.v2): resolution, drafts and versions."""
-
 from __future__ import annotations
 
 import datetime
@@ -243,7 +241,6 @@ def _mimic(row: dict, kind, errors: list) -> dict | None:
 
 
 def _followers(plan: Plan, named: set) -> None:
-    """A follower takes what it does not give itself from its leader: limits, home, drive values, actuated."""
     by = {j.name: j for j in plan.joints}
     for joint in plan.joints:
         if not joint.mimic:

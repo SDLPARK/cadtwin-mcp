@@ -1,5 +1,3 @@
-"""The offline review page of a contract package."""
-
 import json
 import math
 import shutil

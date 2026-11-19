@@ -1,5 +1,3 @@
-"""Job runner with real detached worker processes."""
-
 import os
 import time
 from pathlib import Path

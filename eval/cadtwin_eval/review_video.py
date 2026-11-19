@@ -1,5 +1,3 @@
-"""Record the review page's Play all as an mp4."""
-
 from __future__ import annotations
 
 import base64

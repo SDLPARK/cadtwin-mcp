@@ -1,23 +1,3 @@
-"""Seats of a package: the places where an item that is not part of the CAD stands.
-
-The file the build is given (`seats_path`) lists them in millimetres in the STEP frame: [{id, item, shape: "cylinder"
-| "box", size_mm: [diameter, height] | [width, depth, height], at_mm: the centre of the bottom face, the item upright
-along +Z, riders: [{item, shape, size_mm, at_mm counted from there}]: what stands on the item at some moment}]; other
-keys are not read.
-
-A simulator stands an item on the collision pieces, not on the drawn shape, so the build keeps the place of every
-item free, the joints as drawn. A piece that reaches more than TOLERANCE_M into an item is cut back to MARGIN_M from
-its sides and top, from the plane the item stands on upward: what it has under that plane and over the top of the
-item stays whole, what it has around the item is left in one fragment per side of the item, and a fragment thinner
-than MARGIN_M is dropped. A piece that only touches the item (what carries, holds or clamps it) stays as it is, and
-so does a piece of which nothing would be left (a drawn part in the place of the item, not a bridge of the convex
-pieces). What still reaches in afterwards fails the package. Where the drawn shape of the body leaves the item more
-room beside it than MARGIN_M (a pocket wider than its item), the cut goes out to that room, so that the place is as
-wide for the simulator as it is drawn: its corners at the drawn room, its sides at FIT of it, and a piece of that
-body that stands in this room is cut too, although it does not reach the item. The room above an
-item, through which it is put in, is not looked at here: that is a functional space of the contract.
-"""
-
 from __future__ import annotations
 
 import math
@@ -43,9 +23,6 @@ SHAPES = {"cylinder": 2, "box": 3}
 
 @dataclass
 class Solid:
-    """An item on its seat in the package frame: `normals @ x <= offsets` inside it. Of the grown item a piece is
-    cut with, as planes (normal, offset): `ends`, under it and over it, and per side `fans`, the side and the two
-    planes through the axis and the ends of the side."""
     item: str | None
     centre: np.ndarray
     normals: np.ndarray
@@ -62,7 +39,6 @@ class Solid:
 
 
 def read(seats_path: Path | str | None) -> list:
-    """The seats of the file named; none without one."""
     rows = read_json(seats_path) if seats_path else []
     if not isinstance(rows, list):
         raise ValueError(f"{Path(seats_path).name} must be a list of seats")
@@ -79,7 +55,6 @@ def _sides(radius: float, margin: float = MARGIN_M, corner: float = CORNER_M) ->
 
 
 def _solid(row: dict, at_mm, rotation: np.ndarray, where: str, room: float | None = None) -> Solid:
-    """`room`: what the drawn shape leaves beside the item; the cut then goes out to it."""
     margin, corner = (MARGIN_M, CORNER_M) if room is None else (max(MARGIN_M, FIT * room), max(CORNER_M, room))
     count = SHAPES.get(row.get("shape"))
     if count is None:
@@ -118,9 +93,6 @@ def _solid(row: dict, at_mm, rotation: np.ndarray, where: str, room: float | Non
 
 
 def room(drawn: trimesh.Trimesh | None, solid: Solid) -> float | None:
-    """The room the drawn shape of a body leaves beside an item (m): how much wider the item could be on every side,
-    from MARGIN_M above its bottom to its top, before it met that shape. None when the shape is not within half the
-    width of the item beside it, leaves it no more than MARGIN_M, or passes through its place."""
     if drawn is None or solid.half is None or not len(drawn.faces):
         return None
     far, rotation = float(solid.half.max()), solid.spec[2]
@@ -156,7 +128,6 @@ def room(drawn: trimesh.Trimesh | None, solid: Solid) -> float | None:
 
 
 def resolve(rows: list, rotation: np.ndarray) -> list[dict]:
-    """[{id, item, solids}]: every seat with its item and what stands on it, turned into the package frame."""
     found, ids = [], set()
     for row in rows or []:
         key = row.get("id") if isinstance(row, dict) else None
@@ -180,9 +151,6 @@ def _near(mesh: trimesh.Trimesh, solid: Solid, within: float = TOLERANCE_M) -> b
 
 
 def reach(mesh: trimesh.Trimesh, solid: Solid, wide: bool = False) -> float:
-    """How far a convex piece reaches into an item (m): the most a point of the piece lies inside every face of
-    the item; below zero when they are apart. Worked out in millimetres about the item. `wide`: into the item made
-    wider by the room the drawn shape leaves it."""
     planes = ConvexHull(mesh.vertices).equations
     normals, offsets = (solid.wide[:, :3], solid.wide[:, 3]) if wide else (solid.normals, solid.offsets)
     a = np.vstack([np.column_stack([planes[:, :3], np.zeros(len(planes))]),
@@ -196,7 +164,6 @@ def reach(mesh: trimesh.Trimesh, solid: Solid, wide: bool = False) -> float:
 
 
 def _cut(stock: trimesh.Trimesh, solid: Solid) -> list:
-    """A convex piece without the grown item, as convex pieces."""
     size = collision._diagonal(np.vstack((stock.bounds, solid.low, solid.high)))
     pieces = []
     for plane in solid.ends:
@@ -210,7 +177,6 @@ def _cut(stock: trimesh.Trimesh, solid: Solid) -> list:
 
 
 def _whole(mesh: trimesh.Trimesh) -> trimesh.Trimesh | None:
-    """A fragment in the form of a collision piece; None when it is thinner than the margin across one of its faces."""
     piece = collision.hull(mesh.vertices)
     if piece is None:
         return None
@@ -219,10 +185,6 @@ def _whole(mesh: trimesh.Trimesh) -> trimesh.Trimesh | None:
 
 
 def carve(pieces: list[tuple[set, trimesh.Trimesh | None]], seats: list[dict], drawn: trimesh.Trimesh | None = None) -> tuple[list, dict]:
-    """The collision pieces of one body, each piece that reaches into an item cut back from it, and what was cut:
-    {seat id: {pieces, pieces_left, volume_m3, depth_m: the furthest a piece reached in, margin_m: how far from the
-    sides of the item the cut went}}. `drawn`: the drawn shape of the body, in the frame of the pieces; where it
-    leaves an item more room than MARGIN_M, the cut goes out to that room."""
     out, cut, wide = [], {}, {}
 
     def grown(solid: Solid) -> Solid:
@@ -260,8 +222,6 @@ def carve(pieces: list[tuple[set, trimesh.Trimesh | None]], seats: list[dict], d
 
 
 def check(seats: list[dict], pieces: list[tuple[set, trimesh.Trimesh]], body_of: dict, carved: dict) -> list[dict]:
-    """One row per seat: how far the collision pieces of the package still reach into its item (and into what
-    stands on it), the body that reaches furthest, the bodies that touch it, and what the build cut there."""
     rows = []
     for seat in seats:
         depth: dict[str, float] = {}
