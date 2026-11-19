@@ -37,8 +37,8 @@ from .urdf import NO_LIMIT_VELOCITY, box_inertia, combine_inertials, locked_pend
 SHELL_FILL = 0.3
 FRAME = "package frame: the STEP world frame turned so that up_axis is +Z, metres"
 DRIVE_KEYS = ("effort", "velocity", "acceleration")
-ORBIT_ROOM = 1.05  # the two slides of an orbit reach this much further than its radius, speed and acceleration
-CARRIER = "__orbit"  # <child>__orbit: the link between the two slides of an orbit; not a part of the device
+ORBIT_ROOM = 1.05
+CARRIER = "__orbit"
 
 
 def orbit_axes(normal) -> tuple[np.ndarray, np.ndarray]:
@@ -253,7 +253,7 @@ def _dynamics(plan: Plan, written: list, locked: set, links: dict, masses: dict,
                     {"value": None, "used": None, "basis": "assumed",
                      "from": "no force to work it out from: no limit, a played motion reaches full speed at once"}
         out[name] = row
-    for entry in written:  # a follower moves as its leader does
+    for entry in written:
         lead, mine = out.get((entry.get("mimic") or {}).get("joint")), out.get(entry["name"])
         for key in DRIVE_KEYS if lead and mine else ():
             scale = 1.0 if key == "effort" else abs(entry["mimic"]["multiplier"])
@@ -305,7 +305,7 @@ def build_plan(inventory_path: Path, plan: Plan, output_dir: Path, *, inventory:
         pending.append("up_axis: unknown; the package assumes the STEP +Z axis points up")
         assumptions.append("up axis +Z: the contract gives no confirmed or inferred up_axis")
     density_used = plan.density_default or DEFAULT_DENSITY
-    density_note = len(assumptions)  # where the note on the default density goes, when a part needed it
+    density_note = len(assumptions)
     assumptions.append("contact and joint friction and restitution are simulator defaults (not asked)")
     pieces_all: list[tuple[set, trimesh.Trimesh]] = []
     bodies_out, links, masses, defaulted = {}, {}, {}, []
@@ -356,7 +356,7 @@ def build_plan(inventory_path: Path, plan: Plan, output_dir: Path, *, inventory:
                 rows.append((geom.volume_m3 * rho, rotation @ geom.com_m + matrix[:3, 3],
                              rotation @ (geom.inertia_per_density * rho) @ rotation.T))
                 weigh(geom.volume_m3 * rho, basis, how)
-            elif geom.mesh is not None and known:  # an open surface with a mass of its own: a uniform box
+            elif geom.mesh is not None and known:
                 placed = _transformed(geom.mesh, matrix)
                 rows.append((known, placed.bounds.mean(axis=0), box_inertia(known, placed.extents)))
                 weigh(known, basis, how)
@@ -383,7 +383,7 @@ def build_plan(inventory_path: Path, plan: Plan, output_dir: Path, *, inventory:
         elif method == "primitives":
             pieces += [(set(body.leaves), p) for p in collision.primitives(body.collision["primitives"])]
         drawn = None
-        if seated and visual is not None:  # the drawn shape of the body where the pieces are: what room it leaves the items
+        if seated and visual is not None:
             drawn = visual.copy()
             drawn.apply_translation(origin)
         pieces, cut = seating.carve(pieces, seated, drawn)
@@ -475,7 +475,7 @@ def build_plan(inventory_path: Path, plan: Plan, output_dir: Path, *, inventory:
     scene = {"schema": "scene.v1", "frame": FRAME, "up_axis": up_record, "articulations": []}
     locked, no_velocity, no_effort = set(), [], []
     drives_known = any(j.actuated is not None or j.type == "orbit" for j in plan.joints)
-    written, orbits = [], []  # the joints as the URDFs have them (an orbit is two slides), and the orbits
+    written, orbits = [], []
     for art in articulations:
         joints, carriers = [], []
         for joint in (j for j in plan.joints if j.child in art["bodies"]):

@@ -720,7 +720,7 @@ def test_a_value_that_is_there_is_asked_again_to_be_changed(inventory_path, tmp_
     data = read_json(tmp_path / "s" / "kinematics.json")
     for row in data["questions"]:
         if row["id"] == "joints[lid_hinge].limits":
-            row["answered_by"] = "unattended"  # sent by someone who is not the person
+            row["answered_by"] = "unattended"
     write_json(tmp_path / "s" / "kinematics.json", data)
     assert apply_interview(inventory_path, contract, tmp_path / "s")["applied"] == 1
     hinge = read_json(contract)["joints"][0]
@@ -728,7 +728,6 @@ def test_a_value_that_is_there_is_asked_again_to_be_changed(inventory_path, tmp_
     assert hinge["evidence"][-1] == {"kind": "design", "ref": "joints[lid_hinge].limits", "text": "filled in without the person",
                                      "basis": "assumed"}
     assert couple.row_basis(hinge["evidence"], (".limits",)) == ("assumed", "a value filled in without the person")
-    # the person's own word afterwards is the last one
     write_interview(inventory_path, contract, tmp_path / "t", reopen="=limits")
     fill(tmp_path / "t", {"joints[lid_hinge].limits": ([0.0, 1.3], "measured")})
     assert apply_interview(inventory_path, contract, tmp_path / "t")["applied"] == 1
@@ -821,14 +820,14 @@ def test_a_value_a_person_gave_is_not_replaced_without_the_person(inventory_path
 
     limits, mass = "joints[lid_hinge].limits", "bodies[sample].mass_kg"
     assert again("a", {limits: [0, 1.9]}, "user")[limits][0] == "applied"
-    assert again("b", {mass: 0.05}, "unattended")[mass][0] == "applied"  # nobody was there: a value taken for now
+    assert again("b", {mass: 0.05}, "unattended")[mass][0] == "applied"
     for folder, by in (("c", "document"), ("d", "unattended")):
         status, reason = again(folder, {limits: [0, 1.2]}, by)[limits]
         assert status == "conflict" and "a person gave this value" in reason
         assert read_json(contract)["joints"][0]["limits"]["upper"] == 1.9
-    assert again("e", {mass: 0.08}, "document")[mass][0] == "applied"  # a value no person gave is replaced by the record
-    assert again("f", {limits: [0, 1.5]}, "user")[limits][0] == "applied"  # the person changes their own value
+    assert again("e", {mass: 0.08}, "document")[mass][0] == "applied"
+    assert again("f", {limits: [0, 1.5]}, "user")[limits][0] == "applied"
     assert read_json(contract)["joints"][0]["limits"]["upper"] == 1.5
     assert again("g", {mass: 0.07}, "measurement")[mass][0] == "applied"
-    assert again("h", {mass: 0.09}, "document")[mass][0] == "conflict"  # a measured value is the person's as well
+    assert again("h", {mass: 0.09}, "document")[mass][0] == "conflict"
     assert next(b for b in read_json(contract)["bodies"] if b["name"] == "sample")["mass_kg"] == 0.07

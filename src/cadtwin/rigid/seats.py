@@ -32,13 +32,13 @@ from scipy.spatial import ConvexHull, QhullError
 from ..jsonio import read_json
 from . import collision
 
-MARGIN_M = 1e-4  # a piece that reached into an item is cut back this far from its sides and top; thinner fragments go
-TOLERANCE_M = 1e-5  # a piece may reach this far into an item; further, it is cut, and fails when it cannot be
-CORNER_M = 5e-4  # the polygon a round item is cut with stays this near the item: its sides at MARGIN_M, its corners here
-FIT = 0.8  # with a drawn room beside the item: the sides of the cut at this share of the room, its corners at the room
-SIDES = (8, 64)  # of that polygon, whatever the radius; a cut leaves about one fragment per side
-PROBE_SIDES = 720  # of the polygon a round item is measured with: inside the circle by 1e-5 of its radius
-SHAPES = {"cylinder": 2, "box": 3}  # the numbers of size_mm
+MARGIN_M = 1e-4
+TOLERANCE_M = 1e-5
+CORNER_M = 5e-4
+FIT = 0.8
+SIDES = (8, 64)
+PROBE_SIDES = 720
+SHAPES = {"cylinder": 2, "box": 3}
 
 
 @dataclass
@@ -54,11 +54,11 @@ class Solid:
     high: np.ndarray
     ends: np.ndarray
     fans: np.ndarray
-    spec: tuple = ()  # (row, at_mm, rotation, where): what it was made from
+    spec: tuple = ()
     half: np.ndarray | None = None
     height: float = 0.0
     margin: float = MARGIN_M
-    wide: np.ndarray | None = None  # with a drawn room: the faces of the item made wider by `margin`, as (normal, offset)
+    wide: np.ndarray | None = None
 
 
 def read(seats_path: Path | str | None) -> list:
@@ -128,7 +128,7 @@ def room(drawn: trimesh.Trimesh | None, solid: Solid) -> float | None:
     keep = np.all(tri.max(axis=1) >= solid.low - far, axis=1) & np.all(tri.min(axis=1) <= solid.high + far, axis=1)
     if not keep.any():
         return None
-    points = ((tri[keep] - solid.centre) @ rotation).reshape(-1, 3)  # in the frame of the item: its axis along z, its bottom at 0
+    points = ((tri[keep] - solid.centre) @ rotation).reshape(-1, 3)
     faces = np.arange(len(points)).reshape(-1, 3)
     for normal, origin in (((0, 0, 1), (0, 0, MARGIN_M)), ((0, 0, -1), (0, 0, solid.height))):
         points, faces, _ = trimesh.intersections.slice_faces_plane(points, faces, normal, origin)
@@ -138,13 +138,13 @@ def room(drawn: trimesh.Trimesh | None, solid: Solid) -> float | None:
     b = np.roll(a, -1, axis=1)
     cross = a[:, :, 0] * b[:, :, 1] - a[:, :, 1] * b[:, :, 0]
     if np.any((np.all(cross > 0, axis=1) | np.all(cross < 0, axis=1)) & (np.abs(cross).min(axis=1) > 1e-15)):
-        return None  # a face lies over the axis of the item, inside its height
+        return None
     a, b = a.reshape(-1, 2), b.reshape(-1, 2)
     step = b - a
-    if len(solid.spec[0]["size_mm"]) == 2:  # round: the point of every edge nearest the axis
+    if len(solid.spec[0]["size_mm"]) == 2:
         along = np.clip(-(a * step).sum(axis=1) / np.maximum((step * step).sum(axis=1), 1e-30), 0.0, 1.0)
         out = np.linalg.norm(a + along[:, None] * step, axis=1) - solid.half[0]
-    else:  # a box grows by the same amount on its four sides: least where an edge ends or changes the side it is nearest to
+    else:
         skew = solid.half[0] - solid.half[1]
         lines = (((1, 0), 0.0), ((0, 1), 0.0), ((1, -1), skew), ((1, -1), -skew), ((1, 1), skew), ((1, 1), -skew))
         with np.errstate(divide="ignore", invalid="ignore"):
@@ -247,7 +247,7 @@ def carve(pieces: list[tuple[set, trimesh.Trimesh | None]], seats: list[dict], d
                     parts = []
                 hit = hits.setdefault(seat["id"], [0.0, 0.0, 0.0])
                 hit[:] = max(hit[0], depth), hit[1] + before - sum(part.volume for part in parts), max(hit[2], solid.margin)
-        if not hits or not parts:  # nothing reaches in, or nothing would be left: the piece stays
+        if not hits or not parts:
             out.append((leaves, mesh))
             continue
         out += [(leaves, part) for part in parts]

@@ -36,10 +36,8 @@ STABILITY_RULES = ("broken", "floating", "support")
 FLOATING = ["fixed to a part next to it", "held by a part missing from the CAD", "right as drawn"]
 SUPPORT = ["fixed, not free", "held by a part missing from the CAD", "held as drawn"]
 STATUSES = ("applied", "unknown", "skipped", "rejected", "conflict", "kept")
-# review: a value the contract already proposes for a joint that is not confirmed is asked too, with that value as
-# `current`, so that the person sees it and can change it (the flow fills it in as the proposed answer)
 REVIEW = os.environ.get("CADTWIN_REVIEW") == "1"
-CONFIRMING = ("body", "joint", "default_body", "split", "up_axis", "motions")  # an answer to these confirms a row
+CONFIRMING = ("body", "joint", "default_body", "split", "up_axis", "motions")
 UNKNOWN = "unknown"
 KINDS = ("choice", "number", "numbers", "confirm", "text", "steps")
 YES_NO = ["yes", "no"]
@@ -238,7 +236,7 @@ def generate(doc: dict, inventory: dict, earlier: dict | None = None, found: dic
              reopen=()) -> list[dict]:
     index = Index(inventory)
     plan = resolve_contract(doc, index)
-    force = {r[1:] for r in reopen or () if str(r).startswith("=")}  # rules a person changes although their value is there
+    force = {r[1:] for r in reopen or () if str(r).startswith("=")}
     interview = [row for row in doc.get("interview") or [] if not _reopened(row, set(reopen or ()))]
     answered = {row.get("question_id") for row in interview} | {
         f"{m[1]}[{name}].{m[3]}" for row in interview if (m := MEMBER.match(str(row.get("question_id"))))
@@ -320,7 +318,7 @@ def generate(doc: dict, inventory: dict, earlier: dict | None = None, found: dic
         name, kind, status = _joint_name(row), row.get("type"), row.get("status", "inferred")
         context = {key: row.get(key) for key in ("type", "parent", "child", "axis", "origin_m")}
         unit = "m" if kind == "prismatic" else "rad"
-        lead = row["mimic"] if isinstance(row.get("mimic"), dict) else None  # a follower: its leader's answers decide
+        lead = row["mimic"] if isinstance(row.get("mimic"), dict) else None
         if status != "confirmed":
             move, ring = "slides" if kind == "prismatic" else "turns", row.get("orbit") or {}
             how = (f"goes round a circle of radius {(ring.get('radius_m') or 0) * 1000:g} mm on '{row.get('parent')}', "
@@ -380,7 +378,7 @@ def generate(doc: dict, inventory: dict, earlier: dict | None = None, found: dic
     for name in _mass_bodies(plan):
         i = next((k for k, row in enumerate(rows) if row.get("name") == name), None)
         mass, state = plan.bodies[name].mass_kg, "inferred" if i is None else rows[i].get("status", "inferred")
-        if not mass or (REVIEW and state != "confirmed") or "mass" in force:  # in a review a mass the documents gave is shown too
+        if not mass or (REVIEW and state != "confirmed") or "mass" in force:
             ask(f"bodies[{name}].mass_kg", "mass", "/bodies/-" if i is None else f"/bodies/{i}/mass_kg",
                 "number", f"What is the total mass of body '{name}'?",
                 "Otherwise its mass and inertia are CAD volume x density, an assumption; with the mass the "
@@ -400,7 +398,7 @@ def generate(doc: dict, inventory: dict, earlier: dict | None = None, found: dic
         limits = row.get("limits") or {}
         state, open_ = row.get("status", "inferred"), REVIEW and row.get("status", "inferred") != "confirmed"
         drive = None in (limits.get("effort"), limits.get("velocity"))
-        if row.get("actuated") is not False and (drive or open_ or "effort_velocity" in force):  # in a review a value the documents gave is shown too
+        if row.get("actuated") is not False and (drive or open_ or "effort_velocity" in force):
             ask(f"joints[{name}].effort_velocity", "effort_velocity", f"/joints/{i}/limits", "numbers",
                 f"If joint '{name}' is actuated: what are its maximum force (torque) and maximum speed?",
                 "They become the URDF effort and velocity limits; unknown means effort 0 and velocity 1000 "
@@ -492,7 +490,7 @@ def write_interview(inventory_path: Path, contract_path: Path, interview_dir: Pa
             raise ValueError("at most one follow-up round; values still open stay pending")
         follow = {f["question_id"]: f for f in previous.get("follow_up") or []}
     record_version(contract_path, "agent", "rigid_questions")
-    apply_file(contract_path)  # what the CAD record next to the contract decides: followers, orbits, drives
+    apply_file(contract_path)
     doc = read_json(contract_path)
     found = stability_findings(Path(inventory_path), inventory, doc)
     folder.mkdir(parents=True, exist_ok=True)
@@ -652,7 +650,7 @@ def _apply(doc: dict, question: dict, value, evidence: dict) -> None:
     rule = question.get("rule")
     if question.get("asked_by") == "agent" or rule == "open":
         many = question.get("patches") if question.get("asked_by") == "agent" else None
-        if isinstance(many, dict):  # one patch per answer; an empty one: this answer leaves the contract as it is
+        if isinstance(many, dict):
             if str(value) not in many:
                 raise ValueError(f"`patches` has no entry for the answer {value!r} (it names {sorted(many)})")
             if many[str(value)]:
@@ -797,7 +795,7 @@ def _about(question: dict, doc: dict) -> set:
     return found
 
 
-NO_PERSON = ("unattended", "document")  # an answer filled in with no person there, or taken over from a record
+NO_PERSON = ("unattended", "document")
 
 
 def _held(question: dict, doc: dict) -> bool:
@@ -894,8 +892,6 @@ def apply_interview(inventory_path: Path, contract_path: Path, interview_dir: Pa
                 result.update(status="conflict", reason="a person gave this value: a value that comes without the person does not replace "
                                                         "it; the person changes it, or leaves it")
             elif _unseen(row) and question.get("rule") in CONFIRMING and not question.get("set"):
-                # the value was left as proposed and never looked at, or filled in with no person there: the row stays
-                # as the contract proposes it
                 doc.setdefault("interview", []).append({"question_id": qid, "answer": answer, "kept": True,
                                                         "question": question.get("question"), "text": _unseen(row), **group})
                 result["status"] = "kept"
@@ -906,7 +902,7 @@ def apply_interview(inventory_path: Path, contract_path: Path, interview_dir: Pa
                 _apply(trial, question, _checked(question, {**row, "answer": answer}, doc),
                        {"kind": "design" if kept else by if by in EVIDENCE_KINDS else "interview", "ref": qid,
                         "text": kept or (f"the proposal, looked at and left: {told}" if by == "proposal" else told),
-                        **({"basis": "assumed"} if by == "unattended" else {})})  # a value no person and no document gave
+                        **({"basis": "assumed"} if by == "unattended" else {})})
                 new_errors = sorted(set(resolve_contract(trial, index, sha).errors) - before_errors)
                 if new_errors:
                     raise ValueError("the contract would become invalid: " + "; ".join(new_errors[:5]))

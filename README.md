@@ -16,7 +16,6 @@
   <a href="#quickstart">Quickstart</a> ·
   <a href="#tools">Tools</a> ·
   <a href="#examples">Examples</a> ·
-  <a href="docs/reference.md">Reference</a> ·
   <a href="https://github.com/SDLPARK/sdlforma">SDLForma</a>
 </p>
 
@@ -71,7 +70,7 @@ claude mcp list; codex mcp list
 > Turn ./device.step into a rigid-body simulation package with the cadtwin MCP server. Read rigid://contract first,
 > draft the contract, write the questionnaire into ./round1 and stop.
 
-Complete `round1/kinematics.json`, then ask the agent to apply the answers and build. Full examples: [docs/claude-code.md](docs/claude-code.md), [docs/codex.md](docs/codex.md). Other MCP clients use the same command and arguments.
+Complete `round1/kinematics.json`, then ask the agent to apply the answers and build. Other MCP clients use the same command and arguments.
 
 ## Tools
 
@@ -84,8 +83,6 @@ Complete `round1/kinematics.json`, then ask the agent to apply the answers and b
 | `rigid_build` | Builds the package and an offline review page |
 | `part_step`, `rigid_split` | Cut a solid that moves in parts, only after the person approves the cut |
 | `job_status` | Follows a long job |
-
-See [docs/reference.md](docs/reference.md) for arguments, file formats and the evaluation CLI.
 
 ## Examples
 
@@ -102,11 +99,9 @@ uv sync --extra cad --extra eval
 uv run python examples/rebuild.py M01 sonnet --score
 ```
 
-Results and notes for each run: [examples/README.md](examples/README.md).
-
 ## Limitations
 
-Answers are used as provided, so incorrect signs or units become apparent only when a joint moves. Convex decomposition can close small holes; specify important openings so the build can check them. Packages retain `isaac_runtime_tested: false` until tested in Isaac Sim. See [docs/reference.md](docs/reference.md).
+Answers are used as provided, so incorrect signs or units become apparent only when a joint moves. Convex decomposition can close small holes; specify important openings so the build can check them. Packages retain `isaac_runtime_tested: false` until tested in Isaac Sim.
 
 ## Citation
 

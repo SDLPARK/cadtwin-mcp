@@ -20,7 +20,6 @@ from ..jsonio import read_json, write_json
 from .contract import MOVING, record_version
 
 DOCUMENTS = "documents.json"
-# kg/m^3 of common engineering materials, the first pattern found in the material's name (rounded handbook values)
 DENSITIES = (
     (r"stainless|\ba[24]\b|1\.43|1\.44|\b30[34]\b|\b316", 7900.0), (r"steel|iron", 7850.0), (r"alumin", 2700.0),
     (r"brass", 8500.0), (r"bronze", 8800.0), (r"copper", 8960.0), (r"titan", 4500.0), (r"\bpom\b|acetal|delrin", 1410.0),
@@ -31,7 +30,7 @@ DENSITIES = (
     (r"\bnbr\b|\bepdm\b|rubber", 1200.0), (r"borosilicate", 2230.0), (r"glass", 2500.0), (r"alumina|ceramic", 3900.0),
     (r"carbon fib|cfrp", 1600.0),
 )
-ORDER = ("assumed", "calculated", "estimate", "source")  # how far a value can be trusted, weakest first
+ORDER = ("assumed", "calculated", "estimate", "source")
 
 
 def _norm(text) -> str:
@@ -43,7 +42,7 @@ def _name(row: dict) -> str:
 
 
 def _plain(text) -> str:
-    return str(text).replace("'", "")  # a check's name is quoted in the build's message
+    return str(text).replace("'", "")
 
 
 def density_of(material) -> float | None:

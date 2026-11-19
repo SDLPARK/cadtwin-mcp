@@ -46,7 +46,6 @@ packages = ["src/cadtwin", "eval/cadtwin_eval"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests", "eval/tests"]
-# faulthandler prints a handled WMI error from platform.uname() on Windows/Python 3.12 as a "fatal exception".
 addopts = "-p no:cacheprovider -p no:faulthandler"
 filterwarnings = ["ignore::DeprecationWarning", "ignore:.*is deprecated.*"]
 asyncio_mode = "auto"

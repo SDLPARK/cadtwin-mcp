@@ -248,7 +248,6 @@ def review_data(package: Path, report: dict, visuals: dict | None = None,
                "support": supports.get(name), "stability": tags.get(name, []), "visual": visuals.get(name),
                "collision": collisions.get(name)}
               for name, body in bodies_in.items()]
-    # the link between the two slides of an orbit: a body without a shape, so that both joints have their ends
     bodies += [{"name": j["child"], "carrier": True, "default": False, "detachable": False, "status": j.get("status"),
                 "leaves": 0, "leaf_names": [], "mass_kg": 0.0, "evidence": [], "support": None, "stability": [],
                 "visual": None, "collision": None}

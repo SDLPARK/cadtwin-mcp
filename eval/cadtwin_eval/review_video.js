@@ -1,6 +1,3 @@
-/* cadtwin-eval review-video: a video mode for the review page. Loaded before viewer.js; with ?video=1 the 3D
- * view fills the window and window.cadtwinVideo.renderAt(t) draws the frame at time t (Play all, a title, captions
- * and a closing card). viewer.js hands over its 3D view through window.CADTWIN_CAPTURE.attach. */
 (function () {
   "use strict";
   if (!/[?&]video=1(&|$)/.test(location.search)) return;
@@ -19,7 +16,6 @@
     let fitInfo = null;
     setupVideo();
 
-    // Frame the camera on everything the video will show: the zero pose, both ends of every joint and the lift.
     function fitVideoCamera(list) {
       const all = new THREE.Box3();
       const corners = [];
@@ -51,8 +47,6 @@
       Object.keys(lifts).forEach(function (k) { lifts[k] = 0; });
       view.clearFocus();
       if (all.isEmpty()) return;
-      // Closest camera distance (same view direction) at which the corners of every body's box, in every pose
-      // shown, stay inside the frame, below the title and above the caption (screen coordinates -1..1).
       const centre = all.getCenter(new THREE.Vector3());
       const span = all.getSize(new THREE.Vector3()).length();
       const direction = camera.position.clone().sub(controls.target).normalize();

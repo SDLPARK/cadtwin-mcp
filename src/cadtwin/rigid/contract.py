@@ -70,8 +70,8 @@ class Joint:
     status: str = "inferred"
     evidence: list = field(default_factory=list)
     actuated: bool | None = None
-    mimic: dict | None = None  # {joint, multiplier, offset}: it always stands at multiplier * the leader + offset
-    orbit: dict | None = None  # {radius_m, frequency_hz}: the child goes round a circle normal to `axis`, not turning
+    mimic: dict | None = None
+    orbit: dict | None = None
 
 
 @dataclass
@@ -226,7 +226,7 @@ def _orbit(row: dict, kind, errors: list) -> dict | None:
 
 def _mimic(row: dict, kind, errors: list) -> dict | None:
     given = row.get("mimic")
-    if given is None or given is False:  # false: not coupled, on the person's word
+    if given is None or given is False:
         return None
     try:
         assert isinstance(given, dict) and isinstance(given.get("joint"), str) and given["joint"]
@@ -251,7 +251,7 @@ def _followers(plan: Plan, named: set) -> None:
         lead, m, o = by.get(joint.mimic["joint"]), joint.mimic["multiplier"], joint.mimic["offset"]
         problem = ("it cannot follow itself" if joint.mimic["joint"] == joint.name else
                    f"its leader {joint.mimic['joint']!r} is not a joint" if joint.mimic["joint"] not in named else
-                   None if lead is None else  # the leader has errors of its own
+                   None if lead is None else
                    f"its leader {lead.name!r} does not move" if lead.type not in MOVING else
                    f"its leader {lead.name!r} follows {lead.mimic['joint']!r}: name that joint" if lead.mimic else
                    "a slide follows a slide and a rotation a rotation"
@@ -310,12 +310,12 @@ def motion_step(step, k: int, moving: dict, followers: dict | None = None, orbit
         top = limits.get("velocity")
         if speed <= 0 or (top is not None and speed > top + 1e-12):
             raise ValueError(f"step {k}: speed must be > 0 and within the velocity limit {top}")
-    if step.get("operation") is not None:  # the operation of the workflow this step belongs to (stage 1)
+    if step.get("operation") is not None:
         if not isinstance(step["operation"], str) or not step["operation"].strip():
             raise ValueError(f"step {k}: operation must be the id of an operation")
         entry["operation"] = step["operation"].strip()
     wave = step.get("wave")
-    if wave is not None:  # the joint swings about `to` for a while (a tap, a vibration)
+    if wave is not None:
         if not isinstance(wave, dict):
             raise ValueError(f"step {k}: wave must be an object {{amplitude, frequency_hz, seconds}}")
         amp, hz, sec = (_finite(wave.get(x), f"step {k}: wave.{x}", 0.0) for x in ("amplitude", "frequency_hz", "seconds"))

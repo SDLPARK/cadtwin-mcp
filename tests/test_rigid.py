@@ -295,7 +295,7 @@ def test_convex_decomposition_is_the_default_and_opens_the_pocket(inventory_path
     doc = good_contract(inventory_path)
     doc["bodies"][0].pop("collision")
     del doc["collision"]["default"]
-    doc["bodies"].pop()  # the sample is the item that stands in the pocket, not a part of the device
+    doc["bodies"].pop()
     doc["excluded"] = [{"select": [{"name": "SAMPLE"}], "reason": "the item of the seat"}]
     seat = [{"id": "S1", "item": "sample", "shape": "cylinder", "size_mm": [28, 15], "at_mm": [50, 40, 5]}]
     monkeypatch.setenv("CADTWIN_COACD_WORKERS", "4")
@@ -303,7 +303,7 @@ def test_convex_decomposition_is_the_default_and_opens_the_pocket(inventory_path
     base, pocket = report["bodies"]["base"], report["functional_spaces"][0]
     assert base["collision_method"] == "convex_decomposition" and base["collision_pieces"] > 1
     assert pocket["blocked"] == 0 and report["checks_passed"]
-    cut = report["seats"][0]["carved"]  # the pieces of the decomposition bridge the pocket: cut back from the item
+    cut = report["seats"][0]["carved"]
     assert [row["body"] for row in cut] == ["base"] and cut[0]["depth_m"] > 0.001 and cut[0]["volume_m3"] > 0
     assert report["seats"][0]["passed"] and report["seats"][0]["depth_m"] <= 1e-5
     tool = report["convex_decomposition"]

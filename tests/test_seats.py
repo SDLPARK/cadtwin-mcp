@@ -11,7 +11,7 @@ from cadtwin.jsonio import read_json, write_json
 from cadtwin.rigid import build, collision, seats
 from cadtwin.rigid.contract import UP_ROTATIONS, ContractError
 
-AT = np.array([0.05, 0.04, 0.02])  # the centre of the bottom of the item
+AT = np.array([0.05, 0.04, 0.02])
 RADIUS, HEIGHT, HOLE, DEPTH = 0.014, 0.061, 0.0145, 0.010
 TUBE = {"id": "S1", "item": "tube", "shape": "cylinder", "size_mm": [28, 61], "at_mm": [50, 40, 20]}
 
@@ -46,7 +46,7 @@ def touched(meshes, points, within=seats.MARGIN_M / 2):
 
 def test_chord_pieces_of_a_round_pocket_are_cut_back_to_the_item():
     pieces, (found, item) = pocket(6), tube()
-    chord = RADIUS - HOLE * math.cos(math.pi / 6)  # 1.44 mm
+    chord = RADIUS - HOLE * math.cos(math.pi / 6)
     assert [seats.reach(mesh, item) for _, mesh in pieces] == pytest.approx([0.0] + [chord] * 6, abs=1e-6)
     assert touched([mesh for _, mesh in pieces[1:]], surface(DEPTH), -1e-3)
     cut, record = seats.carve(pieces, found)
@@ -76,11 +76,11 @@ def test_the_support_under_an_item_stays():
     assert cut[0][1] is plate and record == {}
     row = seats.check(found, cut, {"leaf": "base"}, {})[0]
     assert (row["passed"], row["body"], row["depth_m"], row["touching"]) == (True, "base", 0.0, ["base"])
-    proud = collision.box(AT - [0.05, 0.05, 0.02], AT + [0.05, 0.05, 0.00005])  # 0.05 mm above the seat plane
+    proud = collision.box(AT - [0.05, 0.05, 0.02], AT + [0.05, 0.05, 0.00005])
     cut, record = seats.carve([({"leaf"}, proud)], found)
     assert len(cut) == 1 and np.array_equal(cut[0][1].bounds, plate.bounds)
     assert record["S1"]["depth_m"] == pytest.approx(0.00005, abs=1e-9)
-    block = collision.box(AT - [0.03, 0.03, 0.02], AT + [0.03, 0.03, 0.015])  # one hull over a pocket 15 mm deep
+    block = collision.box(AT - [0.03, 0.03, 0.02], AT + [0.03, 0.03, 0.015])
     cut, record = seats.carve([({"leaf"}, block)], found)
     under = [mesh for _, mesh in cut if mesh.bounds[1][2] <= AT[2]]
     assert len(under) == 1 and len(cut) == 1 + seats._sides(RADIUS) == 15
@@ -100,7 +100,7 @@ def test_a_jaw_keeps_its_face_and_closes_on_the_item():
     assert [seats.reach(mesh, item) for mesh in (travelled, closed)] == pytest.approx([0.0, 0.0], abs=1e-6)
     row = seats.check(found, cut, {"a": "jaw_a", "b": "jaw_b"}, {})[0]
     assert row["passed"] and row["touching"] == ["jaw_b"] and row["carved"] == []
-    turn = np.linspace(-math.pi / 6, math.pi / 6, 13)  # a round face drawn on the item: its hull bridges it
+    turn = np.linspace(-math.pi / 6, math.pi / 6, 13)
     arc = collision.hull(AT + [[r * math.cos(t), r * math.sin(t), z] for z in (0.02, 0.04) for t in turn
                                for r in (RADIUS, RADIUS + 0.02)])
     cut, record = seats.carve([({"c"}, arc)], found)
@@ -186,14 +186,14 @@ def test_the_build_opens_a_sealed_pocket_for_its_item_and_reports_the_cut(invent
         build.run_job({**params, "output_dir": str(tmp_path / name), "seats_path": str(seats_path)}, lambda _: None)
     report = read_json(tmp_path / "a" / "contract" / "report.json")
     seat, pocket = report["seats"][0], report["functional_spaces"][0]
-    sides = seats._sides(0.014, seats.FIT * 0.001, 0.001)  # the pocket is drawn 30 mm wide: 1 mm of room beside the item
+    sides = seats._sides(0.014, seats.FIT * 0.001, 0.001)
     assert report["checks_passed"] and pocket["blocked"] == 0 and report["bodies"]["base"]["collision_pieces"] == 1 + sides == 21
     assert (seat["passed"], seat["body"], seat["depth_m"], seat["touching"]) == (True, "base", 0.0, ["base", "lid"])
     cut = seat["carved"][0]
     assert len(seat["carved"]) == 1 and (cut["body"], cut["pieces"], cut["pieces_left"]) == ("base", 1, 1 + sides)
     assert cut["depth_m"] == pytest.approx(0.0075, abs=1e-6)
-    assert seats.FIT * 0.0009 < cut["margin_m"] <= seats.FIT * 0.001  # the room of the drawn mesh, whose circle is a polygon
-    assert math.pi * 0.0147**2 * 0.015 < cut["volume_m3"] < math.pi * 0.0150**2 * 0.015  # as wide as it is drawn
+    assert seats.FIT * 0.0009 < cut["margin_m"] <= seats.FIT * 0.001
+    assert math.pi * 0.0147**2 * 0.015 < cut["volume_m3"] < math.pi * 0.0150**2 * 0.015
     assert any(text.startswith("seats S1: 1 collision pieces reached up to 7.50 mm") for text in report["assumptions"])
     assert report["provenance"]["inputs"]["seats"]["sha256"]
     files = sorted(p.name for p in (tmp_path / "a" / "contract" / "meshes").iterdir())
@@ -238,23 +238,23 @@ def drawn_pocket(hole):
 
 def test_the_cut_goes_out_to_the_room_the_drawn_shape_leaves():
     found, item = tube()
-    drawn = drawn_pocket(HOLE)  # 0.5 mm of room beside the item
+    drawn = drawn_pocket(HOLE)
     assert seats.room(drawn, item) == pytest.approx(HOLE - RADIUS, abs=2e-6)
     cut, record = seats.carve(pocket(6), found, drawn)
     walls = [mesh for _, mesh in cut[1:]]
     room = HOLE - RADIUS
     assert record["S1"]["margin_m"] == pytest.approx(seats.FIT * room, abs=2e-6)
-    assert max(seats.reach(mesh, item) for mesh in walls) == pytest.approx(-seats.FIT * room, abs=2e-6)  # as wide as it is drawn, not 0.1 mm
+    assert max(seats.reach(mesh, item) for mesh in walls) == pytest.approx(-seats.FIT * room, abs=2e-6)
     ring = AT + [[(HOLE + 1e-5) * math.cos(t), (HOLE + 1e-5) * math.sin(t), DEPTH / 2] for t in np.linspace(0, 2 * math.pi, 720, endpoint=False)]
-    assert touched(walls, np.array(ring), 2e-5)  # and no wider: the wall of the drawn hole is still there
-    near, said = seats.carve(pocket(24), found, drawn)  # chords 0.38 mm from the item: in the room the drawing leaves, not in the item
+    assert touched(walls, np.array(ring), 2e-5)
+    near, said = seats.carve(pocket(24), found, drawn)
     assert max(seats.reach(mesh, item) for _, mesh in pocket(24)[1:]) < -3e-4 and said["S1"]["depth_m"] == 0.0
     assert max(seats.reach(mesh, item) for _, mesh in near[1:]) == pytest.approx(-seats.FIT * room, abs=2e-6)
-    assert seats.carve(pocket(24), found)[1] == {}  # without the drawn shape nothing says that room is free
-    tight, same = seats.carve(pocket(6), found, drawn_pocket(RADIUS + 5e-5))  # a hole that leaves no room: the margin as before
+    assert seats.carve(pocket(24), found)[1] == {}
+    tight, same = seats.carve(pocket(6), found, drawn_pocket(RADIUS + 5e-5))
     assert same["S1"]["margin_m"] == seats.MARGIN_M and seats.room(drawn_pocket(RADIUS + 5e-5), item) is None
     plain, _ = seats.carve(pocket(6), found)
     assert all(np.array_equal(a.vertices, b.vertices) for (_, a), (_, b) in zip(tight, plain, strict=True))
-    assert seats.room(collision.box(AT + [0.1, 0.1, 0.0], AT + [0.2, 0.2, 0.05]), item) is None  # nothing beside the item
+    assert seats.room(collision.box(AT + [0.1, 0.1, 0.0], AT + [0.2, 0.2, 0.05]), item) is None
     through = collision.box(AT - [0.002, 0.002, -0.01], AT + [0.002, 0.002, 0.02])
-    assert seats.room(through, item) is None  # a drawn part in the place of the item
+    assert seats.room(through, item) is None

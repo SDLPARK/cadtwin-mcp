@@ -16,7 +16,7 @@ PACKAGES = ("fastmcp", "numpy", "scipy", "cadquery-ocp", "trimesh", "rtree", "co
 
 
 def _git(*args: str) -> str | None:
-    root = Path(__file__).resolve().parents[2]  # the project folder; the repository is this folder or the one above it
+    root = Path(__file__).resolve().parents[2]
     if not any((p / ".git").exists() for p in (root, root.parent)):
         return None
     try:

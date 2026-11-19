@@ -10,7 +10,7 @@ from scipy.spatial import ConvexHull
 
 from .collision import axis_frame
 
-INSIDE = 1e-7  # as collision.inside
+INSIDE = 1e-7
 SLACK = 1e-9
 
 

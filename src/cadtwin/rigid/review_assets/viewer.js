@@ -1,10 +1,6 @@
-/* cadtwin contract review page (window.CADTWIN_REVIEW, three.js r147, MIT): tables, open questions and a
- * kinematic preview. Geometry is in package coordinates of the zero pose; each body's pose is one 4x4 matrix
- * from its joint chain. */
 (function () {
   "use strict";
 
-  // ---------- kinematics (no DOM; also used by the tests through module.exports) ----------
   function jointMatrix(THREE, joint, q) {
     const m = new THREE.Matrix4();
     if (!q) return m;
@@ -17,11 +13,9 @@
       m.multiply(new THREE.Matrix4().makeRotationAxis(axis, q));
       return m.multiply(new THREE.Matrix4().makeTranslation(-o[0], -o[1], -o[2]));
     }
-    return m; // fixed
+    return m;
   }
 
-  // Pose of every body: W(child) = W(parent) * J(q); a detachable body rides on its support (body.support) and
-  // moves by lifts[name]: a number raises it that many liftHeight along world z, [x, y, z] moves it (metres).
   function bodyPoses(THREE, bodies, joints, values, lifts, liftHeight) {
     const byChild = {}, body = {}, poses = {};
     joints.forEach(function (j) { byChild[j.child] = j; });
@@ -30,7 +24,7 @@
       if (poses[name]) return poses[name];
       if (depth > 256) throw new Error("joint loop at " + name);
       const joint = byChild[name], b = body[name] || {};
-      const k = joint && joint.mimic; // a follower stands at multiplier * its leader + offset
+      const k = joint && joint.mimic;
       const q = !joint ? 0 : k ? (values[k.joint] || 0) * (k.multiplier == null ? 1 : k.multiplier) + (k.offset || 0)
         : values[joint.name] || 0;
       let m = joint ? new THREE.Matrix4().multiplyMatrices(visit(joint.parent, depth + 1), jointMatrix(THREE, joint, q))
@@ -52,10 +46,7 @@
     return;
   }
 
-  // ---------- page ----------
   const D = window.CADTWIN_REVIEW;
-  // A capture script loaded before this one may set window.CADTWIN_CAPTURE; it then receives the 3D view
-  // through CADTWIN_CAPTURE.attach(view) and draws the frames itself.
   const CAPTURE = window.CADTWIN_CAPTURE || null;
   const $ = function (id) { return document.getElementById(id); };
   function el(tag, attrs, children) {
@@ -70,7 +61,6 @@
     return node;
   }
 
-  // Distinct colours: the default body (the rest of the model) is grey, the others step round the hue circle.
   const colours = {};
   let hueStep = 0;
   D.bodies.forEach(function (b) {
@@ -89,8 +79,7 @@
   }
   resetPose();
   let selected = null, hovered = null, moving = null, onlySpace = null, pulse = null;
-  let picked = null, pickedItem = null, markedItem = null; // a question's bodies; the CAD change shown
-  // Bodies carried by a body: it, its joint children and the bodies resting on them, recursively.
+  let picked = null, pickedItem = null, markedItem = null;
   function subtree(name) {
     const out = [name];
     for (let i = 0; i < out.length; i++) {
@@ -105,9 +94,8 @@
     if (picked && picked.length) return picked;
     return moving || [];
   }
-  let view = null; // filled by start3d when WebGL works
+  let view = null;
 
-  // ---------- formatting ----------
   function fmtJoint(j, v) {
     return j.type === "prismatic" ? (v * 1000).toFixed(1) + " mm" : (v * 180 / Math.PI).toFixed(1) + "°";
   }
@@ -139,7 +127,6 @@
     row.addEventListener("mouseleave", function () { hover(null); });
   }
 
-  // ---------- header, questions, tables ----------
   function renderHeader() {
     $("h-title").textContent = D.package + (D.variant && D.variant !== "contract" ? " (" + D.variant + ")" : "");
     const meta = ["contract " + (D.version ? "v" + D.version : "(no version log)")];
@@ -309,19 +296,13 @@
   function hover(name) { hovered = name; if (view) view.highlight(); }
   function redraw() { if (view) view.invalidate(); }
 
-  // ---------- Play all: each moving joint to its upper end, its lower end and back; then the detachables ----------
-  // A detachable comes out along its removal plan (review data: a search for a straight line, or a lift and a
-  // slide, on the collision pieces), with the plan's joint opened first; ?detachables=mark leaves the
-  // detachables in place and marks them.
   const player = { on: false, step: 0, t0: 0, list: [] };
-  const SEGMENT = 3.2; // seconds per joint
-  const REMOVAL = 1.5 * SEGMENT; // seconds per removal
+  const SEGMENT = 3.2;
+  const REMOVAL = 1.5 * SEGMENT;
   const MODE = /[?&]detachables=mark(&|$)/.test(location.search) ? "mark" : "extract";
   const jointByName = {}, supportOf = {};
   D.joints.forEach(function (j) { jointByName[j.name] = j; });
   D.bodies.forEach(function (b) { if (b.support) supportOf[b.name] = b.support; });
-  // Detachables with the same joint state and direction come out together; last steps mark those without a path
-  // and those whose search ran out of time.
   function removalSteps() {
     const groups = [], byKey = {};
     ((D.removal || {}).plans || []).forEach(function (p) {
@@ -339,7 +320,6 @@
     return list.concat(MODE === "mark" ? [{ mark: detachables.slice(), seconds: SEGMENT }] : removalSteps());
   }
   function duration(list) { return list.reduce(function (sum, step) { return sum + step.seconds; }, 0); }
-  // The step s seconds into the list, with its phase 0..1; null past the end.
   function stepAt(list, s) {
     for (let i = 0; i < list.length; i++) {
       if (s < list[i].seconds) return { index: i, phase: Math.max(s, 0) / list[i].seconds };
@@ -377,7 +357,6 @@
     return list.length <= 3 ? list.join(", ") : list.slice(0, 2).join(", ") + " and " + (list.length - 2) + " more";
   }
   function axisName(d) { return (d[0] + d[1] + d[2] > 0 ? "+" : "-") + "XYZ".charAt(d[0] ? 0 : d[1] ? 1 : 2); }
-  // The offset of a plan's body at fraction u (0..1) of its path: one line, or a lift and then a slide.
   function along(p, u) {
     const legs = [[p.direction, p.distance]].concat(p.then ? [[p.then.direction, p.then.distance]] : []);
     let left = u * legs.reduce(function (sum, leg) { return sum + leg[1]; }, 0);
@@ -389,7 +368,7 @@
     });
     return v;
   }
-  function ridesOn(name, others) { // true when the body hangs on one of others through supports or joints
+  function ridesOn(name, others) {
     const seen = {};
     for (let b = name; b && !seen[b];) {
       seen[b] = true;
@@ -398,12 +377,10 @@
     }
     return false;
   }
-  // The pose of one Play-all step at phase 0..1 from the zero pose (shared with a capture script); returns its
-  // caption. A removal: 0-0.2 the joint opens, 0.2-0.4 out, 0.4-0.6 pause, 0.6-0.8 back, 0.8-1 the joint closes.
   function applyStep(step, phase) {
     pulse = null;
     if (step.joint) {
-      const wave = Math.sin(phase * 2 * Math.PI); // 0 → +1 → 0 → -1 → 0
+      const wave = Math.sin(phase * 2 * Math.PI);
       const j = step.joint;
       values[j.name] = wave >= 0 ? wave * j.upper : -wave * j.lower;
       if (j.type === "prismatic") values[j.name] = j.lower + (j.upper - j.lower) * Math.abs(wave);
@@ -424,7 +401,7 @@
     moving = [];
     step.removal.forEach(function (p) {
       moving = moving.concat(subtree(p.body));
-      if (ridesOn(p.body, bodies)) return; // carried out by another body of this step
+      if (ridesOn(p.body, bodies)) return;
       lifts[p.body] = along(p, out);
     });
     opened.forEach(function (name) {
@@ -450,7 +427,6 @@
     stepJoints(step).forEach(showJoint);
   }
 
-  // ---------- 3D ----------
   function decode(text, kind) {
     const bin = atob(text);
     const bytes = new Uint8Array(bin.length);
@@ -525,7 +501,6 @@
     const size = Math.max(box.getSize(new THREE.Vector3()).length(), 1e-3);
     const liftHeight = 0.25 * size;
 
-    // Joint axes ride on the parent body.
     const axisGroups = movingJoints.map(function (j) {
       const group = new THREE.Group();
       group.matrixAutoUpdate = false;
@@ -539,7 +514,6 @@
       return group;
     });
 
-    // Functional-space probes ride on their body: red must stay empty, green support, black failed.
     const spaceGroups = D.spaces.map(function (s) {
       const group = new THREE.Group();
       group.matrixAutoUpdate = false;
@@ -566,7 +540,7 @@
     grid.rotation.x = Math.PI / 2;
     grid.position.set(centre.x, centre.y, box.min.z);
     scene.add(grid);
-    const triad = new THREE.AxesHelper(0.12 * size); // x red, y green, z blue
+    const triad = new THREE.AxesHelper(0.12 * size);
     triad.position.set(box.min.x, box.min.y, box.min.z);
     scene.add(triad);
 
@@ -583,7 +557,6 @@
     const invalidate = function () { dirty = true; };
     controls.addEventListener("change", invalidate);
 
-    // CAD change boxes (package frame, zero pose)
     const marks = new THREE.Group();
     scene.add(marks);
     function showMarks(boxes) {
@@ -614,7 +587,7 @@
     let lastFocus = "";
     function highlight() {
       const focus = focusSet();
-      const level = pulse ? Math.round(pulse.level * 20) / 20 : -1; // a pulse glows orange
+      const level = pulse ? Math.round(pulse.level * 20) / 20 : -1;
       const key = focus.join("|") + "#" + level;
       if (key === lastFocus) return;
       lastFocus = key;
@@ -641,7 +614,6 @@
     }
     window.addEventListener("resize", resize);
 
-    // Click (without dragging) selects the body under the pointer.
     const raycaster = new THREE.Raycaster();
     let down = null;
     renderer.domElement.addEventListener("pointerdown", function (e) { down = [e.clientX, e.clientY]; });
@@ -652,12 +624,11 @@
         -((e.clientY - rect.top) / rect.height) * 2 + 1), camera);
       const hit = raycaster.intersectObjects(visualMeshes, false)[0];
       const name = hit ? hit.object.userData.body : null;
-      if (name || selected) select(name || selected); // the same body or empty space clears the selection
+      if (name || selected) select(name || selected);
       const row = name && document.querySelector('#bodies tr[data-body="' + name.replace(/"/g, '\\"') + '"]');
       if (row) row.scrollIntoView({ block: "nearest" });
     });
 
-    // The name of the hovered, selected or moving body, at its box centre.
     const label = $("label");
     function placeLabel() {
       const focus = focusSet()[0];
@@ -705,13 +676,12 @@
     return { invalidate: invalidate, highlight: highlight, showSpaces: showSpaces, showMarks: showMarks };
   }
 
-  // ---------- wiring ----------
   $("play").addEventListener("click", function () {
     if (player.on) stopPlayer();
     else startPlayer(steps(), false);
     redraw();
   });
-  $("t-lift").addEventListener("change", function (e) { // the removals alone, one after another
+  $("t-lift").addEventListener("change", function (e) {
     const on = e.target.checked;
     stopPlayer();
     if (on) startPlayer(removalSteps(), true);

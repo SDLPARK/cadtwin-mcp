@@ -13,7 +13,6 @@ from cadtwin.rigid.inventory import inventory_step
 from cadtwin.rigid.questions import SUPPORT, apply_interview, generate, stability_findings, write_interview
 from cadtwin.rigid.review import _changes, _interview
 
-# name: (size mm, place mm); "lid" is one open face
 PIECES = {"table": ((200, 200, 10), (0, 0, 0)), "block": ((20, 20, 20), (20, 20, 10)),
           "hover": ((20, 20, 20), (60, 20, 50)), "post": ((10, 10, 100), (100, 0, 10)),
           "shelf": ((60, 40, 4), (110, 0, 60)), "ledge": ((10, 40, 5), (160, 0, 75)),

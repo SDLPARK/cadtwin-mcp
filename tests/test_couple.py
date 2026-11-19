@@ -145,7 +145,7 @@ def test_an_orbit_is_asked_as_an_orbit_and_takes_no_step(inventory_path):
     assert [q for q in ids(questions) if "shake" in q] == ["joints[shake].status"]
     assert "goes round a circle of radius 2 mm on 'base', 25 times a second, without turning" in next(
         q for q in questions if q["id"] == "joints[shake].status")["question"]
-    assert "joints" not in ids(questions)  # an orbit is something that moves
+    assert "joints" not in ids(questions)
     doc["motions"] = {"steps": [{"joint": "shake", "to": 0.001, "start_s": 0}], "status": "inferred", "evidence": WHY}
     assert any("an orbit is played from its radius and frequency" in e for e in plan_for(doc, inventory_path).errors)
     assert any("an orbit needs orbit: {radius_m, frequency_hz}" in e
@@ -178,7 +178,6 @@ def test_the_record_couples_fills_drives_and_makes_the_orbit(inventory_path, tmp
                                            "orbit: shake is an orbit in the CAD record and has no joint of type orbit"]
     notes = couple.apply(doc, RECORD)
     rows = {j["name"]: j for j in doc["joints"]}
-    # same share of the two ranges: 0.002 / 0.004; the joint counts against the axis of its motion in the record
     assert rows["second jaw"]["mimic"] == {"joint": "jaws", "multiplier": -0.5, "offset": 0.0}
     assert (rows["shake"]["type"], rows["shake"]["orbit"], rows["shake"]["axis"]) == ("orbit", {"radius_m": 0.002, "frequency_hz": 25.0}, [0, 0, 1])
     assert (rows["jaws"]["limits"]["effort"], rows["jaws"]["limits"]["velocity"]) == (20.0, 0.05)
@@ -187,7 +186,7 @@ def test_the_record_couples_fills_drives_and_makes_the_orbit(inventory_path, tmp
     assert rows["shake"]["limits"] == {"effort": 0.084, "velocity": 157.08} and len(notes) == 4
     assert couple.missing(doc, RECORD) == [] and couple.apply(doc, RECORD) == [] and not plan_for(doc, inventory_path).errors
     apart = recorded(inventory_path)
-    apart["joints"][2]["mimic"] = False  # the person said the two are driven apart
+    apart["joints"][2]["mimic"] = False
     couple.apply(apart, RECORD)
     assert apart["joints"][2]["mimic"] is False and not any("coupling" in c for c in couple.missing(apart, RECORD))
     gone = recorded(inventory_path)
@@ -198,7 +197,7 @@ def test_the_record_couples_fills_drives_and_makes_the_orbit(inventory_path, tmp
 def test_the_tools_write_the_coupling_and_the_build_checks_it(inventory_path, tmp_path):
     contract = write_json(tmp_path / "contract.json", recorded(inventory_path))
     write_json(tmp_path / "documents.json", RECORD)
-    write_interview(inventory_path, contract, tmp_path / "r0")  # rigid_questions couples before it asks
+    write_interview(inventory_path, contract, tmp_path / "r0")
     doc = read_json(contract)
     assert doc["joints"][2]["mimic"]["joint"] == "jaws" and doc["joints"][0]["type"] == "orbit"
     assert read_json(tmp_path / "r0" / "kinematics.json")["contract_sha256"] == hashlib.sha256(contract.read_bytes()).hexdigest()

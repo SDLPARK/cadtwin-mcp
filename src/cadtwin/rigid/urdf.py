@@ -77,7 +77,7 @@ def write_urdf(path: Path, robot: str, links: list[dict], joints: list[dict]) ->
             if kind != "continuous":
                 values.update(lower=limits["lower"], upper=limits["upper"])
             ET.SubElement(element, "limit", **{k: f"{float(v):.12g}" for k, v in values.items()})
-            if joint.get("mimic"):  # the joint always stands at multiplier * the leader + offset
+            if joint.get("mimic"):
                 ET.SubElement(element, "mimic", joint=joint["mimic"]["joint"],
                               multiplier=f"{joint['mimic']['multiplier']:.12g}", offset=f"{joint['mimic']['offset']:.12g}")
     ET.indent(root, space="  ")
