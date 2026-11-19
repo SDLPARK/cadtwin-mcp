@@ -17,7 +17,7 @@
   <a href="#tools">Tools</a> ·
   <a href="#examples">Examples</a> ·
   <a href="docs/reference.md">Reference</a> ·
-  <a href="https://github.com/SDLPARK/sdlforge">SDLForge</a>
+  <a href="https://github.com/SDLPARK/sdlforma">SDLForma</a>
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@
 </p>
 
 > [!NOTE]
-> CADTwin MCP is stage 3 of **[SDLForge](https://github.com/SDLPARK/sdlforge)**. It can also process any STEP assembly independently.
+> CADTwin MCP is stage 3 of **[SDLForma](https://github.com/SDLPARK/sdlforma)**. It can also process any STEP assembly independently.
 
 ## Overview
 
@@ -38,35 +38,40 @@ step_inventory → rigid_contract → rigid_questions → (the person answers) �
 
 ## Quickstart
 
-Requires Python 3.12 and [uv](https://docs.astral.sh/uv/):
+Windows 11, starting from a new PowerShell window on a clean PC.
 
-```bash
-git clone https://github.com/SDLPARK/cadtwin-mcp.git
-cd cadtwin-mcp
-uv sync --extra cad
-claude mcp add --transport stdio cadtwin -- $PWD/.venv/bin/python -u -m cadtwin.rigid.server   # Windows: .venv/Scripts/python.exe
+**1. Install Git, uv, Claude Code and Codex CLI**, then open a new PowerShell window.
+
+```powershell
+winget install -e --id Git.Git --accept-source-agreements --accept-package-agreements; winget install -e --id astral-sh.uv
+irm https://claude.ai/install.ps1 | iex
+powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"
 ```
 
-In Claude Code, open the folder containing your STEP file and enter:
+**2. Sign in to Claude Code and Codex.**
+
+```powershell
+claude auth login
+codex login
+```
+
+**3. Install CADTwin MCP and connect it to both.** The last line should list `cadtwin` twice.
+
+```powershell
+git clone https://github.com/SDLPARK/cadtwin-mcp.git; cd cadtwin-mcp; uv sync --extra cad
+$srv = "$PWD\.venv\Scripts\python.exe"
+claude mcp add --scope user cadtwin -- $srv -u -m cadtwin.rigid.server
+$cfg = "$HOME\.codex\config.toml"; New-Item -ItemType Directory -Force (Split-Path $cfg) | Out-Null
+[IO.File]::AppendAllText($cfg, "`n[mcp_servers.cadtwin]`ncommand = '$srv'`nargs = ['-u', '-m', 'cadtwin.rigid.server']`nstartup_timeout_sec = 120`ntool_timeout_sec = 3600`n")
+claude mcp list; codex mcp list
+```
+
+**4. Use it.** Start `claude` or `codex` in the folder that holds your STEP file and enter:
 
 > Turn ./device.step into a rigid-body simulation package with the cadtwin MCP server. Read rigid://contract first,
 > draft the contract, write the questionnaire into ./round1 and stop.
 
-Complete `round1/kinematics.json`, then ask Claude to apply the answers and build. See [docs/claude-code.md](docs/claude-code.md) for a full example.
-
-<details>
-<summary>Codex and other MCP clients</summary>
-
-```toml
-# ~/.codex/config.toml
-[mcp_servers.cadtwin]
-command = "/path/to/cadtwin-mcp/.venv/bin/python"
-args = ["-u", "-m", "cadtwin.rigid.server"]
-startup_timeout_sec = 120
-```
-
-Other clients use the same command and arguments in their `mcpServers` entry. See [docs/codex.md](docs/codex.md).
-</details>
+Complete `round1/kinematics.json`, then ask the agent to apply the answers and build. Full examples: [docs/claude-code.md](docs/claude-code.md), [docs/codex.md](docs/codex.md). Other MCP clients use the same command and arguments.
 
 ## Tools
 
@@ -108,7 +113,7 @@ Answers are used as provided, so incorrect signs or units become apparent only w
 ```bibtex
 @software{cadtwin_mcp_2026,
   title  = {CADTwin MCP: from CAD assemblies to rigid-body simulation assets by asking what the CAD cannot tell},
-  author = {{SDLForge contributors}},
+  author = {{SDLForma contributors}},
   year   = {2026},
   url    = {https://github.com/SDLPARK/cadtwin-mcp}
 }

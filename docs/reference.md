@@ -195,4 +195,4 @@ cadtwin-eval collect RUN_DIR --isaac RESULT.json [RESULT.json ...]
 6. No CAD program and no MCP server of one is used. The CAD of stage 2 and a piece cut from a part are made by
    Python code on the OpenCASCADE kernel (`cadquery-ocp`, LGPL-2.1 with the OpenCASCADE exception), the kernel the
    server reads STEP files with; CadQuery (Apache-2.0) is optional in the environment of the agent
-   ([2_cad/README.md](https://github.com/SDLPARK/sdlforge/blob/main/2_cad/README.md)).
+   ([2_cad/README.md](https://github.com/SDLPARK/sdlforma/blob/main/2_cad/README.md)).

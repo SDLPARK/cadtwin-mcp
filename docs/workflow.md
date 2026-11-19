@@ -10,8 +10,8 @@ three rounds. Only round 1 is an interview; rounds 0 and 2 are optional and the 
 | 2 | The agent fixes what the person points out in the result | says what to change, or goes on | two fixes, eight replies |
 
 The server in `src/cadtwin` provides round 1 and the review page that rounds 0 and 2 look at. The CAD work of
-round 0 is Python code the agent writes ([2_cad/README.md](https://github.com/SDLPARK/sdlforge/blob/main/2_cad/README.md)); no CAD program is used. The harness in
-[`flow/`](https://github.com/SDLPARK/sdlforge/blob/main/flow/README.md) runs all three rounds for one module with Claude Code or Codex; the same
+round 0 is Python code the agent writes ([2_cad/README.md](https://github.com/SDLPARK/sdlforma/blob/main/2_cad/README.md)); no CAD program is used. The harness in
+[`flow/`](https://github.com/SDLPARK/sdlforma/blob/main/flow/README.md) runs all three rounds for one module with Claude Code or Codex; the same
 rounds can be run by hand with the prompts below and in [claude-code.md](claude-code.md).
 
 When we report how accurate a package is, we score it as it stands after round 1. Round 2 is there so that a

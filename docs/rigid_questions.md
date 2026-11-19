@@ -54,7 +54,7 @@ How a piece is cut (`method`): `solids` takes solids the leaf already has (no ge
 them); `pieces` takes a STEP file cut with Python code from `part_step`'s file, along faces the part already has
 (same frame, any unit; its SHA-256 in `step_sha256`, so a changed file needs a new yes; `cad_tool` says what cut
 it, `"python"`); `planes` cuts half-spaces here, which is enough when the cut is flat. No CAD program is used:
-the code works on the OpenCASCADE kernel of the environment ([`2_cad/cadkit.py`](https://github.com/SDLPARK/sdlforge/blob/main/2_cad/cadkit.py): `read_step`,
+the code works on the OpenCASCADE kernel of the environment ([`2_cad/cadkit.py`](https://github.com/SDLPARK/sdlforma/blob/main/2_cad/cadkit.py): `read_step`,
 `cut`, `common`, `Module.save`). A piece must lie in what is left of the part (99.5 % of its volume); the rest is
 computed here, so code that only cuts away the housing still gives an exact shaft.
 
