@@ -4,7 +4,7 @@ import csv
 from pathlib import Path
 
 COUNTS = ("leaf_occurrences", "part_definitions", "bodies", "articulations", "moving_joints", "fixed_joints",
-          "locked_pending_joints", "excluded_leaves", "leaves_without_faces", "visual_triangles",
+          "assumed_range_joints", "excluded_leaves", "leaves_without_faces", "visual_triangles",
           "collision_pieces", "collision_triangles", "hulls_capped", "max_hull_vertices",
           "hulls_over_64_triangles", "total_mass_kg", "open_shell_leaves", "parts_meshed_face_by_face",
           "faces_skipped")
@@ -37,11 +37,13 @@ def row_from_report(model: str, kind: str, report: dict, package_bytes: int | No
     history = contract.get("history") or {}
     evidence = contract.get("evidence_counts") or {}
     code = report["provenance"]["code"]
+    counts = {**report["counts"]}
+    counts.setdefault("assumed_range_joints", counts.get("locked_pending_joints"))
     return {
         "model": model, "kind": kind, "variant": report["variant"],
         "status": "ok" if report["checks_passed"] else "checks_failed",
         "error": "; ".join(report["checks_failed"]) or None,
-        **{key: report["counts"].get(key) for key in COUNTS},
+        **{key: counts.get(key) for key in COUNTS},
         "spaces": len(spaces), "spaces_passed": sum(1 for s in spaces if s["passed"]),
         "void_probes": sum(s["probes"] for s in voids), "void_blocked": sum(s["blocked"] for s in voids),
         "support_probes": sum(s["probes"] for s in supports),

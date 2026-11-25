@@ -163,7 +163,9 @@ def test_vendor_parts_drawn_as_boxes(inventory_path, tmp_path):
     assert data["simplified"][0]["size_mm"] == pytest.approx([3.0, 3.0, 8.0], abs=0.2)
     assert data["credits"] == ["Model: test box"] and data["title"] == "Hinged box"
     assert all(b["collision"] is None for b in data["bodies"])
-    assert data["removal"]["plans"] == [{"body": "sample", "support": "base", "path": None}]
+    plan, = data["removal"]["plans"]
+    assert (plan["body"], plan["support"], plan["direction"]) == ("sample", "base", [0, 0, 1])
+    assert round(plan["joint_state"]["lid_hinge"], 6) == 3.141593 and plan["distance"] > 0
     assert not (Path(result["package_dir"]) / "review").exists()
 
 

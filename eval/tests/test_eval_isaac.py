@@ -73,11 +73,12 @@ def test_bench_job_without_visuals(run_dir, tmp_path):
             assert item["expected_dynamic"] == (item["links"] if moving else 0)
     contract_items = {i["name"]: i for i in job["entries"][0]["urdfs"]}
     assert sorted((i["fixed_base"], i["links"], i["moving_joints"]) for i in contract_items.values()) == [
-        (False, 1, 0), (True, 2, 0)]
+        (False, 1, 0), (True, 2, 1)]
     assert contract_items["base"]["locked_joints"] == [
-        {"name": "lid_hinge", "kind": "locked_pending", "parent": "base", "child": "lid"}]
+        {"name": "lid_hinge", "kind": "assumed_range", "parent": "base", "child": "lid"}]
     assert contract_items["sample"]["locked_joints"] == []
-    assert [i["drive_hold_targets"] for i in contract_items.values()] == [[], []]
+    assert [i["drive_hold_targets"] for i in contract_items.values()] == [
+        [{"name": "lid_hinge", "type": "revolute", "home": 0.0, "target": 0.0, "target_basis": "home"}], []]
     assert job["static_drive_hold"] is True and job["drive_hold_gains"]["basis"] == HELD
     assert any(a.startswith("static_drive_hold rest run") and "optimistic lower bound" in a
                for a in job["assumptions"])

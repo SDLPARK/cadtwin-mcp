@@ -42,8 +42,9 @@ def test_review_page_lists_bodies_joints_and_status(inventory_path, tmp_path):
     assert all(b["visual"]["n"] > 0 for b in bodies.values())
     assert bodies["lid"]["evidence"][0] == "assembly HINGED_BOX/LID_ASSY: lid and pin form one sub-assembly"
     hinge = next(j for j in data["joints"] if j["name"] == "lid_hinge")
-    assert hinge["limits"] is None and hinge["assumed_range"]
-    assert hinge["upper"] == pytest.approx(math.radians(30))
+    assert hinge["limits"] == [0.0, pytest.approx(math.pi)] and hinge["assumed_range"]
+    assert hinge["upper"] == pytest.approx(math.pi)
+    assert "turns clear of every other body" in hinge["range_basis"]
     assert hinge["origin"] == pytest.approx([0, 0.08, 0.025])
     assert data["spaces"][0]["name"] == "pocket" and data["spaces"][0]["points"]
     questions = read_json(Path(result["report_path"]))["questions"]
@@ -69,7 +70,9 @@ def test_review_page_plans_the_removal_of_the_sample(inventory_path, tmp_path):
     doc = good_contract(inventory_path)
     data = review_data(Path(render_package(Path(build.build_package(inventory_path, doc, tmp_path / "a")
                                                       ["package_dir"]))))
-    assert data["removal"]["plans"] == [{"body": "sample", "support": "base", "path": None}]
+    plan = data["removal"]["plans"][0]
+    assert (plan["body"], plan["support"], plan["direction"]) == ("sample", "base", [0, 0, 1])
+    assert plan["joint_state"] == {"lid_hinge": pytest.approx(math.pi)}
     assert {b["name"]: b["support"] for b in data["bodies"]} == {"base": None, "lid": None, "sample": "base"}
     doc["joints"][0]["limits"]["upper"] = 1.5
     data = review_data(Path(render_package(Path(build.build_package(inventory_path, doc, tmp_path / "b")

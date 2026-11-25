@@ -76,10 +76,11 @@ def _evidence(rows) -> list[str]:
 
 
 def _joint(joint: dict, bodies: dict) -> dict:
-    limits = joint.get("limits") or {}
+    limits, values = joint.get("limits") or {}, joint.get("values") or {}
     lower, upper = limits.get("lower"), limits.get("upper")
     known = isinstance(lower, (int, float)) and isinstance(upper, (int, float)) and upper > lower
-    assumed = joint["type"] in ("revolute", "prismatic") and not known
+    ends = [values[k] for k in ("lower", "upper") if (values.get(k) or {}).get("status") == "assumed"]
+    assumed = joint["type"] in ("revolute", "prismatic") and (not known or bool(ends))
     if joint["type"] == "continuous":
         lower, upper = -PREVIEW["continuous"], PREVIEW["continuous"]
     elif joint["type"] == "prismatic" and not known:
@@ -93,7 +94,8 @@ def _joint(joint: dict, bodies: dict) -> dict:
     return {"name": joint["name"], "type": joint["type"], "parent": joint["parent"], "child": joint["child"],
             "axis": axis.round(9).tolist(), "origin": [float(v) for v in origin],
             "limits": [float(lower), float(upper)] if known else None, "lower": float(lower),
-            "upper": float(upper), "assumed_range": assumed, "actuated": joint.get("actuated"),
+            "upper": float(upper), "assumed_range": assumed,
+            "range_basis": "; ".join(e["basis"] for e in ends) or None, "actuated": joint.get("actuated"),
             "status": joint.get("status"),
             "evidence": _evidence(joint.get("evidence")),
             **{k: joint[k] for k in ("mimic", "orbit") if joint.get(k)}}

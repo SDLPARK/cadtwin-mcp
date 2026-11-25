@@ -26,7 +26,8 @@ joints you built from the answers: rigid_questions(follow_up_path=<applied.json>
 interview_dir, then rigid_apply. With no follow_up, no unclear answer and nothing new, build right away.
 The interview is always in English, including questions you add.
 Never guess limits, home positions, masses, actuation or the up axis: leave them null or pending; the
-package reports them. You may add your own questions to the files (asked_by "agent", with a patch) or
+package fills in what it needs and marks each such value as an assumption (report.json values). You may add
+your own questions to the files (asked_by "agent", with a patch) or
 edit the contract yourself and record it with rigid_contract. A package is static
 (isaac_runtime_tested=false) until a simulator run says otherwise.
 When an answer of the user means that part of one CAD solid moves on its own (no body or joint can hold

@@ -16,7 +16,7 @@
   <a href="#quickstart">Quickstart</a> ·
   <a href="#tools">Tools</a> ·
   <a href="#examples">Examples</a> ·
-  <a href="https://github.com/SDLPARK/sdlforma">SDLForma</a>
+  <a href="https://github.com/SDLPARK/shape">SHAPE</a>
 </p>
 
 <p align="center">
@@ -25,11 +25,11 @@
 </p>
 
 > [!NOTE]
-> CADTwin MCP is stage 3 of **[SDLForma](https://github.com/SDLPARK/sdlforma)**. It can also process any STEP assembly independently.
+> CADTwin MCP is stage 3 of **[SHAPE](https://github.com/SDLPARK/shape)**. It can also process any STEP assembly independently.
 
 ## Overview
 
-CAD geometry defines component shapes and can indicate which parts move together, but does not specify how far a drawer opens or whether a rack can be removed. CADTwin lets a coding agent define rigid bodies and joints, asks the user for information missing from CAD, and generates URDFs, meshes, collision shapes, a scene and a report of assumed values. It does not assign unknown values automatically: a joint with an unknown motion limit remains fixed.
+CAD geometry defines component shapes and can indicate which parts move together, but does not specify how far a drawer opens or whether a rack can be removed. CADTwin lets a coding agent define rigid bodies and joints, asks the user for information missing from CAD, and generates URDFs, meshes, collision shapes, a scene and a report of assumed values. It never passes an assumption off as an answer: a joint whose limits nobody knows gets the range the CAD geometry leaves free, marked as an assumption in the report.
 
 ```
 step_inventory → rigid_contract → rigid_questions → (the person answers) → rigid_apply → rigid_build
@@ -99,6 +99,17 @@ uv sync --extra cad --extra eval
 uv run python examples/rebuild.py M01 sonnet --score
 ```
 
+## Isaac Sim
+
+Tested with Isaac Sim 6.1 (headless, Linux GPU machine). `RUN_DIR` holds packages as `<model>/<variant>/`; copy `JOB_DIR` to the simulator machine.
+
+```bash
+uv run cadtwin-eval isaac-jobs RUN_DIR --out JOB_DIR                        # job.json, the packages, run.sh
+ISAAC_SIM_ROOT=<Isaac Sim folder> bash JOB_DIR/run.sh RESULT_DIR            # rest test: bodies, joints, drift
+uv run cadtwin-eval collect RUN_DIR --isaac RESULT.json                     # read the result back
+<Isaac Sim folder>/python.sh simulator/isaac_motion.py --job JOB_DIR/job.json --out OUT_DIR --ffmpeg <ffmpeg>   # joint replay, one video per entry
+```
+
 ## Limitations
 
 Answers are used as provided, so incorrect signs or units become apparent only when a joint moves. Convex decomposition can close small holes; specify important openings so the build can check them. Packages retain `isaac_runtime_tested: false` until tested in Isaac Sim.
@@ -108,7 +119,7 @@ Answers are used as provided, so incorrect signs or units become apparent only w
 ```bibtex
 @software{cadtwin_mcp_2026,
   title  = {CADTwin MCP: from CAD assemblies to rigid-body simulation assets by asking what the CAD cannot tell},
-  author = {{SDLForma contributors}},
+  author = {{SHAPE contributors}},
   year   = {2026},
   url    = {https://github.com/SDLPARK/cadtwin-mcp}
 }

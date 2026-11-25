@@ -336,8 +336,9 @@ def generate(doc: dict, inventory: dict, earlier: dict | None = None, found: dic
             ask(f"joints[{name}].limits", "limits", f"/joints/{i}/limits", "numbers",
                 f"What are the lower and upper limits of joint '{name}', measured from the CAD pose? "
                 + _sign(row),
-                "Until both are known the joint is written as a fixed (locked) joint; with them it moves in "
-                "that range.", [limits.get("lower"), limits.get("upper")], "pending" if missing else status, context, name,
+                "With them the joint moves in that range; without them the package assumes the range the CAD "
+                "geometry leaves free, marked as an assumption on each limit.",
+                [limits.get("lower"), limits.get("upper")], "pending" if missing else status, context, name,
                 fields=["lower", "upper"], unit=unit)
         if kind in MOVING and (row.get("home") is None or again or "home" in force):
             ask(f"joints[{name}].home", "home", f"/joints/{i}/home", "number",

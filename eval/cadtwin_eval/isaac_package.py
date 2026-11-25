@@ -5,8 +5,6 @@ import shutil
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-import numpy as np
-
 from cadtwin.jsonio import empty_dir, read_json, write_json
 
 SCHEMA = "isaac_job.v1"
@@ -35,10 +33,12 @@ def urdf_counts(root: ET.Element, fixed_base: bool) -> dict:
             "expected_dynamic": links if (moving or not fixed_base) else 0, "mass_kg": round(mass, 6)}
 
 
-def locked_joints(root: ET.Element, locked: list[str]) -> list[dict]:
-    return [{"name": joint.get("name"), "kind": "locked_pending", "parent": joint.find("parent").get("link"),
-             "child": joint.find("child").get("link")}
-            for joint in root.findall("joint") if joint.get("name") in locked]
+def locked_joints(root: ET.Element, articulation: dict) -> list[dict]:
+    kinds = {name: kind for kind in ("locked_pending", "assumed_range")
+             for name in articulation.get(kind) or []}
+    return [{"name": joint.get("name"), "kind": kinds[joint.get("name")],
+             "parent": joint.find("parent").get("link"), "child": joint.find("child").get("link")}
+            for joint in root.findall("joint") if joint.get("name") in kinds]
 
 
 def drive_hold_targets(root: ET.Element, homes: dict) -> list[dict]:
@@ -75,7 +75,7 @@ def copy_package(package_dir: Path, target: Path, visuals: bool) -> list[dict]:
                       "urdf": (target / articulation["urdf"]).as_posix(),
                       "fixed_base": articulation["fixed_base"], "pose_m": articulation["pose_m"],
                       **urdf_counts(root, articulation["fixed_base"]),
-                      "locked_joints": locked_joints(root, articulation.get("locked_pending") or []),
+                      "locked_joints": locked_joints(root, articulation),
                       "drive_hold_targets": drive_hold_targets(root, homes)})
     return items
 

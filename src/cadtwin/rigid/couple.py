@@ -187,15 +187,20 @@ def weakest(shares: dict) -> str:
     return next((b for b in ORDER if shares.get(b, 0.0) >= 0.1 * total), max(shares, key=shares.get) if shares else "assumed")
 
 
-def row_basis(evidence, refs: tuple) -> tuple | None:
+def row_source(evidence, refs: tuple) -> tuple | None:
     rows = [e for e in evidence or [] if isinstance(e, dict)]
     said = [e for e in rows if str(e.get("ref") or "").endswith(refs) and (e.get("kind") in ("interview", "measurement") or e.get("basis") == "assumed")]
     if said and said[-1].get("basis") == "assumed":
-        return "assumed", "a value filled in without the person"
+        return "assumed", "assumption", "a value filled in without the person"
     if said:
-        return "source", "the person's answer" if said[-1]["kind"] == "interview" else "a measurement"
+        return "source", said[-1]["kind"], "the person's answer" if said[-1]["kind"] == "interview" else "a measurement"
     cited = [e for e in rows if e.get("kind") == "document"]
     if cited:
         best = next((e for e in cited if e.get("basis") == "source"), cited[0])
-        return ("source" if best.get("basis") == "source" else "estimate"), f"the documents ({best.get('ref') or 'no reference'})"
+        return ("source" if best.get("basis") == "source" else "estimate"), "document", f"the documents ({best.get('ref') or 'no reference'})"
     return None
+
+
+def row_basis(evidence, refs: tuple) -> tuple | None:
+    found = row_source(evidence, refs)
+    return None if found is None else (found[0], found[2])

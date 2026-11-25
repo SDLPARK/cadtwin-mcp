@@ -221,14 +221,18 @@ def test_masses_and_drive_values_say_where_they_come_from(inventory_path, tmp_pa
     assert dyn["bodies"]["lid"]["mass_kg"] == pytest.approx(0.5 + pin, rel=1e-4) and dyn["bodies"]["lid"]["basis"] == "source"
     assert "the mass the CAD record gives from the part's page" in dyn["bodies"]["lid"]["from"]
     assert dyn["bodies"]["sample"]["basis"] == "calculated" and "2230 kg/m^3" in dyn["bodies"]["sample"]["from"]
-    assert dyn["bodies"]["jaw_a"] == {"mass_kg": pytest.approx(0.001), "basis": "estimate", "from": "0.001 kg: the mass the CAD record gives"}
+    assert dyn["bodies"]["jaw_a"] == {"mass_kg": pytest.approx(0.001), "basis": "estimate", "source": "document",
+                                      "from": "0.001 kg: the mass the CAD record gives"}
     assert dyn["bodies"]["base"]["basis"] == "assumed" and report["bodies"]["base"]["density_assumed"]
     assert not report["bodies"]["lid"]["density_assumed"]
     assert any("density 2700" in a and "(in base)" in a for a in report["assumptions"])
     robot = ET.parse(tmp_path / "pkg" / "base.urdf").getroot()
     assert float(robot.find("link[@name='lid']/inertial/mass").get("value")) == pytest.approx(0.5 + pin, rel=1e-4)
     hinge, slide, second = (dyn["joints"][n] for n in ("lid_hinge", "jaws", "jaws (b)"))
-    assert hinge["effort"] == {"value": 2.5, "used": 2.5, "basis": "estimate", "from": "the contract, no source named"}
+    assert hinge["effort"] == {"value": 2.5, "used": 2.5, "basis": "estimate", "source": "contract",
+                               "from": "the contract, no source named"}
+    assert report["joints"][0]["values"]["effort"] == {
+        "value": 2.5, "status": "inferred", "source": "contract", "basis": "the contract, no source named"}
     assert hinge["acceleration"]["basis"] == "calculated" and "moved inertia about the axis" in hinge["acceleration"]["from"]
     assert (slide["effort"]["basis"], slide["effort"]["from"]) == ("source", "the drive of 'jaws' in the CAD record")
     assert slide["acceleration"]["used"] == pytest.approx(20.0 / 0.001) and "moved mass 0.001 kg" in slide["acceleration"]["from"]
@@ -241,10 +245,11 @@ def test_masses_and_drive_values_say_where_they_come_from(inventory_path, tmp_pa
     doc["bodies"][1].update(mass_kg=0.2, evidence=[*doc["bodies"][1]["evidence"],
                                                    {"kind": "interview", "ref": "bodies[lid].mass_kg", "text": "weighed"}])
     dyn = read_json(build.build_package(inventory_path, doc, tmp_path / "bare")["report_path"])["dynamics"]
-    assert dyn["bodies"]["lid"] == {"mass_kg": pytest.approx(0.2), "basis": "source",
+    assert dyn["bodies"]["lid"] == {"mass_kg": pytest.approx(0.2), "basis": "source", "source": "interview",
                                     "from": "the mass the contract gives the body: the person's answer"}
-    assert dyn["joints"]["jaws"]["effort"] == {"value": None, "used": 0.0, "basis": "assumed",
-                                               "from": "nothing gives the force of the drive: URDF effort 0, which a simulator takes as no limit"}
+    assert dyn["joints"]["jaws"]["effort"] == {
+        "value": None, "used": 0.0, "basis": "assumed", "source": "assumption",
+        "from": "nothing gives the force of the drive: URDF effort 0, which a simulator takes as no limit"}
     assert (dyn["joints"]["jaws"]["velocity"]["used"], dyn["joints"]["jaws"]["acceleration"]["used"]) == (1000.0, None)
     assert dyn["joints"]["jaws (b)"]["effort"]["from"].startswith("follows jaws: ")
 

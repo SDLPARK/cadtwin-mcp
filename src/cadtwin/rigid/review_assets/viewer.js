@@ -45,8 +45,10 @@
     module.exports = { jointMatrix: jointMatrix, bodyPoses: bodyPoses };
     return;
   }
+  window.CADTWIN_KINEMATICS = { jointMatrix: jointMatrix, bodyPoses: bodyPoses, decode: decode, geometry: geometry };
 
   const D = window.CADTWIN_REVIEW;
+  if (!D) return;
   const CAPTURE = window.CADTWIN_CAPTURE || null;
   const $ = function (id) { return document.getElementById(id); };
   function el(tag, attrs, children) {
@@ -204,7 +206,8 @@
     D.joints.forEach(function (j) {
       const limits = j.type === "fixed" ? el("span", { class: "muted", text: "-" })
         : j.type === "continuous" ? el("span", { text: "none" })
-        : j.limits ? el("span", { text: fmtJoint(j, j.limits[0]) + " … " + fmtJoint(j, j.limits[1]) })
+        : j.limits ? el("span", { title: j.range_basis || null }, [fmtJoint(j, j.limits[0]) + " … " + fmtJoint(j, j.limits[1]),
+          j.assumed_range ? el("span", { class: "tag", style: "color:var(--warn)", text: "assumed" }) : null])
         : el("span", { class: "warn", text: "pending" });
       const row = el("tr", { "data-body": j.child }, [
         el("td", { title: j.evidence.join("\n") || null }, [swatch(j.child), j.name]),
@@ -219,7 +222,8 @@
       const value = el("span", { "data-joint-value": j.name, text: fmtJoint(j, values[j.name]) });
       const slider = el("input", { type: "range", min: String(j.lower), max: String(j.upper),
         step: String((j.upper - j.lower) / 400), value: String(values[j.name]), "data-joint": j.name,
-        title: j.assumed_range ? "limits pending: preview range " + fmtJoint(j, j.lower) + " … " + fmtJoint(j, j.upper) : null });
+        title: j.assumed_range ? "limits assumed" + (j.range_basis ? " (" + j.range_basis + ")" : ": preview range") + " " +
+          fmtJoint(j, j.lower) + " … " + fmtJoint(j, j.upper) : null });
       slider.addEventListener("input", function () {
         stopPlayer();
         values[j.name] = parseFloat(slider.value);

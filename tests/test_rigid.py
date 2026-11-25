@@ -151,19 +151,25 @@ def test_contract_package(inventory_path, tmp_path):
     assert counts["total_mass_kg"] == pytest.approx(VOLUME_MM3 * 1e-9 * 2700, rel=1e-6)
     assert counts["max_hull_vertices"] <= 64
     assert any("density 2700" in a for a in report["assumptions"])
-    assert "joint lid_hinge: limits unknown, written as a fixed joint" in report["pending"]
-    assert "joint lid_hinge: effort/velocity unknown (not written: fixed joint)" in report["pending"]
-    assert counts["locked_pending_joints"] == 1
+    assert not any("limits" in p for p in report["pending"])
+    assert ("joint lid_hinge: effort/velocity unknown, written as effort 0 and velocity 1000 (no limit)"
+            in report["pending"])
+    assert counts["assumed_range_joints"] == 1
+    assert counts["values"] == {"confirmed": 0, "inferred": 1, "assumed": 8, "unknown": 1}
     hinge = report["joints"][0]
-    assert (hinge["type"], hinge["urdf_type"], hinge["locked_pending"]) == ("revolute", "fixed", True)
+    assert (hinge["type"], hinge["urdf_type"]) == ("revolute", "revolute")
+    assert hinge["limits"] == {"lower": 0.0, "upper": pytest.approx(math.pi)} and hinge["home"] == 0.0
+    assert (hinge["values"]["lower"]["status"], hinge["values"]["upper"]["status"]) == ("inferred", "assumed")
     scene = read_json(tmp_path / "pkg" / "scene.json")
     fixed = {a["name"]: a["fixed_base"] for a in scene["articulations"]}
     assert fixed == {"base": True, "sample": False}
-    locked = {a["name"]: a["locked_pending"] for a in scene["articulations"]}
-    assert locked == {"base": ["lid_hinge"], "sample": []}
+    assumed = {a["name"]: a["assumed_range"] for a in scene["articulations"]}
+    assert assumed == {"base": ["lid_hinge"], "sample": []}
     robot = ET.parse(tmp_path / "pkg" / "base.urdf").getroot()
     joint = robot.find("joint")
-    assert joint.get("type") == "fixed" and joint.find("limit") is None and joint.find("axis") is None
+    assert joint.get("type") == "revolute" and joint.find("axis").get("xyz") == "-1 0 0"
+    limit = joint.find("limit")
+    assert (limit.get("lower"), float(limit.get("upper"))) == ("0", pytest.approx(math.pi))
     assert [float(v) for v in joint.find("origin").get("xyz").split()] == pytest.approx([0, 0.08, 0.025])
     for mesh in robot.iter("mesh"):
         assert (tmp_path / "pkg" / mesh.get("filename")).is_file()
@@ -188,7 +194,9 @@ def test_known_limits_unknown_velocity(inventory_path, tmp_path):
                for a in report["assumptions"])
     assert "1 moving joint without a known effort (lid_hinge): URDF effort 0, not hardware data" in report[
         "assumptions"]
-    assert report["counts"]["locked_pending_joints"] == 0 and report["joints"][0]["urdf_type"] == "revolute"
+    assert report["counts"]["assumed_range_joints"] == 0 and report["joints"][0]["urdf_type"] == "revolute"
+    assert report["joints"][0]["values"]["upper"] == {
+        "value": 1.9, "status": "inferred", "source": "contract", "basis": "the contract, no source named"}
     doc["joints"][0]["limits"].update(effort=2.5, velocity=3.0)
     build.build_package(inventory_path, doc, tmp_path / "given")
     limit = ET.parse(tmp_path / "given" / "base.urdf").getroot().find("joint/limit")

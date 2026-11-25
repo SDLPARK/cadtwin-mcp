@@ -11,6 +11,31 @@ from . import __version__
 from .jsonio import sha256_file
 
 PACKAGES = ("fastmcp", "numpy", "scipy", "cadquery-ocp", "trimesh", "rtree", "coacd", "matplotlib")
+VALUE_STATUSES = ("confirmed", "inferred", "assumed", "unknown")
+
+
+def _tally(values: dict) -> dict:
+    counts = dict.fromkeys(VALUE_STATUSES, 0)
+    for value in (values or {}).values():
+        counts[value["status"]] = counts.get(value["status"], 0) + 1
+    return counts
+
+
+def count_values(report: dict) -> dict:
+    joints = {j["name"]: _tally(j.get("values")) for j in report.get("joints") or []}
+    bodies = {name: _tally(b.get("values")) for name, b in (report.get("bodies") or {}).items()}
+    total = dict.fromkeys(VALUE_STATUSES, 0)
+    for counts in [*joints.values(), *bodies.values()]:
+        for status, n in counts.items():
+            total[status] = total.get(status, 0) + n
+    return {"total": total, "joints": joints, "bodies": bodies}
+
+
+def assumed_values(report: dict) -> list[dict]:
+    owners = [("joint", j["name"], j) for j in report.get("joints") or []]
+    owners += [("body", name, b) for name, b in (report.get("bodies") or {}).items()]
+    return [{"owner": name, "kind": kind, "key": key, "value": v["value"], "basis": v["basis"]}
+            for kind, name, row in owners for key, v in (row.get("values") or {}).items() if v["status"] == "assumed"]
 
 
 def _git(*args: str) -> str | None:

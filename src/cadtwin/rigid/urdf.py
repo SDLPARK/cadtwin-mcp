@@ -35,12 +35,11 @@ def valid_inertia(tensor: np.ndarray) -> bool:
     return bool(eigen.min() > 0 and eigen.max() <= eigen.sum() - eigen.max() + 1e-9 * eigen.max())
 
 
-def locked_pending(joint: dict) -> bool:
-    limits = joint.get("limits") or {}
-    return joint["type"] in ("revolute", "prismatic") and None in (limits.get("lower"), limits.get("upper"))
-
-
 def write_urdf(path: Path, robot: str, links: list[dict], joints: list[dict]) -> Path:
+    for joint in joints:
+        limits = joint.get("limits") or {}
+        if joint["type"] in ("revolute", "prismatic") and None in (limits.get("lower"), limits.get("upper")):
+            raise ValueError(f"joint {joint['name']}: a {joint['type']} joint needs lower and upper limits")
     root = ET.Element("robot", name=robot)
     for link in links:
         element = ET.SubElement(root, "link", name=link["name"])
@@ -61,7 +60,7 @@ def write_urdf(path: Path, robot: str, links: list[dict], joints: list[dict]) ->
             ET.SubElement(collision, "origin", xyz="0 0 0", rpy="0 0 0")
             ET.SubElement(ET.SubElement(collision, "geometry"), "mesh", filename=filename)
     for joint in joints:
-        kind = "fixed" if locked_pending(joint) else joint["type"]
+        kind = joint["type"]
         element = ET.SubElement(root, "joint", name=joint["name"], type=kind)
         ET.SubElement(element, "origin", xyz=numbers(joint["xyz"]), rpy="0 0 0")
         ET.SubElement(element, "parent", link=joint["parent"])

@@ -13,8 +13,8 @@ import numpy as np
 import trimesh
 
 from ..jsonio import empty_dir, read_json, sha256_file, write_json
-from ..provenance import provenance
-from . import collision, couple, spaces
+from ..provenance import count_values, provenance
+from . import collision, couple, marks, spaces, sweep
 from . import seats as seating
 from .contract import (
     DEFAULT_DENSITY,
@@ -30,7 +30,7 @@ from .geometry import VISUAL_DEFAULTS, GeometryCache, coacd_settings
 from .questions import generate
 from .select import Index
 from .stability import findings
-from .urdf import NO_LIMIT_VELOCITY, box_inertia, combine_inertials, locked_pending, valid_inertia, write_urdf
+from .urdf import NO_LIMIT_VELOCITY, box_inertia, combine_inertials, valid_inertia, write_urdf
 
 SHELL_FILL = 0.3
 FRAME = "package frame: the STEP world frame turned so that up_axis is +Z, metres"
@@ -172,7 +172,7 @@ def _joints_without(names: list, what: str) -> str:
     return f"{len(names)} moving joint{'s' if len(names) > 1 else ''} without a known {what} ({_listed(names)})"
 
 
-def _dynamics(plan: Plan, written: list, locked: set, links: dict, masses: dict, documents: dict | None) -> dict:
+def _dynamics(plan: Plan, written: list, links: dict, masses: dict, documents: dict | None) -> dict:
     named = couple.motions(documents or {})
     rows = couple.joints_of([{"name": j.name, "evidence": j.evidence} for j in plan.joints], named)
     motion_of = {row["name"]: motion for motion, row in rows.items()}
@@ -184,16 +184,16 @@ def _dynamics(plan: Plan, written: list, locked: set, links: dict, masses: dict,
         return found
 
     def given(entry: dict, key: str, value: float) -> tuple:
-        said = couple.row_basis([e for e in entry["evidence"] if isinstance(e, dict) and e.get("kind") != "document"],
-                                (".acceleration" if key == "acceleration" else ".effort_velocity",))
+        said = couple.row_source([e for e in entry["evidence"] if isinstance(e, dict) and e.get("kind") != "document"],
+                                 (".acceleration" if key == "acceleration" else ".effort_velocity",))
         if said:
             return said
         motion = motion_of.get(entry["name"])
         drive = (named.get(motion) or {}).get("drive") or {}
         if key != "acceleration" and isinstance(drive.get(key), (int, float)) and math.isclose(drive[key], value, rel_tol=1e-6):
-            return (drive["basis"] if drive.get("basis") in ("source", "estimate") else "estimate",
+            return (drive["basis"] if drive.get("basis") in ("source", "estimate") else "estimate", "document",
                     f"the drive of '{motion}' in the CAD record")
-        return couple.row_basis(entry["evidence"], ()) or ("estimate", "the contract, no source named")
+        return couple.row_source(entry["evidence"], ()) or ("estimate", "contract", "the contract, no source named")
 
     def moved(entry: dict) -> tuple:
         bodies, axis = carried(entry["child"].removesuffix(CARRIER)), np.asarray(entry["axis"], float)
@@ -206,39 +206,41 @@ def _dynamics(plan: Plan, written: list, locked: set, links: dict, masses: dict,
             total += float(axis @ links[b]["inertia"] @ axis + links[b]["mass"] * (arm @ arm))
         return total, "N*m", "moved inertia about the axis", "kg*m^2"
 
+    def row(value, used, basis, source, how) -> dict:
+        return {"value": value, "used": used, "basis": basis, "source": source, "from": how}
+
     out = {}
     for entry in written:
-        if entry["type"] == "fixed" or entry["name"] in locked:
+        if entry["type"] == "fixed":
             continue
         limits, orbit, name = entry["limits"], entry.get("orbit"), entry["name"]
-        row = {}
+        found = {}
         for key in DRIVE_KEYS:
             value = limits.get(key)
             if orbit and (value is not None or key != "effort"):
                 how = {"effort": "the torque of the drive / the radius", "velocity": f"2 pi f r, with {ORBIT_ROOM - 1:.0%} room",
                        "acceleration": f"(2 pi f)^2 r, with {ORBIT_ROOM - 1:.0%} room"}[key]
-                row[key] = {"value": value, "used": value, "basis": "calculated",
-                            "from": f"{how} (orbit of {orbit['radius_m'] * 1000:g} mm at {orbit['frequency_hz']:g} Hz)"}
+                found[key] = row(value, value, "calculated", "calculation",
+                                 f"{how} (orbit of {orbit['radius_m'] * 1000:g} mm at {orbit['frequency_hz']:g} Hz)")
             elif value is not None:
-                basis, how = given(entry, key, value)
-                row[key] = {"value": value, "used": value, "basis": basis, "from": how}
+                found[key] = row(value, value, *given(entry, key, value))
             elif key == "effort":
                 passive = entry["actuated"] is False
-                row[key] = {"value": None, "used": 0.0, "basis": "calculated" if passive else "assumed",
-                            "from": "a passive joint has no actuator force" if passive else
-                            "nothing gives the force of the drive: URDF effort 0, which a simulator takes as no limit"}
+                found[key] = row(None, 0.0, "calculated" if passive else "assumed", "calculation" if passive else "assumption",
+                                 "a passive joint has no actuator force" if passive else
+                                 "nothing gives the force of the drive: URDF effort 0, which a simulator takes as no limit")
             elif key == "velocity":
-                row[key] = {"value": None, "used": NO_LIMIT_VELOCITY, "basis": "assumed",
-                            "from": f"nothing gives the speed: URDF velocity {NO_LIMIT_VELOCITY:g}, a no-limit value"}
+                found[key] = row(None, NO_LIMIT_VELOCITY, "assumed", "assumption",
+                                 f"nothing gives the speed: URDF velocity {NO_LIMIT_VELOCITY:g}, a no-limit value")
             else:
                 effort = limits.get("effort")
                 load, unit, what, per = moved(entry) if effort else (0.0, "", "", "")
-                row[key] = {"value": None, "used": effort / load, "basis": "calculated",
-                            "from": f"effort {effort:g} {unit} / {what} {load:.3g} {per}, gravity and friction left out"} \
+                found[key] = row(None, effort / load, "calculated", "calculation",
+                                 f"effort {effort:g} {unit} / {what} {load:.3g} {per}, gravity and friction left out") \
                     if effort and load > 0 and entry["actuated"] is not False else \
-                    {"value": None, "used": None, "basis": "assumed",
-                     "from": "no force to work it out from: no limit, a played motion reaches full speed at once"}
-        out[name] = row
+                    row(None, None, "assumed", "assumption",
+                        "no force to work it out from: no limit, a played motion reaches full speed at once")
+        out[name] = found
     for entry in written:
         lead, mine = out.get((entry.get("mimic") or {}).get("joint")), out.get(entry["name"])
         for key in DRIVE_KEYS if lead and mine else ():
@@ -248,7 +250,7 @@ def _dynamics(plan: Plan, written: list, locked: set, links: dict, masses: dict,
                 mine[key] = {**lead[key], "value": own, "used": None if theirs is None else theirs * scale,
                              "from": f"follows {entry['mimic']['joint']}: {lead[key]['from']}"}
     counts = dict.fromkeys(couple.ORDER[::-1], 0)
-    for b in [m["basis"] for m in masses.values()] + [v["basis"] for row in out.values() for v in row.values()]:
+    for b in [m["basis"] for m in masses.values()] + [v["basis"] for found in out.values() for v in found.values()]:
         counts[b] = counts.get(b, 0) + 1
     return {"bodies": masses, "joints": out, "counts": counts}
 
@@ -294,7 +296,7 @@ def build_plan(inventory_path: Path, plan: Plan, output_dir: Path, *, inventory:
     density_note = len(assumptions)
     assumptions.append("contact and joint friction and restitution are simulator defaults (not asked)")
     pieces_all: list[tuple[set, trimesh.Trimesh]] = []
-    bodies_out, links, masses, defaulted = {}, {}, {}, []
+    bodies_out, links, masses, defaulted, shapes, bounds = {}, {}, {}, [], {}, {}
     seated, carved = seating.resolve(seats, up[:3, :3]), {}
     capped = over_faces = degenerate = max_hull_vertices = 0
     colors = _palette(len(plan.bodies))
@@ -319,12 +321,13 @@ def build_plan(inventory_path: Path, plan: Plan, output_dir: Path, *, inventory:
         to_body = np.eye(4)
         to_body[:3, 3] = -origin
         density = body.density or density_used
-        rows, visuals, shell_leaves, pieces, shares, hows = [], [], [], [], {}, {}
+        rows, visuals, shell_leaves, pieces, shares, hows, kinds = [], [], [], [], {}, {}, {}
         method = method_of(body)
 
-        def weigh(mass: float, basis: str, how: str, shares=shares, hows=hows) -> None:
+        def weigh(mass: float, basis: str, how: str, kind: str, shares=shares, hows=hows, kinds=kinds) -> None:
             shares[basis] = shares.get(basis, 0.0) + mass
             hows[how] = hows.get(how, 0.0) + mass
+            kinds[basis] = kind
 
         for leaf in body.leaves:
             part, matrix = part_of(leaf), world[leaf]
@@ -337,15 +340,17 @@ def build_plan(inventory_path: Path, plan: Plan, output_dir: Path, *, inventory:
             issues += [f"{leaf}: {text}" for text in geom.issues if "no BREP solid" not in text]
             rho, known, basis, how = couple.leaf_density(fact, geom.volume_m3, body.density, plan.density_default,
                                                          DEFAULT_DENSITY)
+            kind = "document" if known is not None or basis == "calculated" else \
+                "assumption" if basis == "assumed" else "contract"
             if geom.volume_m3 is not None:
                 rotation = matrix[:3, :3]
                 rows.append((geom.volume_m3 * rho, rotation @ geom.com_m + matrix[:3, 3],
                              rotation @ (geom.inertia_per_density * rho) @ rotation.T))
-                weigh(geom.volume_m3 * rho, basis, how)
+                weigh(geom.volume_m3 * rho, basis, how, kind)
             elif geom.mesh is not None and known:
                 placed = _transformed(geom.mesh, matrix)
                 rows.append((known, placed.bounds.mean(axis=0), box_inertia(known, placed.extents)))
-                weigh(known, basis, how)
+                weigh(known, basis, how, kind)
             elif geom.mesh is not None:
                 shell_leaves.append(leaf)
             if not collided(leaf, geom):
@@ -385,6 +390,8 @@ def build_plan(inventory_path: Path, plan: Plan, output_dir: Path, *, inventory:
                 max_hull_vertices = max(max_hull_vertices, len(piece.vertices))
                 kept_pieces.append((leaves, piece))
         pieces_all += kept_pieces
+        shapes[body.name] = [piece for _, piece in kept_pieces]
+        bounds[body.name] = None if visual is None else visual.bounds + origin
 
         estimate_note = None
         if shell_leaves and estimate_shells:
@@ -393,7 +400,7 @@ def build_plan(inventory_path: Path, plan: Plan, output_dir: Path, *, inventory:
                 size = placed.extents
                 mass = float(np.prod(np.maximum(size, 1e-4)) * density * SHELL_FILL)
                 rows.append((mass, placed.bounds.mean(axis=0), box_inertia(mass, size)))
-                weigh(mass, "assumed", f"open surfaces: bounding box x density x {SHELL_FILL}")
+                weigh(mass, "assumed", f"open surfaces: bounding box x density x {SHELL_FILL}", "assumption")
             estimate_note = (f"{len(shell_leaves)} open-shell leaves: mass = bounding box x density x "
                              f"{SHELL_FILL}")
             assumptions.append(f"body {body.name}: {estimate_note}")
@@ -414,11 +421,12 @@ def build_plan(inventory_path: Path, plan: Plan, output_dir: Path, *, inventory:
         mass, com_world, inertia = combined
         defaulted += [body.name] if shares.get("assumed") and not body.mass_kg else []
         if body.mass_kg:
-            basis, how = couple.row_basis(body.evidence, (".mass_kg",)) or ("estimate", "the contract, no source named")
-            masses[body.name] = {"mass_kg": mass, "basis": basis, "from": f"the mass the contract gives the body: {how}"}
+            basis, kind, how = couple.row_source(body.evidence, (".mass_kg",)) or ("estimate", "contract", "the contract, no source named")
+            masses[body.name] = {"mass_kg": mass, "basis": basis, "source": kind,
+                                 "from": f"the mass the contract gives the body: {how}"}
         else:
-            said = sorted(hows.items(), key=lambda kv: -kv[1])
-            masses[body.name] = {"mass_kg": mass, "basis": couple.weakest(shares),
+            said, basis = sorted(hows.items(), key=lambda kv: -kv[1]), couple.weakest(shares)
+            masses[body.name] = {"mass_kg": mass, "basis": basis, "source": kinds.get(basis, "assumption"),
                                  "from": "; ".join(f"{kg:.3g} kg: {how}" for how, kg in said[:3])
                                  + (f"; and {len(said) - 3} more" if len(said) > 3 else "")}
         visual_name = None
@@ -442,7 +450,8 @@ def build_plan(inventory_path: Path, plan: Plan, output_dir: Path, *, inventory:
             "visual_triangles": 0 if visual is None else len(visual.faces), "collision_method": method,
             "collision_pieces": len(kept_pieces),
             "collision_triangles": int(sum(len(p.faces) for _, p in kept_pieces)),
-            "open_shell_leaves": len(shell_leaves), "mass_note": estimate_note, "rgba": list(colors[number])}
+            "open_shell_leaves": len(shell_leaves), "mass_note": estimate_note, "rgba": list(colors[number]),
+            "values": marks.body_values(masses[body.name])}
 
     progress("functional_space_checks")
     space_results = spaces.check_all(plan.spaces, pieces_all)
@@ -459,9 +468,11 @@ def build_plan(inventory_path: Path, plan: Plan, output_dir: Path, *, inventory:
                            f"material or a density of their own (in {_listed(sorted(set(defaulted)))})")
     articulations = _articulations(plan)
     scene = {"schema": "scene.v1", "frame": FRAME, "up_axis": up_record, "articulations": []}
-    locked, no_velocity, no_effort = set(), [], []
+    no_velocity, no_effort = [], []
     drives_known = any(j.actuated is not None or j.type == "orbit" for j in plan.joints)
     written, orbits = [], []
+    progress("joint ranges")
+    ranged = sweep.ranges(plan, shapes, bounds)
     for art in articulations:
         joints, carriers = [], []
         for joint in (j for j in plan.joints if j.child in art["bodies"]):
@@ -479,29 +490,26 @@ def build_plan(inventory_path: Path, plan: Plan, output_dir: Path, *, inventory:
                 assumptions.append(f"orbit {joint.name}: two slides in series carry '{joint.child}' round its circle; the "
                                    f"link between them, '{mid}' ({light:.3g} kg), is not a part of the device")
                 continue
+            limits = {k: v for k, v in joint.limits.items() if k != "status"}
+            limits.update({end: value for end, (value, _) in ranged.get(joint.name, {}).items()})
             joints.append({"name": joint.name, "type": joint.type, "parent": joint.parent, "child": joint.child,
-                           "xyz": xyz, "axis": joint.axis, "limits": joint.limits, "home": joint.home, "actuated": joint.actuated, **shared,
+                           "xyz": xyz, "axis": joint.axis, "limits": limits, "home": joint.home, "actuated": joint.actuated, **shared,
                            **({"mimic": joint.mimic} if joint.mimic else {})})
         for entry in joints:
             name, limits = entry["name"], entry["limits"]
-            if locked_pending(entry):
-                locked.add(name)
-                pending.append(f"joint {name}: limits unknown, written as a fixed joint")
+            if name in ranged:
+                ends = ", ".join(f"{end} {value:g}" for end, (value, _) in ranged[name].items())
+                unit = "m" if entry["type"] == "prismatic" else "rad"
+                assumptions.append(f"joint {name}: limits {ends} {unit} assumed: "
+                                   + "; ".join(words for _, words in ranged[name].values()))
             unknown = [k for k in ("effort", "velocity") if entry["type"] != "fixed" and limits.get(k) is None
                        and not (k == "effort" and entry["actuated"] is False)]
-            if unknown and name in locked:
-                pending.append(f"joint {name}: {'/'.join(unknown)} unknown (not written: fixed joint)")
-            elif unknown:
+            if unknown:
                 words = {"effort": "effort 0", "velocity": f"velocity {NO_LIMIT_VELOCITY:g} (no limit)"}
                 pending.append(f"joint {name}: {'/'.join(unknown)} unknown, written as "
                                + " and ".join(words[k] for k in unknown))
                 no_velocity += [name] if "velocity" in unknown else []
                 no_effort += [name] if "effort" in unknown else []
-        for entry in joints:
-            if entry.get("mimic") and entry["mimic"]["joint"] in locked and entry["name"] not in locked:
-                pending.append(f"joint {entry['name']}: its leader {entry['mimic']['joint']} is locked (limits unknown), "
-                               "so it is written without the coupling")
-                del entry["mimic"]
         written += joints
         urdf_name = f"{art['root']}.urdf"
         write_urdf(output_dir / urdf_name, art["root"], [links[name] for name in [*art["bodies"], *carriers]], joints)
@@ -509,7 +517,7 @@ def build_plan(inventory_path: Path, plan: Plan, output_dir: Path, *, inventory:
         scene["articulations"].append({
             "name": art["root"], "urdf": urdf_name, "fixed_base": art["fixed_base"],
             "pose_m": np.eye(4).tolist(), "bodies": art["bodies"], "joints": [j["name"] for j in joints],
-            "locked_pending": [j["name"] for j in joints if j["name"] in locked],
+            "assumed_range": [j["name"] for j in joints if j["name"] in ranged],
             **({"carriers": carriers} if carriers else {}), **({"mimic": followers} if followers else {}),
             **({key: [j["name"] for j in joints if j["type"] != "fixed" and j["actuated"] is value]
                 for key, value in (("actuated", True), ("passive", False))} if drives_known else {})})
@@ -519,8 +527,13 @@ def build_plan(inventory_path: Path, plan: Plan, output_dir: Path, *, inventory:
                            "(0 would stop the joint in Isaac Sim)")
     if no_effort:
         assumptions.append(f"{_joints_without(no_effort, 'effort')}: URDF effort 0, not hardware data")
-    dynamics = _dynamics(plan, written, locked, links, masses, documents)
-    driven = [j for j in written if j["type"] != "fixed" and j["name"] not in locked and j["actuated"] is not False]
+    dynamics = _dynamics(plan, written, links, masses, documents)
+    values = {j["name"]: marks.joint_values(j, dynamics["joints"].get(j["name"]), ranged.get(j["name"]))
+              for j in written}
+    for j in written:
+        if j.get("mimic") and j["mimic"]["joint"] in values:
+            values[j["name"]] = marks.follow(values[j["name"]], values[j["mimic"]["joint"]], j["mimic"]["joint"])
+    driven = [j for j in written if j["type"] != "fixed" and j["actuated"] is not False]
     scene["drives"] = {j["name"]: {"actuated": j["actuated"], **{k: j["limits"].get(k) for k in DRIVE_KEYS[:2]},
                                    "acceleration": dynamics["joints"][j["name"]]["acceleration"]["used"],
                                    **{k: j[k] for k in ("mimic", "orbit") if j.get(k)}} for j in driven}
@@ -558,6 +571,14 @@ def build_plan(inventory_path: Path, plan: Plan, output_dir: Path, *, inventory:
     def total(key: str):
         return sum(b[key] for b in bodies_out.values())
 
+    joints_out = [{"name": j["name"], "type": j["type"], "parent": j["parent"], "child": j["child"],
+                   "axis": None if j["axis"] is None else np.asarray(j["axis"], float).tolist(),
+                   "origin_m": None if j["origin"] is None else j["origin"].tolist(), "limits": j["limits"],
+                   "home": values[j["name"]]["home"]["value"] if "home" in values[j["name"]] else j["home"],
+                   "actuated": j["actuated"], "status": j["status"], "evidence": j["evidence"],
+                   "urdf_type": j["type"], "values": values[j["name"]],
+                   **{k: j[k] for k in ("mimic", "orbit") if j.get(k)}}
+                  for j in written]
     counts = {
         "leaf_occurrences": len(index.leaves),
         "part_definitions": len({index.occurrences[leaf]["part_id"] for leaf in index.leaves}),
@@ -566,7 +587,8 @@ def build_plan(inventory_path: Path, plan: Plan, output_dir: Path, *, inventory:
         "articulations": len(articulations),
         "moving_joints": sum(1 for j in written if j["type"] != "fixed"),
         "fixed_joints": sum(1 for j in written if j["type"] == "fixed"),
-        "locked_pending_joints": len(locked),
+        "assumed_range_joints": len(ranged),
+        "values": count_values({"joints": joints_out, "bodies": bodies_out})["total"],
         "visual_triangles": total("visual_triangles"), "collision_pieces": total_pieces,
         "collision_triangles": total("collision_triangles"), "hulls_capped": capped,
         "max_hull_vertices": max_hull_vertices, "hulls_over_64_triangles": over_faces,
@@ -591,14 +613,7 @@ def build_plan(inventory_path: Path, plan: Plan, output_dir: Path, *, inventory:
     report = {
         "schema": "rigid_report.v1", "variant": variant, "package": output_dir.name,
         "isaac_runtime_tested": False, "checks_passed": not checks_failed, "checks_failed": checks_failed,
-        "counts": counts, "up_axis": up_record, "bodies": bodies_out,
-        "joints": [{"name": j["name"], "type": j["type"], "parent": j["parent"], "child": j["child"],
-                    "axis": None if j["axis"] is None else np.asarray(j["axis"], float).tolist(),
-                    "origin_m": None if j["origin"] is None else j["origin"].tolist(), "limits": j["limits"],
-                    "home": j["home"], "actuated": j["actuated"], "status": j["status"], "evidence": j["evidence"],
-                    "locked_pending": j["name"] in locked, "urdf_type": "fixed" if j["name"] in locked else j["type"],
-                    **{k: j[k] for k in ("mimic", "orbit") if j.get(k)}}
-                   for j in written],
+        "counts": counts, "up_axis": up_record, "bodies": bodies_out, "joints": joints_out,
         **({"orbits": orbits} if orbits else {}), "dynamics": dynamics,
         "functional_spaces": space_results, "seats": seat_results, "pending": pending, "assumptions": assumptions,
         "issues": issues[:200], "issue_count": len(issues), "questions": questions,
