@@ -523,6 +523,15 @@ def attach_rows(entry, t, poses, log=None):
             found.append(str(x["why"]))
             row["result"] = x["result"]
         rows.append(mark(row, found))
+    noted = {}
+    for x in log or []:
+        noted[x["item"]] = noted.get(x["item"], 0) + 1
+    for k, x in enumerate(plan if log is not None else []):
+        if sum(y["item"] == x["item"] for y in plan[:k]) >= noted.get(x["item"], 0):
+            late = not len(t) or x["t0"] > t[-1] + LOG_S
+            rows.append({"item": x["item"], "to": x["to"], "t0": x["t0"], "t1": x.get("t1"), "result": "not reached" if late else "not fixed", "ok": None if late else False,
+                         "why": "not judged: the run ended before the plan fixes this item" if late else
+                                "the run has no note of fixing this item: it was not carried from here on"})
     return rows
 
 
@@ -730,6 +739,44 @@ def base_rate(entry, grasp_hz, fps):
     return fps * math.ceil(16 * fast / fps)
 
 
+SPAN = ("first", "last", "steps", "min_sep", "min_sep_t", "max_force_n", "rest", "rest_min_sep")
+LOG_S = 0.001
+
+
+def note_contact(pairs, a, b, t, sep, force, at_rest, cuts=()):
+    d = pairs.get((a, b))
+    if d is None:
+        d = pairs[(a, b)] = {"a": a, "b": b, "first": t, "last": t, "steps": 0, "min_sep": sep, "min_sep_t": t, "max_force_n": 0.0, "rest": False, "rest_min_sep": None}
+    new = {"first": t, "last": t, "steps": 0, "min_sep": sep, "min_sep_t": t, "max_force_n": 0.0, "rest": False, "rest_min_sep": None}
+    for s in (d, d.setdefault("spans", {}).setdefault(sum(c <= t for c in cuts), new)):
+        s["last"], s["steps"], s["max_force_n"] = t, s["steps"] + 1, max(s["max_force_n"], force)
+        if sep < s["min_sep"]:
+            s["min_sep"], s["min_sep_t"] = sep, t
+        if at_rest:
+            s["rest"], s["rest_min_sep"] = True, sep if s["rest_min_sep"] is None else min(s["rest_min_sep"], sep)
+    return d
+
+
+def recorded_pairs(pairs):
+    out = sorted(pairs.values(), key=lambda d: d["first"])
+    for d in out:
+        d["spans"] = [v for _, v in sorted((d.get("spans") or {}).items())] or [{k: d[k] for k in SPAN}]
+    return out
+
+
+def uncarried(p, windows):
+    def within(t0, t1):
+        return any(w0 - LOG_S <= t0 and t1 <= w1 + LOG_S for w0, w1 in windows)
+    if p.get("spans") is None:
+        return None if within(p["first"], p["last"]) else "untold" if within(p["min_sep_t"], p["min_sep_t"]) else p
+    out = [s for s in p["spans"] if not within(s["first"], s["last"])]
+    if not out:
+        return None
+    deep, rest = min(out, key=lambda s: s["min_sep"]), [s["rest_min_sep"] for s in out if s.get("rest") and s.get("rest_min_sep") is not None]
+    return {**p, "first": min(s["first"] for s in out), "last": max(s["last"] for s in out), "steps": sum(s["steps"] for s in out), "min_sep": deep["min_sep"],
+            "min_sep_t": deep["min_sep_t"], "max_force_n": max(s["max_force_n"] for s in out), "rest": bool(rest), "rest_min_sep": min(rest) if rest else None}
+
+
 def body_kind(label):
     if label == "floor":
         return "floor"
@@ -768,12 +815,16 @@ def collision_rows(entry, rec):
 
     def name(who):
         return who[1] if who[0] in ("item", "arm", "pad") else f"{who[0]}/{who[1]}"
-    rows, touches = [], 0
+    rows, touches, untold = [], 0, 0
     for p in c.get("pairs") or []:
         a, b = p["a"], p["b"]
         ka, kb = body_kind(a), body_kind(b)
-        if any(carrier(b if lbl == a else a, w[2]) for lbl in (a, b) for w in carried.get(lbl, [])):
-            continue
+        mine = [w for lbl in (a, b) for w in carried.get(lbl, []) if carrier(b if lbl == a else a, w[2])]
+        if mine:
+            p = None if any(w[2][0] in ("item", "arm", "pad") for w in mine) else uncarried(p, [w[:2] for w in mine])
+            if p is None or p == "untold":
+                untold += p == "untold"
+                continue
         if ka == kb == "item" and b[5:] in group.get(a[5:], ()):
             continue
         pen = max(-p["min_sep"], 0.0)
@@ -817,13 +868,16 @@ def collision_rows(entry, rec):
                      **plan_at(entry, first), "ok": None, "event": True,
                      "why": f"the arm stood off the frames of its plan: {worst} by {off[worst]['max_mm']:.1f} mm at {off[worst]['t'] - rest:.1f} s, "
                             f"{len(off)} links in all; {tail}: something held it back, or its drives could not follow"})
+    if str(A.get("status") or "").startswith("not used"):
+        rows.append({"kind": "contact_report", "a": None, "b": None, "first_s": None, "last_s": None, "ok": False, "penetration_mm": None,
+                     "why": f"the arm was drawn and not simulated ({A['status']}): what it meets, and whether it follows its plan, is not in this run"})
     if c.get("error"):
         rows.append({"kind": "contact_report", "a": None, "b": None, "first_s": None, "last_s": None, "ok": False, "penetration_mm": None,
                      "why": "the contacts of the run were not read all the way: " + str(c["error"])})
     if c.get("carrier_leaks"):
         rows.append({"kind": "carrier_filter", "a": None, "b": None, "first_s": None, "last_s": None, "ok": False, "penetration_mm": None,
                      "why": f"an item still made contacts with what carries it in {c['carrier_leaks']} steps: the filter set during the run was not taken"})
-    return {"pairs_seen": len(c.get("pairs") or []), "rest_pairs_filtered": c.get("filtered"), "touches": touches, "rows": rows, "steps_read": c.get("steps"), "error": c.get("error"),
+    return {"pairs_seen": len(c.get("pairs") or []), "rest_pairs_filtered": c.get("filtered"), "touches": touches, **({"carried_untold": untold} if untold else {}), "rows": rows, "steps_read": c.get("steps"), "error": c.get("error"),
             "carrier_filter": {"changes": c.get("carrier_changes", 0), "leaks": c.get("carrier_leaks", 0), "kept_apart": c.get("kept_apart")},
             "noise_mm": NOISE_M * 1000, **({"tunnel": c["tunnel"]} if c.get("tunnel") else {}), **({"arm_physics": A.get("status")} if A else {})}
 
@@ -979,7 +1033,7 @@ def blowup_rows(rec, entry=None):
 
 
 def judge(entry, rec):
-    tp, out = np.asarray(rec["t"], float) - rec.get("rest", REST), {}
+    tp, out, errors = np.asarray(rec["t"], float) - rec.get("rest", REST), {}, []
     D = drive_rows(entry, rec, tp, joint_table(entry, rec))
     if D:
         out["drives"] = D
@@ -999,18 +1053,22 @@ def judge(entry, rec):
                     h.update(pad_gap_mm=round(float((W1[:3, 3] - W0[:3, 3]) @ W0[:3, 0]) * 1000, 2), drive=[rec["grip"][i], round(drive_at(A, tp[i]), 5)])
         except Exception:  # noqa: BLE001
             tr["error"] = traceback.format_exc()[-1500:]
+            errors.append({"part": "the holds of the arm", "why": "they could not be judged: " + tr["error"].strip().splitlines()[-1][:300]})
     col = collision_rows(entry, rec)
     if col:
         out["collisions"] = col
     try:
         lost = loose_rows(entry, rec, ROOT)
     except Exception as err:  # noqa: BLE001
-        lost = {"rows": [{"kind": "loose_part", "urdf": None, "ok": None, "why": "the loose parts could not be judged: " + repr(err)[:300]}], "skipped": []}
+        lost = {"rows": [], "skipped": []}
+        errors.append({"part": "the loose parts of the modules", "why": "they could not be judged: " + repr(err)[:300]})
     if lost["rows"] or lost["skipped"]:
         out["loose"] = lost
     bad = blowup_rows(rec, entry)
     if bad:
         out["blowup"] = bad
+    if errors:
+        out["errors"] = errors
     return out
 
 
@@ -1024,7 +1082,8 @@ def tally(res):
         n, m = sum(r.get("ok") is None and bool(r.get("event")) for r in v), sum(r.get("ok") is None and not r.get("event") for r in v)
         return {"passed": sum(r.get("ok") is True for r in v), "failed": sum(r.get("ok") is False for r in v), **({"events": n} if n else {}), **({"not_judged": m} if m else {})}
     out = {k: count(v) for k, v in rows.items() if v}
-    return {"verdicts": out, "failed_rows": sum(v["failed"] for v in out.values()) + bool(T.get("error")), "events": sum(v.get("events", 0) for v in out.values())}
+    return {"verdicts": out, "failed_rows": sum(v["failed"] for v in out.values()) + (len(res.get("errors") or []) or bool(T.get("error"))),
+            "events": sum(v.get("events", 0) for v in out.values())}
 
 
 def failed_entries(entries):
@@ -1889,6 +1948,7 @@ def isaac():
         cont = {"pairs": {}, "steps": 0, "error": None, "labels": sorted(set(label.values())), "tunnel": maps.get("tunnel"),
                 "kept_apart": {i: [p_.removeprefix("/World/") for p_ in v] for i, v in (maps.get("carried") or {}).items()}}
         ids, where_ = {}, {}
+        cuts = sorted({x[k] + REST for x in [*(entry.get("attach") or []), *(entry.get("holds") or [])] for k in ("t0", "t1") if x.get(k) is not None})
 
         def name_of(actor):
             if actor not in ids:
@@ -1912,15 +1972,7 @@ def isaac():
                         if x_.startswith("item:") and any((where_.get(y_) or "").startswith(c_) for c_ in filt.get(x_[5:]) or []):
                             cont["carrier_leaks"] = cont.get("carrier_leaks", 0) + 1
                     force = sum(math.sqrt(sum(float(v) * float(v) for v in d.impulse)) for d in pts) * hz
-                    d = cont["pairs"].get((a, b))
-                    if d is None:
-                        d = cont["pairs"][(a, b)] = {"a": a, "b": b, "first": t, "last": t, "steps": 0, "min_sep": sep, "min_sep_t": t, "max_force_n": 0.0,
-                                                     "rest": False, "rest_min_sep": None}
-                    d["last"], d["steps"], d["max_force_n"] = t, d["steps"] + 1, max(d["max_force_n"], force)
-                    if sep < d["min_sep"]:
-                        d["min_sep"], d["min_sep_t"] = sep, t
-                    if cont["steps"] <= REAL["rest_steps"]:
-                        d["rest"], d["rest_min_sep"] = True, sep if d["rest_min_sep"] is None else min(d["rest_min_sep"], sep)
+                    note_contact(cont["pairs"], a, b, t, sep, force, cont["steps"] <= REAL["rest_steps"], cuts)
             except Exception as err:  # noqa: BLE001
                 cont["error"] = cont["error"] or repr(err)[:300]
 
@@ -1980,7 +2032,8 @@ def isaac():
             if arm_go else {}
         track, base0 = {}, {}
         if grip:
-            cont["arm"] = {"status": grip["asset"].get("physics", "off"), "links": track}
+            cont["arm"] = {"status": grip["asset"].get("physics") or "not used: " + (str(grip["asset"].get("error") or "").strip().splitlines()
+                                                                                    or ["the USD of the arm was not taken in"])[-1][:200], "links": track}
         blow, stopped = REPORT.setdefault("blowup", []), None
         named, last_raw, lost = {p: nm for nm, p in bodies.items()}, {}, set()
         for k in range(n + 1):
@@ -2131,7 +2184,7 @@ def isaac():
         if stopped:
             res["stopped"] = stopped
             print(f"MOT stopped {name}: t {stopped['t']:.3f} s, {stopped['why']}", flush=True)
-        cont["pairs"] = sorted(cont["pairs"].values(), key=lambda d: d["first"])
+        cont["pairs"] = recorded_pairs(cont["pairs"])
         rec["contacts"] = cont
         res.update(device="cuda" if maps["gpu"] else "cpu", physics=maps.get("real"), hz_used=hz)
         rec.update(entry=name, rest=REST, hz=hz, moving=moving, followers=maps["followers"], not_found=maps["not_found"], attach=fixed_log,
