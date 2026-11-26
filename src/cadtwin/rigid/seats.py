@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import dataclasses
 import math
 from dataclasses import dataclass
 from pathlib import Path
@@ -11,7 +12,14 @@ from scipy.spatial import ConvexHull, QhullError
 
 from ..jsonio import read_json
 from . import collision
+from .removal import _matrix
 
+SPACING_M = 2.5e-4
+POINTS = 200_000
+TURN_RAD = math.radians(2)
+TURNS = 4000
+EDGE_M = 1e-9
+NEAR_M = 1e-3
 MARGIN_M = 1e-4
 TOLERANCE_M = 1e-5
 CORNER_M = 5e-4
@@ -184,7 +192,8 @@ def _whole(mesh: trimesh.Trimesh) -> trimesh.Trimesh | None:
     return piece if np.ptp(along, axis=0).min() >= MARGIN_M else None
 
 
-def carve(pieces: list[tuple[set, trimesh.Trimesh | None]], seats: list[dict], drawn: trimesh.Trimesh | None = None) -> tuple[list, dict]:
+def carve(pieces: list[tuple[set, trimesh.Trimesh | None]], seats: list[dict], drawn: trimesh.Trimesh | None = None,
+          drop: bool = False) -> tuple[list, dict]:
     out, cut, wide = [], {}, {}
 
     def grown(solid: Solid) -> Solid:
@@ -194,7 +203,7 @@ def carve(pieces: list[tuple[set, trimesh.Trimesh | None]], seats: list[dict], d
         return wide[id(solid)]
 
     for leaves, mesh in pieces:
-        parts, hits = [mesh], {}
+        parts, hits, failed = [mesh], {}, False
         for seat in seats if mesh is not None else ():
             for solid in seat["solids"]:
                 if not _near(mesh, solid, TOLERANCE_M if drawn is None else float(solid.half.max())):
@@ -206,10 +215,10 @@ def carve(pieces: list[tuple[set, trimesh.Trimesh | None]], seats: list[dict], d
                 try:
                     parts = [left for part in parts for left in _cut(part, solid)]
                 except (QhullError, ValueError):
-                    parts = []
+                    parts, failed = [], True
                 hit = hits.setdefault(seat["id"], [0.0, 0.0, 0.0])
                 hit[:] = max(hit[0], depth), hit[1] + before - sum(part.volume for part in parts), max(hit[2], solid.margin)
-        if not hits or not parts:
+        if not hits or not parts and (failed or not drop):
             out.append((leaves, mesh))
             continue
         out += [(leaves, part) for part in parts]
@@ -221,7 +230,147 @@ def carve(pieces: list[tuple[set, trimesh.Trimesh | None]], seats: list[dict], d
     return out, cut
 
 
-def check(seats: list[dict], pieces: list[tuple[set, trimesh.Trimesh]], body_of: dict, carved: dict) -> list[dict]:
+def _inside(points: np.ndarray, solid: Solid) -> np.ndarray:
+    local = (points - solid.centre) @ solid.spec[2]
+    side = solid.half[0] - np.linalg.norm(local[:, :2], axis=1) if len(solid.spec[0]["size_mm"]) == 2 else \
+        (solid.half - np.abs(local[:, :2])).min(axis=1)
+    return np.minimum(side, np.minimum(local[:, 2], solid.height - local[:, 2]))
+
+
+def _enters(points: np.ndarray, moves: np.ndarray, solid: Solid) -> np.ndarray:
+    p, d = (points - solid.centre) @ solid.spec[2], np.atleast_2d(moves) @ solid.spec[2]
+    low, high = np.zeros(len(p)), np.ones(len(p))
+
+    def between(value, rate, least, most):
+        with np.errstate(divide="ignore", invalid="ignore"):
+            a, b = (least - value) / rate, (most - value) / rate
+        still = np.broadcast_to(rate == 0, value.shape)
+        first = np.where(still, np.where((value >= least) & (value <= most), -np.inf, np.inf), np.minimum(a, b))
+        return np.maximum(low, first), np.minimum(high, np.where(still, np.inf, np.maximum(a, b)))
+
+    low, high = between(p[:, 2], d[:, 2], -EDGE_M, solid.height + EDGE_M)
+    if len(solid.spec[0]["size_mm"]) == 2:
+        a, b = (d[:, :2] ** 2).sum(axis=1), (p[:, :2] * d[:, :2]).sum(axis=1)
+        c = (p[:, :2] ** 2).sum(axis=1) - (solid.half[0] + EDGE_M) ** 2
+        with np.errstate(divide="ignore", invalid="ignore"):
+            root = np.sqrt(b * b - a * c)
+            first, last = (-b - root) / a, (-b + root) / a
+        still = np.broadcast_to(a == 0, c.shape)
+        first = np.where(still, np.where(c <= 0, -np.inf, np.inf), np.where(np.isnan(root), np.inf, first))
+        low, high = np.maximum(low, first), np.minimum(high, np.where(still | np.isnan(root), np.inf, last))
+    else:
+        for k in (0, 1):
+            low, high = between(p[:, k], d[:, k], -solid.half[k] - EDGE_M, solid.half[k] + EDGE_M)
+    return np.where(low <= high, low, np.inf)
+
+
+def _points(drawn: trimesh.Trimesh, low: np.ndarray, high: np.ndarray) -> tuple[np.ndarray, float]:
+    tri = drawn.triangles
+    keep = np.all(tri.max(axis=1) >= low, axis=1) & np.all(tri.min(axis=1) <= high, axis=1)
+    points, faces = tri[keep].reshape(-1, 3), np.arange(3 * int(keep.sum())).reshape(-1, 3)
+    for k in range(3):
+        for sign, origin in ((1.0, low), (-1.0, high)):
+            if len(faces):
+                points, faces, _ = trimesh.intersections.slice_faces_plane(points, faces, sign * np.eye(3)[k], origin)
+    if not len(faces):
+        return np.empty((0, 3)), SPACING_M
+    tri = points[faces]
+    edge = np.linalg.norm(tri - np.roll(tri, 1, axis=1), axis=2).max(axis=1)
+    spacing = SPACING_M
+    for _ in range(8):
+        steps = np.maximum(np.ceil(edge / spacing), 1).astype(int)
+        count = int(((steps + 1) * (steps + 2) // 2).sum())
+        if count <= POINTS:
+            break
+        spacing *= 1.05 * math.sqrt(count / POINTS)
+    found = []
+    for n in np.unique(steps):
+        i, j = (v.ravel() for v in np.meshgrid(np.arange(n + 1), np.arange(n + 1), indexing="ij"))
+        share = np.column_stack([i, j, n - i - j])[i + j <= n] / n
+        found.append(np.einsum("kc,tcd->tkd", share, tri[steps == n]).reshape(-1, 3))
+    return np.vstack(found), spacing
+
+
+def meets(drawn: trimesh.Trimesh | None, solid: Solid, joint: dict, ends: tuple) -> list[float]:
+    if drawn is None or not len(drawn.faces) or solid.half is None:
+        return []
+    turning, corners = joint["type"] != "prismatic", np.array(collision.corners(solid.low, solid.high))
+    values = {float(ends[0]), 0.0, float(ends[1])} | (set(np.arange(ends[0], ends[1], TURN_RAD).tolist()) if turning else set())
+    seen = np.vstack([trimesh.transform_points(corners, np.linalg.inv(_matrix(joint, q))) for q in sorted(values)])
+    points, spacing = _points(drawn, seen.min(axis=0) - SPACING_M, seen.max(axis=0) + SPACING_M)
+    if not len(points) or _inside(points, solid).max() >= -TOLERANCE_M:
+        return []
+    found, axis = [], np.asarray(joint["axis"], float)
+    if turning:
+        origin = np.asarray(joint["origin"], float)
+
+        def polar(p):
+            return np.linalg.norm(np.cross(p - origin, axis), axis=1), (p - origin) @ axis
+
+        (r, h), (rc, hc) = polar(points), polar(corners)
+        middle = (solid.low + solid.high) / 2
+        r0 = max(np.linalg.norm(np.cross(middle - origin, axis)) - np.linalg.norm(solid.high - solid.low) / 2, 0.0)
+        points = points[(r >= r0 - spacing) & (r <= rc.max() + spacing) & (h >= hc.min() - spacing) & (h <= hc.max() + spacing)]
+        if not len(points):
+            return []
+    far = np.linalg.norm(np.cross(points - np.asarray(joint["origin"], float), axis), axis=1).max() if turning else 0.0
+    for end in ends:
+        count = min(max(1, math.ceil(abs(end) / min(TURN_RAD, spacing / max(far, 1e-9)))), TURNS) if turning else 1
+        was = points
+        for k in range(1, count + 1 if end else 0):
+            now = trimesh.transform_points(points, _matrix(joint, end * k / count))
+            near = np.all((np.minimum(was, now) <= solid.high + EDGE_M) & (np.maximum(was, now) >= solid.low - EDGE_M), axis=1)
+            share = float(_enters(was[near], (now - was)[near], solid).min()) if near.any() else math.inf
+            if share <= 1:
+                found.append(end * (k - 1 + share) / count)
+                break
+            was = now
+    return found
+
+
+def _moved(solid: Solid, matrix: np.ndarray) -> Solid:
+    turn, shift = matrix[:3, :3], matrix[:3, 3]
+
+    def planes(rows: np.ndarray) -> np.ndarray:
+        normals = rows[..., :3] @ turn.T
+        return np.concatenate([normals, rows[..., 3:] + (normals @ shift)[..., None]], axis=-1)
+
+    row, at_mm, rotation, where = solid.spec
+    at = np.asarray(at_mm, float) / 1000
+    box = trimesh.transform_points(np.array(collision.corners(at - [*solid.half, 0.0], at + [*solid.half, solid.height])) @ rotation.T, matrix)
+    faces = planes(np.column_stack([solid.normals, solid.offsets]))
+    return dataclasses.replace(solid, centre=turn @ solid.centre + shift, normals=faces[:, :3], offsets=faces[:, 3], low=box.min(axis=0),
+                               high=box.max(axis=0), ends=planes(solid.ends), fans=planes(solid.fans),
+                               spec=(row, at_mm, turn @ rotation, where), wide=None if solid.wide is None else planes(solid.wide))
+
+
+def holds(drawn: trimesh.Trimesh | None, solid: Solid) -> bool:
+    if drawn is None or not len(drawn.faces):
+        return False
+    points, _ = _points(drawn, solid.low - NEAR_M, solid.high + NEAR_M)
+    return bool(len(points)) and float(_inside(points, solid).max()) >= -NEAR_M
+
+
+def travel(drawn: dict, joints: list[dict], seats: list[dict]) -> dict[str, list]:
+    found: dict[str, list] = {}
+    held = {seat["id"]: {body for body, shape in drawn.items() if holds(shape, seat["solids"][0])} for seat in seats}
+    for joint in joints:
+        shapes = [drawn[body] for body in joint["bodies"] if drawn.get(body) is not None]
+        shape = trimesh.util.concatenate(shapes) if shapes else None
+        for seat in seats:
+            if not held[seat["id"]] - set(joint["bodies"]):
+                continue
+            values = [v for solid in seat["solids"] for v in meets(shape, solid, joint, joint["ends"])]
+            for value in {max((v for v in values if v < 0), default=None), min((v for v in values if v > 0), default=None)} - {None}:
+                back = np.linalg.inv(_matrix(joint, value))
+                row = {"id": seat["id"], "joint": joint["name"], "at": value, "solids": [_moved(s, back) for s in seat["solids"]]}
+                for body in joint["bodies"]:
+                    found.setdefault(body, []).append(row)
+    return found
+
+
+def check(seats: list[dict], pieces: list[tuple[set, trimesh.Trimesh]], body_of: dict, carved: dict,
+          met: dict | None = None) -> list[dict]:
     rows = []
     for seat in seats:
         depth: dict[str, float] = {}
@@ -231,10 +380,20 @@ def check(seats: list[dict], pieces: list[tuple[set, trimesh.Trimesh]], body_of:
                     body = body_of[next(iter(leaves))]
                     depth[body] = max(depth.get(body, -math.inf), reach(mesh, solid))
         worst = max(depth, key=depth.get) if depth else None
+        reached: dict[tuple, float] = {}
+        for body, found in (met or {}).items():
+            for row in found:
+                near = [reach(mesh, solid) for leaves, mesh in pieces for solid in row["solids"]
+                        if row["id"] == seat["id"] and body_of[next(iter(leaves))] == body and _near(mesh, solid)]
+                if near:
+                    key = (row["joint"], round(row["at"], 9) + 0.0, body)
+                    reached[key] = max(reached.get(key, -math.inf), *near)
         rows.append({"id": seat["id"], "item": seat["item"], "riders": [s.item for s in seat["solids"][1:]],
                      "at_m": (seat["solids"][0].centre.round(9) + 0.0).tolist(),
                      "margin_m": MARGIN_M, "tolerance_m": TOLERANCE_M, "carved": carved.get(seat["id"], []),
                      "touching": sorted(b for b, d in depth.items() if abs(d) <= TOLERANCE_M),
                      "body": worst, "depth_m": None if worst is None else round(depth[worst], 9) + 0.0,
-                     "passed": worst is None or depth[worst] <= TOLERANCE_M})
+                     "passed": (worst is None or depth[worst] <= TOLERANCE_M) and all(d <= TOLERANCE_M for d in reached.values()),
+                     **({"met": [{"joint": joint, "at": at, "body": body, "depth_m": round(d, 9) + 0.0}
+                                 for (joint, at, body), d in sorted(reached.items())]} if reached else {})})
     return rows

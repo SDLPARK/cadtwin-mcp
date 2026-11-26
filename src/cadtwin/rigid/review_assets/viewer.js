@@ -16,7 +16,7 @@
     return m;
   }
 
-  function bodyPoses(THREE, bodies, joints, values, lifts, liftHeight) {
+  function bodyPoses(THREE, bodies, joints, values, lifts) {
     const byChild = {}, body = {}, poses = {};
     joints.forEach(function (j) { byChild[j.child] = j; });
     bodies.forEach(function (b) { body[b.name] = b; });
@@ -30,10 +30,7 @@
       let m = joint ? new THREE.Matrix4().multiplyMatrices(visit(joint.parent, depth + 1), jointMatrix(THREE, joint, q))
         : b.support && body[b.support] ? visit(b.support, depth + 1).clone() : new THREE.Matrix4();
       const lift = b.detachable && lifts[name];
-      if (lift) {
-        const v = Array.isArray(lift) ? lift : [0, 0, lift * liftHeight];
-        m = new THREE.Matrix4().makeTranslation(v[0], v[1], v[2]).multiply(m);
-      }
+      if (lift) m = new THREE.Matrix4().makeTranslation(lift[0], lift[1], lift[2]).multiply(m);
       poses[name] = m;
       return m;
     }
@@ -45,11 +42,10 @@
     module.exports = { jointMatrix: jointMatrix, bodyPoses: bodyPoses };
     return;
   }
-  window.CADTWIN_KINEMATICS = { jointMatrix: jointMatrix, bodyPoses: bodyPoses, decode: decode, geometry: geometry };
+  window.CADTWIN_KINEMATICS = { jointMatrix: jointMatrix, geometry: geometry };
 
   const D = window.CADTWIN_REVIEW;
   if (!D) return;
-  const CAPTURE = window.CADTWIN_CAPTURE || null;
   const $ = function (id) { return document.getElementById(id); };
   function el(tag, attrs, children) {
     const node = document.createElement(tag);
@@ -323,7 +319,6 @@
     if (!detachables.length) return list;
     return list.concat(MODE === "mark" ? [{ mark: detachables.slice(), seconds: SEGMENT }] : removalSteps());
   }
-  function duration(list) { return list.reduce(function (sum, step) { return sum + step.seconds; }, 0); }
   function stepAt(list, s) {
     for (let i = 0; i < list.length; i++) {
       if (s < list[i].seconds) return { index: i, phase: Math.max(s, 0) / list[i].seconds };
@@ -454,12 +449,12 @@
     const host = $("view");
     let renderer;
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: !!CAPTURE });
+      renderer = new THREE.WebGLRenderer({ antialias: true });
     } catch (e) {
       noView();
       return null;
     }
-    renderer.setPixelRatio(CAPTURE ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setClearColor(0xf3f5f8);
     host.insertBefore(renderer.domElement, host.firstChild);
     const scene = new THREE.Scene();
@@ -503,7 +498,6 @@
     if (box.isEmpty()) box.set(new THREE.Vector3(-0.1, -0.1, -0.1), new THREE.Vector3(0.1, 0.1, 0.1));
     const centre = box.getCenter(new THREE.Vector3());
     const size = Math.max(box.getSize(new THREE.Vector3()).length(), 1e-3);
-    const liftHeight = 0.25 * size;
 
     const axisGroups = movingJoints.map(function (j) {
       const group = new THREE.Group();
@@ -582,7 +576,7 @@
     }
 
     function pose() {
-      const poses = bodyPoses(THREE, D.bodies, D.joints, values, lifts, liftHeight);
+      const poses = bodyPoses(THREE, D.bodies, D.joints, values, lifts);
       Object.keys(groups).forEach(function (name) { groups[name].matrix.copy(poses[name]); groups[name].matrixWorldNeedsUpdate = true; });
       axisGroups.forEach(function (g) { g.matrix.copy(poses[g.userData.parent] || new THREE.Matrix4()); g.matrixWorldNeedsUpdate = true; });
       spaceGroups.forEach(function (g) { g.matrix.copy(poses[g.userData.body] || new THREE.Matrix4()); g.matrixWorldNeedsUpdate = true; });
@@ -669,14 +663,6 @@
 
     resize();
     requestAnimationFrame(loop);
-    if (CAPTURE) {
-      CAPTURE.attach({ THREE: THREE, D: D, el: el, $: $, bodyPoses: bodyPoses, groups: groups, camera: camera,
-        controls: controls, renderer: renderer, scene: scene, triad: triad, liftHeight: liftHeight, values: values,
-        lifts: lifts, steps: steps, applyStep: applyStep, SEGMENT: SEGMENT, duration: duration, stepAt: stepAt,
-        pose: pose, highlight: highlight, placeLabel: placeLabel,
-        clearFocus: function () { moving = null; selected = null; hovered = null; pulse = null; },
-        clean: function () { dirty = false; } });
-    }
     return { invalidate: invalidate, highlight: highlight, showSpaces: showSpaces, showMarks: showMarks };
   }
 

@@ -13,7 +13,9 @@ from ..jsonio import canonical, read_json, sha256_file, write_json
 from .contract import (
     DEFAULT_DENSITY,
     EVIDENCE_KINDS,
+    MOVING,
     UP_ROTATIONS,
+    joint_name,
     motion_step,
     record_version,
     resolve_contract,
@@ -40,7 +42,6 @@ UNKNOWN = "unknown"
 KINDS = ("choice", "number", "numbers", "confirm", "text", "steps")
 YES_NO = ["yes", "no"]
 ACTUATION = ["actuated", "passive"]
-MOVING = ("revolute", "continuous", "prismatic")
 SLOTS = {"answer": "", "text": "", "answered_by": "user"}
 NOTE = ("For each question write the value in `answer`; `text` is your own words, optional but recommended "
         "(kept as evidence). choice: one of `options`; confirm: \"yes\" or \"no\"; number: one number in "
@@ -84,12 +85,8 @@ def _parts(index: Index, leaves) -> dict:
     size = None
     if boxes and all(_bounded(b) for b in boxes):
         size = (np.max([b["max"] for b in boxes], 0) - np.min([b["min"] for b in boxes], 0)).round(6).tolist()
-    names = sorted({index.occurrences[leaf]["name"] or "?" for leaf in leaves})[:12]
+    names = sorted({index.occurrences[leaf]["name"] or "?" for leaf in leaves})[:SHOWN]
     return {"leaves": len(leaves), "leaf_names": names, "bbox_size_m": size}
-
-
-def _joint_name(row: dict) -> str:
-    return row.get("name") or f"{row.get('parent')}_{row.get('child')}"
 
 
 def _sign(row: dict) -> str:
@@ -145,10 +142,10 @@ def _keys(doc: dict, plan, index: Index) -> dict:
             keys["bodies"][body.name] = canonical([parts, row.get("status", "inferred"),
                                                    bool(row.get("detachable")), row.get("density_kg_m3"),
                                                    row.get("mass_kg")])
-    resolved, once = {j.name: j for j in plan.joints}, Counter(_joint_name(row) for row in joints)
+    resolved, once = {j.name: j for j in plan.joints}, Counter(joint_name(row) for row in joints)
     for row in joints:
-        joint, child = resolved.get(_joint_name(row)), keys["bodies"].get(row.get("child"))
-        if once[_joint_name(row)] == 1 and joint and child:
+        joint, child = resolved.get(joint_name(row)), keys["bodies"].get(row.get("child"))
+        if once[joint_name(row)] == 1 and joint and child:
             axis = None if joint.axis is None else (np.round(joint.axis, 6) + 0.0).tolist()
             limits = row.get("limits") or {}
             keys["joints"][joint.name] = canonical([
@@ -311,7 +308,7 @@ def generate(doc: dict, inventory: dict, earlier: dict | None = None, found: dic
             default_status, default_status, leaves(default), default, options=YES_NO)
     joints = doc.get("joints") or []
     for i, row in enumerate(joints):
-        name, kind, status = _joint_name(row), row.get("type"), row.get("status", "inferred")
+        name, kind, status = joint_name(row), row.get("type"), row.get("status", "inferred")
         context = {key: row.get(key) for key in ("type", "parent", "child", "axis", "origin_m")}
         unit = "m" if kind == "prismatic" else "rad"
         lead = row["mimic"] if isinstance(row.get("mimic"), dict) else None
@@ -381,7 +378,7 @@ def generate(doc: dict, inventory: dict, earlier: dict | None = None, found: dic
                 "Otherwise its mass and inertia are CAD volume x density, an assumption; with the mass the "
                 "inertia is scaled to it.", mass or None, state if mass else "pending", leaves(name), name, unit="kg")
     for i, row in enumerate(joints):
-        name, kind = _joint_name(row), row.get("type")
+        name, kind = joint_name(row), row.get("type")
         if kind not in MOVING or isinstance(row.get("mimic"), dict):
             continue
         context = {key: row.get(key) for key in ("type", "parent", "child", "axis", "origin_m")}
@@ -410,7 +407,7 @@ def generate(doc: dict, inventory: dict, earlier: dict | None = None, found: dic
                 "means no limit (full speed at once), not hardware data. A measured lower bound is an answer "
                 "too: say so in text.", limits.get("acceleration"), "pending" if limits.get("acceleration") is None else state, context, name,
                 unit="m/s^2" if kind == "prismatic" else "rad/s^2")
-    driven = [_joint_name(row) for row in joints if row.get("type") in MOVING and row.get("actuated") is not False
+    driven = [joint_name(row) for row in joints if row.get("type") in MOVING and row.get("actuated") is not False
               and not isinstance(row.get("mimic"), dict)]
     cycle = doc.get("motions") if isinstance(doc.get("motions"), dict) else None
     if driven and (cycle is None or (REVIEW and cycle.get("status") != "confirmed") or "motions" in force):
@@ -430,28 +427,26 @@ def generate(doc: dict, inventory: dict, earlier: dict | None = None, found: dic
         ask("defaults.density_kg_m3", "density", "/defaults/density_kg_m3", "number",
             "What is the density of the material of bodies without their own density or mass?",
             f"Masses and inertias are volume x density; without an answer {DEFAULT_DENSITY:g} kg/m^3 "
-            "(aluminium) is assumed.", None, "pending", {"bodies": unweighted[:12]}, unit="kg/m^3")
+            "(aluminium) is assumed.", None, "pending", {"bodies": unweighted[:SHOWN]}, unit="kg/m^3")
     return [q for q in _grouped(questions, doc, plan, index, earlier) if q["id"] not in answered]
 
 
-def stability_findings(inventory_path: Path, inventory: dict, doc: dict, cache=None) -> dict:
+def stability_findings(inventory_path: Path, inventory: dict, doc: dict) -> dict:
     from .build import geometry_cache
     from .stability import findings
 
-    own = cache is None
-    cache = cache or geometry_cache(Path(inventory_path), doc.get("visual"))
+    cache = geometry_cache(Path(inventory_path), doc.get("visual"))
     try:
         return findings(inventory, resolve_contract(doc, Index(inventory)), cache)
     finally:
-        if own:
-            cache.close()
+        cache.close()
 
 
 def _names(doc: dict) -> dict:
     bodies = [row.get("name") for row in doc.get("bodies") or []]
     default = doc.get("default_body")
     return {"bodies": bodies + ([default] if default and default not in bodies else []),
-            "joints": [_joint_name(row) for row in doc.get("joints") or []],
+            "joints": [joint_name(row) for row in doc.get("joints") or []],
             **({"splits": [row.get("name") for row in doc["splits"]]} if doc.get("splits") else {})}
 
 
@@ -594,17 +589,17 @@ def _checked(question: dict, row: dict, doc: dict):
     if kind == "steps":
         if not isinstance(answer, list) or not answer:
             raise ValueError("answer must be a non-empty list of steps {joint, to, start_s or after, wait_s}")
-        followers = {_joint_name(row): row["mimic"].get("joint") for row in doc.get("joints") or []
+        followers = {joint_name(row): row["mimic"].get("joint") for row in doc.get("joints") or []
                      if isinstance(row.get("mimic"), dict)}
-        moving = {_joint_name(row): row.get("limits") or {} for row in doc.get("joints") or []
-                  if row.get("type") in MOVING and _joint_name(row) not in followers}
-        orbits = [_joint_name(row) for row in doc.get("joints") or [] if row.get("type") == "orbit"]
+        moving = {joint_name(row): row.get("limits") or {} for row in doc.get("joints") or []
+                  if row.get("type") in MOVING and joint_name(row) not in followers}
+        orbits = [joint_name(row) for row in doc.get("joints") or [] if row.get("type") == "orbit"]
         return [motion_step(step, k, moving, followers, orbits) for k, step in enumerate(answer)]
     raise ValueError(f"question kind must be one of {KINDS}")
 
 
 def _find(rows, name: str) -> dict | None:
-    return next((row for row in rows or [] if _joint_name(row) == name), None)
+    return next((row for row in rows or [] if joint_name(row) == name), None)
 
 
 def _tokens(pointer: str) -> list[str]:
@@ -718,7 +713,7 @@ def _lead(rows: list, leader: dict, rule: str) -> None:
     limits = leader.get("limits") or {}
     for row in rows:
         m = row.get("mimic") if isinstance(row.get("mimic"), dict) else None
-        if not m or m.get("joint") != _joint_name(leader):
+        if not m or m.get("joint") != joint_name(leader):
             continue
         k, o, own = m.get("multiplier", 1.0), m.get("offset", 0.0), dict(row.get("limits") or {})
         if rule == "limits":
@@ -772,7 +767,7 @@ def _resolve(part: str, row: dict, known: dict, round_: int, earlier: dict) -> d
 
 
 def _about(question: dict, doc: dict) -> set:
-    joints = {_joint_name(row): row for row in doc.get("joints") or []}
+    joints = {joint_name(row): row for row in doc.get("joints") or []}
     if question.get("asked_by") == "mcp":
         table = _table(question)
         found = {(table, target) for target in _targets(question)} if table else set()
@@ -783,7 +778,7 @@ def _about(question: dict, doc: dict) -> set:
             tokens = str(op.get("path", "")).split("/")[1:3] if isinstance(op, dict) else []
             rows = doc.get(tokens[0]) if tokens and tokens[0] in ("bodies", "joints") else None
             if rows and len(tokens) == 2 and tokens[1].isdigit() and int(tokens[1]) < len(rows):
-                found.add((tokens[0], _joint_name(rows[int(tokens[1])])))
+                found.add((tokens[0], joint_name(rows[int(tokens[1])])))
     for table, name in list(found):
         if table == "joints" and name in joints:
             found |= {("bodies", joints[name].get("parent")), ("bodies", joints[name].get("child"))}

@@ -5,6 +5,7 @@ import time
 
 import numpy as np
 
+from .collision import corners
 from .contract import Plan
 from .removal import SAMPLES, TOLERANCE, _carried, _check, _matrix, _Piece, _supports
 
@@ -25,9 +26,7 @@ def _reach(bounds, axis: np.ndarray) -> float:
     if bounds is None:
         return 0.0
     low, high = np.asarray(bounds, float)
-    corners = np.array([[x, y, z] for x in (low[0], high[0]) for y in (low[1], high[1])
-                        for z in (low[2], high[2])])
-    return float(np.ptp(corners @ axis))
+    return float(np.ptp(np.array(corners(low, high)) @ axis))
 
 
 def default(kind: str, reach: float) -> dict:

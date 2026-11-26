@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 from fixtures import write_hinged_box
+from scipy.spatial.transform import Rotation
 from test_rigid import good_contract, make_inventory, plan_for, turned_contract
 
 from cadtwin.jsonio import read_json, write_json
@@ -17,9 +18,7 @@ from cadtwin.rigid.inventory import inventory_step
 from cadtwin.rigid.select import Index
 from cadtwin_eval import cli
 from cadtwin_eval.grouping import resolve_grouping
-from cadtwin_eval.review_video import render_video_page, simplified_visuals
 from cadtwin_eval.score import score
-from cadtwin_eval.urdf_check import _origin, check_urdf_spaces
 from cadtwin_eval.variants import VARIANTS, build_variants, make
 
 TRUTH = {"schema": "rigid_grouping.v1", "length_unit": "mm",
@@ -79,26 +78,11 @@ def test_ordinal_and_centre_identifiers_select_the_same_screw(inventory_path):
     assert result["leaf_accuracy"] == 1 and result["identifiers"]["methods"]["center"] == 1
 
 
-def test_truth_spaces_on_packages_and_foreign_urdf(inventory_path, tmp_path):
+def test_truth_spaces_on_packages(inventory_path, tmp_path):
     truth = good_contract(inventory_path)
-    results = build_variants(inventory_path, None, tmp_path / "pkg", ("contract", "single_hull"), doc=truth)
+    results = build_variants(inventory_path, None, tmp_path / "pkg", ("contract",), doc=truth)
     good = score(truth, truth, read_json(inventory_path), Path(results["contract"]["package_dir"]))
     assert good["truth_spaces_passed"] == 1
-    hull_dir, our_dir = Path(results["single_hull"]["package_dir"]), Path(results["contract"]["package_dir"])
-    hull = check_urdf_spaces([hull_dir / "base.urdf"], truth, read_json(inventory_path),
-                             read_json(hull_dir / "grouping.json"))
-    assert hull["status"] == "applied" and hull["void_blocked"] > 0
-    ours = check_urdf_spaces([our_dir / "base.urdf"], truth, read_json(inventory_path),
-                             read_json(our_dir / "grouping.json"))
-    assert ours["void_blocked"] == 0
-
-
-def test_foreign_urdf_in_millimetres_is_not_scored(inventory_path, tmp_path):
-    urdf = tmp_path / "mm.urdf"
-    urdf.write_text('<robot name="mm"><link name="b"><collision><origin xyz="50 40 10"/>'
-                    '<geometry><box size="100 80 20"/></geometry></collision></link></robot>', "utf-8")
-    result = check_urdf_spaces([urdf], good_contract(inventory_path), read_json(inventory_path))
-    assert result["status"] == "not_applied" and "unit mismatch" in result["reason"]
 
 
 def manifest(tmp_path, inventory_path):
@@ -114,17 +98,14 @@ def manifest(tmp_path, inventory_path):
     return write_json(tmp_path / "manifest.json", {
         "schema": "batch_manifest.v1", "defaults": {"variants": ["contract", "leaf_links", "single_hull"]},
         "models": [{"id": "own_box", "kind": "own", "step": "models/box.step",
-                    "contract": "models/box.contract.json", "truth": "models/box.truth.json",
-                    "source": {"url": "self-made"}},
-                   {"id": "pub_inch", "kind": "public", "step": "models/box_inch.step",
-                    "source": {"url": "https://example.org/box.step", "license": "CC-BY-4.0"}},
+                    "contract": "models/box.contract.json", "truth": "models/box.truth.json"},
+                   {"id": "pub_inch", "kind": "public", "step": "models/box_inch.step"},
                    {"id": "broken", "kind": "public", "step": "models/broken.step"}]})
 
 
-def test_batch_run_and_public_bundle(inventory_path, tmp_path):
+def test_batch_run(inventory_path, tmp_path):
     path = manifest(tmp_path, inventory_path)
-    assert cli.main(["run", str(path), "--out", str(tmp_path / "run"), "--public-bundle",
-                     str(tmp_path / "bundle")]) == 0
+    assert cli.main(["run", str(path), "--out", str(tmp_path / "run")]) == 0
     rows = list(csv.DictReader((tmp_path / "run" / "metrics.csv").open(encoding="utf-8")))
     by = {(r["model"], r["variant"]): r for r in rows}
     assert by[("own_box", "contract")]["status"] == "ok"
@@ -137,61 +118,6 @@ def test_batch_run_and_public_bundle(inventory_path, tmp_path):
     assert by[("own_box", "contract")]["code_commit"]
     assert (tmp_path / "run" / "review_index.html").is_file()
     assert (tmp_path / "run" / "own_box" / "contract" / "review" / "review.html").is_file()
-    bundle = sorted(p.relative_to(tmp_path / "bundle").as_posix() for p in (tmp_path / "bundle").rglob("*")
-                    if p.is_file())
-    geometry = (".step", ".stp", ".stl", ".obj", ".urdf", ".png", ".brep")
-    assert not [p for p in bundle if p.lower().endswith(geometry)]
-    assert "contracts/own_box/contract.json" in bundle and "scores/own_box.json" in bundle
-    sources = read_json(tmp_path / "bundle" / "sources.json")
-    assert {s["id"] for s in sources} == {"own_box", "pub_inch", "broken"}
-    assert all(len(s["step_sha256"]) == 64 for s in sources)
-
-
-def review_data(page: Path) -> dict:
-    text = page.with_name("review_data.js").read_text("utf-8")
-    assert text.startswith("window.CADTWIN_REVIEW = ")
-    return json.loads(text[text.index("{"):text.rindex("}") + 1])
-
-
-def test_vendor_parts_drawn_as_boxes(inventory_path, tmp_path):
-    result = build.build_package(inventory_path, good_contract(inventory_path), tmp_path / "box" / "contract")
-    page = Path(render_video_page(Path(result["package_dir"]), tmp_path / "page",
-                                  simplify=["iso 4762*"], credits=["Model: test box"], title="Hinged box"))
-    data = review_data(page)
-    assert (page.parent / "review_video.js").is_file() and 'id="v-title"' in page.read_text("utf-8")
-    assert [(s["body"], s["shape"], s["leaves"]) for s in data["simplified"]] == [("base", "box", 1)] * 4
-    assert data["simplified"][0]["size_mm"] == pytest.approx([3.0, 3.0, 8.0], abs=0.2)
-    assert data["credits"] == ["Model: test box"] and data["title"] == "Hinged box"
-    assert all(b["collision"] is None for b in data["bodies"])
-    plan, = data["removal"]["plans"]
-    assert (plan["body"], plan["support"], plan["direction"]) == ("sample", "base", [0, 0, 1])
-    assert round(plan["joint_state"]["lid_hinge"], 6) == 3.141593 and plan["distance"] > 0
-    assert not (Path(result["package_dir"]) / "review").exists()
-
-
-def test_part_decisions_are_counted_and_checked(inventory_path, tmp_path):
-    from cadtwin_eval import review_video
-    from cadtwin_eval.review_video import match_counts
-
-    result = build.build_package(inventory_path, good_contract(inventory_path), tmp_path / "box" / "contract")
-    package = Path(result["package_dir"])
-    counts = match_counts(package, read_json(package / "report.json"), ["ISO 4762*", "LID_ASSY", "nothing*"])
-    assert counts == {"ISO 4762*": 4, "LID_ASSY": 2, "nothing*": 0}
-    with pytest.raises(ValueError, match="action simplify or keep"):
-        review_video.record(package, tmp_path / "v.mp4", parts=[{"pattern": "ISO*", "action": "hide"}])
-    with pytest.raises(ValueError, match="extract or mark"):
-        review_video.record(package, tmp_path / "v.mp4", detachables="lift")
-
-
-def test_video_tools_are_found_or_named(monkeypatch, tmp_path):
-    from cadtwin_eval import review_video
-
-    fake = tmp_path / "ffmpeg.exe"
-    fake.write_bytes(b"")
-    monkeypatch.setenv("CADTWIN_FFMPEG", str(fake))
-    assert review_video.find_ffmpeg() == str(fake)
-    monkeypatch.setenv("CADTWIN_CHROME", str(fake))
-    assert review_video.find_chrome() == str(fake)
 
 
 def test_score_cli_writes_json(inventory_path, tmp_path):
@@ -200,23 +126,6 @@ def test_score_cli_writes_json(inventory_path, tmp_path):
     assert cli.main(["score", str(truth), str(result), "--inventory", inventory_path,
                      "--json", str(tmp_path / "score.json")]) == 0
     assert json.loads((tmp_path / "score.json").read_text("utf-8"))["pair_f1"] == 1
-
-
-def test_score_every_contract_version(inventory_path, tmp_path):
-    from cadtwin.rigid.contract import draft_contract
-
-    path = tmp_path / "contract.json"
-    write_json(path, draft_contract(read_json(inventory_path)))
-    record_version(path, "agent", "draft")
-    write_json(path, good_contract(inventory_path))
-    record_version(path, "agent", "after interview", ["Does the lid move?", "Is the sample removable?"])
-    truth = write_json(tmp_path / "truth.json", TRUTH)
-    assert cli.main(["score", str(truth), str(path), "--inventory", inventory_path, "--history",
-                     "--json", str(tmp_path / "curve.json")]) == 0
-    rows = read_json(tmp_path / "curve.json")["versions"]
-    assert [r["questions_so_far"] for r in rows] == [0, 2]
-    assert rows[0]["pair_recall"] == 1 and rows[0]["pair_precision"] < 1
-    assert rows[1]["leaf_accuracy"] == 1 and rows[1]["joints_found"] == 1
 
 
 def test_comparison_variants_seal_the_pocket(inventory_path, tmp_path):
@@ -243,6 +152,15 @@ def test_baselines_keep_every_other_plan_field(inventory_path):
         assert {b.collision["method"] for b in result.bodies.values()} == {method}
         assert result.omit == set() and len(plan.omit) == 4
     assert make(plan, "contract") is plan
+
+
+def _origin(element) -> np.ndarray:
+    matrix = np.eye(4)
+    if element is not None:
+        matrix[:3, 3] = [float(v) for v in element.get("xyz", "0 0 0").split()]
+        rpy = [float(v) for v in element.get("rpy", "0 0 0").split()]
+        matrix[:3, :3] = Rotation.from_euler("xyz", rpy).as_matrix()
+    return matrix
 
 
 def hinge_axis(package: Path) -> np.ndarray:
@@ -281,14 +199,9 @@ def test_a_y_up_model_gets_the_truth_results_of_its_z_up_twin(inventory_path, tm
         doc["bodies"][0]["collision"] = {"method": "convex_hull_per_solid"}
         package = Path(build.build_package(inventory, doc, tmp_path / side)["package_dir"])
         inventory = read_json(inventory)
-        urdf = check_urdf_spaces([package / "base.urdf"], doc, inventory,
-                                 read_json(package / "grouping.json"))
-        visuals, _ = simplified_visuals(package, read_json(package / "report.json"), ["LID*"])
-        found[side] = json.loads(json.dumps({
-            "score": score(doc, doc, inventory, package)["truth_spaces"], "urdf": urdf["spaces"],
-            "frame": urdf["frame_check"], "visuals": {k: v.tolist() for k, (v, _) in visuals.items()}}),
-            parse_float=lambda v: round(float(v), 9))
-    assert found["z"]["score"][0]["blocked"] > 0 and found["z"]["urdf"][0]["blocked"] > 0
+        found[side] = json.loads(json.dumps({"score": score(doc, doc, inventory, package)["truth_spaces"]}),
+                                 parse_float=lambda v: round(float(v), 9))
+    assert found["z"]["score"][0]["blocked"] > 0
     assert found["y"] == found["z"]
 
 

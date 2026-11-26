@@ -171,11 +171,12 @@ def rigid_build(inventory_path: str, contract_path: str, output_dir: str,
     Optional, for the review page: interview_dir (its questions, numbered as asked), revisions_path
     (JSON list of CAD changes {name, change, parts, note, estimate}) and compare_inventory_path.
     Optional seats_path: a JSON list of the items that stand in the device and are not drawn, in millimetres
-    in the STEP frame ({id, item, shape: cylinder | box, size_mm: [diameter, height] | [width, depth,
-    height], at_mm: the centre of the bottom face, riders: what stands on the item}). A collision piece
-    that reaches more than 0.01 mm into such an item, the joints as drawn, is cut back to 0.1 mm from it
-    (a piece that only touches it stays); report.json lists per seat what was cut (seats), and the job
-    fails when a piece still reaches in.
+    in the frame of the package (the STEP frame turned so that its up axis is +Z; the item upright along
+    +Z) ({id, item, shape: cylinder | box, size_mm: [diameter, height] | [width, depth, height], at_mm:
+    the centre of the bottom face, riders: what stands on the item}). A collision piece that reaches more
+    than 0.01 mm into such an item, the joints as drawn or where the travel of a joint first brings the
+    drawn shape of a body to the item, is cut back to 0.1 mm from it (a piece that only touches it stays);
+    report.json lists per seat what was cut (seats), and the job fails when a piece still reaches in.
     """
     try:
         extra = {key: str(_absolute(value, key)) for key, value in (

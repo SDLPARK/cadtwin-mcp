@@ -12,6 +12,7 @@ import numpy as np
 import trimesh
 
 from ..jsonio import read_json
+from .collision import corners
 from .removal import TOLERANCE, collision_files, removal_plans
 
 ASSETS = Path(__file__).with_name("review_assets")
@@ -136,9 +137,8 @@ def _interview(folder: Path, joints: list[dict], bodies: set) -> list[dict]:
 
 
 def _box(box: dict, rotation: np.ndarray) -> list:
-    corners = np.array([[x, y, z] for x in (box["min"][0], box["max"][0]) for y in (box["min"][1], box["max"][1])
-                        for z in (box["min"][2], box["max"][2])]) @ rotation.T
-    return [corners.min(0).round(6).tolist(), corners.max(0).round(6).tolist()]
+    turned = np.array(corners(box["min"], box["max"])) @ rotation.T
+    return [turned.min(0).round(6).tolist(), turned.max(0).round(6).tolist()]
 
 
 def _changes(extras: dict, rotation: np.ndarray) -> dict | None:
@@ -196,29 +196,21 @@ def _changes(extras: dict, rotation: np.ndarray) -> dict | None:
     return {"items": items, "compared": old is not None, "added": len(added), "removed": len(removed)}
 
 
-def review_data(package: Path, report: dict, visuals: dict | None = None,
-                show_collisions: bool = True, extras: dict | None = None) -> dict:
+def review_data(package: Path, report: dict, extras: dict | None = None) -> dict:
     bodies_in = report["bodies"]
-    collisions, total_visual = {}, 0
-    if visuals is not None:
-        visuals = dict(visuals)
-        total_visual = sum(len(faces) for _, faces in visuals.values())
-    else:
-        visuals = {}
-        for name, body in bodies_in.items():
-            origin = np.asarray(body["frame_origin_world_m"], float)
-            loaded = _load_mesh(package / "meshes" / f"{name}_visual.stl", origin)
-            if loaded:
-                visuals[name] = loaded
-                total_visual += len(loaded[1])
+    visuals, collisions, total_visual = {}, {}, 0
+    for name, body in bodies_in.items():
+        origin = np.asarray(body["frame_origin_world_m"], float)
+        loaded = _load_mesh(package / "meshes" / f"{name}_visual.stl", origin)
+        if loaded:
+            visuals[name] = loaded
+            total_visual += len(loaded[1])
     for name, (vertices, faces) in list(visuals.items()):
         quota = max(400, int(VISUAL_BUDGET * len(faces) / max(total_visual, 1)))
         visuals[name] = _mesh(*_decimate(vertices, faces, quota))
     pieces_total, pieces_shown, collision_triangles = 0, 0, 0
-    files = collision_files(package / "meshes") if show_collisions else {}
+    files = collision_files(package / "meshes")
     for name, body in bodies_in.items():
-        if not show_collisions:
-            break
         origin = np.asarray(body["frame_origin_world_m"], float)
         parts = []
         for path in files.get(name, []):
@@ -348,19 +340,18 @@ ol,ul{{margin:0;padding-left:20px}}li{{margin:2px 0}}li .muted{{font-size:12px}}
 """
 
 
-def write_page(out: Path, data: dict, page: str = PAGE, extra_assets: tuple = ()) -> str:
+def write_page(out: Path, data: dict) -> str:
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     (out / "review_data.js").write_text(f"window.CADTWIN_REVIEW = {json.dumps(data, ensure_ascii=False)};\n",
                                         encoding="utf-8")
-    for source in [ASSETS / name for name in ASSET_FILES] + [Path(p) for p in extra_assets]:
-        shutil.copyfile(source, out / source.name)
+    for name in ASSET_FILES:
+        shutil.copyfile(ASSETS / name, out / name)
     path = out / "review.html"
-    path.write_text(page.format(title=html.escape(f"Review: {data['package']}")), encoding="utf-8")
+    path.write_text(PAGE.format(title=html.escape(f"Review: {data['package']}")), encoding="utf-8")
     return str(path)
 
 
-def render_package(package_dir: Path, out_dir: Path | None = None, extras: dict | None = None) -> str:
+def render_package(package_dir: Path, extras: dict | None = None) -> str:
     package = Path(package_dir)
-    out = Path(out_dir) if out_dir else package / "review"
-    return write_page(out, review_data(package, read_json(package / "report.json"), extras=extras))
+    return write_page(package / "review", review_data(package, read_json(package / "report.json"), extras))

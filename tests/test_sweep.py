@@ -6,7 +6,7 @@ from test_couple import jaws
 from test_rigid import good_contract, make_inventory
 
 from cadtwin.jsonio import read_json
-from cadtwin.provenance import assumed_values, count_values
+from cadtwin.provenance import count_values
 from cadtwin.rigid import build
 
 SAID = {"kind": "interview", "text": "said"}
@@ -122,12 +122,6 @@ def test_the_marks_are_counted_per_joint_and_body(hinge_report):
     assert counts["joints"] == {"lid_hinge": {"confirmed": 0, "inferred": 1, "assumed": 5, "unknown": 1}}
     one = {"confirmed": 0, "inferred": 0, "assumed": 1, "unknown": 0}
     assert counts["bodies"] == {"base": one, "lid": one, "sample": one}
-    rows = assumed_values(hinge_report)
-    assert [(r["kind"], r["owner"], r["key"]) for r in rows] == [
-        ("joint", "lid_hinge", "upper"), ("joint", "lid_hinge", "home"), ("joint", "lid_hinge", "effort"),
-        ("joint", "lid_hinge", "velocity"), ("joint", "lid_hinge", "acceleration"),
-        ("body", "base", "mass_kg"), ("body", "lid", "mass_kg"), ("body", "sample", "mass_kg")]
-    assert all(set(r) == {"owner", "kind", "key", "value", "basis"} and r["basis"] for r in rows)
 
 
 def test_answered_values_count_as_confirmed(inventory_path, tmp_path):

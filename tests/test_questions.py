@@ -725,12 +725,12 @@ def test_a_value_that_is_there_is_asked_again_to_be_changed(inventory_path, tmp_
     assert (hinge["limits"]["upper"], hinge["limits"]["effort"]) == (1.2, 2.0)
     assert hinge["evidence"][-1] == {"kind": "design", "ref": "joints[lid_hinge].limits", "text": "filled in without the person",
                                      "basis": "assumed"}
-    assert couple.row_basis(hinge["evidence"], (".limits",)) == ("assumed", "a value filled in without the person")
+    assert couple.row_source(hinge["evidence"], (".limits",)) == ("assumed", "assumption", "a value filled in without the person")
     write_interview(inventory_path, contract, tmp_path / "t", reopen="=limits")
     fill(tmp_path / "t", {"joints[lid_hinge].limits": ([0.0, 1.3], "measured")})
     assert apply_interview(inventory_path, contract, tmp_path / "t")["applied"] == 1
     hinge = read_json(contract)["joints"][0]
-    assert hinge["limits"]["upper"] == 1.3 and couple.row_basis(hinge["evidence"], (".limits",)) == ("source", "the person's answer")
+    assert hinge["limits"]["upper"] == 1.3 and couple.row_source(hinge["evidence"], (".limits",)) == ("source", "interview", "the person's answer")
 
 
 def test_contract_checks_motions(inventory_path):

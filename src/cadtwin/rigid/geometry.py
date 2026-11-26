@@ -259,7 +259,7 @@ class GeometryCache:
         self.face_timeout = _seconds(face_timeout, "CADTWIN_FACE_TIMEOUT_S", "30")
         self.decompose_timeout = _seconds(decompose_timeout, "CADTWIN_DECOMPOSE_TIMEOUT_S", "1800")
         self.workers = max(1, decompose_workers or int(os.environ.get("CADTWIN_COACD_WORKERS", "4")))
-        self.cache_dir, self.cache_hits = cache_dir(), 0
+        self.cache_dir = cache_dir()
         self._parts: dict[str, PartGeometry] = {}
         self._pieces: dict[str, Decomposition] = {}
         self.batch_seconds: list[float] = []
@@ -301,7 +301,6 @@ class GeometryCache:
                     results[task] = (stored, None, 0.0, None)
                     hits.add(task)
                     tasks.remove(task)
-            self.cache_hits += len(hits)
         busy: dict[_Worker, tuple] = {}
         idle: list[_Worker] = []
         started = time.monotonic()

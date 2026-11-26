@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 
 from ..jsonio import read_json, write_json
-from .contract import MOVING, record_version
+from .contract import MOVING, joint_name, record_version
 
 DOCUMENTS = "documents.json"
 DENSITIES = (
@@ -24,10 +24,6 @@ ORDER = ("assumed", "calculated", "estimate", "source")
 
 def _norm(text) -> str:
     return "".join(ch for ch in str(text).lower() if ch.isalnum())
-
-
-def _name(row: dict) -> str:
-    return row.get("name") or f"{row.get('parent')}_{row.get('child')}"
 
 
 def _plain(text) -> str:
@@ -55,7 +51,7 @@ def motions(documents: dict) -> dict:
 def joints_of(rows: list, named: dict) -> dict:
     rows = [r for r in rows or [] if isinstance(r, dict)]
     keys = {_norm(name): name for name in named}
-    found = {keys[_norm(_name(r))]: r for r in rows if _norm(_name(r)) in keys}
+    found = {keys[_norm(joint_name(r))]: r for r in rows if _norm(joint_name(r)) in keys}
     taken = {id(r) for r in found.values()}
     for row in rows:
         cited = [keys.get(_norm(e.get("ref"))) for e in row.get("evidence") or []
@@ -92,7 +88,7 @@ def mimic_for(lead: dict, follow: dict, lead_row: dict, follow_row: dict) -> dic
     k = (ours[1] - ours[0]) / (theirs[1] - theirs[0]) if ours and theirs else 1.0
     o = ours[0] - k * theirs[0] if ours and theirs else 0.0
     s_lead, s_follow = _sign(lead_row, lead), _sign(follow_row, follow)
-    return {"joint": _name(lead_row), "multiplier": round(s_follow * s_lead * k, 9), "offset": round(s_follow * o, 9) + 0.0}
+    return {"joint": joint_name(lead_row), "multiplier": round(s_follow * s_lead * k, 9), "offset": round(s_follow * o, 9) + 0.0}
 
 
 def _cite(motion: dict, what: str) -> dict:
@@ -114,11 +110,11 @@ def apply(doc: dict, documents: dict) -> list[str]:
         if lead is not None and lead is not row and row.get("mimic") is None and not isinstance(lead.get("mimic"), dict) \
                 and row.get("type") in MOVING and lead.get("type") in MOVING:
             row["mimic"] = mimic_for(named[first], motion, lead, row)
-            notes.append(f"{_name(row)} follows {_name(lead)} (x {row['mimic']['multiplier']:g}, + {row['mimic']['offset']:g})")
+            notes.append(f"{joint_name(row)} follows {joint_name(lead)} (x {row['mimic']['multiplier']:g}, + {row['mimic']['offset']:g})")
         radius, hz = motion.get("radius_m"), motion.get("frequency_hz")
         if motion.get("type") == "orbit" and row.get("type") == "fixed" and all(isinstance(v, (int, float)) and v > 0 for v in (radius, hz)):
             row.update(type="orbit", orbit={"radius_m": radius, "frequency_hz": hz}, axis=row.get("axis") or motion.get("axis") or [0, 0, 1])
-            notes.append(f"{_name(row)} is an orbit of {radius * 1000:g} mm at {hz:g} Hz")
+            notes.append(f"{joint_name(row)} is an orbit of {radius * 1000:g} mm at {hz:g} Hz")
         drive = motion.get("drive") if isinstance(motion.get("drive"), dict) else {}
         limits = row.get("limits") if isinstance(row.get("limits"), dict) else {}
         new = {k: drive[k] for k in ("effort", "velocity") if limits.get(k) is None and isinstance(drive.get(k), (int, float)) and drive[k] > 0}
@@ -126,7 +122,7 @@ def apply(doc: dict, documents: dict) -> list[str]:
             row["limits"] = {**limits, **new}
             said = ", ".join(f"{k} {v:g} {drive.get(k + '_unit') or ''}".strip() for k, v in new.items())
             row["evidence"] = [*(row.get("evidence") or []), _cite(motion, f"the drive of '{name}' in the CAD record: {said}")]
-            notes.append(f"{_name(row)}: {said} from the drive of the record")
+            notes.append(f"{joint_name(row)}: {said} from the drive of the record")
     return notes
 
 
@@ -139,8 +135,8 @@ def missing(doc: dict, documents: dict) -> list[str]:
             if row is None or rows.get(lead) is None:
                 out.append(_plain(f"coupling: {name} moves with {lead} in the CAD record, and "
                                   f"{name if row is None else lead} has no joint of its own"))
-            elif row.get("mimic") is not False and (row.get("mimic") or {}).get("joint") != _name(rows[lead]):
-                out.append(_plain(f"coupling: joint {_name(row)} must follow {_name(rows[lead])} (mimic)"))
+            elif row.get("mimic") is not False and (row.get("mimic") or {}).get("joint") != joint_name(rows[lead]):
+                out.append(_plain(f"coupling: joint {joint_name(row)} must follow {joint_name(rows[lead])} (mimic)"))
         if motion.get("type") == "orbit" and (row is None or row.get("type") != "orbit"):
             out.append(_plain(f"orbit: {name} is an orbit in the CAD record and has no joint of type orbit"))
     return out
@@ -160,7 +156,7 @@ def apply_file(contract_path: Path, documents_path: Path | str | None = None) ->
 
 
 def part_facts(documents: dict) -> dict:
-    rows = (documents or {}).get("parts") or [{**m, "bought": m.get("from_data_sheet")} for m in (documents or {}).get("masses") or []]
+    rows = (documents or {}).get("parts") or []
     return {r["part"]: r for r in rows if isinstance(r, dict) and r.get("part")}
 
 
@@ -199,8 +195,3 @@ def row_source(evidence, refs: tuple) -> tuple | None:
         best = next((e for e in cited if e.get("basis") == "source"), cited[0])
         return ("source" if best.get("basis") == "source" else "estimate"), "document", f"the documents ({best.get('ref') or 'no reference'})"
     return None
-
-
-def row_basis(evidence, refs: tuple) -> tuple | None:
-    found = row_source(evidence, refs)
-    return None if found is None else (found[0], found[2])

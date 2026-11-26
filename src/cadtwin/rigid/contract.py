@@ -153,10 +153,14 @@ def _evidence_errors(evidence) -> list[str]:
     return []
 
 
+def joint_name(row: dict) -> str:
+    return row.get("name") or f"{row.get('parent')}_{row.get('child')}"
+
+
 def _joints(plan: Plan, rows: list, unit: float, require_evidence: bool) -> None:
     names, parents = set(), {}
     for row in rows or []:
-        name = row.get("name") or f"{row.get('parent')}_{row.get('child')}"
+        name = joint_name(row)
         errors: list[str] = []
         kind = row.get("type")
         if kind not in JOINT_TYPES:

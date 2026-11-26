@@ -31,13 +31,6 @@ def count_values(report: dict) -> dict:
     return {"total": total, "joints": joints, "bodies": bodies}
 
 
-def assumed_values(report: dict) -> list[dict]:
-    owners = [("joint", j["name"], j) for j in report.get("joints") or []]
-    owners += [("body", name, b) for name, b in (report.get("bodies") or {}).items()]
-    return [{"owner": name, "kind": kind, "key": key, "value": v["value"], "basis": v["basis"]}
-            for kind, name, row in owners for key, v in (row.get("values") or {}).items() if v["status"] == "assumed"]
-
-
 def _git(*args: str) -> str | None:
     root = Path(__file__).resolve().parents[2]
     if not any((p / ".git").exists() for p in (root, root.parent)):

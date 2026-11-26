@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import json
 import math
 from collections import Counter
 from pathlib import Path
@@ -12,7 +11,7 @@ from scipy.optimize import linear_sum_assignment
 from cadtwin.jsonio import read_json
 from cadtwin.rigid import spaces
 from cadtwin.rigid.build import turned_spec
-from cadtwin.rigid.contract import Plan, history_paths
+from cadtwin.rigid.contract import Plan
 from cadtwin.rigid.select import Index
 
 from .grouping import resolve
@@ -127,25 +126,6 @@ def package_space_checks(truth: Plan, result: Plan, package_dir: Path) -> list[d
             mesh.apply_translation(origin)
             pieces.append((leaves, mesh))
     return [spaces.check(turned_spec(space, rotation), pieces) for space in truth.spaces]
-
-
-def score_history(truth_doc: dict, contract_path: Path, inventory: dict) -> list[dict]:
-    history, log = history_paths(Path(contract_path))
-    entries = [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines() if line.strip()] \
-        if log.is_file() else []
-    rows = []
-    for snapshot in sorted(history.glob("v*.json")):
-        version = int(snapshot.stem[1:])
-        made = next((e for e in entries if e["version"] == version and e["new_version"]), {})
-        result = score(truth_doc, read_json(snapshot), inventory)
-        rows.append({"version": version, "actor": made.get("actor"), "time": made.get("time"),
-                     "questions_so_far": sum(len(e["questions"]) for e in entries if e["version"] <= version),
-                     **{key: result[key] for key in (
-                         "leaf_accuracy", "pair_f1", "pair_precision", "pair_recall", "body_count_difference",
-                         "joints_found", "joints_missing", "joints_extra", "joint_type_equal",
-                         "axis_error_deg_max", "origin_to_axis_m_max", "detachable_found")},
-                     "unmatched_identifiers": result["identifiers"]["unmatched"]})
-    return rows
 
 
 def score(truth_doc: dict, result_doc: dict, inventory: dict, package_dir: Path | None = None) -> dict:

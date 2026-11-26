@@ -4,15 +4,13 @@ import json
 from pathlib import Path
 
 from cadtwin.jsonio import read_json
-from .isaac_package import copy_package, finish, new_job, usd_name
 
+from .isaac_package import copy_package, finish, new_job, usd_name
 from .metrics import write_csv
 
 TEST_VALUES = "test values, not actuator data"
 DEFAULTS = {"physics_hz": 120, "settle_seconds": 2.0, "repeats": 3, "warmup": True, "entry_timeout_s": 1800,
-            "unstable_m": 0.5, "importer": {}, "visuals": True,
-            "drive": {"stiffness": 1.0e5, "damping": 1.0e4, "max_force": 1.0e6, "basis": TEST_VALUES},
-            "static_drive_hold": True,
+            "unstable_m": 0.5, "importer": {}, "visuals": True, "static_drive_hold": True,
             "drive_hold_gains": {"angular_stiffness": 1.0e5, "angular_damping": 1.0e4,
                                  "linear_stiffness": 1.0e7, "linear_damping": 1.0e5, "max_force": 1.0e6,
                                  "units": "USD drive: angular per degree, linear per metre",

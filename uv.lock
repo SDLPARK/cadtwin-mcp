@@ -138,9 +138,6 @@ dev = [
     { name = "pytest-asyncio" },
     { name = "ruff" },
 ]
-eval = [
-    { name = "websockets" },
-]
 web = [
     { name = "pypdf" },
 ]
@@ -161,7 +158,6 @@ requires-dist = [
     { name = "ruff", marker = "extra == 'dev'", specifier = "==0.14.0" },
     { name = "scipy", specifier = "==1.18.1" },
     { name = "trimesh", marker = "extra == 'cad'", specifier = "==5.1.0" },
-    { name = "websockets", marker = "extra == 'eval'", specifier = "==17.2" },
 ]
 provides-extras = ["cad", "eval", "web", "dev"]
 

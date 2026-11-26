@@ -1,9 +1,10 @@
+import json
 import math
 
 import numpy as np
 import pytest
 import trimesh
-from test_rigid import good_contract
+from test_rigid import good_contract, make_inventory, numbers, turned_contract
 
 from cadtwin.jsonio import read_json, write_json
 from cadtwin.rigid import build, collision, seats
@@ -12,6 +13,7 @@ from cadtwin.rigid.contract import UP_ROTATIONS, ContractError
 AT = np.array([0.05, 0.04, 0.02])
 RADIUS, HEIGHT, HOLE, DEPTH = 0.014, 0.061, 0.0145, 0.010
 TUBE = {"id": "S1", "item": "tube", "shape": "cylinder", "size_mm": [28, 61], "at_mm": [50, 40, 20]}
+FLOOR = collision.box(AT - [0.05, 0.05, 0.02], AT + [0.05, 0.05, 0.0])
 
 
 def tube():
@@ -150,8 +152,88 @@ def test_seat_rows_are_checked(change, message):
         seats.resolve([TUBE, TUBE], np.eye(3))
 
 
-def sealed(inventory_path, drawn_item: bool) -> dict:
+def test_a_pusher_is_cut_where_its_travel_brings_it_to_the_item():
+    found, item = tube()
+    slide = {"name": "push", "type": "prismatic", "axis": np.array([-1.0, 0.0, 0.0]), "origin": None, "ends": (0.0, 0.009)}
+    turn = np.linspace(-math.pi / 6, math.pi / 6, 61)
+    away = AT + [0.005, 0.0, 0.0]
+    pad = trimesh.util.concatenate([collision.hull(away + [[r * math.cos(t), r * math.sin(t), z] for z in (0.02, 0.04) for t in span
+                                                         for r in (RADIUS, RADIUS + 0.02)]) for span in zip(turn[:-1], turn[1:], strict=True)])
+    bridge = collision.hull(pad.vertices)
+    assert seats.meets(pad, item, slide, slide["ends"]) == pytest.approx([0.005], abs=2e-6)
+    assert seats.carve([({"p"}, bridge)], found) == ([({"p"}, bridge)], {})
+    met = seats.travel({"pad": pad, "rod": None, "base": FLOOR}, [{**slide, "bodies": ["pad", "rod"]}], found)
+    assert sorted(met) == ["pad", "rod"] and met["pad"] is not met["rod"] and met["pad"] == met["rod"]
+    row = met["pad"][0]
+    assert (len(met["pad"]), row["id"], row["joint"]) == (1, "S1", "push") and row["at"] == pytest.approx(0.005, abs=2e-6)
+    sagitta = RADIUS * (1 - math.cos(math.pi / 6))
+    assert seats.reach(bridge, row["solids"][0]) == pytest.approx(sagitta, abs=5e-6) and seats.reach(bridge, item) < -0.003
+    cut, record = seats.carve([({"p"}, bridge)], [{"id": "S1", "solids": [row["solids"][0]]}], drop=True)
+    assert record["S1"]["pieces"] == 1 and record["S1"]["depth_m"] == pytest.approx(sagitta, abs=5e-6)
+    assert max(seats.reach(mesh, row["solids"][0]) for _, mesh in cut) == pytest.approx(-seats.MARGIN_M, abs=1e-7)
+    assert sum(mesh.volume for _, mesh in cut) > 0.9 * bridge.volume
+    there = [mesh.copy().apply_translation([-row["at"], 0, 0]) for _, mesh in cut]
+    assert max(seats.reach(mesh, item) for mesh in there) == pytest.approx(-seats.MARGIN_M, abs=1e-7)
+    assert not touched(there, surface(0.045))
+    result = seats.check(found, cut, {"p": "pad"}, {"S1": [{"body": "pad", "joint": "push", **record["S1"]}]}, {"pad": met["pad"]})[0]
+    assert result["passed"] and result["body"] is None and result["met"] == [
+        {"joint": "push", "at": pytest.approx(0.005, abs=2e-6), "body": "pad", "depth_m": pytest.approx(-seats.MARGIN_M, abs=1e-7)}]
+    failed = seats.check(found, [({"p"}, bridge)], {"p": "pad"}, {}, {"pad": met["pad"]})[0]
+    assert not failed["passed"] and failed["met"][0]["depth_m"] == pytest.approx(sagitta, abs=5e-6)
+    flat = collision.box(AT + [RADIUS + 0.0055, -0.03, 0.0015], AT + [RADIUS + 0.0095, 0.03, 0.024])
+    assert seats.meets(flat, item, slide, slide["ends"]) == pytest.approx([0.0055], abs=2e-6)
+    met = seats.travel({"pad": flat, "base": FLOOR}, [{**slide, "bodies": ["pad"]}], found)
+    cut, record = seats.carve([({"p"}, flat)], [{"id": "S1", "solids": [*met["pad"][0]["solids"]]}], drop=True)
+    assert cut[0][1] is flat and record == {}
+    assert seats.check(found, cut, {"p": "pad"}, {}, met)[0]["met"][0]["depth_m"] == pytest.approx(0.0, abs=2e-6)
+    assert seats.meets(flat, item, slide, (0.0, 0.005)) == []
+    assert seats.meets(flat, item, slide, (-0.009, 0.0)) == [] and seats.meets(None, item, slide, slide["ends"]) == []
+    lift = {"name": "lift", "type": "prismatic", "axis": np.array([0.0, 0.0, 1.0]), "origin": None, "ends": (-0.004, 0.01)}
+    assert seats.meets(FLOOR, item, lift, lift["ends"]) == []
+    low = FLOOR.copy().apply_translation([0, 0, -0.003])
+    assert seats.meets(low, item, lift, lift["ends"]) == pytest.approx([0.003], abs=1e-6)
+    assert seats.travel({"table": low, "pad": flat}, [{**lift, "bodies": ["table", "pad"]}], found) == {}
+    assert seats.holds(FLOOR, item) and not seats.holds(low, item) and not seats.holds(None, item)
+    inside = collision.box(AT + [-0.002, -0.002, 0.03], AT + [0.002, 0.002, 0.034])
+    kept, record = seats.carve([({"p"}, inside)], found, drop=True)
+    assert kept == [] and record["S1"]["pieces_left"] == 0 and seats.carve([({"p"}, inside)], found)[0][0][1] is inside
+
+
+def test_a_seat_with_a_rider_is_met_once_where_the_first_of_them_is_met():
+    capped = seats.resolve([{**TUBE, "riders": [{"item": "cap", "shape": "cylinder", "size_mm": [40, 5], "at_mm": [0, 0, 61]}]}], np.eye(3))
+    slide = {"name": "push", "type": "prismatic", "axis": np.array([-1.0, 0.0, 0.0]), "origin": None, "ends": (-0.002, 0.02)}
+    flat = collision.box(AT + [0.025, -0.03, 0.03], AT + [0.03, 0.03, 0.07])
+    met = seats.travel({"pad": flat, "base": FLOOR}, [{**slide, "bodies": ["pad"]}], capped)["pad"]
+    assert len(met) == 1 and met[0]["at"] == pytest.approx(0.005, abs=2e-6) and len(met[0]["solids"]) == 2
+    tube_there, cap_there = met[0]["solids"]
+    assert seats.reach(flat, cap_there) == pytest.approx(0.0, abs=2e-6) and seats.reach(flat, tube_there) == pytest.approx(-0.006, abs=2e-6)
+
+
+def test_a_bar_that_turns_onto_the_item_is_followed_to_where_it_touches():
+    found, item = tube()
+    pivot, reach = AT - [0.05, 0.0, 0.0], 0.05
+    hinge = {"name": "swing", "type": "revolute", "axis": np.array([0.0, 0.0, 1.0]), "origin": pivot, "ends": (-0.6, 0.3)}
+    start = math.radians(40)
+    spin = np.array([[math.cos(start), -math.sin(start), 0.0], [math.sin(start), math.cos(start), 0.0], [0.0, 0.0, 1.0]])
+    bar = collision.hull(pivot + collision.box([0.0, 0.0, 0.02], [0.08, 0.01, 0.04]).vertices @ spin.T)
+    value = math.asin(RADIUS / reach) - start
+    assert seats.meets(bar, item, hinge, hinge["ends"]) == pytest.approx([value], abs=5e-5)
+    assert seats.meets(bar, item, hinge, (0.0, 0.3)) == [] and seats.meets(bar, item, hinge, (-0.3, 0.0)) == []
+    bulge = collision.hull(np.vstack([bar.vertices, pivot + np.array([[0.048, -0.002, 0.03]]) @ spin.T]))
+    met = seats.travel({"bar": bar, "base": FLOOR}, [{**hinge, "bodies": ["bar"]}], found)["bar"]
+    assert len(met) == 1 and met[0]["at"] == pytest.approx(value, abs=5e-5)
+    cut, record = seats.carve([({"b"}, bar), ({"b"}, bulge)], [{"id": "S1", "solids": [*met[0]["solids"]]}], drop=True)
+    assert cut[0][1] is bar and record["S1"]["pieces"] == 1 and record["S1"]["depth_m"] == pytest.approx(0.002, abs=5e-5)
+    turned = seats._matrix(hinge, met[0]["at"])
+    there = [mesh.copy().apply_transform(turned) for _, mesh in cut]
+    assert seats.reach(there[0], item) == pytest.approx(0.0, abs=5e-6)
+    assert max(seats.reach(mesh, item) for mesh in there[1:]) == pytest.approx(-seats.MARGIN_M, abs=1e-6)
+
+
+def sealed(inventory_path, drawn_item: bool, up: str | None = None) -> dict:
     doc = good_contract(inventory_path)
+    if up:
+        doc = turned_contract(doc, up)
     doc["collision"]["default"] = "convex_hull_per_solid"
     if not drawn_item:
         doc["bodies"][0].pop("collision")
@@ -221,6 +303,48 @@ def test_a_drawn_item_in_its_seat_fails_the_package(inventory_path, tmp_path):
         build.run_job({"inventory_path": inventory_path, "contract_path": str(contract_path), "review": False,
                        "output_dir": str(tmp_path / "none"), "seats_path": str(tmp_path / "missing.json")},
                       lambda _: None)
+
+
+def test_seats_stand_in_the_frame_of_the_package_whatever_the_up_axis_of_the_step(inventory_path, tmp_path):
+    turned = make_inventory(tmp_path / "y_up", up="+Y")
+    seats_path = write_json(tmp_path / "seats.json", [
+        {"id": "S1", "item": "I01", "shape": "cylinder", "size_mm": [28, 15], "at_mm": [50, 40, 5]}])
+    for name, inventory, up in (("z", inventory_path, None), ("y", turned, "+Y")):
+        contract_path = write_json(tmp_path / f"{name}.json", sealed(inventory, drawn_item=False, up=up))
+        build.run_job({"inventory_path": inventory, "contract_path": str(contract_path), "review": False,
+                       "output_dir": str(tmp_path / name), "seats_path": str(seats_path)}, lambda _: None)
+    z, y = (read_json(tmp_path / name / "contract" / "report.json") for name in ("z", "y"))
+    assert y["up_axis"]["axis"] == "+Y" and y["checks_passed"] and y["seats"][0]["at_m"] == [0.05, 0.04, 0.005]
+    assert y["seats"][0]["carved"][0]["body"] == "base" and y["seats"][0]["touching"] == ["base", "lid"]
+
+    def rounded(value):
+        return json.loads(json.dumps(value), parse_float=lambda v: round(float(v), 8))
+
+    assert rounded(z["seats"]) == rounded(y["seats"]) and rounded(z["bodies"]["base"]) == rounded(y["bodies"]["base"])
+    files = sorted(p.name for p in (tmp_path / "z" / "contract" / "meshes").iterdir())
+    assert files == sorted(p.name for p in (tmp_path / "y" / "contract" / "meshes").iterdir())
+    for name in files:
+        assert numbers(tmp_path / "z" / "contract" / "meshes" / name) == pytest.approx(
+            numbers(tmp_path / "y" / "contract" / "meshes" / name), abs=1e-8), name
+
+
+def test_the_build_follows_a_lid_down_to_its_item(inventory_path, tmp_path):
+    doc = good_contract(inventory_path)
+    doc["bodies"] = [body for body in doc["bodies"] if body["name"] != "sample"]
+    doc["excluded"] = [{"select": [{"name": "SAMPLE"}], "reason": "the item of the seat, not a part"}]
+    doc["joints"][0]["limits"] = {"lower": -0.3, "upper": 1.0}
+    contract_path = write_json(tmp_path / "contract.json", doc)
+    seats_path = write_json(tmp_path / "seats.json", [
+        {"id": "S1", "item": "I01", "shape": "cylinder", "size_mm": [28, 10], "at_mm": [50, 40, 5]}])
+    build.run_job({"inventory_path": inventory_path, "contract_path": str(contract_path), "review": False,
+                   "output_dir": str(tmp_path / "out"), "seats_path": str(seats_path)}, lambda _: None)
+    report = read_json(tmp_path / "out" / "contract" / "report.json")
+    seat = report["seats"][0]
+    value = -(math.atan2(10, 54) - math.asin(5 / math.hypot(54, 10)))
+    assert seat["passed"] and seat["touching"] == ["base"] and all("joint" not in row for row in seat["carved"])
+    assert seat["met"] == [{"joint": "lid_hinge", "at": pytest.approx(value, abs=1e-4), "body": "lid",
+                            "depth_m": pytest.approx(0.0, abs=5e-6)}]
+    assert not any("where its joint" in text for text in report["assumptions"])
 
 
 def drawn_pocket(hole):

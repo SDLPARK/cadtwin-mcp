@@ -45,7 +45,7 @@ def resolve_grouping(doc: dict, index: Index) -> Plan:
     return plan
 
 
-def resolve(doc: dict, index: Index, step_sha256: str | None = None) -> Plan:
+def resolve(doc: dict, index: Index) -> Plan:
     if doc.get("schema") == GROUPING_SCHEMA:
         return resolve_grouping(doc, index)
-    return resolve_contract(doc, index, step_sha256)
+    return resolve_contract(doc, index)

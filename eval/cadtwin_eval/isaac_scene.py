@@ -15,7 +15,7 @@ JOB = json.loads(JOB_PATH.read_text(encoding="utf-8"))
 OUT = Path(args.out).resolve()
 OUT.mkdir(parents=True, exist_ok=True)
 STARTED = time.monotonic()
-SETTINGS = ("physics_hz", "settle_seconds", "repeats", "importer", "drive", "visuals", "static_drive_hold",
+SETTINGS = ("physics_hz", "settle_seconds", "repeats", "importer", "visuals", "static_drive_hold",
             "drive_hold_gains")
 RESULT = {"schema": "isaac_result.v1", "job": JOB.get("name"), "mode": JOB["mode"],
           "isaac_runtime_tested": False, "started": time.strftime("%Y-%m-%dT%H:%M:%S"),

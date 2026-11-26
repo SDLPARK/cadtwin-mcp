@@ -8,9 +8,6 @@ from pathlib import Path
 from cadtwin.jsonio import empty_dir, read_json, write_json
 
 SCHEMA = "isaac_job.v1"
-DEFAULTS = {"physics_hz": 120, "settle_seconds": 2.0, "importer": {}, "visuals": True,
-            "drive": {"stiffness": 1.0e5, "damping": 1.0e4, "max_force": 1.0e6,
-                      "basis": "test values, not actuator data"}}
 RUN_SH = """#!/bin/bash
 # Run this job with Isaac Sim (headless). Set ISAAC_SIM_ROOT to the Isaac Sim folder that holds python.sh.
 set -euo pipefail
@@ -94,8 +91,7 @@ def finish(job: dict, out: Path, script: Path) -> dict:
             "isaac_runtime_tested": False}
 
 
-def new_job(out: Path, mode: str, options: dict | None, defaults: dict | None = None) -> dict:
-    defaults = DEFAULTS if defaults is None else defaults
+def new_job(out: Path, mode: str, options: dict | None, defaults: dict) -> dict:
     empty_dir(out, "output folder")
     unknown = set(options or {}) - set(defaults)
     if unknown:
@@ -103,15 +99,3 @@ def new_job(out: Path, mode: str, options: dict | None, defaults: dict | None = 
     return {"schema": SCHEMA, "mode": mode, **defaults, **(options or {}),
             "units": {"trajectory": "rad", "usd_angular_drive_target": "deg", "length": "m"}, "entries": [],
             "assumptions": []}
-
-
-def read_result(path: Path) -> dict:
-    result = read_json(path)
-    if result.get("schema") != "isaac_result.v1":
-        raise ValueError("not an isaac_result.v1 file")
-    entries = result.get("entries", [])
-    return {"isaac_runtime_tested": bool(result.get("isaac_runtime_tested")), "isaac": result.get("isaac"),
-            "entries": len(entries), "tested": sum(1 for e in entries if e.get("isaac_runtime_tested")),
-            "failures": {e["name"]: e["failure"] for e in entries if e.get("failure")},
-            "fatal": result.get("fatal"),
-            "warnings": {e["name"]: e["warnings"] for e in entries if e.get("warnings")}}

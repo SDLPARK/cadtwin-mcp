@@ -1,11 +1,9 @@
-"""cadtwin-eval (also python -m cadtwin_eval): batch runs, scores, checks, Isaac bench jobs, public
-bundles."""
+"""cadtwin-eval (also python -m cadtwin_eval): batch runs, scores, Isaac bench jobs."""
 
 from __future__ import annotations
 
 import argparse
 import json
-import shutil
 import time
 import traceback
 from pathlib import Path
@@ -117,44 +115,6 @@ def run(manifest_path: Path, out: Path, cache: Path | None, variants: list[str] 
     return rows
 
 
-def public_bundle(run_dir: Path, manifest_path: Path | None, out: Path) -> Path:
-    from cadtwin.rigid.contract import history_paths
-
-    run_dir, out = Path(run_dir), _new_folder(out)
-    included = []
-
-    def take(source: Path, target: Path):
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(source, target)
-        included.append(target)
-
-    for name in ("metrics.csv", "metrics.jsonl", "provenance.json"):
-        if (run_dir / name).is_file():
-            take(run_dir / name, out / name)
-    sources = []
-    for model in _models(manifest_path) if manifest_path else []:
-        contract, target = model.get("contract"), out / "contracts" / model["id"]
-        if contract and Path(contract).is_file():
-            take(Path(contract), target / "contract.json")
-            history, log = history_paths(Path(contract))
-            if log.is_file():
-                take(log, target / "contract.log.jsonl")
-            for version in sorted(history.glob("v*.json")) if history.is_dir() else []:
-                take(version, target / "history" / version.name)
-        score_file = run_dir / model["id"] / "contract" / "score.json"
-        if score_file.is_file():
-            take(score_file, out / "scores" / f"{model['id']}.json")
-        sources.append({"id": model["id"], "kind": model.get("kind"), **(model.get("source") or {}),
-                        "step_sha256": sha256_file(model["step"]) if Path(model["step"]).is_file() else None})
-    write_json(out / "sources.json", sources)
-    included.append(out / "sources.json")
-    write_json(out / "bundle_manifest.json", {
-        "schema": "public_bundle.v1",
-        "note": "No CAD-derived geometry is included; fetch each STEP from its source and check step_sha256.",
-        "files": [{"path": p.relative_to(out).as_posix(), "sha256": sha256_file(p)} for p in included]})
-    return out
-
-
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="cadtwin-eval", description=__doc__.split("\n")[0])
     sub = parser.add_subparsers(dest="command", required=True)
@@ -164,39 +124,12 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--inventory-cache", type=Path)
     p.add_argument("--variants")
     p.add_argument("--no-review", action="store_true")
-    p.add_argument("--public-bundle", type=Path)
     p = sub.add_parser("score")
     p.add_argument("truth", type=Path)
     p.add_argument("result", type=Path)
     p.add_argument("--inventory", type=Path, required=True)
     p.add_argument("--package", type=Path)
-    p.add_argument("--history", action="store_true",
-                   help="score every recorded version of the RESULT contract")
     p.add_argument("--json", type=Path)
-    p = sub.add_parser("spaces")
-    p.add_argument("--truth", type=Path, required=True)
-    p.add_argument("--inventory", type=Path, required=True)
-    p.add_argument("--urdf", type=Path, nargs="+", required=True)
-    p.add_argument("--grouping", type=Path)
-    p.add_argument("--json", type=Path)
-    p = sub.add_parser("review-video", help="record the review page's Play all as an mp4 (Chrome, ffmpeg)")
-    p.add_argument("package", type=Path)
-    p.add_argument("--out", type=Path, required=True)
-    p.add_argument("--simplify", action="append", default=[], metavar="PATTERN",
-                   help="name pattern (case-insensitive, * and ?) of a vendor part drawn as a box")
-    p.add_argument("--credits", type=Path, help="UTF-8 text file, one closing-card line per non-empty line")
-    p.add_argument("--title", help="the model's name in the video (default: the package's model folder)")
-    p.add_argument("--parts", type=Path,
-                   help='JSON list of {"pattern", "action": "simplify"|"keep", "reason"}; '
-                        "simplify ones are drawn as boxes, all are kept in the JSON")
-    p.add_argument("--fps", type=int, default=30)
-    p.add_argument("--size", default="1920x1080")
-    p.add_argument("--detachables", choices=("extract", "mark"), default="extract",
-                   help="extract: detachables leave along their removal plans; mark: they stay, highlighted")
-    p = sub.add_parser("public-bundle")
-    p.add_argument("run_dir", type=Path)
-    p.add_argument("--manifest", type=Path)
-    p.add_argument("--out", type=Path, required=True)
     p = sub.add_parser("isaac-jobs")
     p.add_argument("run_dir", type=Path)
     p.add_argument("--out", type=Path, required=True)
@@ -215,25 +148,15 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "run":
         rows = run(args.manifest, args.out, args.inventory_cache,
                    args.variants.split(",") if args.variants else None, not args.no_review)
-        if args.public_bundle:
-            public_bundle(args.out, args.manifest, args.public_bundle)
         failed = [r for r in rows if r["status"] == "failed"]
         print(json.dumps({"rows": len(rows), "failed": len(failed),
                           "metrics": str(args.out / "metrics.csv")}))
         return 0
     if args.command == "score":
-        from .score import score, score_history
+        from .score import score
 
         truth, inventory = read_json(args.truth), read_json(args.inventory)
-        if args.history:
-            result = {"versions": score_history(truth, args.result, inventory)}
-        else:
-            result = score(truth, read_json(args.result), inventory, args.package)
-    elif args.command == "spaces":
-        from .urdf_check import check_urdf_spaces
-
-        result = check_urdf_spaces(args.urdf, read_json(args.truth), read_json(args.inventory),
-                                   read_json(args.grouping) if args.grouping else None)
+        result = score(truth, read_json(args.result), inventory, args.package)
     elif args.command == "isaac-jobs":
         from .isaac_job import isaac_jobs
 
@@ -242,22 +165,10 @@ def main(argv: list[str] | None = None) -> int:
                             {"visuals": not args.no_visuals, "repeats": args.repeats,
                              "settle_seconds": args.settle_seconds,
                              "static_drive_hold": not args.no_drive_hold})
-    elif args.command == "collect":
+    else:
         from .isaac_job import collect
 
         result = {"metrics": str(collect(args.run_dir, args.isaac))}
-    elif args.command == "review-video":
-        from .review_video import record
-
-        width, height = (int(v) for v in args.size.lower().split("x"))
-        lines = args.credits.read_text(encoding="utf-8").splitlines() if args.credits else None
-        credits = [line.strip() for line in lines if line.strip()] if lines is not None else None
-        result = record(args.package, args.out, simplify=args.simplify, credits=credits, title=args.title,
-                        parts=read_json(args.parts) if args.parts else None, fps=args.fps, width=width,
-                        height=height, detachables=args.detachables)
-        result.pop("provenance", None)
-    else:
-        result = {"bundle": str(public_bundle(args.run_dir, args.manifest, args.out))}
     if getattr(args, "json", None):
         write_json(args.json, result)
     print(json.dumps(result, ensure_ascii=False, indent=1, default=str))

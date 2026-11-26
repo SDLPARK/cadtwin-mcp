@@ -101,7 +101,7 @@ uv run python examples/rebuild.py M01 sonnet --score
 
 ## Isaac Sim
 
-Tested with Isaac Sim 6.1 (headless, Linux GPU machine). `RUN_DIR` holds packages as `<model>/<variant>/`; copy `JOB_DIR` to the simulator machine.
+Tested with Isaac Sim 6.1 (headless, Linux GPU machine). `RUN_DIR` is the folder `cadtwin-eval run MANIFEST --out RUN_DIR` wrote: packages as `<model>/<variant>/` and `metrics.jsonl`, which `collect` adds the result to (`MANIFEST`: a JSON file `{"schema": "batch_manifest.v1", "models": [{"id", "step", "contract"}]}` with paths relative to it). Copy `JOB_DIR` to the simulator machine.
 
 ```bash
 uv run cadtwin-eval isaac-jobs RUN_DIR --out JOB_DIR                        # job.json, the packages, run.sh

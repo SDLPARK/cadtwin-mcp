@@ -2,7 +2,6 @@ from __future__ import annotations
 
 from . import couple
 
-STATUSES = ("confirmed", "inferred", "assumed", "unknown")
 STATUS_OF = {"source": "confirmed", "estimate": "inferred", "calculated": "inferred", "assumed": "assumed"}
 DRIVE_KEYS = ("effort", "velocity", "acceleration")
 REFS = {"lower": (".limits",), "upper": (".limits",), "home": (".home",), "actuated": (".actuated",)}

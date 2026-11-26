@@ -297,7 +297,7 @@ def build_plan(inventory_path: Path, plan: Plan, output_dir: Path, *, inventory:
     assumptions.append("contact and joint friction and restitution are simulator defaults (not asked)")
     pieces_all: list[tuple[set, trimesh.Trimesh]] = []
     bodies_out, links, masses, defaulted, shapes, bounds = {}, {}, {}, [], {}, {}
-    seated, carved = seating.resolve(seats, up[:3, :3]), {}
+    seated, carved = seating.resolve(seats, np.eye(3)), {}
     capped = over_faces = degenerate = max_hull_vertices = 0
     colors = _palette(len(plan.bodies))
 
@@ -307,6 +307,33 @@ def build_plan(inventory_path: Path, plan: Plan, output_dir: Path, *, inventory:
     def collided(leaf: str, geom) -> bool:
         small = plan.omit_below_extent_m is not None and geom.extent_m < plan.omit_below_extent_m
         return not (leaf in plan.omit or small or geom.mesh is None)
+
+    def shape(name: str) -> trimesh.Trimesh | None:
+        found = [_transformed(mesh, world[leaf]) for leaf in plan.bodies[name].leaves
+                 if (mesh := cache.part(part_of(leaf)).mesh) is not None]
+        return trimesh.util.concatenate(found) if found else None
+
+    touches = {}
+    if seated:
+        progress("seats: where the joints bring a body to an item")
+        below: dict[str, list] = {}
+        for joint in plan.joints:
+            below.setdefault(joint.parent, []).append(joint.child)
+
+        def moved_by(name: str) -> list:
+            return [name] + [b for child in below.get(name, ()) for b in moved_by(child)]
+
+        sliding = []
+        for joint in plan.joints:
+            if joint.type not in ("revolute", "prismatic") or joint.axis is None or (joint.type == "revolute" and joint.origin is None):
+                continue
+            reached = [0.0, *sweep._targets(plan, joint)]
+            if min(reached) == max(reached):
+                reached += [v for v in (joint.limits.get("lower"), joint.limits.get("upper")) if v is not None]
+            if min(reached) < max(reached):
+                sliding.append({"name": joint.name, "type": joint.type, "axis": joint.axis, "origin": joint.origin,
+                                "ends": (min(reached), max(reached)), "bodies": moved_by(joint.child)})
+        touches = seating.travel({name: shape(name) for name in plan.bodies}, sliding, seated) if sliding else {}
 
     if any(method_of(body) == "convex_decomposition" for body in plan.bodies.values()):
         progress("meshing parts for convex decomposition")
@@ -380,6 +407,10 @@ def build_plan(inventory_path: Path, plan: Plan, output_dir: Path, *, inventory:
         pieces, cut = seating.carve(pieces, seated, drawn)
         for key, row in cut.items():
             carved.setdefault(key, []).append({"body": body.name, **row})
+        for met in touches.get(body.name, ()):
+            pieces, cut = seating.carve(pieces, [{"id": met["id"], "solids": met["solids"]}], drop=True)
+            for key, row in cut.items():
+                carved.setdefault(key, []).append({"body": body.name, "joint": met["joint"], "at": round(met["at"], 9) + 0.0, **row})
         degenerate += sum(1 for _, piece in pieces if piece is None)
         kept_pieces = []
         for leaves, piece in pieces:
@@ -455,14 +486,24 @@ def build_plan(inventory_path: Path, plan: Plan, output_dir: Path, *, inventory:
 
     progress("functional_space_checks")
     space_results = spaces.check_all(plan.spaces, pieces_all)
-    seat_results = seating.check(seated, pieces_all, plan.leaf_body(), carved)
-    if carved:
-        cut = [row for rows in carved.values() for row in rows]
+    seat_results = seating.check(seated, pieces_all, plan.leaf_body(), carved, touches)
+    cut = [row for rows in carved.values() for row in rows if "joint" not in row]
+    if cut:
         assumptions.append(
-            f"seats {_listed(sorted(carved))}: {sum(row['pieces'] for row in cut)} collision pieces reached up to "
+            f"seats {_listed(sorted(k for k, rows in carved.items() if any('joint' not in r for r in rows)))}: "
+            f"{sum(row['pieces'] for row in cut)} collision pieces reached up to "
             f"{max(row['depth_m'] for row in cut) * 1000:.2f} mm into the place of an item that stands there (convex "
             f"pieces bridge the drawn shape); they are cut back to {seating.MARGIN_M * 1000:g} mm from the item, so the "
             "collision shape there is not the convex decomposition (seats in report.json)")
+    cut = [row for rows in carved.values() for row in rows if "joint" in row]
+    if cut:
+        where = _listed(sorted({f"{row['joint']} at {row['at']:g}" for row in cut}))
+        assumptions.append(
+            f"seats {_listed(sorted(k for k, rows in carved.items() if any('joint' in r for r in rows)))}: where its joint "
+            f"brings a body to an item ({where}), {sum(row['pieces'] for row in cut)} collision pieces reached up to "
+            f"{max(row['depth_m'] for row in cut) * 1000:.2f} mm into the item while the drawn shape only touches it; they "
+            f"are cut back to {seating.MARGIN_M * 1000:g} mm from the item as it stands beside the body then (seats in "
+            "report.json)")
     if defaulted:
         assumptions.insert(density_note, f"density {DEFAULT_DENSITY} kg/m^3 (aluminium) for parts without a mass, a "
                            f"material or a density of their own (in {_listed(sorted(set(defaulted)))})")
@@ -564,7 +605,10 @@ def build_plan(inventory_path: Path, plan: Plan, output_dir: Path, *, inventory:
     budget = plan.budget.get("max_collision_elements")
     checks_failed = [r["name"] for r in space_results if not r["passed"]] + list(extra_failed or [])
     checks_failed += [f"seat {r['id']}: {r['body']} reaches {r['depth_m'] * 1000:.2f} mm into the place of the item"
-                      .replace("'", "") for r in seat_results if not r["passed"]]
+                      .replace("'", "") for r in seat_results if r["body"] is not None and r["depth_m"] > seating.TOLERANCE_M]
+    checks_failed += [f"seat {r['id']}: {m['body']} reaches {m['depth_m'] * 1000:.2f} mm into the place of the item with "
+                      f"{m['joint']} at {m['at']:g}".replace("'", "")
+                      for r in seat_results for m in r.get("met", ()) if m["depth_m"] > seating.TOLERANCE_M]
     if budget and total_pieces > budget:
         checks_failed.append(f"collision budget {total_pieces} > {budget}")
 

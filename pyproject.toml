@@ -21,9 +21,7 @@ cad = [
     "networkx==3.6.1",
     "matplotlib==3.11.2",
 ]
-eval = [
-    "websockets==17.2",
-]
+eval = []
 web = [
     "pypdf==7.1.0",
 ]
