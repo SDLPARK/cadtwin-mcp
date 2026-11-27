@@ -188,6 +188,54 @@ def test_the_record_couples_fills_drives_and_makes_the_orbit(inventory_path, tmp
     assert "coupling: jaws (b) moves with jaws in the CAD record, and jaws (b) has no joint of its own" in couple.missing(gone, RECORD)
 
 
+CRANK = {"motions": [
+    {"name": "lid_hinge", "type": "revolute", "axis": [0, 1, 0], "range": [0.0, 1.0]},
+    {"name": "jaws", "type": "prismatic", "axis": [1, 0, 0], "range": [0.0, 0.004]},
+    {"name": "jaws (b)", "type": "prismatic", "with": "lid_hinge", "axis": [-1, 0, 0], "range": [0.0, 0.004]}]}
+
+
+def cranked(inventory_path) -> dict:
+    doc = jaws(inventory_path)
+    doc["joints"][0].update(limits={"lower": 0.0, "upper": 1.0, "effort": 2.0, "velocity": 3.0}, home=0.0, actuated=True)
+    doc["joints"][2]["limits"] = {"lower": 0.0, "upper": 0.004}
+    doc["motions"] = {"steps": [{"joint": "lid_hinge", "to": 1.0, "operation": "O1", "start_s": 0.0, "speed": 1.5},
+                                {"joint": "jaws", "to": 0.004, "operation": "O2", "after": 0},
+                                {"joint": "lid_hinge", "to": 0.0, "operation": "O3", "after": 1}], "status": "inferred", "evidence": WHY}
+    return doc
+
+
+def test_a_slide_that_moves_with_a_rotation_stands_on_its_own(inventory_path):
+    doc = cranked(inventory_path)
+    doc["joints"][0]["axis"] = CRANK["motions"][0]["axis"] = doc["joints"][0].get("axis") or [0, 1, 0]
+    assert couple.missing(doc, CRANK) == ["sequence: joint jaws (b) moves with lid_hinge in the CAD record and cannot follow it in the model "
+                                          "(a slide and a rotation): give it a step of its own after each step of lid_hinge"]
+    notes = couple.apply(doc, CRANK)
+    row = doc["joints"][2]
+    assert "mimic" not in row and row["actuated"] is True and len(notes) == 1 and "is not of its kind" in notes[0]
+    assert row["limits"] == {"lower": 0.0, "upper": 0.004, "velocity": pytest.approx(0.012), "effort": pytest.approx(500.0)}
+    assert "does not follow" in row["evidence"][-1]["text"] and "(0.004 m for 1 rad)" in row["evidence"][-1]["text"] and row["evidence"][-1]["ref"] == "jaws (b)"
+    assert doc["motions"]["steps"] == [
+        {"joint": "lid_hinge", "to": 1.0, "operation": "O1", "start_s": 0.0, "speed": 1.5},
+        {"joint": "jaws (b)", "to": 0.004, "operation": "O1", "after": 0, "speed": pytest.approx(0.006)},
+        {"joint": "jaws", "to": 0.004, "operation": "O2", "after": 1},
+        {"joint": "lid_hinge", "to": 0.0, "operation": "O3", "after": 2},
+        {"joint": "jaws (b)", "to": 0.0, "operation": "O3", "after": 3}]
+    assert couple.missing(doc, CRANK) == [] and couple.apply(doc, CRANK) == [] and not plan_for(doc, inventory_path).errors
+    written = cranked(inventory_path)
+    written["joints"][2]["mimic"] = {"joint": "lid_hinge", "multiplier": 0.004, "offset": 0.0}
+    assert any("a slide follows a slide" in e for e in plan_for(written, inventory_path).errors)
+    couple.apply(written, CRANK)
+    assert "mimic" not in written["joints"][2] and not plan_for(written, inventory_path).errors and len(written["motions"]["steps"]) == 5
+    said = cranked(inventory_path)
+    said["joints"][2]["mimic"] = False
+    assert couple.apply(said, CRANK) == [] and len(said["motions"]["steps"]) == 3 and couple.missing(said, CRANK) == []
+    own = cranked(inventory_path)
+    own["motions"]["steps"].insert(1, {"joint": "jaws (b)", "to": 0.003, "operation": "O1", "after": 0})
+    own["motions"]["steps"][2]["after"], own["motions"]["steps"][3]["after"] = 1, 2
+    couple.apply(own, CRANK)
+    assert [(s["joint"], s["to"], s["after"]) for s in own["motions"]["steps"] if s["joint"] == "jaws (b)"] == [("jaws (b)", 0.003, 0), ("jaws (b)", 0.0, 3)]
+
+
 def test_the_tools_write_the_coupling_and_the_build_checks_it(inventory_path, tmp_path):
     contract = write_json(tmp_path / "contract.json", recorded(inventory_path))
     write_json(tmp_path / "documents.json", RECORD)
