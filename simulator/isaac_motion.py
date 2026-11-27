@@ -79,6 +79,14 @@ def noise_rad(extent_m=None):
     return NOISE_M / (extent_m or 1.0)
 
 
+def filter_now(have, kept, mod, held, since, pos, reach):
+    if not held:
+        return [c for c in have if c in kept], {}
+    since = {c: since.get(c, pos) for c in have if c not in kept and c not in mod}
+    gone = set() if reach is None or pos is None else {c for c, p in since.items() if p is not None and float(np.linalg.norm(np.subtract(pos, p))) > reach}
+    return [c for c in have if c not in gone] + [c for c in mod if c not in have], {c: p for c, p in since.items() if c not in gone}
+
+
 def extent(kind):
     s = (kind or {}).get("size_m") or []
     return float(max(s)) if s else None
@@ -152,6 +160,14 @@ def fixed_row(attach, item, t):
 
 def fixed_to(attach, item, t):
     return (fixed_row(attach, item, t) or {}).get("to")
+
+
+def locked_on(to):
+    return bool(to and to.get("item") and to.get("locked"))
+
+
+def hand_bodies(grip):
+    return sorted({*grip["pads"].values(), *grip["jaws"].values(), *(grip.get("links") or {}).values()}) if grip else []
 
 
 def plan_place(put_at, item, t0):
@@ -878,7 +894,8 @@ def collision_rows(entry, rec):
         rows.append({"kind": "carrier_filter", "a": None, "b": None, "first_s": None, "last_s": None, "ok": False, "penetration_mm": None,
                      "why": f"an item still made contacts with what carries it in {c['carrier_leaks']} steps: the filter set during the run was not taken"})
     return {"pairs_seen": len(c.get("pairs") or []), "rest_pairs_filtered": c.get("filtered"), "touches": touches, **({"carried_untold": untold} if untold else {}), "rows": rows, "steps_read": c.get("steps"), "error": c.get("error"),
-            "carrier_filter": {"changes": c.get("carrier_changes", 0), "leaks": c.get("carrier_leaks", 0), "kept_apart": c.get("kept_apart")},
+            "carrier_filter": {"changes": c.get("carrier_changes", 0), "leaks": c.get("carrier_leaks", 0), "kept_apart": c.get("kept_apart"),
+                               **({"locked": c["locked"]} if c.get("locked") else {})},
             "noise_mm": NOISE_M * 1000, **({"tunnel": c["tunnel"]} if c.get("tunnel") else {}), **({"arm_physics": A.get("status")} if A else {})}
 
 
@@ -1713,6 +1730,12 @@ def isaac():
             rel = UsdPhysics.FilteredPairsAPI.Apply(stage.GetPrimAtPath(bodies[f"item:{i}"])).CreateFilteredPairsRel()
             for c_ in off_:
                 rel.AddTarget(Sdf.Path(c_))
+        maps["locked"] = sorted({x["item"] for x in entry.get("attach") or []
+                                 if f"item:{x['item']}" in bodies and locked_on(fixed_to(entry["attach"], x["item"], 0.0))}) if grip else []
+        for i in maps["locked"]:
+            rel = UsdPhysics.FilteredPairsAPI.Apply(stage.GetPrimAtPath(bodies[f"item:{i}"])).CreateFilteredPairsRel()
+            for c_ in hand_bodies(grip):
+                rel.AddTarget(Sdf.Path(c_))
         maps["loose"] = {u["name"] for u in entry.get("urdfs") or [] if is_loose(u)}
         maps["fixed_roots"] = fixed_roots(stage, [u["name"] for u in entry.get("urdfs") or [] if u.get("fixed_base")])
         print(f"MOT fixed roots: {maps['fixed_roots']['moved']} moved to the joint to the world, kept {maps['fixed_roots']['kept']}", flush=True)
@@ -1842,8 +1865,22 @@ def isaac():
             UsdPhysics.RigidBodyAPI(stage.GetPrimAtPath(ipath[i])).CreateKinematicEnabledAttr().Set(not yes)
 
         filt = {i: list(v) for i, v in (maps.get("carried") or {}).items()}
+        left, kinds = {}, {x["id"]: x for x in entry.get("items") or []}
+        hand, passed = hand_bodies(grip), set(maps.get("locked") or [])
 
-        def carried():
+        def hand_off(tp):
+            for i in ipath if hand else ():
+                want = locked_on(goes[i])
+                if want != (i in passed):
+                    rel_ = UsdPhysics.FilteredPairsAPI.Apply(stage.GetPrimAtPath(ipath[i])).CreateFilteredPairsRel()
+                    for c_ in hand:
+                        if c_ not in (filt.get(i) or []):
+                            (rel_.AddTarget if want else rel_.RemoveTarget)(Sdf.Path(c_))
+                    (passed.add if want else passed.discard)(i)
+                    cont["carrier_changes"] = cont.get("carrier_changes", 0) + 1
+                    cont.setdefault("locked", {}).setdefault(i, []).append([round(tp, 3), want])
+
+        def carried(now):
             for i in ipath:
                 to, seen_ = goes[i], set()
                 while to and to.get("item") and to["item"] not in seen_:
@@ -1851,7 +1888,8 @@ def isaac():
                     to = goes.get(to["item"])
                 mod = urdf_bodies(maps["links"].get((to["urdf"], key(to["link"]))), bodies) if to and to.get("urdf") else []
                 have, kept = filt.setdefault(i, []), maps["carried"].get(i) or []
-                new = [c_ for c_ in have if c_ in kept or goes[i]] + [c_ for c_ in mod if c_ not in have]
+                pos = None if not goes[i] else now[i][:3, 3] if i in now else mat(px.get_rigidbody_transformation(ipath[i]))[:3, 3]
+                new, left[i] = filter_now(have, kept, mod, bool(goes[i]), left.get(i) or {}, pos, extent(kinds.get(i)))
                 if new != have:
                     rel = UsdPhysics.FilteredPairsAPI.Apply(stage.GetPrimAtPath(ipath[i])).CreateFilteredPairsRel()
                     for c_ in have:
@@ -1919,8 +1957,10 @@ def isaac():
                     if T is not None:
                         now[i] = T @ rel[i]
                         place(i, now[i])
+            if changed or any(left.values()):
+                carried(now)
             if changed:
-                carried()
+                hand_off(tp)
             while sets and sets[0]["t"] <= tp:
                 x = sets.pop(0)
                 if x["item"] in ipath and not goes.get(x["item"]):
@@ -1947,6 +1987,8 @@ def isaac():
             label.update({pth: "arm:" + ln for ln, pth in grip["links"].items()})
         cont = {"pairs": {}, "steps": 0, "error": None, "labels": sorted(set(label.values())), "tunnel": maps.get("tunnel"),
                 "kept_apart": {i: [p_.removeprefix("/World/") for p_ in v] for i, v in (maps.get("carried") or {}).items()}}
+        if maps.get("locked"):
+            cont["locked"] = {i: [[0.0, True]] for i in maps["locked"]}
         ids, where_ = {}, {}
         cuts = sorted({x[k] + REST for x in [*(entry.get("attach") or []), *(entry.get("holds") or [])] for k in ("t0", "t1") if x.get(k) is not None})
 
@@ -1969,7 +2011,8 @@ def isaac():
                     a, b = sorted((name_of(h.actor0), name_of(h.actor1)))
                     sep = min(float(d.separation) for d in pts)
                     for x_, y_ in ((a, b), (b, a)):
-                        if x_.startswith("item:") and any((where_.get(y_) or "").startswith(c_) for c_ in filt.get(x_[5:]) or []):
+                        if x_.startswith("item:") and any((where_.get(y_) or "").startswith(c_)
+                                                          for c_ in [*(filt.get(x_[5:]) or []), *(hand if x_[5:] in passed else [])]):
                             cont["carrier_leaks"] = cont.get("carrier_leaks", 0) + 1
                     force = sum(math.sqrt(sum(float(v) * float(v) for v in d.impulse)) for d in pts) * hz
                     note_contact(cont["pairs"], a, b, t, sep, force, cont["steps"] <= REAL["rest_steps"], cuts)
