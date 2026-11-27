@@ -40,8 +40,17 @@ if args.out and not (args.selftest or args.rejudge):
     OUT.mkdir(parents=True, exist_ok=True)
 T0 = time.monotonic()
 RUNNER = hashlib.sha256(Path(__file__).read_bytes().replace(bytes([13, 10]), bytes([10]))).hexdigest()[:12]
+
+
+def video_plan(n, fps, video):
+    v = video if isinstance(video, dict) else {}
+    every, sub = (v.get(k) if isinstance(v.get(k), int) and not isinstance(v.get(k), bool) and v.get(k) >= 1 else d for k, d in (("every", 1), ("subframes", 4)))
+    return list(range(0, max(0, int(n)), every)), fps / every, sub, {"every": every, "subframes": sub}
+
+
 REPORT = {"schema": "motion_isaac.v1", "job": JOB.get("name"), "of": JOB.get("of"), "runner": RUNNER, "status": "starting", "entries": {},
-          "settings": {k: v for k, v in vars(args).items() if k not in ("job", "out", "ffmpeg", "assets_root", "rejudge")}}
+          "settings": {**{k: v for k, v in vars(args).items() if k not in ("job", "out", "ffmpeg", "assets_root", "rejudge")},
+                       **({} if args.no_video else {"video": video_plan(0, args.fps, JOB.get("video"))[3]})}}
 KEEP = ("row", "operation", "module", "turn_of")
 REST, SEG, END_REST, GROUP = 1.0, 3.6, 0.5, 6
 GAINS = JOB["drive_hold_gains"] if args.job else None
@@ -2269,22 +2278,24 @@ def isaac():
                 x.ClearXformOpOrder()
                 x.AddTransformOp().Set(gfm(m) * parent.GetInverse())
 
-            for fi in range(len(rec["t"])):
+            shown, play, sub, _ = video_plan(len(rec["t"]), args.fps, JOB.get("video"))
+            for k, fi in enumerate(shown):
                 for nm in order:
                     set_world(prims[nm], np.asarray(rec["poses"][nm][fi]))
-                rep.orchestrator.step(rt_subframes=4 if fi else 24, delta_time=0, pause_timeline=True)
-                Image.fromarray(np.asarray(rgb.get_data())[:, :, :3]).save(frames / f"{fi:05d}.jpg", quality=92)
+                rep.orchestrator.step(rt_subframes=sub if k else max(24, sub), delta_time=0, pause_timeline=True)
+                Image.fromarray(np.asarray(rgb.get_data())[:, :, :3]).save(frames / f"{k:05d}.jpg", quality=92)
             rgb.detach()
             product.destroy()
             mp4 = OUT / f"{name}.mp4"
             if args.ffmpeg:
-                r = subprocess.run([args.ffmpeg, "-y", "-loglevel", "error", "-framerate", str(args.fps), "-i",
+                r = subprocess.run([args.ffmpeg, "-y", "-loglevel", "error", "-framerate", f"{play:g}", "-i",
                                     str(frames / "%05d.jpg"), "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "23",
                                     "-preset", "medium", str(mp4)], capture_output=True, text=True)
                 res["ffmpeg"] = {"rc": r.returncode, "err": r.stderr[-300:]}
                 if mp4.exists():
                     shutil.rmtree(frames, ignore_errors=True)
             res["video"] = mp4.name if mp4.exists() else None
+            res["video_frames"] = {"shown": len(shown), "recorded": len(rec["t"]), "fps": round(play, 6)}
         res["status"] = "incomplete" if maps["not_found"] or stepped < n else "complete"
         return res
 
