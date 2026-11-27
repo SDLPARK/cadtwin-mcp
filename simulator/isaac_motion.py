@@ -48,9 +48,19 @@ def video_plan(n, fps, video):
     return list(range(0, max(0, int(n)), every)), fps / every, sub, {"every": every, "subframes": sub}
 
 
+def contacts_every(contacts) -> int:
+    k = (contacts if isinstance(contacts, dict) else {}).get("every")
+    return k if isinstance(k, int) and not isinstance(k, bool) and k >= 1 else 1
+
+
+def read_now(stepped, every, rest_steps):
+    return every == 1 or stepped <= rest_steps or (stepped - 1) % every == 0
+
+
 REPORT = {"schema": "motion_isaac.v1", "job": JOB.get("name"), "of": JOB.get("of"), "runner": RUNNER, "status": "starting", "entries": {},
           "settings": {**{k: v for k, v in vars(args).items() if k not in ("job", "out", "ffmpeg", "assets_root", "rejudge")},
-                       **({} if args.no_video else {"video": video_plan(0, args.fps, JOB.get("video"))[3]})}}
+                       **({} if args.no_video else {"video": video_plan(0, args.fps, JOB.get("video"))[3]}),
+                       "contacts": {"every": contacts_every(JOB.get("contacts"))}}}
 KEEP = ("row", "operation", "module", "turn_of")
 REST, SEG, END_REST, GROUP = 1.0, 3.6, 0.5, 6
 GAINS = JOB["drive_hold_gains"] if args.job else None
@@ -768,18 +778,55 @@ SPAN = ("first", "last", "steps", "min_sep", "min_sep_t", "max_force_n", "rest",
 LOG_S = 0.001
 
 
-def note_contact(pairs, a, b, t, sep, force, at_rest, cuts=()):
+def note_contact(pairs, a, b, t, sep, force, at_rest, cuts=(), span=None):
     d = pairs.get((a, b))
     if d is None:
         d = pairs[(a, b)] = {"a": a, "b": b, "first": t, "last": t, "steps": 0, "min_sep": sep, "min_sep_t": t, "max_force_n": 0.0, "rest": False, "rest_min_sep": None}
-    new = {"first": t, "last": t, "steps": 0, "min_sep": sep, "min_sep_t": t, "max_force_n": 0.0, "rest": False, "rest_min_sep": None}
-    for s in (d, d.setdefault("spans", {}).setdefault(sum(c <= t for c in cuts), new)):
+    spans, at = d.setdefault("spans", {}), sum(c <= t for c in cuts) if span is None else span
+    one = spans.get(at)
+    if one is None:
+        one = spans[at] = {"first": t, "last": t, "steps": 0, "min_sep": sep, "min_sep_t": t, "max_force_n": 0.0, "rest": False, "rest_min_sep": None}
+    for s in (d, one):
         s["last"], s["steps"], s["max_force_n"] = t, s["steps"] + 1, max(s["max_force_n"], force)
         if sep < s["min_sep"]:
             s["min_sep"], s["min_sep_t"] = sep, t
         if at_rest:
             s["rest"], s["rest_min_sep"] = True, sep if s["rest_min_sep"] is None else min(s["rest_min_sep"], sep)
     return d
+
+
+class PairNames:
+
+    def __init__(self, name_of, where, filt, hand, passed):
+        self.name_of, self.where, self.filt, self.hand, self.passed, self.seen = name_of, where, filt, hand, passed, {}
+
+    def forget(self):
+        self.seen.clear()
+
+    def __call__(self, x0, x1):
+        got = self.seen.get((x0, x1))
+        if got is None:
+            a, b = sorted((self.name_of(x0), self.name_of(x1)))
+            leaks = sum(1 for x_, y_ in ((a, b), (b, a)) if x_.startswith("item:") and any(
+                (self.where.get(y_) or "").startswith(c_) for c_ in [*(self.filt.get(x_[5:]) or []), *(self.hand if x_[5:] in self.passed else [])]))
+            got = self.seen[(x0, x1)] = (a, b, leaks)
+        return got
+
+
+def contact_step(pairs, heads, data, t, hz, at_rest, cuts, names):
+    leaks, span, sqrt = 0, sum(c <= t for c in cuts), math.sqrt
+    for h in heads:
+        n = h.num_contact_data
+        if not n:
+            continue
+        a, b, leak = names(h.actor0, h.actor1)
+        leaks += leak
+        o = h.contact_data_offset
+        pts = data[o:o + n] if isinstance(data, list) else [data[i] for i in range(o, o + n)]
+        sep = min([float(d.separation) for d in pts])
+        force = sum([sqrt(sum([float(v) * float(v) for v in d.impulse])) for d in pts]) * hz
+        note_contact(pairs, a, b, t, sep, force, at_rest, span=span)
+    return leaks
 
 
 def recorded_pairs(pairs):
@@ -1886,6 +1933,7 @@ def isaac():
                         if c_ not in (filt.get(i) or []):
                             (rel_.AddTarget if want else rel_.RemoveTarget)(Sdf.Path(c_))
                     (passed.add if want else passed.discard)(i)
+                    pair_names.forget()
                     cont["carrier_changes"] = cont.get("carrier_changes", 0) + 1
                     cont.setdefault("locked", {}).setdefault(i, []).append([round(tp, 3), want])
 
@@ -1908,6 +1956,7 @@ def isaac():
                         if c_ not in have:
                             rel.AddTarget(Sdf.Path(c_))
                     filt[i] = new
+                    pair_names.forget()
                     cont["carrier_changes"] = cont.get("carrier_changes", 0) + 1
 
         def carry_items(tp):
@@ -2009,22 +2058,15 @@ def isaac():
                 where_.setdefault(ids[actor], pth)
             return ids[actor]
 
+        pair_names, every_c = PairNames(name_of, where_, filt, hand, passed), contacts_every(JOB.get("contacts"))
+
         def read_contacts(t):
             try:
                 heads, data = sim_if.get_contact_report()
                 cont["steps"] += 1
-                for h in heads:
-                    if not h.num_contact_data:
-                        continue
-                    pts = [data[i] for i in range(h.contact_data_offset, h.contact_data_offset + h.num_contact_data)]
-                    a, b = sorted((name_of(h.actor0), name_of(h.actor1)))
-                    sep = min(float(d.separation) for d in pts)
-                    for x_, y_ in ((a, b), (b, a)):
-                        if x_.startswith("item:") and any((where_.get(y_) or "").startswith(c_)
-                                                          for c_ in [*(filt.get(x_[5:]) or []), *(hand if x_[5:] in passed else [])]):
-                            cont["carrier_leaks"] = cont.get("carrier_leaks", 0) + 1
-                    force = sum(math.sqrt(sum(float(v) * float(v) for v in d.impulse)) for d in pts) * hz
-                    note_contact(cont["pairs"], a, b, t, sep, force, cont["steps"] <= REAL["rest_steps"], cuts)
+                leaks = contact_step(cont["pairs"], heads, data, t, hz, cont["steps"] <= REAL["rest_steps"], cuts, pair_names)
+                if leaks:
+                    cont["carrier_leaks"] = cont.get("carrier_leaks", 0) + leaks
             except Exception as err:  # noqa: BLE001
                 cont["error"] = cont["error"] or repr(err)[:300]
 
@@ -2214,7 +2256,8 @@ def isaac():
                 SimulationManager.step(steps=1, update_fabric=SimulationManager.is_fabric_enabled())
                 stepped += 1
                 w1 = time.monotonic()
-                read_contacts(t)
+                if read_now(stepped, every_c, REAL["rest_steps"]):
+                    read_contacts(t)
                 if stepped in (1, 2, 5, 10, 20, 50, 100, 200, 500) or stepped % 1000 == 0:
                     print(f"MOT time {name}: step {stepped}/{n} at {time.monotonic() - T0:.1f} s, this step {(w1 - w0) * 1000:.0f} ms + contacts read {(time.monotonic() - w1) * 1000:.0f} ms",
                           flush=True)
