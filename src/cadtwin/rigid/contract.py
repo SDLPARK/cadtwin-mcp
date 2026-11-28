@@ -70,6 +70,7 @@ class Joint:
     actuated: bool | None = None
     mimic: dict | None = None
     orbit: dict | None = None
+    spring: dict | None = None
 
 
 @dataclass
@@ -184,7 +185,7 @@ def _joints(plan: Plan, rows: list, unit: float, require_evidence: bool) -> None
                 axis = axis / np.linalg.norm(axis)
             if kind in ("revolute", "continuous") and origin is None:
                 errors.append("rotating joint needs an origin on its axis")
-        orbit, mimic = _orbit(row, kind, errors), _mimic(row, kind, errors)
+        orbit, mimic, spring = _orbit(row, kind, errors), _mimic(row, kind, errors), _spring(row, kind, errors)
         if row.get("frame", "world") != "world":
             errors.append("only frame 'world' is supported")
         limits = dict(row.get("limits") or {})
@@ -201,7 +202,7 @@ def _joints(plan: Plan, rows: list, unit: float, require_evidence: bool) -> None
         plan.errors += [f"joint {name}: {e}" for e in errors]
         if not errors:
             plan.joints.append(Joint(name, kind, row["parent"], row["child"], origin, axis, limits,
-                                     row.get("home"), status, evidence, row.get("actuated"), mimic, orbit))
+                                     row.get("home"), status, evidence, row.get("actuated"), mimic, orbit, spring))
     _followers(plan, names)
     for joint in plan.joints:
         seen, node = {joint.child}, joint.parent
@@ -223,6 +224,22 @@ def _orbit(row: dict, kind, errors: list) -> dict | None:
         return {"radius_m": radius, "frequency_hz": hz}
     except (ValueError, AssertionError):
         errors.append("an orbit needs orbit: {radius_m, frequency_hz}, both above 0")
+        return None
+
+
+def _spring(row: dict, kind, errors: list) -> dict | None:
+    given = row.get("spring")
+    if given is None:
+        return None
+    if row.get("actuated") is not False or kind not in ("revolute", "prismatic"):
+        errors.append("spring is for a passive joint (actuated false) that turns or slides")
+        return None
+    try:
+        out = {k: _finite((given if isinstance(given, dict) else {}).get(k), f"spring.{k}", 0.0) for k in ("stiffness", "damping")}
+        assert out["stiffness"] > 0 and out["damping"] >= 0
+        return out
+    except (ValueError, AssertionError):
+        errors.append("spring needs stiffness above 0 and damping 0 or above")
         return None
 
 
@@ -311,6 +328,13 @@ def motion_step(step, k: int, moving: dict, followers: dict | None = None, orbit
         top = limits.get("velocity")
         if speed <= 0 or (top is not None and speed > top + 1e-12):
             raise ValueError(f"step {k}: speed must be > 0 and within the velocity limit {top}")
+    if step.get("passive") is not None:
+        if not isinstance(step["passive"], bool):
+            raise ValueError(f"step {k}: passive must be true or false")
+        if step["passive"]:
+            if step.get("wave") is not None or step.get("speed") is not None:
+                raise ValueError(f"step {k}: a passive step has neither wave nor speed: it goes as it is pressed")
+            entry["passive"] = True
     if step.get("operation") is not None:
         if not isinstance(step["operation"], str) or not step["operation"].strip():
             raise ValueError(f"step {k}: operation must be the id of an operation")
@@ -341,6 +365,9 @@ def _motions(plan: Plan, value) -> None:
     try:
         orbits = [j.name for j in plan.joints if j.type == "orbit"]
         motions = [motion_step(step, k, moving, followers, orbits) for k, step in enumerate(steps)]
+        driven = {j.name for j in plan.joints if j.actuated is not False}
+        errors += [f"step {k}: a passive step needs a passive joint (actuated false): {s['joint']!r} is driven"
+                   for k, s in enumerate(motions) if s.get("passive") and s["joint"] in driven]
     except ValueError as exc:
         errors.append(str(exc))
     plan.errors += [f"motions: {e}" for e in errors]

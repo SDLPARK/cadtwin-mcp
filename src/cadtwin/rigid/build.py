@@ -518,7 +518,7 @@ def build_plan(inventory_path: Path, plan: Plan, output_dir: Path, *, inventory:
         joints, carriers = [], []
         for joint in (j for j in plan.joints if j.child in art["bodies"]):
             xyz = links[joint.child]["origin_world"] - links[joint.parent]["origin_world"]
-            shared = {"status": joint.status, "evidence": joint.evidence, "origin": joint.origin}
+            shared = {"status": joint.status, "evidence": joint.evidence, "origin": joint.origin, **({"spring": joint.spring} if joint.spring else {})}
             if joint.type == "orbit":
                 mid, light = joint.child + CARRIER, max(0.001, 0.01 * links[joint.child]["mass"])
                 links[mid] = {"name": mid, "mass": light, "com": np.zeros(3), "visual": None, "collisions": [],
@@ -621,7 +621,7 @@ def build_plan(inventory_path: Path, plan: Plan, output_dir: Path, *, inventory:
                    "home": values[j["name"]]["home"]["value"] if "home" in values[j["name"]] else j["home"],
                    "actuated": j["actuated"], "status": j["status"], "evidence": j["evidence"],
                    "urdf_type": j["type"], "values": values[j["name"]],
-                   **{k: j[k] for k in ("mimic", "orbit") if j.get(k)}}
+                   **{k: j[k] for k in ("mimic", "orbit", "spring") if j.get(k)}}
                   for j in written]
     counts = {
         "leaf_occurrences": len(index.leaves),

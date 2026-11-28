@@ -592,6 +592,35 @@ def said(ok, why):
     return {"ok": ok, **({"why": why} if why else {}), **({"event": True} if ok is None and why and not why.startswith("not judged") else {})}
 
 
+def spring_drive(spring, axis):
+    if not isinstance(spring, dict) or not isinstance(spring.get("stiffness"), (int, float)):
+        return None
+    per = math.pi / 180 if axis == "angular" else 1.0
+    return {f"{axis}_stiffness": float(spring["stiffness"]) * per, f"{axis}_damping": float(spring.get("damping") or 0.0) * per,
+            f"{axis}_max_force": PASSIVE[f"{axis}_max_force"]}
+
+
+def pressed_rows(entry, rec, tp, J):
+    rel, out = rec.get("rel") or {}, []
+    homes = {f"{u['name']}/{h['name']}": float(h.get("home") or 0.0) for u in entry.get("urdfs") or [] for h in u.get("drive_hold_targets") or []}
+    for x in entry.get("joint_expect") or []:
+        k, row = f"{x['urdf']}/{x['joint']}", {c: x[c] for c in ("urdf", "joint", "to", "t0", "t1", "module", "row", "operation") if x.get(c) is not None}
+        j = J.get(k) or {}
+        if not rel.get(k) or not j.get("axis"):
+            out.append({**row, **said(None, "not judged: " + ("the axis of this joint is not known" if rel.get(k) else "nothing was recorded of this joint"))})
+            continue
+        turning, home = j.get("type") != "prismatic", homes.get(k, 0.0)
+        v = home + joint_path(rel[k], j["axis"], turning)
+        want, unit = float(x["to"]) - home, "rad" if turning else "m"
+        tol = max(noise_rad() if turning else NOISE_M, 0.1 * abs(want))
+        seg = v[upto(tp, x["t0"]):upto(tp, x["t1"]) + 1] - home
+        best = float(seg.max() if want >= 0 else seg.min()) if len(seg) else 0.0
+        found = ([] if best * (1 if want >= 0 else -1) >= abs(want) - tol else [f"the press took it to {home + best:.4g} {unit} at most, for {x['to']:.4g}"]) \
+            + ([] if abs(float(v[-1]) - home) <= tol else [f"it stands at {float(v[-1]):.4g} {unit} at the end, not at its home {home:.4g}"])
+        out.append({**row, "reached": round(home + best, 6), "end": round(float(v[-1]), 6), **said(None if found else True, "; ".join(found))})
+    return out
+
+
 def drive_rows(entry, rec, tp, J):
     by = {f"{m['urdf']}/{m['name']}": m for m in rec.get("moving") or []}
     rel, lost, path, level = rec.get("rel") or {}, rec.get("not_found"), {}, {"model": "dynamic", "test": "kinematic"}
@@ -1107,9 +1136,12 @@ def blowup_rows(rec, entry=None):
 
 def judge(entry, rec):
     tp, out, errors = np.asarray(rec["t"], float) - rec.get("rest", REST), {}, []
-    D = drive_rows(entry, rec, tp, joint_table(entry, rec))
+    J = joint_table(entry, rec)
+    D = drive_rows(entry, rec, tp, J)
     if D:
         out["drives"] = D
+    if entry.get("joint_expect"):
+        out["pressed"] = {"rows": pressed_rows(entry, rec, tp, J)}
     if entry.get("attach") or entry.get("expect") or entry.get("sets"):
         out["carries"] = {"attach": attach_rows(entry, tp, rec["poses"], rec.get("attach")), "sets": len(entry.get("sets") or []),
                           "expect": expect_rows(entry, tp, rec["poses"])}
@@ -1146,10 +1178,10 @@ def judge(entry, rec):
 
 
 def tally(res):
-    D, K, T, C, L = (res.get(k) or {} for k in ("drives", "carries", "transfer", "collisions", "loose"))
+    D, K, T, C, L, P = (res.get(k) or {} for k in ("drives", "carries", "transfer", "collisions", "loose", "pressed"))
     rows = {"contact": C.get("rows"), "loose": L.get("rows"), "move": D.get("moves"), "wave": D.get("waves"), "mimic": D.get("mimic"), "command": D.get("infeasible"),
             "joint": [{"ok": False} for _ in D.get("not_found") or []], "attach": K.get("attach"), "expect": K.get("expect"), "hold": T.get("holds"),
-            "blowup": res.get("blowup")}
+            "blowup": res.get("blowup"), "pressed": P.get("rows")}
 
     def count(v):
         n, m = sum(r.get("ok") is None and bool(r.get("event")) for r in v), sum(r.get("ok") is None and not r.get("event") for r in v)
@@ -1757,12 +1789,13 @@ def isaac():
                     continue
                 real = isinstance(hold.get("effort"), (int, float)) and hold["effort"] > 0
                 typ = lim.get("type") or hold["type"]
-                free = isinstance(hold.get("effort"), (int, float)) and not isinstance(hold.get("effort"), bool) and hold["effort"] == 0 \
-                    and typ != "continuous" and (item["name"], hold["name"]) not in sent
+                free = (hold.get("passive") is True or (isinstance(hold.get("effort"), (int, float)) and not isinstance(hold.get("effort"), bool)
+                                                        and hold["effort"] == 0)) and typ != "continuous" and (item["name"], hold["name"]) not in sent
+                spring = spring_drive(hold.get("spring"), axis) if free else None
                 drive = UsdPhysics.DriveAPI.Apply(prim, axis)
                 drive.CreateTypeAttr("force")
-                drive.CreateStiffnessAttr(float(PASSIVE[f"{axis}_stiffness"]) if free else 0.0 if typ == "continuous" else float(GAINS[f"{axis}_stiffness"]))
-                drive.CreateDampingAttr(float(PASSIVE[f"{axis}_damping"] if free else GAINS[f"{axis}_damping"]))
+                drive.CreateStiffnessAttr(float((spring or PASSIVE)[f"{axis}_stiffness"]) if free else 0.0 if typ == "continuous" else float(GAINS[f"{axis}_stiffness"]))
+                drive.CreateDampingAttr(float((spring or PASSIVE)[f"{axis}_damping"] if free else GAINS[f"{axis}_damping"]))
                 drive.CreateMaxForceAttr(float(PASSIVE[f"{axis}_max_force"] if free else hold["effort"] if real else GAINS["max_force"]))
                 if free:
                     maps["passive"].append(f"{item['name']}/{hold['name']}")
@@ -1895,7 +1928,7 @@ def isaac():
         rec = {"t": [], "poses": {n: [] for n in bodies}, "rel": {}}
         watch = {}
         for u, j in {(m["urdf"], m["name"]) for _, _, m, _, _ in moves} | {(m["urdf"], m["name"]) for _, _, m in waves} \
-                | {(f["urdf"], f[k]) for f in maps["followers"] for k in ("joint", "leader")}:
+                | {(f["urdf"], f[k]) for f in maps["followers"] for k in ("joint", "leader")} | {(x["urdf"], x["joint"]) for x in entry.get("joint_expect") or []}:
             lim = maps["joints"].get((u, j)) or {}
             pc = [maps["links"].get((u, key(lim.get(k)))) for k in ("parent", "child")]
             if all(pc):

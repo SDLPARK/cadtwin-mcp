@@ -232,6 +232,27 @@ def test_answered_dynamics_reach_the_package(inventory_path, tmp_path):
     assert read_json(tmp_path / "passive" / "scene.json")["articulations"][0]["passive"] == ["lid_hinge"]
 
 
+def test_a_passive_joint_takes_a_spring_and_steps_a_press_takes_it_to(inventory_path, tmp_path):
+    doc = good_contract(inventory_path)
+    doc["joints"][0].update(limits={"lower": 0.0, "upper": 1.9}, actuated=False, spring={"stiffness": 0.3, "damping": 0.01})
+    doc["motions"] = {"steps": [{"joint": "lid_hinge", "to": 1.2, "start_s": 0.0, "operation": "O1", "passive": True},
+                                {"joint": "lid_hinge", "to": 0.0, "after": 0, "operation": "O2", "passive": True}],
+                      "status": "inferred", "evidence": [{"kind": "geometry", "ref": "lid", "text": "the presser opens it"}]}
+    plan = plan_for(doc, inventory_path)
+    assert plan.errors == [] and plan.joints[0].spring == {"stiffness": 0.3, "damping": 0.01} and all(s["passive"] for s in plan.motions)
+    report = read_json(build.build_package(inventory_path, doc, tmp_path / "pressed")["report_path"])
+    assert report["joints"][0]["spring"] == {"stiffness": 0.3, "damping": 0.01} and report["joints"][0]["actuated"] is False
+    driven = good_contract(inventory_path)
+    driven["joints"][0].update(limits={"lower": 0.0, "upper": 1.9}, actuated=True, spring={"stiffness": 0.3, "damping": 0.0})
+    driven["motions"] = {"steps": [{"joint": "lid_hinge", "to": 1.2, "start_s": 0.0, "passive": True}], "status": "inferred",
+                         "evidence": [{"kind": "geometry", "ref": "lid", "text": "x"}]}
+    errors = " ".join(plan_for(driven, inventory_path).errors)
+    assert "spring is for a passive joint" in errors
+    driven["joints"][0].pop("spring")
+    assert any("a passive step needs a passive joint" in e for e in plan_for(driven, inventory_path).errors)
+    doc["motions"]["steps"][0]["speed"] = 1.0
+    assert any("neither wave nor speed" in e for e in plan_for(doc, inventory_path).errors)
+
 def test_hull_per_solid_seals_the_pocket_and_the_job_says_so(inventory_path, tmp_path):
     doc = good_contract(inventory_path)
     doc["bodies"][0].pop("collision")
