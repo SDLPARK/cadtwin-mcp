@@ -189,6 +189,21 @@ def hand_bodies(grip):
     return sorted({*grip["pads"].values(), *grip["jaws"].values(), *(grip.get("links") or {}).values()}) if grip else []
 
 
+HOLD_MARGIN_S = 1.0
+
+
+def hold_windows(entry, margin=HOLD_MARGIN_S):
+    out = {}
+    for h in entry.get("holds") or []:
+        if h.get("item") is not None and all(isinstance(h.get(k), (int, float)) and not isinstance(h.get(k), bool) for k in ("t0", "t1")):
+            out.setdefault(h["item"], []).append((float(h["t0"]) - margin, float(h["t1"]) + margin))
+    return out
+
+
+def in_hand(windows, item, t):
+    return any(a <= t <= b for a, b in windows.get(item) or ())
+
+
 def plan_place(put_at, item, t0):
     put = [x for x in put_at if x["item"] == item and x["t"] <= t0 + 1e-6]
     return np.asarray(put[-1]["pose"], float) if put else None
@@ -1953,6 +1968,21 @@ def isaac():
         def loose(i, yes):
             UsdPhysics.RigidBodyAPI(stage.GetPrimAtPath(ipath[i])).CreateKinematicEnabledAttr().Set(not yes)
 
+        held_dep = float({**GRASP, **((entry.get("arm") or {}).get("grasp") or {})}["max_depenetration_m_s"])
+        windows, eased = hold_windows(entry), {}
+        dep = {i: stage.GetPrimAtPath(p).GetAttribute("physxRigidBody:maxDepenetrationVelocity") for i, p in ipath.items()}
+        dep = {i: a for i, a in dep.items() if a and a.IsValid()}
+        maps["depenetration"] = {"held_m_s": held_dep, "loose_m_s": REAL["max_depenetration_m_s"], "margin_s": HOLD_MARGIN_S,
+                                 "items": len(dep), "windows": sum(len(v) for v in windows.values()), "changes": 0}
+
+        def ease(tp):
+            for i, a in dep.items():
+                now_held = in_hand(windows, i, tp)
+                if eased.get(i) != now_held:
+                    a.Set(held_dep if now_held else float(REAL["max_depenetration_m_s"]))
+                    eased[i] = now_held
+                    maps["depenetration"]["changes"] += 1
+
         filt = {i: list(v) for i, v in (maps.get("carried") or {}).items()}
         left, kinds = {}, {x["id"]: x for x in entry.get("items") or []}
         hand, passed = hand_bodies(grip), set(maps.get("locked") or [])
@@ -2208,6 +2238,7 @@ def isaac():
                 rate_attr[pth].Set(dq if m["axis"] == "linear" else math.degrees(dq))
             if ipath:
                 carry_items(max(t - REST, 0.0))
+                ease(max(t - REST, 0.0))
             sim_if.flush_changes()
             for (start, w, _), pr in zip(waves, probes, strict=True):
                 if pr["pc"] and pr["axis"] and k % pr["every"] == 0 and start <= t <= start + w["seconds"]:
@@ -2314,7 +2345,8 @@ def isaac():
             print(f"MOT stopped {name}: t {stopped['t']:.3f} s, {stopped['why']}", flush=True)
         cont["pairs"] = recorded_pairs(cont["pairs"])
         rec["contacts"] = cont
-        res.update(device="cuda" if maps["gpu"] else "cpu", physics=maps.get("real"), hz_used=hz)
+        res.update(device="cuda" if maps["gpu"] else "cpu", physics=maps.get("real"), hz_used=hz,
+                   **({"depenetration": maps["depenetration"]} if maps.get("depenetration") else {}))
         rec.update(entry=name, rest=REST, hz=hz, moving=moving, followers=maps["followers"], not_found=maps["not_found"], attach=fixed_log,
                    passive={"joints": maps["passive"], "drive": PASSIVE},
                    joints={f"{u}/{n}": {k: v for k, v in j.items() if k != "urdf"} for (u, n), j in maps["joints"].items()},

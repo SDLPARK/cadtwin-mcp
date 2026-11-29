@@ -110,6 +110,8 @@ uv run cadtwin-eval collect RUN_DIR --isaac RESULT.json                     # re
 <Isaac Sim folder>/python.sh simulator/isaac_motion.py --job JOB_DIR/job.json --out OUT_DIR --ffmpeg <ffmpeg>   # joint replay, one video per entry
 ```
 
+In an entry where a robot arm carries items (`arm`, `items`, `holds`), an item leaves a body it was pushed into slowly (0.05 m/s) only while the gripper holds it, from 1 s before its hold to 1 s after; at any other time it leaves it as fast as a module's body (0.5 m/s), so a part that presses on a lying item pushes it with the force its drive allows. Runners before 2026-11-30 used the slow value for every item at every time, which kept such a contact to about mass × 0.05 m/s × steps per second for each contact point: rows where a module presses on or holds a lying item read differently from runs made with them (`depenetration` in `motion_report.json`).
+
 ## Limitations
 
 Answers are used as provided, so incorrect signs or units become apparent only when a joint moves. Convex decomposition can close small holes; specify important openings so the build can check them. Packages retain `isaac_runtime_tested: false` until tested in Isaac Sim.
