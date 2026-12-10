@@ -2381,6 +2381,7 @@ def isaac():
                     print(f"MOT time {name}: step {stepped}/{n} at {time.monotonic() - T0:.1f} s, this step {(w1 - w0) * 1000:.0f} ms + contacts read {(time.monotonic() - w1) * 1000:.0f} ms",
                           flush=True)
             k = idle_to(k) if len(quiet) and k < n and k % every == 0 else k + 1
+        ran_through = k > n  # the plan ran to its end: every step stepped, or skipped while nothing moved
         tl.stop()
         for _ in range(3):
             app.update()
@@ -2461,7 +2462,7 @@ def isaac():
                     shutil.rmtree(frames, ignore_errors=True)
             res["video"] = mp4.name if mp4.exists() else None
             res["video_frames"] = {"shown": len(shown), "recorded": len(rec["t"]), "fps": round(play, 6)}
-        res["status"] = "incomplete" if maps["not_found"] or stepped < n else "complete"
+        res["status"] = "incomplete" if maps["not_found"] or not ran_through else "complete"
         return res
 
     for entry in JOB["entries"]:
