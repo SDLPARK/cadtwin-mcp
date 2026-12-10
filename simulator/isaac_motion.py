@@ -26,7 +26,7 @@ ap.add_argument("--selftest", action="store_true", help="check the arm entries o
 ap.add_argument("--rejudge", nargs=2, metavar=("TIMELINE", "JOB"), help="judge a stored <entry>_timeline.json again, without Isaac Sim")
 ap.add_argument("--no-arm-physics", action="store_true", help="realistic physics, but the arm of an arm entry stays a drawing (its finger pads only)")
 ap.add_argument("--device", choices=("cpu", "cuda", "auto"), default="auto", help="PhysX on the CPU, or on the GPU; auto: the GPU from REAL['gpu_min_bodies'] rigid bodies on")
-ap.add_argument("--no-skip-idle", action="store_true", help="step the physics through stretches where nothing moves too (by default they are skipped once all bodies rest)")
+ap.add_argument("--no-skip-idle", action="store_true", help="step the physics through stretches where nothing moves too (by default they are skipped once all bodies rest; a job with \"skip_idle\": false does the same)")
 MAIN = __name__ == "__main__"
 args, _ = ap.parse_known_args(None if MAIN else [])
 if args.rejudge:
@@ -2144,7 +2144,7 @@ def isaac():
         every = max(1, hz // args.fps)
         n = int(round(t_end * hz))
         stepped = 0
-        quiet = np.asarray([] if args.no_skip_idle else quiet_spans(entry, [A] if grip else [], t_end), float).reshape(-1, 2)
+        quiet = np.asarray([] if args.no_skip_idle or JOB.get("skip_idle") is False else quiet_spans(entry, [A] if grip else [], t_end), float).reshape(-1, 2)
         skipped = []
 
         def idle_to(k):
