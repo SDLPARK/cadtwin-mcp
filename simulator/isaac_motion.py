@@ -26,6 +26,7 @@ ap.add_argument("--selftest", action="store_true", help="check the arm entries o
 ap.add_argument("--rejudge", nargs=2, metavar=("TIMELINE", "JOB"), help="judge a stored <entry>_timeline.json again, without Isaac Sim")
 ap.add_argument("--no-arm-physics", action="store_true", help="realistic physics, but the arm of an arm entry stays a drawing (its finger pads only)")
 ap.add_argument("--device", choices=("cpu", "cuda", "auto"), default="auto", help="PhysX on the CPU, or on the GPU; auto: the GPU from REAL['gpu_min_bodies'] rigid bodies on")
+ap.add_argument("--no-skip-idle", action="store_true", help="step the physics through stretches where nothing moves too (by default they are skipped once all bodies rest)")
 MAIN = __name__ == "__main__"
 args, _ = ap.parse_known_args(None if MAIN else [])
 if args.rejudge:
@@ -349,6 +350,47 @@ def plan_end(entry):
         + [x[k] for x in entry.get("attach") or [] for k in ("t0", "t1") if x.get(k) is not None] \
         + [x["t"] + SET_WAIT_S for x in (entry.get("sets") or []) + (entry.get("expect") or [])]
     return max(ends)
+
+
+IDLE = {"min_s": 5.0, "before_s": 0.5, "after_s": 2.0, "rest_m_s": 0.002, "lever_m": 0.1}
+
+
+def quiet_spans(entry, arms=(), t_end=None, rest=REST, idle=IDLE):
+    """Stretches of the loop's time (rest included) where nothing is told to move: no joint move or wave, no motion of an arm, and no
+    attach, hold, set or expected place near. The physics is rigid bodies only, so bodies at rest there stay at rest and need no steps."""
+    def num(v):
+        return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+    busy = [(0.0, rest)]
+    for xs in entry.values():
+        for x in xs if isinstance(xs, list) else ():
+            if not isinstance(x, dict):
+                continue
+            if num(x.get("start_s")):
+                busy.append((rest + x["start_s"], rest + x["start_s"] + (x["seconds"] if num(x.get("seconds")) else 0.0) + MOVE_SETTLE_S))
+            busy += [(rest + x[k], rest + x[k] + SET_WAIT_S) for k in ("t", "t0", "t1") if num(x.get(k))]
+    for A in arms:
+        t, q = np.asarray(A["t"], float), np.asarray(A["q"], float)
+        if len(t) > 1:
+            busy += [(rest + t[i], rest + t[i + 1]) for i in np.flatnonzero(np.any(np.abs(np.diff(q, axis=0)) > 1e-7, axis=1))]
+    if t_end is not None:
+        busy.append((t_end - END_REST, t_end))
+    out, end = [], None
+    for a, b in sorted(busy):
+        a, b = a - idle["before_s"], b + idle["after_s"]
+        if end is not None and a - end >= idle["min_s"]:
+            out.append((end, a))
+        end = b if end is None else max(end, b)
+    return [(a, b) for a, b in out if t_end is None or b <= t_end]
+
+
+def at_rest(poses, frames_per_s, idle=IDLE):
+    """Whether no recorded body moved between the last two frames (a turn counts at `lever_m` from the body's origin)."""
+    for seen in poses.values():
+        if len(seen) >= 2:
+            a, b = np.asarray(seen[-2], float), np.asarray(seen[-1], float)
+            if not (np.linalg.norm(b[:3, 3] - a[:3, 3]) + idle["lever_m"] * np.abs(b[:3, :3] - a[:3, :3]).max()) * frames_per_s <= idle["rest_m_s"]:
+                return False
+    return True
 
 
 def off(P, goal, kind=None):
@@ -2102,6 +2144,18 @@ def isaac():
         every = max(1, hz // args.fps)
         n = int(round(t_end * hz))
         stepped = 0
+        quiet = np.asarray([] if args.no_skip_idle else quiet_spans(entry, [A] if grip else [], t_end), float).reshape(-1, 2)
+        skipped = []
+
+        def idle_to(k):
+            t_ = k / hz
+            i = int(np.searchsorted(quiet[:, 0], t_, side="right")) - 1
+            k2 = int(quiet[i, 1] * hz) // every * every if i >= 0 and t_ < quiet[i, 1] else 0
+            if k2 <= k + every or not at_rest(rec["poses"], hz / every):
+                return k + 1
+            skipped.append([round(t_ - REST, 4), round(k2 / hz - REST, 4)])
+            print(f"MOT skip {name}: {t_ - REST:.2f} s to {k2 / hz - REST:.2f} s, nothing moves and every body rests", flush=True)
+            return k2
         label = {"/World/Floor": "floor", **{pth: f"{u}/{pth.rsplit('/', 1)[-1]}" for (u, _), pth in maps["links"].items()}}
         label.update({pth: nm for nm, pth in bodies.items() if nm.startswith(("item:", "pad:", "jaw:"))})
         if grip:
@@ -2193,7 +2247,8 @@ def isaac():
                                                                                     or ["the USD of the arm was not taken in"])[-1][:200], "links": track}
         blow, stopped = REPORT.setdefault("blowup", []), None
         named, last_raw, lost = {p: nm for nm, p in bodies.items()}, {}, set()
-        for k in range(n + 1):
+        k = 0
+        while k <= n:
             t = k / hz
             if grip:
                 want = A["closed"] if any(h["t0"] <= t - REST < h["t1"] for h in holds) else drive_at(A, t - REST)
@@ -2325,6 +2380,7 @@ def isaac():
                 if stepped in (1, 2, 5, 10, 20, 50, 100, 200, 500) or stepped % 1000 == 0:
                     print(f"MOT time {name}: step {stepped}/{n} at {time.monotonic() - T0:.1f} s, this step {(w1 - w0) * 1000:.0f} ms + contacts read {(time.monotonic() - w1) * 1000:.0f} ms",
                           flush=True)
+            k = idle_to(k) if len(quiet) and k < n and k % every == 0 else k + 1
         tl.stop()
         for _ in range(3):
             app.update()
@@ -2339,7 +2395,8 @@ def isaac():
         if maps.get("mimic_apart"):
             res["mimic_apart"] = maps["mimic_apart"]
         res.update(status="physics_done", bodies=bodies, moving=moving, view=view, steps=stepped, steps_planned=n, plan=plan_out, hz=hz,
-                   physics_wall_s=round(time.monotonic() - T0, 1))
+                   physics_wall_s=round(time.monotonic() - T0, 1), skipped=skipped, skipped_s=round(sum(b - a for a, b in skipped), 3))
+        rec["skipped"] = skipped
         if stopped:
             res["stopped"] = stopped
             print(f"MOT stopped {name}: t {stopped['t']:.3f} s, {stopped['why']}", flush=True)
