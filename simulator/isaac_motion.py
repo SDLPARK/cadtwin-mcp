@@ -210,7 +210,12 @@ def plan_place(put_at, item, t0):
     return np.asarray(put[-1]["pose"], float) if put else None
 
 
-def attach_gap(to, row, was, T, put_at):
+def touch_reach(*kinds):
+    s = [np.asarray((k or {}).get("size_m") or [], float) for k in kinds]
+    return float(sum(np.linalg.norm(x) for x in s)) if all(x.size for x in s) else None
+
+
+def attach_gap(to, row, was, T, put_at, reach=None):
     at = (row or {}).get("at")
     if at is None:
         return None
@@ -221,7 +226,8 @@ def attach_gap(to, row, was, T, put_at):
     elif to.get("item") and T is not None:
         P = plan_place(put_at, to["item"], row["t0"])
         if P is None:
-            return None
+            d = float(np.linalg.norm(was[:3, 3] - T[:3, 3]))
+            return (round(d * 1000, 2), f"{to['item']}, too far to touch it") if reach is not None and d > reach + REAL["attach_m"] else None
         d, said = float(np.linalg.norm((was[:2, 3] - T[:2, 3]) - (at[:2, 3] - P[:2, 3]))), f"where the plan has it across {to['item']}"
     else:
         return None
@@ -352,6 +358,13 @@ def plan_end(entry):
     return max(ends)
 
 
+def run_end(entry, arms):
+    a = max([A["t"][-1] for A in arms], default=0.0)
+    if entry.get("windows"):
+        a = min(a, max(w[1] for w in entry["windows"]))
+    return max(a, plan_end(entry))
+
+
 IDLE = {"min_s": 5.0, "before_s": 0.5, "after_s": 2.0, "rest_m_s": 0.002, "lever_m": 0.1}
 
 
@@ -381,14 +394,20 @@ def quiet_spans(entry, arms=(), t_end=None, rest=REST, idle=IDLE):
     return [(a, b) for a, b in out if t_end is None or b <= t_end]
 
 
-def at_rest(poses, frames_per_s, idle=IDLE):
-    """Whether no recorded body moved between the last two frames (a turn counts at `lever_m` from the body's origin)."""
-    for seen in poses.values():
+def restless(poses, frames_per_s, idle=IDLE):
+    """(name, speed) of the fastest body that does not rest between the last two frames, else None."""
+    worst = None
+    for name, seen in poses.items():
         if len(seen) >= 2:
             a, b = np.asarray(seen[-2], float), np.asarray(seen[-1], float)
-            if not (np.linalg.norm(b[:3, 3] - a[:3, 3]) + idle["lever_m"] * np.abs(b[:3, :3] - a[:3, :3]).max()) * frames_per_s <= idle["rest_m_s"]:
-                return False
-    return True
+            v = (np.linalg.norm(b[:3, 3] - a[:3, 3]) + idle["lever_m"] * np.abs(b[:3, :3] - a[:3, :3]).max()) * frames_per_s
+            if not v <= idle["rest_m_s"] and (worst is None or not v <= worst[1]):
+                worst = (name, float(v))
+    return worst
+
+
+def at_rest(poses, frames_per_s, idle=IDLE):
+    return restless(poses, frames_per_s, idle) is None
 
 
 def off(P, goal, kind=None):
@@ -2109,7 +2128,7 @@ def isaac():
                         to = None
                     if to:
                         was = mat(px.get_rigidbody_transformation(ipath[i]))
-                        far = attach_gap(to, row_, was, T, put_at)
+                        far = attach_gap(to, row_, was, T, put_at, touch_reach(kinds.get(i), kinds.get(to.get("item"))) if to.get("item") else None)
                         if far:
                             missed.add((i, row_["t0"]))
                             fixed_log.append({"item": i, "to": to, "t0": round(tp, 3), "t1": None, "result": "missed", "at": row_.get("at"), "pose": was.round(6).tolist(),
@@ -2152,7 +2171,7 @@ def isaac():
 
         if grip:
             A, holds = grip["A"], entry.get("holds") or []
-            plan, t_end = [], max(REST + A["t"][-1], REST + plan_end(entry)) + END_REST
+            plan, t_end = [], REST + run_end(entry, [A]) + END_REST
             ops = {f: tuple(UsdGeom.Xformable(stage.GetPrimAtPath(p)).GetOrderedXformOps()[:2]) for f, p in grip["jaws"].items()}
             g, last, dg = drive_at(A, 0.0), {}, A["grasp"]["finger_speed_m_s"] / hz * abs(A["closed"] - A["open"]) / A["stroke"]
             rec.update(grip=[], pad_mm=[], hand={h["link"]: [] for h in holds})
@@ -2164,13 +2183,20 @@ def isaac():
         n = int(round(t_end * hz))
         stepped = 0
         quiet = np.asarray([] if args.no_skip_idle or JOB.get("skip_idle") is False else quiet_spans(entry, [A] if grip else [], t_end), float).reshape(-1, 2)
-        skipped = []
+        skipped, unrested = [], {}
 
         def idle_to(k):
             t_ = k / hz
             i = int(np.searchsorted(quiet[:, 0], t_, side="right")) - 1
             k2 = int(quiet[i, 1] * hz) // every * every if i >= 0 and t_ < quiet[i, 1] else 0
-            if k2 <= k + every or not at_rest(rec["poses"], hz / every):
+            if k2 <= k + every:
+                return k + 1
+            busy_ = restless(rec["poses"], hz / every)
+            if busy_:
+                if i not in unrested and len(unrested) < 50:
+                    unrested[i] = {"from_s": round(t_ - REST, 4), "to_s": round(quiet[i, 1] - REST, 4), "body": busy_[0], "speed_m_s": round(busy_[1], 5)}
+                    print(f"MOT no skip {name}: {t_ - REST:.2f} s to {quiet[i, 1] - REST:.2f} s, nothing is told to move but {busy_[0]} "
+                          f"moves at {busy_[1]:.4f} m/s", flush=True)
                 return k + 1
             skipped.append([round(t_ - REST, 4), round(k2 / hz - REST, 4)])
             print(f"MOT skip {name}: {t_ - REST:.2f} s to {k2 / hz - REST:.2f} s, nothing moves and every body rests", flush=True)
@@ -2416,7 +2442,9 @@ def isaac():
         if maps.get("mimic_apart"):
             res["mimic_apart"] = maps["mimic_apart"]
         res.update(status="physics_done", bodies=bodies, moving=moving, view=view, steps=stepped, steps_planned=n, plan=plan_out, hz=hz,
-                   physics_wall_s=round(time.monotonic() - T0, 1), skipped=skipped, skipped_s=round(sum(b - a for a, b in skipped), 3))
+                   physics_wall_s=round(time.monotonic() - T0, 1), skipped=skipped, skipped_s=round(sum(b - a for a, b in skipped), 3),
+                   **({"not_skipped": [{**x, "rested_by_s": next((round(a, 4) for a, b in skipped if x["from_s"] <= a < x["to_s"]), None)}
+                                       for x in unrested.values()]} if unrested else {}))
         rec["skipped"] = skipped
         if stopped:
             res["stopped"] = stopped
