@@ -531,7 +531,7 @@ def arm_model(arm):
                          f"{unknown}), the gripper drive among them, and the drive's open and closed values")
     A = {"chain": chain, "base": kin["base"], "pose": np.asarray(arm["pose_m"], float), "names": list(arm["joints"]),
          "t": F[:, 0], "q": F[:, 1:], "drive": tool["drive"], "open": tool.get("open", 0.0), "closed": tool.get("closed", 0.0),
-         "grasp": {**GRASP, **sized, **(arm.get("grasp") or {})}, "pads": {}}
+         "grasp": {**GRASP, **sized, **(arm.get("grasp") or {})}, "pads": {}, "mount": arm.get("mount")}
     Po, Pc = (arm_fk(A["chain"], A["base"], {A["drive"]: A[k]}) for k in ("open", "closed"))
     z, half = Pc["tcp"][:3, 2], (tool.get("opening_mm") or {}).get("at_closed", 0.0) / 2000
     for f in Po:
@@ -551,11 +551,16 @@ def drive_at(A, t):
     return float(np.interp(t, A["t"], A["q"][:, A["names"].index(A["drive"])]))
 
 
-def arm_at(A, t, grip=None):
+def arm_at(A, t, grip=None, base=None):
     v = {n: float(np.interp(t, A["t"], A["q"][:, k])) for k, n in enumerate(A["names"])}
     if grip is not None:
         v[A["drive"]] = grip
-    return {ln: A["pose"] @ M for ln, M in arm_fk(A["chain"], A["base"], v).items()}
+    B = A["pose"] if base is None else base
+    return {ln: B @ M for ln, M in arm_fk(A["chain"], A["base"], v).items()}
+
+
+def mounted_base(A, link_now):
+    return None if link_now is None or A.get("mount_off") is None else np.asarray(link_now, float) @ A["mount_off"]
 
 
 def pad_gap(A, P):
@@ -1290,8 +1295,10 @@ def selftest(entry):
         bad.append("the frame times do not increase")
     if speed > A["grasp"]["finger_speed_m_s"]:
         bad.append(f"the frames move a finger at {speed * 1000:.0f} mm/s, the gripper here follows at {A['grasp']['finger_speed_m_s'] * 1000:.0f} mm/s")
+    if A["mount"]:
+        out["grips_not_checked"] = f"the arm rides on {A['mount'].get('urdf')}/{A['mount'].get('link')}, whose path is known only in the run"
     for h in sorted(entry.get("holds") or [], key=lambda h: h["t0"]):
-        if h["item"] not in items or "arm:" + h["link"] not in poses:
+        if h["item"] not in items or "arm:" + h["link"] not in poses or A["mount"]:
             continue
         it, link, was = items[h["item"]], poses["arm:" + h["link"]], poses[f"item:{h['item']}"]
         i0, i1 = (int(np.argmin(np.abs(t - h[k]))) for k in ("t0", "t1"))
@@ -1489,9 +1496,32 @@ def isaac():
             driven[n] = (jp, k)
         if A["base"] not in links:
             return f"not used: no base link {A['base']} in the USD", None
-        anchored = any(j.IsA(UsdPhysics.FixedJoint) and not all(j.GetRelationship(r).GetTargets() for r in ("physics:body0", "physics:body1"))
-                       for j in jprim.values())
-        if not anchored:
+        ties = [j for j in jprim.values() if j.IsA(UsdPhysics.FixedJoint)
+                and not all(j.GetRelationship(r).GetTargets() for r in ("physics:body0", "physics:body1"))]
+        anchored = bool(ties)
+        if A.get("mount_path"):
+            for j in ties:
+                UsdPhysics.Joint(j).CreateJointEnabledAttr(False)
+            for q_ in Usd.PrimRange(prim):
+                if q_.HasAPI(UsdPhysics.ArticulationRootAPI):
+                    q_.RemoveAPI(UsdPhysics.ArticulationRootAPI)
+                    q_.RemoveAPI(PhysxSchema.PhysxArticulationAPI)
+            base = stage.GetPrimAtPath(links[A["base"]])
+            R = np.linalg.inv(npm(xc.GetLocalToWorldTransform(stage.GetPrimAtPath(A["mount_path"])))) @ npm(xc.GetLocalToWorldTransform(base))
+            fj = UsdPhysics.FixedJoint.Define(stage, f"{path}/mount")
+            fj.CreateBody0Rel().SetTargets([Sdf.Path(A["mount_path"])])
+            fj.CreateBody1Rel().SetTargets([base.GetPath()])
+            fj.CreateLocalPos0Attr(Gf.Vec3f(*R[:3, 3]))
+            fj.CreateLocalRot0Attr(Gf.Quatf(*quat(R[:3, :3])))
+            fj.CreateLocalPos1Attr(Gf.Vec3f(0, 0, 0))
+            fj.CreateLocalRot1Attr(Gf.Quatf(1, 0, 0, 0))
+            own = [q_.GetPath() for q_ in Usd.PrimRange(prim) if q_.HasAPI(UsdPhysics.RigidBodyAPI)]
+            UsdPhysics.FilteredPairsAPI.Apply(base).CreateFilteredPairsRel().AddTarget(Sdf.Path(A["mount_path"]))
+            for i_, a_ in enumerate(own):
+                rel_ = UsdPhysics.FilteredPairsAPI.Apply(stage.GetPrimAtPath(a_)).CreateFilteredPairsRel()
+                for b_ in own[i_ + 1:]:
+                    rel_.AddTarget(b_)
+        elif not anchored:
             base = stage.GetPrimAtPath(links[A["base"]])
             W = npm(xc.GetLocalToWorldTransform(base))
             fj = UsdPhysics.FixedJoint.Define(stage, f"{path}/world_anchor")
@@ -1531,7 +1561,8 @@ def isaac():
                 if q_.HasAPI(UsdPhysics.CollisionAPI):
                     UsdPhysics.CollisionAPI(q_).CreateCollisionEnabledAttr(False)
         prim.SetActive(True)
-        return ("on" + ("" if anchored else ", base anchored to the world by this runner")), paths
+        how = f", mounted on {A['mount_path']} in its articulation" if A.get("mount_path") else "" if anchored else ", base anchored to the world by this runner"
+        return "on" + how, paths
 
     def lab_tool(stage, arm, links, collide, fingers=()):
         boxes = arm.get("tool_boxes")
@@ -1564,6 +1595,13 @@ def isaac():
     def add_arm(stage, entry, bodies, body, shape):
         arm = entry["arm"]
         A = arm_model(arm)
+        if A["mount"]:
+            top = stage.GetPrimAtPath(f"/World/{A['mount'].get('urdf')}")
+            mp = next((q_ for q_ in Usd.PrimRange(top) if q_.HasAPI(UsdPhysics.RigidBodyAPI) and key(q_.GetName()) == key(A["mount"].get("link"))),
+                      None) if top.IsValid() else None
+            if mp is None:
+                raise ValueError(f"the arm is to ride on {A['mount'].get('urdf')}/{A['mount'].get('link')}, which is not in the scene")
+            A["mount_path"], A["mount_off"] = str(mp.GetPath()), np.linalg.inv(npm(UsdGeom.XformCache().GetLocalToWorldTransform(mp))) @ A["pose"]
         gp, P0 = A["grasp"], arm_at(A, 0.0)
         UsdGeom.Xform.Define(stage, "/World/Grip")
         (th, pw, pl), jaws, pads, groups = gp["pad_size_m"], {}, {}, {}
@@ -2110,7 +2148,7 @@ def isaac():
                     ln = to["arm"]
                     if arm_go and ln in grip["links"]:
                         return mat(px.get_rigidbody_transformation(grip["links"][ln]))
-                    return arm_at(A, tp, g)[ln] if grip and ln in arm_at(A, 0.0) else None
+                    return arm_at(A, tp, g, base_now())[ln] if grip and ln in arm_at(A, 0.0) else None
                 if to.get("item"):
                     return now.get(to["item"]) if to["item"] in now else mat(px.get_rigidbody_transformation(ipath[to["item"]])) if to["item"] in ipath else None
                 pth = maps["links"].get((to["urdf"], key(to["link"])))
@@ -2138,7 +2176,7 @@ def isaac():
                     if to:
                         held, drawn, raised = was, 0.0, 0.0
                         if to.get("arm") and grip and row_.get("at") is not None:
-                            held, drawn = cup_pull(was, np.asarray(row_["at"], float), arm_at(A, tp, g)["tcp"][:3, 2])
+                            held, drawn = cup_pull(was, np.asarray(row_["at"], float), arm_at(A, tp, g, base_now())["tcp"][:3, 2])
                         elif to.get("item") and row_.get("at") is not None:
                             under = plan_place(put_at, to["item"], row_["t0"])
                             if under is not None:
@@ -2171,6 +2209,10 @@ def isaac():
 
         if grip:
             A, holds = grip["A"], entry.get("holds") or []
+
+            def base_now():
+                return mounted_base(A, mat(px.get_rigidbody_transformation(A["mount_path"]))) if A.get("mount_path") else None
+
             plan, t_end = [], REST + run_end(entry, [A]) + END_REST
             ops = {f: tuple(UsdGeom.Xformable(stage.GetPrimAtPath(p)).GetOrderedXformOps()[:2]) for f, p in grip["jaws"].items()}
             g, last, dg = drive_at(A, 0.0), {}, A["grasp"]["finger_speed_m_s"] / hz * abs(A["closed"] - A["open"]) / A["stroke"]
@@ -2299,7 +2341,7 @@ def isaac():
             if grip:
                 want = A["closed"] if any(h["t0"] <= t - REST < h["t1"] for h in holds) else drive_at(A, t - REST)
                 g0, g = g, grip_step(A, g, want, -sum(pad_offset(f) for f in ops) / len(ops), dg)
-                P = arm_at(A, t - REST, g)
+                P = arm_at(A, t - REST, g, base_now())
                 for f, (move, turn) in ops.items():
                     M = P[f] @ A["pads"][f]
                     q = quat(M[:3, :3])
