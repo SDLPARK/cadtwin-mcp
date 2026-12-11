@@ -356,8 +356,6 @@ IDLE = {"min_s": 5.0, "before_s": 0.5, "after_s": 2.0, "rest_m_s": 0.002, "lever
 
 
 def quiet_spans(entry, arms=(), t_end=None, rest=REST, idle=IDLE):
-    """Stretches of the loop's time (rest included) where nothing is told to move: no joint move or wave, no motion of an arm, and no
-    attach, hold, set or expected place near. The physics is rigid bodies only, so bodies at rest there stay at rest and need no steps."""
     def num(v):
         return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
     busy = [(0.0, rest)]
@@ -1744,7 +1742,7 @@ def isaac():
             cube.CreateSizeAttr(1.0)
             cube.CreateDisplayColorAttr([Gf.Vec3f(0.62, 0.66, 0.72)])
             UsdGeom.Xformable(cube).AddTransformOp().Set(gfm(np.asarray(b["pose_m"], float) @ np.diag([*b["size_m"], 1.0])))
-        for s_ in entry.get("solids") or []:  # the fixed things of the room (a table, a beam): static colliders, their triangles as they are
+        for s_ in entry.get("solids") or []:
             mesh = UsdGeom.Mesh.Define(stage, solid_path(s_))
             mesh.CreatePointsAttr([Gf.Vec3f(*map(float, v)) for v in s_["vertices"]])
             mesh.CreateFaceVertexCountsAttr([3] * len(s_["faces"]))
@@ -2403,7 +2401,7 @@ def isaac():
                     print(f"MOT time {name}: step {stepped}/{n} at {time.monotonic() - T0:.1f} s, this step {(w1 - w0) * 1000:.0f} ms + contacts read {(time.monotonic() - w1) * 1000:.0f} ms",
                           flush=True)
             k = idle_to(k) if len(quiet) and k < n and k % every == 0 else k + 1
-        ran_through = k > n  # the plan ran to its end: every step stepped, or skipped while nothing moved
+        ran_through = k > n
         tl.stop()
         for _ in range(3):
             app.update()
