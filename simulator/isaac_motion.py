@@ -525,21 +525,29 @@ def arm_model(arm):
     pads = tool.get("pads_mm") or {}
     sized = {"pad_size_m": [GRASP["pad_size_m"][0], pads["across"] / 1000, pads["above_grasp"] / 1000]} if pads.get("across") and pads.get("above_grasp") else {}
     unknown = [n for n in arm["joints"] if n not in {j["name"] for j in chain}]
-    if F.ndim != 2 or F.shape[1] != 1 + len(arm["joints"]) or unknown or tool.get("drive") not in arm["joints"] \
-            or tool.get("open", 0.0) == tool.get("closed", 0.0):
+    cup = not tool.get("drive") and bool(tool.get("suction"))
+    if F.ndim != 2 or F.shape[1] != 1 + len(arm["joints"]) or unknown \
+            or not cup and (tool.get("drive") not in arm["joints"] or tool.get("open", 0.0) == tool.get("closed", 0.0)):
         raise ValueError("an arm needs frames [t, one value per joint], joints the kinematics has (it lacks "
-                         f"{unknown}), the gripper drive among them, and the drive's open and closed values")
+                         f"{unknown}), and the gripper drive among them with its open and closed values, or a vacuum cup and no drive")
     A = {"chain": chain, "base": kin["base"], "pose": np.asarray(arm["pose_m"], float), "names": list(arm["joints"]),
-         "t": F[:, 0], "q": F[:, 1:], "drive": tool["drive"], "open": tool.get("open", 0.0), "closed": tool.get("closed", 0.0),
+         "t": F[:, 0], "q": F[:, 1:], "drive": tool.get("drive"), "open": tool.get("open", 0.0), "closed": tool.get("closed", 0.0),
          "grasp": {**GRASP, **sized, **(arm.get("grasp") or {})}, "pads": {}, "mount": arm.get("mount")}
+    if cup:
+        A.update(drive=None, stroke=1.0)
+        return A
     Po, Pc = (arm_fk(A["chain"], A["base"], {A["drive"]: A[k]}) for k in ("open", "closed"))
     z, half = Pc["tcp"][:3, 2], (tool.get("opening_mm") or {}).get("at_closed", 0.0) / 2000
-    shift = {}
+    shift, near = {}, {}
     for f in Po:
         d = Pc[f][:3, 3] - Po[f][:3, 3]
         d -= (d @ z) * z
         if np.linalg.norm(d) > 1e-3 and np.allclose(Po[f][:3, :3], Pc[f][:3, :3], atol=1e-6):
             shift[f] = d
+        elif np.linalg.norm(d) > 1e-3 and np.trace(Po[f][:3, :3].T @ Pc[f][:3, :3]) > 1 + 2 * math.cos(math.radians(1.0)):
+            near[f] = d
+    if len(shift) < 2:
+        shift = {**shift, **near}
     if len(shift) > 2:
         up = {j["child"]: j["parent"] for j in chain}
 
@@ -560,6 +568,8 @@ def arm_model(arm):
 
 
 def drive_at(A, t):
+    if A["drive"] is None:
+        return 0.0
     return float(np.interp(t, A["t"], A["q"][:, A["names"].index(A["drive"])]))
 
 
@@ -1297,10 +1307,11 @@ def selftest(entry):
     items = {i["id"]: i for i in entry.get("items") or []}
     poses = {**{"arm:" + ln: [p[ln] for p in P] for ln in P[0]},
              **{f"item:{k}": [np.asarray(i["pose_m"], float)] * len(t) for k, i in items.items()}}
-    ends = [pad_gap(A, arm_fk(A["chain"], A["base"], {A["drive"]: A[k]})) for k in ("open", "closed")]
-    speed = float(np.abs(np.diff(A["q"][:, A["names"].index(A["drive"])]) / np.diff(A["t"])).max()) * A["stroke"] / abs(A["closed"] - A["open"])
+    ends = [pad_gap(A, arm_fk(A["chain"], A["base"], {A["drive"]: A[k]})) for k in ("open", "closed")] if A["pads"] else [math.nan] * 2
+    speed = float(np.abs(np.diff(A["q"][:, A["names"].index(A["drive"])]) / np.diff(A["t"])).max()) * A["stroke"] / abs(A["closed"] - A["open"]) \
+        if A["pads"] else 0.0
     out = {"frames": len(A["t"]), "seconds": float(A["t"][-1]), "joints": A["names"], "fingers": list(A["pads"]),
-           "pad_gap_mm": {"open": round(ends[0] * 1000, 2), "closed": round(ends[1] * 1000, 2)},
+           "pad_gap_mm": {"open": round(ends[0] * 1000, 2), "closed": round(ends[1] * 1000, 2)} if A["pads"] else None,
            "finger_speed_mm_s": round(speed * 1000, 1), "grips": [], "problems": []}
     bad, (_, pw, pl) = out["problems"], A["grasp"]["pad_size_m"]
     if np.any(np.diff(A["t"]) <= 0):
@@ -1417,12 +1428,12 @@ def isaac():
     def npm(g):
         return np.array(g, float).T
 
-    def import_urdf(urdf, usd_dir, fixed_base):
+    def import_urdf(urdf, usd_dir, fixed_base, self_collision=True):
         from isaacsim.asset.importer.urdf import URDFImporter, URDFImporterConfig
 
         usd_dir.mkdir(parents=True, exist_ok=True)
         cfg = URDFImporterConfig(urdf_path=str(urdf), usd_path=str(usd_dir), fix_base=fixed_base, merge_fixed_joints=False,
-                                 merge_mesh=False, collision_from_visuals=False, allow_self_collision=True, debug_mode=False)
+                                 merge_mesh=False, collision_from_visuals=False, allow_self_collision=self_collision, debug_mode=False)
         ret = Path(str(URDFImporter(cfg).import_urdf()))
         for c in (ret, usd_dir / ret, Path.cwd() / ret):
             if c.is_file():
@@ -1625,7 +1636,7 @@ def isaac():
             on = next((j["parent"] for j in A["chain"] if j["child"] == on), None)
             if on is None:
                 return "not drawn: no link of the arm it hangs on is in the USD"
-        src = (f"{root}/{tool['usd']}" if tool.get("usd") else
+        src = (f"{root()}/{tool['usd']}" if tool.get("usd") else
                str(import_urdf(ROOT / tool["urdf"], OUT / "usd" / entry["name"] / prim_name(tool.get("name") or "tool"), True)))
         tp = UsdGeom.Xform.Define(stage, f"{links[on]}/tool").GetPrim()
         tp.GetReferences().AddReference(src)
@@ -1694,20 +1705,30 @@ def isaac():
             rel = groups[nm].GetCollidersCollectionAPI().CreateIncludesRel()
             for p in paths:
                 rel.AddTarget(Sdf.Path(p))
-        first, second = (groups[prim_name(f)] for f in pads)
-        for a, b in ((first, groups["modules"]), (first, second), (second, groups["modules"])):
-            a.CreateFilteredGroupsRel().AddTarget(b.GetPath())
+        if pads:
+            first, second = (groups[prim_name(f)] for f in pads)
+            for a, b in ((first, groups["modules"]), (first, second), (second, groups["modules"])):
+                a.CreateFilteredGroupsRel().AddTarget(b.GetPath())
         asset, links, path, drive_paths = {"usd": None}, {}, f"/World/{prim_name(arm['name'])}", None
-        try:
-            root = ROOT / "assets" if (ROOT / "assets").is_dir() else args.assets_root
-            if not root:
+
+        def root():
+            r = ROOT / "assets" if (ROOT / "assets").is_dir() else args.assets_root
+            if not r:
                 from isaacsim.storage.native import get_assets_root_path
-                root = get_assets_root_path()
-            asset["usd"] = f"{root}/{arm['usd']}"
+                r = get_assets_root_path()
+            return r
+
+        try:
+            asset["usd"] = (str(import_urdf(ROOT / arm["urdf"], OUT / "usd" / entry["name"] / prim_name(arm["name"]), True, False))
+                            if arm.get("urdf") else f"{root()}/{arm['usd']}")
             prim = UsdGeom.Xform.Define(stage, path).GetPrim()
             prim.GetReferences().AddReference(asset["usd"])
             if not prim.GetChildren():
                 raise FileNotFoundError(asset["usd"])
+            if arm.get("urdf") and "Physics" in prim.GetVariantSets().GetNames():
+                vs = prim.GetVariantSets().GetVariantSet("Physics")
+                names_ = list(vs.GetVariantNames())
+                vs.SetVariantSelection("physx" if "physx" in names_ else ("physics" if "physics" in names_ else names_[0]))
             x = UsdGeom.Xformable(prim)
             x.ClearXformOpOrder()
             x.AddTransformOp().Set(gfm(A["pose"]))
@@ -2407,7 +2428,7 @@ def isaac():
             t = k / hz
             if grip:
                 want = A["closed"] if any(h["t0"] <= t - REST < h["t1"] for h in holds) else drive_at(A, t - REST)
-                g0, g = g, grip_step(A, g, want, -sum(pad_offset(f) for f in ops) / len(ops), dg)
+                g0, g = g, grip_step(A, g, want, -sum(pad_offset(f) for f in ops) / len(ops), dg) if ops else g
                 P = arm_at(A, t - REST, g, base_now())
                 for f, (move, turn) in ops.items():
                     M = P[f] @ A["pads"][f]
@@ -2416,7 +2437,7 @@ def isaac():
                     move.Set(Gf.Vec3d(*M[:3, 3]))
                     turn.Set(Gf.Quatd(*q))
             for n_, (attr_, k_) in arm_go.items():
-                attr_.Set(math.degrees(g if k_ == A["names"].index(A["drive"]) else float(np.interp(t - REST, A["t"], A["q"][:, k_]))))
+                attr_.Set(math.degrees(g if n_ == A["drive"] else float(np.interp(t - REST, A["t"], A["q"][:, k_]))))
                 if n_ == A["drive"]:
                     arm_vel[n_].Set(math.degrees((g - g0) * hz))
                 else:
@@ -2570,7 +2591,7 @@ def isaac():
                                                    encoding="utf-8")
         if grip:
             res["transfer"] = {"rest_s": REST, "hz": hz, "grasp": A["grasp"], "fingers": list(A["pads"]), "asset": grip["asset"],
-                               "pad_offset_mm": [float(np.min(rec["pad_mm"])), float(np.max(rec["pad_mm"]))]}
+                               "pad_offset_mm": [float(np.min(rec["pad_mm"])), float(np.max(rec["pad_mm"]))] if ops else None}
         for part, rows in judge(entry, {**rec, "bodies": bodies}).items():
             res[part] = {**res.get(part, {}), **rows} if isinstance(rows, dict) else rows
         res.update(tally(res))
