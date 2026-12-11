@@ -935,11 +935,15 @@ def uncarried(p, windows):
             "min_sep_t": deep["min_sep_t"], "max_force_n": max(s["max_force_n"] for s in out), "rest": bool(rest), "rest_min_sep": min(rest) if rest else None}
 
 
+def solid_path(s):
+    return f"/World/Space_{prim_name(s['name'])}"
+
+
 def body_kind(label):
     if label == "floor":
         return "floor"
     head = label.split(":", 1)[0]
-    if head in ("item", "pad", "arm", "jaw"):
+    if head in ("item", "pad", "arm", "jaw", "space"):
         return head
     return "link"
 
@@ -1317,6 +1321,15 @@ def plantest(entry):
     for x in (entry.get("sets") or []) + (entry.get("expect") or []):
         if x["item"] not in items:
             bad.append(f"{x['item']}: no such item")
+    for x in entry.get("solids") or []:
+        V, F = x.get("vertices") or [], x.get("faces") or []
+        edges = {}
+        for tri in F:
+            for a, b in zip(tri, [*tri[1:], tri[0]], strict=True):
+                edges[(min(a, b), max(a, b))] = edges.get((min(a, b), max(a, b)), 0) + 1
+        if len(V) < 4 or not F or any(len(t) != 3 or not all(isinstance(i, int) and 0 <= i < len(V) for i in t) for t in F) \
+                or any(n != 2 for n in edges.values()):
+            bad.append(f"solid {x.get('name')}: not a closed mesh of triangles")
     led = {(u["name"], h["mimic"]["joint"]) for u in entry.get("urdfs") or [] for h in u.get("drive_hold_targets") or [] if h.get("mimic")}
     fast = too_fast(entry, {f"{u}/{n}": h.get("velocity") for u, hs in names.items() for n, h in hs.items()})
     return {"seconds": plan_end(entry), "moves": len(entry.get("moves") or []), "waves": len(entry.get("waves") or []),
@@ -1324,13 +1337,13 @@ def plantest(entry):
             "leaders_moved": sum(1 for v in entry.get("moves") or [] if (v["urdf"], v["joint"]) in led),
             "model_limits": sum(1 for u in entry.get("urdfs") or [] for h in u.get("drive_hold_targets") or [] if (h.get("effort") or 0) > 0),
             "attach": len(entry.get("attach") or []), "sets": len(entry.get("sets") or []), "expect": len(entry.get("expect") or []),
-            "items": len(items), "problems": bad,
+            "items": len(items), "solids": len(entry.get("solids") or []), "problems": bad,
             "over_speed": [f"{x['urdf']}/{x['joint']} at {x['start_s']} s: {x['peak_speed']:g} asked, limit {x['velocity_limit']:g}" for x in fast]}
 
 
 if args.selftest:
     found = {e["name"]: {**(selftest(e) if e.get("arm") else {"problems": []}), "plan": plantest(e)} for e in JOB["entries"]
-             if e.get("arm") or e.get("items") or e.get("waves") or e.get("attach")}
+             if e.get("arm") or e.get("items") or e.get("waves") or e.get("attach") or e.get("solids")}
     print(json.dumps(found, indent=1))
     raise SystemExit(1 if any(v["problems"] or v["plan"]["problems"] for v in found.values()) else 0)
 
@@ -1731,6 +1744,14 @@ def isaac():
             cube.CreateSizeAttr(1.0)
             cube.CreateDisplayColorAttr([Gf.Vec3f(0.62, 0.66, 0.72)])
             UsdGeom.Xformable(cube).AddTransformOp().Set(gfm(np.asarray(b["pose_m"], float) @ np.diag([*b["size_m"], 1.0])))
+        for s_ in entry.get("solids") or []:  # the fixed things of the room (a table, a beam): static colliders, their triangles as they are
+            mesh = UsdGeom.Mesh.Define(stage, solid_path(s_))
+            mesh.CreatePointsAttr([Gf.Vec3f(*map(float, v)) for v in s_["vertices"]])
+            mesh.CreateFaceVertexCountsAttr([3] * len(s_["faces"]))
+            mesh.CreateFaceVertexIndicesAttr([int(i) for tri in s_["faces"] for i in tri])
+            mesh.CreateDisplayColorAttr([Gf.Vec3f(0.72, 0.68, 0.60)])
+            UsdPhysics.CollisionAPI.Apply(mesh.GetPrim())
+            UsdPhysics.MeshCollisionAPI.Apply(mesh.GetPrim()).CreateApproximationAttr(UsdPhysics.Tokens.none)
         bodies = {}
         for p in Usd.PrimRange(world):
             if p.HasAPI(UsdPhysics.RigidBodyAPI):
@@ -2156,7 +2177,8 @@ def isaac():
             skipped.append([round(t_ - REST, 4), round(k2 / hz - REST, 4)])
             print(f"MOT skip {name}: {t_ - REST:.2f} s to {k2 / hz - REST:.2f} s, nothing moves and every body rests", flush=True)
             return k2
-        label = {"/World/Floor": "floor", **{pth: f"{u}/{pth.rsplit('/', 1)[-1]}" for (u, _), pth in maps["links"].items()}}
+        label = {"/World/Floor": "floor", **{pth: f"{u}/{pth.rsplit('/', 1)[-1]}" for (u, _), pth in maps["links"].items()},
+                 **{solid_path(s_): f"space:{s_['name']}" for s_ in entry.get("solids") or []}}
         label.update({pth: nm for nm, pth in bodies.items() if nm.startswith(("item:", "pad:", "jaw:"))})
         if grip:
             label.update({pth: "arm:" + ln for ln, pth in grip["links"].items()})
