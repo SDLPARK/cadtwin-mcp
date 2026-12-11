@@ -21,7 +21,10 @@ cad = [
     "networkx==3.6.1",
     "matplotlib==3.11.2",
 ]
-eval = []
+eval = [
+    "pytest==8.4.2",
+    "pytest-asyncio==1.2.0",
+]
 web = [
     "pypdf==7.1.0",
 ]

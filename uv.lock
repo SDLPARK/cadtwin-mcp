@@ -138,6 +138,10 @@ dev = [
     { name = "pytest-asyncio" },
     { name = "ruff" },
 ]
+eval = [
+    { name = "pytest" },
+    { name = "pytest-asyncio" },
+]
 web = [
     { name = "pypdf" },
 ]
@@ -153,7 +157,9 @@ requires-dist = [
     { name = "psutil", specifier = "==7.0.0" },
     { name = "pypdf", marker = "extra == 'web'", specifier = "==7.1.0" },
     { name = "pytest", marker = "extra == 'dev'", specifier = "==8.4.2" },
+    { name = "pytest", marker = "extra == 'eval'", specifier = "==8.4.2" },
     { name = "pytest-asyncio", marker = "extra == 'dev'", specifier = "==1.2.0" },
+    { name = "pytest-asyncio", marker = "extra == 'eval'", specifier = "==1.2.0" },
     { name = "rtree", marker = "extra == 'cad'", specifier = "==1.4.1" },
     { name = "ruff", marker = "extra == 'dev'", specifier = "==0.14.0" },
     { name = "scipy", specifier = "==1.18.1" },
