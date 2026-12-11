@@ -1887,6 +1887,11 @@ def isaac():
             cube.CreateSizeAttr(1.0)
             cube.CreateDisplayColorAttr([Gf.Vec3f(0.62, 0.66, 0.72)])
             UsdGeom.Xformable(cube).AddTransformOp().Set(gfm(np.asarray(b["pose_m"], float) @ np.diag([*b["size_m"], 1.0])))
+            if b.get("collides"):
+                UsdPhysics.CollisionAPI.Apply(cube.GetPrim())
+                pc = PhysxSchema.PhysxCollisionAPI.Apply(cube.GetPrim())
+                pc.CreateContactOffsetAttr(REAL["contact_offset_m"])
+                pc.CreateRestOffsetAttr(REAL["rest_offset_m"])
         for s_ in entry.get("solids") or []:
             mesh = UsdGeom.Mesh.Define(stage, solid_path(s_))
             mesh.CreatePointsAttr([Gf.Vec3f(*map(float, v)) for v in s_["vertices"]])
