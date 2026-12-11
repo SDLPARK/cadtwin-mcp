@@ -534,14 +534,26 @@ def arm_model(arm):
          "grasp": {**GRASP, **sized, **(arm.get("grasp") or {})}, "pads": {}, "mount": arm.get("mount")}
     Po, Pc = (arm_fk(A["chain"], A["base"], {A["drive"]: A[k]}) for k in ("open", "closed"))
     z, half = Pc["tcp"][:3, 2], (tool.get("opening_mm") or {}).get("at_closed", 0.0) / 2000
+    shift = {}
     for f in Po:
         d = Pc[f][:3, 3] - Po[f][:3, 3]
         d -= (d @ z) * z
         if np.linalg.norm(d) > 1e-3 and np.allclose(Po[f][:3, :3], Pc[f][:3, :3], atol=1e-6):
-            W, a = np.eye(4), d / np.linalg.norm(d)
-            W[:3, :3] = np.column_stack([a, np.cross(z, a), z])
-            W[:3, 3] = Pc["tcp"][:3, 3] - z * A["grasp"]["pad_size_m"][2] / 2 - a * half
-            A["pads"][f], A["stroke"] = np.linalg.inv(Pc[f]) @ W, float(np.linalg.norm(d))
+            shift[f] = d
+    if len(shift) > 2:
+        up = {j["child"]: j["parent"] for j in chain}
+
+        def depth(f):
+            return 1 + depth(up[f]) if f in up else 0
+
+        a0 = next(iter(shift.values()))
+        sides = [[g for g in shift if (shift[g] @ a0 > 0) == s] for s in (True, False)]
+        shift = {f: shift[f] for f in (max(g, key=lambda f: (depth(f), -np.linalg.norm(Pc[f][:3, 3] - Pc["tcp"][:3, 3]))) for g in sides if g)}
+    for f, d in shift.items():
+        W, a = np.eye(4), d / np.linalg.norm(d)
+        W[:3, :3] = np.column_stack([a, np.cross(z, a), z])
+        W[:3, 3] = Pc["tcp"][:3, 3] - z * A["grasp"]["pad_size_m"][2] / 2 - a * half
+        A["pads"][f], A["stroke"] = np.linalg.inv(Pc[f]) @ W, float(np.linalg.norm(d))
     if len(A["pads"]) != 2:
         raise ValueError(f"expected two fingers that shift without turning as the drive closes, found {list(A['pads'])}")
     return A
