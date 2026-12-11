@@ -1524,8 +1524,11 @@ def isaac():
             root = next((j["child"] for j in A["chain"] if j["parent"] == root and j["type"] == "fixed"), None)
             if root is None:
                 return f"not used: no base link {A['base']} in the USD", None
-        ties = [j for j in jprim.values() if j.IsA(UsdPhysics.FixedJoint)
-                and not all(j.GetRelationship(r).GetTargets() for r in ("physics:body0", "physics:body1"))]
+        def on_body(j, r):
+            t_ = j.GetRelationship(r).GetTargets()
+            return bool(t_) and stage.GetPrimAtPath(t_[0]).HasAPI(UsdPhysics.RigidBodyAPI)
+
+        ties = [j for j in jprim.values() if j.IsA(UsdPhysics.FixedJoint) and not all(on_body(j, r) for r in ("physics:body0", "physics:body1"))]
         anchored = bool(ties)
         if A.get("mount_path"):
             for j in ties:
