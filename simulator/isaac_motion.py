@@ -1317,6 +1317,8 @@ def selftest(entry):
             bad.append(f"{h['item']}: the pads meet only {on * 1000:.1f} mm of the item's height")
         if off > 0.25 * width:
             bad.append(f"{h['item']}: the grip is {off * 1000:.1f} mm off the item's axis")
+    if A["mount"]:
+        return out
     rep = transfer_report(entry, t, poses, REPLAY_MM)
     out["holds"] = rep["holds"]
     out["items_end_m"] = {k: [row[3] for row in v["final_pose_m"][:3]] for k, v in rep["items"].items()}
@@ -1494,8 +1496,11 @@ def isaac():
             if jp is None:
                 return f"not used: no joint {n} in the USD", None
             driven[n] = (jp, k)
-        if A["base"] not in links:
-            return f"not used: no base link {A['base']} in the USD", None
+        root = A["base"]
+        while root not in links:
+            root = next((j["child"] for j in A["chain"] if j["parent"] == root and j["type"] == "fixed"), None)
+            if root is None:
+                return f"not used: no base link {A['base']} in the USD", None
         ties = [j for j in jprim.values() if j.IsA(UsdPhysics.FixedJoint)
                 and not all(j.GetRelationship(r).GetTargets() for r in ("physics:body0", "physics:body1"))]
         anchored = bool(ties)
@@ -1506,7 +1511,7 @@ def isaac():
                 if q_.HasAPI(UsdPhysics.ArticulationRootAPI):
                     q_.RemoveAPI(UsdPhysics.ArticulationRootAPI)
                     q_.RemoveAPI(PhysxSchema.PhysxArticulationAPI)
-            base = stage.GetPrimAtPath(links[A["base"]])
+            base = stage.GetPrimAtPath(links[root])
             R = np.linalg.inv(npm(xc.GetLocalToWorldTransform(stage.GetPrimAtPath(A["mount_path"])))) @ npm(xc.GetLocalToWorldTransform(base))
             fj = UsdPhysics.FixedJoint.Define(stage, f"{path}/mount")
             fj.CreateBody0Rel().SetTargets([Sdf.Path(A["mount_path"])])
@@ -1522,7 +1527,7 @@ def isaac():
                 for b_ in own[i_ + 1:]:
                     rel_.AddTarget(b_)
         elif not anchored:
-            base = stage.GetPrimAtPath(links[A["base"]])
+            base = stage.GetPrimAtPath(links[root])
             W = npm(xc.GetLocalToWorldTransform(base))
             fj = UsdPhysics.FixedJoint.Define(stage, f"{path}/world_anchor")
             fj.CreateBody1Rel().SetTargets([base.GetPath()])
@@ -1591,6 +1596,49 @@ def isaac():
                     if q.IsA(UsdGeom.Imageable):
                         UsdGeom.Imageable(q).MakeInvisible()
         return len(boxes)
+
+    def draw_tool(stage, entry, A, links, root):
+        tool = entry["arm"].get("tool") or {}
+        mnt, M0 = tool.get("mount") or {}, arm_fk(A["chain"], A["base"], {})
+        if not (tool.get("usd") or tool.get("urdf")):
+            return None
+        if mnt.get("child") in M0:
+            want = M0[mnt["child"]]
+        elif mnt.get("parent") in M0:
+            want = M0[mnt["parent"]] @ origin(mnt.get("xyz") or [0, 0, 0], mnt.get("rpy") or [0, 0, 0])
+        else:
+            return f"not drawn: the arm has no link {mnt.get('parent')}"
+        on = mnt.get("parent") if mnt.get("parent") in M0 else mnt["child"]
+        while on not in links:
+            on = next((j["parent"] for j in A["chain"] if j["child"] == on), None)
+            if on is None:
+                return "not drawn: no link of the arm it hangs on is in the USD"
+        src = (f"{root}/{tool['usd']}" if tool.get("usd") else
+               str(import_urdf(ROOT / tool["urdf"], OUT / "usd" / entry["name"] / prim_name(tool.get("name") or "tool"), True)))
+        tp = UsdGeom.Xform.Define(stage, f"{links[on]}/tool").GetPrim()
+        tp.GetReferences().AddReference(src)
+        if not tp.GetChildren():
+            raise FileNotFoundError(src)
+        if "Physics" in tp.GetVariantSets().GetNames() and "none" in tp.GetVariantSets().GetVariantSet("Physics").GetVariantNames():
+            tp.GetVariantSets().GetVariantSet("Physics").SetVariantSelection("none")
+        while inst := [q for q in Usd.PrimRange(tp) if q.IsInstance()]:
+            for q in inst:
+                q.SetInstanceable(False)
+        for q in list(Usd.PrimRange(tp)):
+            if q.IsA(UsdPhysics.Joint):
+                q.SetActive(False)
+                continue
+            for a in q.GetAppliedSchemas():
+                if a.startswith(("Physics", "Physx")):
+                    q.RemoveAppliedSchema(a)
+        xc = UsdGeom.XformCache()
+        child = next((q for q in Usd.PrimRange(tp) if q.GetName() == mnt.get("child")), tp)
+        C = np.linalg.inv(npm(xc.GetLocalToWorldTransform(tp))) @ npm(xc.GetLocalToWorldTransform(child))
+        W = npm(xc.GetLocalToWorldTransform(stage.GetPrimAtPath(links[on])))
+        x = UsdGeom.Xformable(tp)
+        x.ClearXformOpOrder()
+        x.AddTransformOp().Set(gfm(np.linalg.inv(W) @ A["pose"] @ want @ np.linalg.inv(C)))
+        return f"drawn from {tool.get('usd') or tool['urdf']} on {on}, without physics"
 
     def add_arm(stage, entry, bodies, body, shape):
         arm = entry["arm"]
@@ -1666,6 +1714,13 @@ def isaac():
                          joints_not_found=[n for n in A["names"] if ((names.get("joints") or {}).get(n) or n) not in joints])
             on = not args.no_arm_physics
             asset["lab_tool_boxes"] = lab_tool(stage, arm, links, on, list(A["pads"]))
+            try:
+                asset["tool"] = draw_tool(stage, entry, A, links, root)
+            except Exception as e:  # noqa: BLE001
+                asset["tool"] = f"not drawn: {type(e).__name__}: {e}"[:300]
+            if (asset["tool"] or "").startswith("drawn") and asset["lab_tool_boxes"]:
+                for i in range(asset["lab_tool_boxes"]):
+                    UsdGeom.Imageable(stage.GetPrimAtPath(f"{links[tool_parent(arm['kinematics'])]}/lab_tool_{i}")).MakeInvisible()
             if not on:
                 prim.SetActive(False)
                 asset["physics"] = "off"
