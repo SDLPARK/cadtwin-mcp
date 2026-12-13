@@ -591,6 +591,28 @@ def drive_at(A, t):
     return float(np.interp(t, A["t"], A["q"][:, A["names"].index(A["drive"])]))
 
 
+def arm_links(A, t, links, some=20000):
+    """The poses of the named links at all times t, {link: (times, 4, 4)}: what arm_at gives one time after the other."""
+    out = {ln: np.empty((len(t), 4, 4)) for ln in links}
+    for k in range(0, len(t), some):
+        at = t[k:k + some]
+        value, P = {n: np.interp(at, A["t"], A["q"][:, i]) for i, n in enumerate(A["names"])}, {A["base"]: np.broadcast_to(np.eye(4), (len(at), 4, 4))}
+        for j in A["chain"]:
+            m = j.get("mimic")
+            q = value.get(m["joint"], 0.0) * m.get("multiplier", 1) + m.get("offset", 0) if m else value.get(j["name"], 0.0)
+            q, a = np.broadcast_to(q, len(at)), j["axis"]
+            M = np.tile(np.eye(4), (len(at), 1, 1))
+            if j["type"] == "prismatic":
+                M[:, :3, 3] = q[:, None] * a
+            elif j["type"] != "fixed":
+                K = np.array([[0, -a[2], a[1]], [a[2], 0, -a[0]], [-a[1], a[0], 0]])
+                M[:, :3, :3] += np.sin(q)[:, None, None] * K + ((1 - np.cos(q))[:, None, None] * K) @ K
+            P[j["child"]] = P[j["parent"]] @ j["origin"] @ M
+        for ln in links:
+            out[ln][k:k + some] = A["pose"] @ P[ln]
+    return out
+
+
 def arm_at(A, t, grip=None, base=None):
     v = {n: float(np.interp(t, A["t"], A["q"][:, k])) for k, n in enumerate(A["names"])}
     if grip is not None:
@@ -1338,10 +1360,10 @@ def selftest(entry):
     many, items = len(arms) > 1, {i["id"]: i for i in entry.get("items") or []}
     run = {a.get("name"): (arm_model(a), arm_tag(entry, a)) for a in arms}
     t = np.unique(np.r_[np.arange(0.0, max(A["t"][-1] for A, _ in run.values()) + 1e-9, 1 / args.fps), [h[k] for h in entry.get("holds") or [] for k in ("t0", "t1")]])
-    poses, outs = {f"item:{k}": [np.asarray(i["pose_m"], float)] * len(t) for k, i in items.items()}, {}
-    for n, (A, tag) in run.items():
-        P = [arm_at(A, x) for x in t]
-        poses.update({f"arm:{tag}{ln}": [p[ln] for p in P] for ln in P[0]})
+    poses, outs = {f"item:{k}": np.broadcast_to(np.asarray(i["pose_m"], float), (len(t), 4, 4)) for k, i in items.items()}, {}
+    for n, (A, tag) in run.items():  # a plan of hours has millions of frames: only the links that hold something are followed
+        held = {h["link"] for h in entry.get("holds") or [] if (h.get("arm") if h.get("arm") in run else next(iter(run))) == n}
+        poses.update({f"arm:{tag}{ln}": P for ln, P in arm_links(A, t, sorted(held & {A["base"], *(j["child"] for j in A["chain"])})).items()})
         ends = [pad_gap(A, arm_fk(A["chain"], A["base"], {A["drive"]: A[k]})) for k in ("open", "closed")] if A["pads"] else [math.nan] * 2
         speed = float(np.abs(np.diff(A["q"][:, A["names"].index(A["drive"])]) / np.diff(A["t"])).max()) * A["stroke"] / abs(A["closed"] - A["open"]) \
             if A["pads"] else 0.0
@@ -1368,13 +1390,17 @@ def selftest(entry):
         bad, (_, pw, pl) = out["problems"], A["grasp"]["pad_size_m"]
         it, link, was = items[h["item"]], poses[label], poses[f"item:{h['item']}"]
         i0, i1 = (int(np.argmin(np.abs(t - h[k]))) for k in ("t0", "t1"))
-        poses[f"item:{h['item']}"] = was[:i0] + [link[min(k, i1)] @ np.linalg.inv(link[i0]) @ was[i0] for k in range(i0, len(t))]
+        start = was[i0].copy()
+        now_at = was if was.flags.writeable else was.copy()
+        now_at[i0:i1 + 1] = link[i0:i1 + 1] @ np.linalg.inv(link[i0]) @ start
+        now_at[max(i0, i1 + 1):] = link[i1] @ np.linalg.inv(link[i0]) @ start
+        poses[f"item:{h['item']}"] = now_at
         if not A["pads"]:
             continue
         now = arm_at(A, h["t0"])
         W = [now[f] @ T for f, T in A["pads"].items()]
-        mid = np.linalg.inv(was[i0]) @ np.r_[(W[0][:3, 3] + W[1][:3, 3]) / 2, 1]
-        u, s = np.abs(was[i0][:3, :3].T @ W[0][:3, :3]), it["size_m"]
+        mid = np.linalg.inv(start) @ np.r_[(W[0][:3, 3] + W[1][:3, 3]) / 2, 1]
+        u, s = np.abs(start[:3, :3].T @ W[0][:3, :3]), it["size_m"]
         width = s[0] * math.hypot(u[0, 0], u[1, 0]) + s[1] * u[2, 0] if it["shape"] == "cylinder" else float(u[:, 0] @ np.asarray(s))
         half, off = (u[2, 1] * pw + u[2, 2] * pl) / 2, math.hypot(mid[0], mid[1])
         on = min(mid[2] + half, s[-1]) - max(mid[2] - half, 0.0)
