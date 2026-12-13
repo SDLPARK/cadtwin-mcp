@@ -133,6 +133,7 @@ cad = [
     { name = "pycollada" },
     { name = "rtree" },
     { name = "trimesh" },
+    { name = "xacro" },
 ]
 dev = [
     { name = "pytest" },
@@ -166,6 +167,7 @@ requires-dist = [
     { name = "ruff", marker = "extra == 'dev'", specifier = "==0.14.0" },
     { name = "scipy", specifier = "==1.18.1" },
     { name = "trimesh", marker = "extra == 'cad'", specifier = "==5.1.0" },
+    { name = "xacro", marker = "extra == 'cad'", specifier = "==2.2.0" },
 ]
 provides-extras = ["cad", "eval", "web", "dev"]
 
@@ -1507,4 +1509,16 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/c6/2a/90008411c652dcfae34345a2169f4becd066a4ba71eebfa8dd801e0445e1/websockets-17.2-cp312-cp312-win_amd64.whl", hash = "sha256:faa763b677e96f1beccc6b4d7e8c079dfeed2f249f57a19debc321b519ee64ec", size = 218528, upload-time = "2026-10-03T14:53:51.486Z" },
     { url = "https://files.pythonhosted.org/packages/1f/a1/b8ad6c17f8e75ba2215422fffe0d7f0c4b690dcff1c47c0473db0d253d51/websockets-17.2-cp312-cp312-win_arm64.whl", hash = "sha256:63499fc49efe48bccc2fca40723bc7adb198866cbe159093dd979905316994b6", size = 218457, upload-time = "2026-10-03T14:53:52.938Z" },
     { url = "https://files.pythonhosted.org/packages/8a/58/835cd51934d6780fa586f275b5d9901eead6d81569b4343b3767cdbaae4c/websockets-17.2-py3-none-any.whl", hash = "sha256:6aa59f0ef92e796b2db6f5f26550c4713c0e4036899fadf02f55e2ed4db0b7ae", size = 211883, upload-time = "2026-10-03T14:56:51.898Z" },
+]
+
+[[package]]
+name = "xacro"
+version = "2.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "pyyaml" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/42/28/723321be8bcdc46b9fe84faaa7cdbe1dd3e2459d159d44448062d574124d/xacro-2.2.0.tar.gz", hash = "sha256:3a8b4e644ac945912c861f2db85c95a9bf4d00e5a4e8555f34e53388d3541a59", size = 107085, upload-time = "2026-12-09T13:32:56.256Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/0e/96/5879e839ef59e6dbab2718d3f398e3174b44df82de4f3307ec4b3a0b4281/xacro-2.2.0-py3-none-any.whl", hash = "sha256:d963f34f8c2d76d8a4799de556c57da0b14c7d04c13b73db988f6b78bd3a2758", size = 27345, upload-time = "2026-12-09T13:32:55.059Z" },
 ]

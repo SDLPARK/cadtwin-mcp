@@ -17,6 +17,7 @@ cad = [
     "cadquery-ocp==7.9.3.1.1",
     "trimesh==5.1.0",
     "pycollada==0.9.3",
+    "xacro==2.2.0",
     "rtree==1.4.1",
     "coacd==1.0.14",
     "networkx==3.6.1",
