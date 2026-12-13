@@ -190,6 +190,24 @@ def hand_bodies(grip):
     return sorted({*grip["pads"].values(), *grip["jaws"].values(), *(grip.get("links") or {}).values()}) if grip else []
 
 
+def arms_of(entry):
+    """The arms of an entry, each with its own frames, tool and holds: `arms`, or the one `arm` of an older job."""
+    return [entry["arm"]] if entry.get("arm") else list(entry.get("arms") or [])
+
+
+def arm_tag(entry, arm):
+    """What the labels of an arm's links, pads and jaws carry after `arm:`, `pad:`, `jaw:`: nothing for the only arm, else its module and a slash."""
+    return "" if arm is None or len(arms_of(entry)) < 2 else f"{arm.get('module') or arm['name']}/"
+
+
+def holds_of(entry, arm):
+    return [h for h in entry.get("holds") or [] if h.get("arm") in (None, arm.get("name"))]
+
+
+def hold_label(entry, h):
+    return "arm:" + arm_tag(entry, next((a for a in arms_of(entry) if a.get("name") == h.get("arm")), None)) + h["link"]
+
+
 HOLD_MARGIN_S = 1.0
 
 
@@ -623,13 +641,14 @@ def transfer_report(entry, t, poses, mm=None):
         items[it["id"]] = {"final_pose_m": M[-1].round(5).tolist(),
                            "settle_mm": round(float(np.linalg.norm(M[i0, :3, 3] - np.asarray(it["pose_m"], float)[:3, 3])) * 1000, 2)}
     for k, h in enumerate(hs):
-        if "arm:" + h["link"] not in poses or f"item:{h['item']}" not in poses:
-            holds.append({"item": h["item"], "link": h["link"], "result": "no such item or link", "ok": False, "why": "the run has no such item or link"})
+        by = {"arm": h["arm"]} if h.get("arm") else {}
+        if hold_label(entry, h) not in poses or f"item:{h['item']}" not in poses:
+            holds.append({"item": h["item"], "link": h["link"], **by, "result": "no such item or link", "ok": False, "why": "the run has no such item or link"})
             continue
         later = [x["t0"] for x in hs[k + 1:] if x["item"] == h["item"]] + [x["t0"] for x in entry.get("attach") or []
                                                                             if x["item"] == h["item"] and x["t0"] > h["t1"]]
-        holds.append(hold_metrics(t, np.asarray(poses["arm:" + h["link"]], float), np.asarray(poses[f"item:{h['item']}"], float),
-                                  h, min(later) if later else t[-1] + 0.05, kinds.get(h["item"]), mm))
+        holds.append({**hold_metrics(t, np.asarray(poses[hold_label(entry, h)], float), np.asarray(poses[f"item:{h['item']}"], float),
+                                     h, min(later) if later else t[-1] + 0.05, kinds.get(h["item"]), mm), **by})
     return {"items": items, "holds": holds}
 
 
@@ -796,7 +815,7 @@ def drive_rows(entry, rec, tp, J):
                            **({"effort_limit": (J.get(k) or {}).get("effort")} if by[k]["limit"] == "model" else {}), **({"touched": on} if on else {}), **said(ok, why)})
         follow(k, v["start_s"], t1, want, v["start_s"], by[k], v)
     played = bool(used or entry.get("attach") or entry.get("sets") or entry.get("expect") or any(not idle(f"{w['urdf']}/{w['joint']}", w) for w in ws))
-    for start, group in [] if played or entry.get("arm") else schedule(rec.get("moving") or [])[0]:
+    for start, group in [] if played or arms_of(entry) else schedule(rec.get("moving") or [])[0]:
         for m in group:
             if m["type"] != "continuous":
                 follow(f"{m['urdf']}/{m['name']}", start - REST, start - REST + 1.15, 0.98 * (m["upper"] - m["home"]), round(start - REST, 2), m, test_s=1.0)
@@ -864,7 +883,7 @@ def drive_rows(entry, rec, tp, J):
     return D if mv or ws or played or led or lost else None
 
 
-def peak_speed(entry, moving, reach, A=None):
+def peak_speed(entry, moving, reach, A=None):  # A: the model of an arm, or a list of them
     kind, v = {(m["urdf"], m["name"]): m["type"] for m in moving}, 0.0
 
     def radius(u, j):
@@ -878,10 +897,10 @@ def peak_speed(entry, moving, reach, A=None):
         for m in moving:
             span = 2 * math.pi if m["type"] == "continuous" else abs((m.get("upper") or 0) - (m.get("lower") or 0))
             v = max(v, span * (math.pi / 2) * radius(m["urdf"], m["name"]))
-    if A is not None:
+    for A in [] if A is None else A if isinstance(A, list) else [A]:
         ts = np.arange(0.0, A["t"][-1], 0.02)
         P = [arm_at(A, t) for t in ts]
-        for ln in P[0]:
+        for ln in P[0] if P else ():
             pos = np.array([p[ln][:3, 3] for p in P])
             if len(pos) > 1:
                 v = max(v, float(np.linalg.norm(np.diff(pos, axis=0), axis=1).max()) / 0.02)
@@ -998,6 +1017,35 @@ def plan_at(entry, t, urdfs=()):
     return {x: on[0][x] for x in KEEP[:3] if on and on[0].get(x) is not None}
 
 
+def arm_rows(entry, A, tag, who, rest):
+    """The rows of one arm of the run: off the frames of its plan, or drawn and not simulated."""
+    rows = []
+    off = {ln: v for ln, v in (A.get("links") or {}).items() if v["max_mm"] > NOISE_M * 1000}
+    if off:
+        worst = max(off, key=lambda ln: off[ln]["max_mm"])
+        began = [v["first"] for v in off.values() if v.get("first") is not None]
+        stuck = [v["since"] for v in off.values() if v.get("since") is not None]
+        first = (max(stuck) if stuck else min(began) if began else min(v["t"] for v in off.values())) - rest
+        end = max((v.get("end_mm") or 0.0 for v in off.values() if v.get("since") is not None), default=None)
+        tail = (f"{len(stuck)} of them stand off them together from {first:.1f} s to the end of the run, at most {end:.1f} mm at the last sample" if stuck
+                else f"the first stood off them at {first:.1f} s and all follow them again at the end" if began
+                else "the recording does not say when that began")
+        rows.append({"kind": "arm_track", "a": "arm:" + tag + worst, "b": None, "first_s": round(first, 3), "last_s": round(off[worst]["t"] - rest, 3),
+                     "max_mm": off[worst]["max_mm"],
+                     "links": {ln: {"max_mm": v["max_mm"], "t_s": round(v["t"] - rest, 3),
+                                    **({"first_s": round(v["first"] - rest, 3)} if v.get("first") is not None else {}),
+                                    **({"since_s": round(v["since"] - rest, 3), "end_mm": v.get("end_mm")} if v.get("since") is not None else {})}
+                               for ln, v in off.items()},
+                     **({"since_s": round(first, 3), "end_mm": end} if stuck else {}),
+                     **plan_at(entry, first), "ok": None, "event": True,
+                     "why": f"{who} stood off the frames of its plan: {worst} by {off[worst]['max_mm']:.1f} mm at {off[worst]['t'] - rest:.1f} s, "
+                            f"{len(off)} links in all; {tail}: something held it back, or its drives could not follow"})
+    if str(A.get("status") or "").startswith("not used"):
+        rows.append({"kind": "contact_report", "a": None, "b": None, "first_s": None, "last_s": None, "ok": False, "penetration_mm": None,
+                     "why": f"{who} was drawn and not simulated ({A['status']}): what it meets, and whether it follows its plan, is not in this run"})
+    return rows
+
+
 def collision_rows(entry, rec):
     c = rec.get("contacts")
     if not c:
@@ -1053,30 +1101,9 @@ def collision_rows(entry, rec):
             + f"; {p['max_force_n']:.1f} N at most, from {row['first_s']:.1f} to {row['last_s']:.1f} s, deepest at {deep:.1f} s" \
             + (f" (row {plan['row']}, {plan.get('operation')})" if plan.get("row") is not None else "")
         rows.append({**row, "ok": None, "event": True, "why": why})
-    A = c.get("arm") or {}
-    off = {ln: v for ln, v in (A.get("links") or {}).items() if v["max_mm"] > NOISE_M * 1000}
-    if off:
-        worst = max(off, key=lambda ln: off[ln]["max_mm"])
-        began = [v["first"] for v in off.values() if v.get("first") is not None]
-        stuck = [v["since"] for v in off.values() if v.get("since") is not None]
-        first = (max(stuck) if stuck else min(began) if began else min(v["t"] for v in off.values())) - rest
-        end = max((v.get("end_mm") or 0.0 for v in off.values() if v.get("since") is not None), default=None)
-        tail = (f"{len(stuck)} of them stand off them together from {first:.1f} s to the end of the run, at most {end:.1f} mm at the last sample" if stuck
-                else f"the first stood off them at {first:.1f} s and all follow them again at the end" if began
-                else "the recording does not say when that began")
-        rows.append({"kind": "arm_track", "a": "arm:" + worst, "b": None, "first_s": round(first, 3), "last_s": round(off[worst]["t"] - rest, 3),
-                     "max_mm": off[worst]["max_mm"],
-                     "links": {ln: {"max_mm": v["max_mm"], "t_s": round(v["t"] - rest, 3),
-                                    **({"first_s": round(v["first"] - rest, 3)} if v.get("first") is not None else {}),
-                                    **({"since_s": round(v["since"] - rest, 3), "end_mm": v.get("end_mm")} if v.get("since") is not None else {})}
-                               for ln, v in off.items()},
-                     **({"since_s": round(first, 3), "end_mm": end} if stuck else {}),
-                     **plan_at(entry, first), "ok": None, "event": True,
-                     "why": f"the arm stood off the frames of its plan: {worst} by {off[worst]['max_mm']:.1f} mm at {off[worst]['t'] - rest:.1f} s, "
-                            f"{len(off)} links in all; {tail}: something held it back, or its drives could not follow"})
-    if str(A.get("status") or "").startswith("not used"):
-        rows.append({"kind": "contact_report", "a": None, "b": None, "first_s": None, "last_s": None, "ok": False, "penetration_mm": None,
-                     "why": f"the arm was drawn and not simulated ({A['status']}): what it meets, and whether it follows its plan, is not in this run"})
+    ran = [("", "the arm", c["arm"])] if c.get("arm") else [(f"{k}/", f"the arm of {k}", v) for k, v in (c.get("arms") or {}).items()]
+    for tag, who, A in ran:
+        rows += arm_rows(entry, A, tag, who, rest)
     if c.get("error"):
         rows.append({"kind": "contact_report", "a": None, "b": None, "first_s": None, "last_s": None, "ok": False, "penetration_mm": None,
                      "why": "the contacts of the run were not read all the way: " + str(c["error"])})
@@ -1086,7 +1113,7 @@ def collision_rows(entry, rec):
     return {"pairs_seen": len(c.get("pairs") or []), "rest_pairs_filtered": c.get("filtered"), "touches": touches, **({"carried_untold": untold} if untold else {}), "rows": rows, "steps_read": c.get("steps"), "error": c.get("error"),
             "carrier_filter": {"changes": c.get("carrier_changes", 0), "leaks": c.get("carrier_leaks", 0), "kept_apart": c.get("kept_apart"),
                                **({"locked": c["locked"]} if c.get("locked") else {})},
-            "noise_mm": NOISE_M * 1000, **({"tunnel": c["tunnel"]} if c.get("tunnel") else {}), **({"arm_physics": A.get("status")} if A else {})}
+            "noise_mm": NOISE_M * 1000, **({"tunnel": c["tunnel"]} if c.get("tunnel") else {}), **({"arm_physics": ran[0][2].get("status")} if c.get("arm") else {"arm_physics": {t[:-1]: A.get("status") for t, _, A in ran}} if ran else {})}
 
 
 BAD_URDF = (OSError, ET.ParseError, AttributeError, ValueError, IndexError)
@@ -1250,20 +1277,25 @@ def judge(entry, rec):
     if entry.get("attach") or entry.get("expect") or entry.get("sets"):
         out["carries"] = {"attach": attach_rows(entry, tp, rec["poses"], rec.get("attach")), "sets": len(entry.get("sets") or []),
                           "expect": expect_rows(entry, tp, rec["poses"])}
-    if entry.get("arm"):
+    arms = arms_of(entry)
+    if arms:
         out["transfer"] = tr = {}
-        try:
-            hand = {"arm:" + ln: v for ln, v in (rec.get("hand") or {}).items() if len(v) == len(tp)}
-            tr.update(transfer_report(entry, tp, {**rec["poses"], **hand}))
-            A = arm_model(entry["arm"])
-            for h in tr["holds"]:
-                if "t0" in h and rec.get("grip"):
-                    i = int(np.argmin(np.abs(tp - (h["t0"] + h["t1"]) / 2)))
-                    W0, W1 = (np.asarray(rec["poses"][f"pad:{f}"][i]) for f in A["pads"])
-                    h.update(pad_gap_mm=round(float((W1[:3, 3] - W0[:3, 3]) @ W0[:3, 0]) * 1000, 2), drive=[rec["grip"][i], round(drive_at(A, tp[i]), 5)])
-        except Exception:  # noqa: BLE001
-            tr["error"] = traceback.format_exc()[-1500:]
-            errors.append({"part": "the holds of the arm", "why": "they could not be judged: " + tr["error"].strip().splitlines()[-1][:300]})
+        hand = {"arm:" + ln: v for ln, v in (rec.get("hand") or {}).items() if len(v) == len(tp)}
+        for arm in arms:
+            try:
+                if "holds" not in tr:
+                    tr.update(transfer_report(entry, tp, {**rec["poses"], **hand}))
+                A, tag, grip = arm_model(arm), arm_tag(entry, arm), rec.get("grip")
+                grip = grip.get(arm.get("name")) if isinstance(grip, dict) else grip
+                for h in tr["holds"]:
+                    if "t0" in h and grip and h.get("arm") in (None, arm.get("name")):
+                        i = int(np.argmin(np.abs(tp - (h["t0"] + h["t1"]) / 2)))
+                        W0, W1 = (np.asarray(rec["poses"][f"pad:{tag}{f}"][i]) for f in A["pads"])
+                        h.update(pad_gap_mm=round(float((W1[:3, 3] - W0[:3, 3]) @ W0[:3, 0]) * 1000, 2), drive=[grip[i], round(drive_at(A, tp[i]), 5)])
+            except Exception:  # noqa: BLE001
+                tr["error"] = (tr.get("error") or "") + traceback.format_exc()[-1500:]
+                errors.append({"part": "the holds of the arm" + (f" {arm.get('name')}" if len(arms) > 1 else ""),
+                               "why": "they could not be judged: " + traceback.format_exc().strip().splitlines()[-1][:300]})
     col = collision_rows(entry, rec)
     if col:
         out["collisions"] = col
@@ -1301,31 +1333,44 @@ def failed_entries(entries):
 
 
 def selftest(entry):
-    A = arm_model(entry["arm"])
-    t = np.unique(np.r_[np.arange(0.0, A["t"][-1] + 1e-9, 1 / args.fps), [h[k] for h in entry.get("holds") or [] for k in ("t0", "t1")]])
-    P = [arm_at(A, x) for x in t]
-    items = {i["id"]: i for i in entry.get("items") or []}
-    poses = {**{"arm:" + ln: [p[ln] for p in P] for ln in P[0]},
-             **{f"item:{k}": [np.asarray(i["pose_m"], float)] * len(t) for k, i in items.items()}}
-    ends = [pad_gap(A, arm_fk(A["chain"], A["base"], {A["drive"]: A[k]})) for k in ("open", "closed")] if A["pads"] else [math.nan] * 2
-    speed = float(np.abs(np.diff(A["q"][:, A["names"].index(A["drive"])]) / np.diff(A["t"])).max()) * A["stroke"] / abs(A["closed"] - A["open"]) \
-        if A["pads"] else 0.0
-    out = {"frames": len(A["t"]), "seconds": float(A["t"][-1]), "joints": A["names"], "fingers": list(A["pads"]),
-           "pad_gap_mm": {"open": round(ends[0] * 1000, 2), "closed": round(ends[1] * 1000, 2)} if A["pads"] else None,
-           "finger_speed_mm_s": round(speed * 1000, 1), "grips": [], "problems": []}
-    bad, (_, pw, pl) = out["problems"], A["grasp"]["pad_size_m"]
-    if np.any(np.diff(A["t"]) <= 0):
-        bad.append("the frame times do not increase")
-    if speed > A["grasp"]["finger_speed_m_s"]:
-        bad.append(f"the frames move a finger at {speed * 1000:.0f} mm/s, the gripper here follows at {A['grasp']['finger_speed_m_s'] * 1000:.0f} mm/s")
-    if A["mount"]:
-        out["grips_not_checked"] = f"the arm rides on {A['mount'].get('urdf')}/{A['mount'].get('link')}, whose path is known only in the run"
+    """The frames and holds of every arm of the entry replayed without physics, the items carried from arm to arm; with several arms, one result per arm."""
+    arms = arms_of(entry)
+    many, items = len(arms) > 1, {i["id"]: i for i in entry.get("items") or []}
+    run = {a.get("name"): (arm_model(a), arm_tag(entry, a)) for a in arms}
+    t = np.unique(np.r_[np.arange(0.0, max(A["t"][-1] for A, _ in run.values()) + 1e-9, 1 / args.fps), [h[k] for h in entry.get("holds") or [] for k in ("t0", "t1")]])
+    poses, outs = {f"item:{k}": [np.asarray(i["pose_m"], float)] * len(t) for k, i in items.items()}, {}
+    for n, (A, tag) in run.items():
+        P = [arm_at(A, x) for x in t]
+        poses.update({f"arm:{tag}{ln}": [p[ln] for p in P] for ln in P[0]})
+        ends = [pad_gap(A, arm_fk(A["chain"], A["base"], {A["drive"]: A[k]})) for k in ("open", "closed")] if A["pads"] else [math.nan] * 2
+        speed = float(np.abs(np.diff(A["q"][:, A["names"].index(A["drive"])]) / np.diff(A["t"])).max()) * A["stroke"] / abs(A["closed"] - A["open"]) \
+            if A["pads"] else 0.0
+        outs[n] = out = {"frames": len(A["t"]), "seconds": float(A["t"][-1]), "joints": A["names"], "fingers": list(A["pads"]),
+                         "pad_gap_mm": {"open": round(ends[0] * 1000, 2), "closed": round(ends[1] * 1000, 2)} if A["pads"] else None,
+                         "finger_speed_mm_s": round(speed * 1000, 1), "grips": [], "problems": []}
+        if np.any(np.diff(A["t"]) <= 0):
+            out["problems"].append("the frame times do not increase")
+        if speed > A["grasp"]["finger_speed_m_s"]:
+            out["problems"].append(f"the frames move a finger at {speed * 1000:.0f} mm/s, the gripper here follows at {A['grasp']['finger_speed_m_s'] * 1000:.0f} mm/s")
+        if A["mount"]:
+            out["grips_not_checked"] = f"the arm rides on {A['mount'].get('urdf')}/{A['mount'].get('link')}, whose path is known only in the run"
+    taken = [(x["item"], x["t0"] if "t0" in x else x["t"]) for x in (entry.get("attach") or []) + (entry.get("sets") or [])] if many else []
+    unknown = set()
     for h in sorted(entry.get("holds") or [], key=lambda h: h["t0"]):
-        if h["item"] not in items or "arm:" + h["link"] not in poses or A["mount"]:
+        n = h.get("arm") if h.get("arm") in run else next(iter(run))
+        (A, tag), out, label = run[n], outs[n], f"arm:{run[n][1]}{h['link']}"
+        if h["item"] not in items or label not in poses:
             continue
-        it, link, was = items[h["item"]], poses["arm:" + h["link"]], poses[f"item:{h['item']}"]
+        if A["mount"] or any(k == h["item"] and x < h["t0"] for k, x in taken):
+            unknown.add(h["item"])
+        if h["item"] in unknown:
+            continue
+        bad, (_, pw, pl) = out["problems"], A["grasp"]["pad_size_m"]
+        it, link, was = items[h["item"]], poses[label], poses[f"item:{h['item']}"]
         i0, i1 = (int(np.argmin(np.abs(t - h[k]))) for k in ("t0", "t1"))
         poses[f"item:{h['item']}"] = was[:i0] + [link[min(k, i1)] @ np.linalg.inv(link[i0]) @ was[i0] for k in range(i0, len(t))]
+        if not A["pads"]:
+            continue
         now = arm_at(A, h["t0"])
         W = [now[f] @ T for f, T in A["pads"].items()]
         mid = np.linalg.inv(was[i0]) @ np.r_[(W[0][:3, 3] + W[1][:3, 3]) / 2, 1]
@@ -1340,13 +1385,19 @@ def selftest(entry):
             bad.append(f"{h['item']}: the pads meet only {on * 1000:.1f} mm of the item's height")
         if off > 0.25 * width:
             bad.append(f"{h['item']}: the grip is {off * 1000:.1f} mm off the item's axis")
-    if A["mount"]:
-        return out
+    one = outs[next(iter(outs))]
+    if not many and run[next(iter(run))][0]["mount"]:
+        return one
     rep = transfer_report(entry, t, poses, REPLAY_MM)
-    out["holds"] = rep["holds"]
-    out["items_end_m"] = {k: [row[3] for row in v["final_pose_m"][:3]] for k, v in rep["items"].items()}
-    bad += [f"{h['item']}: {h['result']}" + (f" ({h['why']})" if h.get("why") else "") for h in rep["holds"] if h["result"] != "carried"]
-    return out
+    holds = [h for h in rep["holds"] if h["item"] not in unknown]
+    ends = {k: [row[3] for row in v["final_pose_m"][:3]] for k, v in rep["items"].items() if k not in unknown}
+    late = [f"{h['item']}: {h['result']}" + (f" ({h['why']})" if h.get("why") else "") for h in holds if h["result"] != "carried"]
+    if not many:
+        one.update(holds=holds, items_end_m=ends)
+        one["problems"] += late
+        return one
+    return {"arms": outs, "holds": holds, "items_end_m": ends, **({"items_not_followed": sorted(unknown)} if unknown else {}),
+            "problems": [f"{n}: {x}" for n, v in outs.items() for x in v["problems"]] + late}
 
 
 def plantest(entry):
@@ -1363,7 +1414,7 @@ def plantest(entry):
         if w["seconds"] > 2 * (w.get("ramp_s") or 0) + 1 / w["frequency_hz"] and abs(peak - w["amplitude"]) > 0.05 * w["amplitude"]:
             bad.append(f"{w['urdf']}/{w['joint']}: the wave peaks at {peak:g}, not {w['amplitude']:g}")
     for x in entry.get("attach") or []:
-        if x["item"] not in items or (x["to"].get("item") and x["to"]["item"] not in items) or (x["to"].get("urdf") and x["to"]["urdf"] not in names) or (x["to"].get("arm") and not entry.get("arm")):
+        if x["item"] not in items or (x["to"].get("item") and x["to"]["item"] not in items) or (x["to"].get("urdf") and x["to"]["urdf"] not in names) or (x["to"].get("arm") and not arms_of(entry))                 or (x["to"].get("of") and x["to"]["of"] not in {a["name"] for a in arms_of(entry)}):
             bad.append(f"attach {x['item']} to {x['to']}: no such item, URDF or arm")
         if x.get("t1") is not None and x["t1"] < x["t0"]:
             bad.append(f"attach {x['item']}: ends before it starts")
@@ -1379,6 +1430,9 @@ def plantest(entry):
         if len(V) < 4 or not F or any(len(t) != 3 or not all(isinstance(i, int) and 0 <= i < len(V) for i in t) for t in F) \
                 or any(n != 2 for n in edges.values()):
             bad.append(f"solid {x.get('name')}: not a closed mesh of triangles")
+    for h in entry.get("holds") or []:
+        if h.get("arm") is not None and h["arm"] not in {a["name"] for a in arms_of(entry)}:
+            bad.append(f"hold of {h['item']}: no arm {h['arm']}")
     led = {(u["name"], h["mimic"]["joint"]) for u in entry.get("urdfs") or [] for h in u.get("drive_hold_targets") or [] if h.get("mimic")}
     fast = too_fast(entry, {f"{u}/{n}": h.get("velocity") for u, hs in names.items() for n, h in hs.items()})
     return {"seconds": plan_end(entry), "moves": len(entry.get("moves") or []), "waves": len(entry.get("waves") or []),
@@ -1391,8 +1445,8 @@ def plantest(entry):
 
 
 if args.selftest:
-    found = {e["name"]: {**(selftest(e) if e.get("arm") else {"problems": []}), "plan": plantest(e)} for e in JOB["entries"]
-             if e.get("arm") or e.get("items") or e.get("waves") or e.get("attach") or e.get("solids")}
+    found = {e["name"]: {**(selftest(e) if arms_of(e) else {"problems": []}), "plan": plantest(e)} for e in JOB["entries"]
+             if arms_of(e) or e.get("items") or e.get("waves") or e.get("attach") or e.get("solids")}
     print(json.dumps(found, indent=1))
     raise SystemExit(1 if any(v["problems"] or v["plan"]["problems"] for v in found.values()) else 0)
 
@@ -1489,7 +1543,7 @@ def isaac():
         for it in entry.get("items") or []:
             path, s = f"/World/Items/item_{prim_name(it['id'])}", [float(v) for v in it["size_m"]]
             prb = body(path, np.asarray(it["pose_m"], float), False, max(float(it.get("mass_kg") or 0.0), gp["min_mass_kg"]), gp["position_iterations"])
-            if entry.get("arm"):
+            if arms_of(entry):
                 prb.CreateEnableCCDAttr(True)
             rb = UsdPhysics.RigidBodyAPI(stage.GetPrimAtPath(path))
             rb.CreateVelocityAttr(Gf.Vec3f(0, 0, 0))
@@ -1507,7 +1561,7 @@ def isaac():
             bodies[f"item:{it['id']}"] = path
         return body, shape
 
-    def arm_physics(stage, prim, path, arm, A, links, names, xc):
+    def arm_physics(stage, prim, path, arm, A, links, names, xc, tag=""):
         jmap = names.get("joints") or {}
         jprim = {p.GetName(): p for p in Usd.PrimRange(prim) if p.IsA(UsdPhysics.Joint)}
         efforts = {j["name"]: j.get("effort") for j in arm["kinematics"].get("joints") or []}
@@ -1583,10 +1637,10 @@ def isaac():
             d.CreateTargetVelocityAttr(0.0)
             PhysxSchema.JointStateAPI.Apply(jp, "angular").CreatePositionAttr(q0)
             paths[n] = (str(jp.GetPath()), k)
-        armg = UsdPhysics.CollisionGroup.Define(stage, "/World/Groups/arm")
+        armg = UsdPhysics.CollisionGroup.Define(stage, f"/World/Groups/{prim_name('arm_' + arm['name'])}")
         armg.GetCollidersCollectionAPI().CreateIncludesRel().AddTarget(Sdf.Path(path))
         for f in A["pads"]:
-            UsdPhysics.CollisionGroup(stage.GetPrimAtPath(f"/World/Groups/{prim_name(f)}")).CreateFilteredGroupsRel().AddTarget(armg.GetPath())
+            UsdPhysics.CollisionGroup(stage.GetPrimAtPath(f"/World/Groups/{prim_name(tag + f)}")).CreateFilteredGroupsRel().AddTarget(armg.GetPath())
         for f in A["pads"]:
             for q_ in Usd.PrimRange(stage.GetPrimAtPath(links[f])) if f in links else ():
                 if q_.HasAPI(UsdPhysics.CollisionAPI):
@@ -1623,8 +1677,8 @@ def isaac():
                         UsdGeom.Imageable(q).MakeInvisible()
         return len(boxes)
 
-    def draw_tool(stage, entry, A, links, root):
-        tool = entry["arm"].get("tool") or {}
+    def draw_tool(stage, entry, arm, A, links, root):
+        tool = arm.get("tool") or {}
         mnt, M0 = tool.get("mount") or {}, arm_fk(A["chain"], A["base"], {})
         if not (tool.get("usd") or tool.get("urdf")):
             return None
@@ -1640,7 +1694,7 @@ def isaac():
             if on is None:
                 return "not drawn: no link of the arm it hangs on is in the USD"
         src = (f"{root()}/{tool['usd']}" if tool.get("usd") else
-               str(import_urdf(ROOT / tool["urdf"], OUT / "usd" / entry["name"] / prim_name(tool.get("name") or "tool"), True)))
+               str(import_urdf(ROOT / tool["urdf"], OUT / "usd" / entry["name"] / prim_name(f"{arm['name']}_{tool.get('name') or 'tool'}"), True)))
         tp = UsdGeom.Xform.Define(stage, f"{links[on]}/tool").GetPrim()
         tp.GetReferences().AddReference(src)
         if not tp.GetChildren():
@@ -1666,9 +1720,8 @@ def isaac():
         x.AddTransformOp().Set(gfm(np.linalg.inv(W) @ A["pose"] @ want @ np.linalg.inv(C)))
         return f"drawn from {tool.get('usd') or tool['urdf']} on {on}, without physics"
 
-    def add_arm(stage, entry, bodies, body, shape):
-        arm = entry["arm"]
-        A = arm_model(arm)
+    def add_arm(stage, entry, arm, bodies, body, shape):
+        A, tag = arm_model(arm), arm_tag(entry, arm)
         if A["mount"]:
             top = stage.GetPrimAtPath(f"/World/{A['mount'].get('urdf')}")
             mp = next((q_ for q_ in Usd.PrimRange(top) if q_.HasAPI(UsdPhysics.RigidBodyAPI) and key(q_.GetName()) == key(A["mount"].get("link"))),
@@ -1680,11 +1733,11 @@ def isaac():
         UsdGeom.Xform.Define(stage, "/World/Grip")
         (th, pw, pl), jaws, pads, groups = gp["pad_size_m"], {}, {}, {}
         for f, T in A["pads"].items():
-            jaws[f], pads[f] = (f"/World/Grip/{prim_name(f)}_{k}" for k in ("jaw", "pad"))
+            jaws[f], pads[f] = (f"/World/Grip/{prim_name(tag + f)}_{k}" for k in ("jaw", "pad"))
             body(jaws[f], P0[f] @ T, True, 0.01, 0)
             body(pads[f], P0[f] @ T, False, gp["pad_mass_kg"], gp["pad_position_iterations"]).CreateDisableGravityAttr(True)
             shape(f"{pads[f]}/shape", "box", (th, pw, pl), (-th / 2, 0.0, 0.0), (0.15, 0.15, 0.17))
-            pj = UsdPhysics.PrismaticJoint.Define(stage, f"/World/Grip/{prim_name(f)}_slide")
+            pj = UsdPhysics.PrismaticJoint.Define(stage, f"/World/Grip/{prim_name(tag + f)}_slide")
             pj.CreateBody0Rel().SetTargets([Sdf.Path(jaws[f])])
             pj.CreateBody1Rel().SetTargets([Sdf.Path(pads[f])])
             pj.CreateAxisAttr("X")
@@ -1700,16 +1753,17 @@ def isaac():
             dr.CreateDampingAttr(gp["damping_n_s_m"])
             dr.CreateMaxForceAttr(stiff * gp["travel_m"])
             dr.CreateTargetPositionAttr(0.0)
-            bodies[f"jaw:{f}"], bodies[f"pad:{f}"] = jaws[f], pads[f]
-            if not entry.get("holds"):
+            bodies[f"jaw:{tag}{f}"], bodies[f"pad:{tag}{f}"] = jaws[f], pads[f]
+            if not holds_of(entry, arm):
                 UsdPhysics.CollisionAPI.Apply(stage.GetPrimAtPath(f"{pads[f]}/shape")).CreateCollisionEnabledAttr(False)
-        for nm, paths in (("modules", [f"/World/{u['name']}" for u in entry["urdfs"]]), *((prim_name(f), [p]) for f, p in pads.items())):
+        known = stage.GetPrimAtPath("/World/Groups/modules").IsValid()
+        for nm, paths in (("modules", [] if known else [f"/World/{u['name']}" for u in entry["urdfs"]]), *((prim_name(tag + f), [p]) for f, p in pads.items())):
             groups[nm] = UsdPhysics.CollisionGroup.Define(stage, f"/World/Groups/{nm}")
             rel = groups[nm].GetCollidersCollectionAPI().CreateIncludesRel()
             for p in paths:
                 rel.AddTarget(Sdf.Path(p))
         if pads:
-            first, second = (groups[prim_name(f)] for f in pads)
+            first, second = (groups[prim_name(tag + f)] for f in pads)
             for a, b in ((first, groups["modules"]), (first, second), (second, groups["modules"])):
                 a.CreateFilteredGroupsRel().AddTarget(b.GetPath())
         asset, links, path, drive_paths = {"usd": None}, {}, f"/World/{prim_name(arm['name'])}", None
@@ -1751,7 +1805,7 @@ def isaac():
             on = not args.no_arm_physics
             asset["lab_tool_boxes"] = lab_tool(stage, arm, links, on, list(A["pads"]))
             try:
-                asset["tool"] = draw_tool(stage, entry, A, links, root)
+                asset["tool"] = draw_tool(stage, entry, arm, A, links, root)
             except Exception as e:  # noqa: BLE001
                 asset["tool"] = f"not drawn: {type(e).__name__}: {e}"[:300]
             if (asset["tool"] or "").startswith("drawn") and asset["lab_tool_boxes"]:
@@ -1761,7 +1815,7 @@ def isaac():
                 prim.SetActive(False)
                 asset["physics"] = "off"
             else:
-                asset["physics"], drive_paths = arm_physics(stage, prim, path, arm, A, links, names, xc)
+                asset["physics"], drive_paths = arm_physics(stage, prim, path, arm, A, links, names, xc, tag)
                 if drive_paths is None:
                     prim.SetActive(False)
         except Exception:  # noqa: BLE001
@@ -1770,13 +1824,18 @@ def isaac():
                 stage.GetPrimAtPath(path).SetActive(False)
         pts = np.array([M[:3, 3] for t in np.arange(0.0, A["t"][-1] + 0.1, 0.1) for M in arm_at(A, t).values()]
                        + [np.asarray(m, float)[:3, 3] for m in [i["pose_m"] for i in entry.get("items") or []]
-                          + [h["pose"] for h in entry.get("holds") or []]])
-        return {"A": A, "jaws": jaws, "pads": pads, "links": links, "prim": path if links else None, "asset": asset, "drive_paths": drive_paths,
+                          + [h["pose"] for h in holds_of(entry, arm)]])
+        return {"name": arm.get("name"), "tag": tag, "holds": holds_of(entry, arm),
+                "A": A, "jaws": jaws, "pads": pads, "links": links, "prim": path if links else None, "asset": asset, "drive_paths": drive_paths,
                 "lo": pts.min(0) - 0.06, "hi": pts.max(0) + 0.06}
 
-    def kept_apart(entry, bodies, links, grip):
+    def grip_of(grips, to):
+        """The arm an item is fixed to: `to.of`, or the only one."""
+        return next((g for g in grips if g["name"] == to.get("of")), grips[0] if len(grips) == 1 else None)
+
+    def kept_apart(entry, bodies, links, grips):
         att, out = entry.get("attach") or [], {}
-        group, arm = item_groups(att), sorted(((grip or {}).get("links") or {}).values())
+        group = item_groups(att)
 
         def off(i, *paths):
             for path in paths:
@@ -1796,6 +1855,7 @@ def isaac():
                 off(i, bodies.get(f"item:{j}"))
         for x in att:
             if x["to"].get("arm"):
+                arm = sorted(((grip_of(grips, x["to"]) or {}).get("links") or {}).values())
                 for i in {x["item"], *(i for i in group.get(x["item"], ()) if rides(i, x["item"], x["t0"]))}:
                     off(i, *arm)
             elif x["to"].get("urdf") and held_until(att, x["item"], x["t0"]):
@@ -1935,8 +1995,9 @@ def isaac():
                 missing.append(f"{a.get('name')}: {type(e).__name__}: {e}"[:200])
         box = UsdGeom.BBoxCache(Usd.TimeCode.Default(), [UsdGeom.Tokens.default_, UsdGeom.Tokens.render]).ComputeWorldBound(world).ComputeAlignedRange()
         lo, hi = np.array(box.GetMin()), np.array(box.GetMax())
-        tools = add_items(stage, entry, bodies, {**GRASP, **((entry.get("arm") or {}).get("grasp") or {})}) if entry.get("items") or entry.get("arm") else None
-        grip = add_arm(stage, entry, bodies, *tools) if entry.get("arm") else None
+        arms = arms_of(entry)
+        tools = add_items(stage, entry, bodies, {**GRASP, **((arms[0] if arms else {}).get("grasp") or {})}) if entry.get("items") or arms else None
+        grips = [add_arm(stage, entry, a, bodies, *tools) for a in arms]
         print(f"MOT world box lo {lo.round(4).tolist()} hi {hi.round(4).tolist()} (floor top at z {lo[2] - 0.0005:.4f})", flush=True)
         floor = UsdGeom.Cube.Define(stage, "/World/Floor")
         floor.CreateSizeAttr(1.0)
@@ -1955,7 +2016,7 @@ def isaac():
         cam.CreateFocalLengthAttr(30.0)
         cam.CreateHorizontalApertureAttr(36.0)
         cam.CreateClippingRangeAttr(Gf.Vec2f(0.01, 50.0))
-        if grip:
+        for grip in grips:
             lo, hi = np.minimum(lo, grip["lo"]), np.maximum(hi, grip["hi"])
         c, e = (lo + hi) / 2, float(max(hi - lo))
         s = e / 0.55
@@ -2043,24 +2104,24 @@ def isaac():
             if link and item:
                 UsdPhysics.FilteredPairsAPI.Apply(stage.GetPrimAtPath(item)).CreateFilteredPairsRel().AddTarget(Sdf.Path(link))
                 maps["apart"].append({"urdf": x["urdf"], "link": x["link"], "item": x["item"]})
-        maps["carried"] = kept_apart(entry, bodies, maps["links"], grip)
+        maps["carried"] = kept_apart(entry, bodies, maps["links"], grips)
         for i, off_ in maps["carried"].items():
             rel = UsdPhysics.FilteredPairsAPI.Apply(stage.GetPrimAtPath(bodies[f"item:{i}"])).CreateFilteredPairsRel()
             for c_ in off_:
                 rel.AddTarget(Sdf.Path(c_))
         maps["locked"] = sorted({x["item"] for x in entry.get("attach") or []
-                                 if f"item:{x['item']}" in bodies and locked_on(fixed_to(entry["attach"], x["item"], 0.0))}) if grip else []
+                                 if f"item:{x['item']}" in bodies and locked_on(fixed_to(entry["attach"], x["item"], 0.0))}) if grips else []
         for i in maps["locked"]:
             rel = UsdPhysics.FilteredPairsAPI.Apply(stage.GetPrimAtPath(bodies[f"item:{i}"])).CreateFilteredPairsRel()
-            for c_ in hand_bodies(grip):
+            for c_ in [b for g in grips for b in hand_bodies(g)]:
                 rel.AddTarget(Sdf.Path(c_))
         maps["loose"] = {u["name"] for u in entry.get("urdfs") or [] if is_loose(u)}
         maps["fixed_roots"] = fixed_roots(stage, [u["name"] for u in entry.get("urdfs") or [] if u.get("fixed_base")])
         print(f"MOT fixed roots: {maps['fixed_roots']['moved']} moved to the joint to the world, kept {maps['fixed_roots']['kept']}", flush=True)
-        maps["real"] = realism(stage, (grip or {}).get("prim"), tuple(f"/World/{u}/" for u in maps["loose"]))
+        maps["real"] = realism(stage, tuple(g["prim"] for g in grips if g["prim"]), tuple(f"/World/{u}/" for u in maps["loose"]))
         maps["real"]["fixed_roots"] = maps["fixed_roots"]
-        v = peak_speed(entry, moving, 0.25, grip["A"] if grip else None)
-        hz = realistic_hz(rate(entry, grip), v, args.fps)
+        v = peak_speed(entry, moving, 0.25, [g["A"] for g in grips])
+        hz = realistic_hz(rate(entry, grips), v, args.fps)
         maps["tunnel"] = {"vmax_m_s": round(v, 4), "hz": hz, "step_mm": round(v / hz * 1000, 3), "contact_offset_mm": REAL["contact_offset_m"] * 1000,
                           "ok": v / hz <= REAL["contact_offset_m"]}
         gpu = args.device == "cuda" or (args.device == "auto" and maps["real"]["bodies"] >= REAL["gpu_min_bodies"])
@@ -2074,15 +2135,15 @@ def isaac():
         for k_, v_ in GPU_BUFFERS.items() if gpu else ():
             scene.GetPrim().CreateAttribute(f"physxScene:{k_}", Sdf.ValueTypeNames.UInt).Set(v_)
         pxs.CreateTimeStepsPerSecondAttr(hz)
-        pxs.CreateSolverTypeAttr(grip["A"]["grasp"]["solver"] if grip else "TGS")
+        pxs.CreateSolverTypeAttr(grips[0]["A"]["grasp"]["solver"] if grips else "TGS")
         pxs.CreateEnableCCDAttr(True)
         stage.GetRootLayer().Save()
         return stage_path, bodies, moving, {"bbox_min": lo.round(4).tolist(), "bbox_max": hi.round(4).tolist(),
                                              "eye": eye.round(4).tolist(), "target": tgt.round(4).tolist(),
-                                             **({"assets": placed} if placed else {}), **({"assets_missing": missing} if missing else {})}, grip, maps
+                                             **({"assets": placed} if placed else {}), **({"assets_missing": missing} if missing else {})}, grips, maps
 
-    def rate(entry, grip):
-        return base_rate(entry, grip["A"]["grasp"]["hz"] if grip else None, args.fps)
+    def rate(entry, grips):
+        return base_rate(entry, max([g["A"]["grasp"]["hz"] for g in grips], default=None), args.fps)
 
     def mat(v):
         x, y, z, w = np.asarray(v["rotation"], float) / np.linalg.norm(v["rotation"])
@@ -2106,9 +2167,10 @@ def isaac():
     def run_entry(entry):
         name = entry["name"]
         res = {"name": name, "status": "starting"}
-        if entry.get("arm"):
+        if arms_of(entry):
             REPORT["entries"][name] = res
-        stage_path, bodies, moving, view, grip, maps = compose(entry)
+        stage_path, bodies, moving, view, grips, maps = compose(entry)
+        many = len(grips) > 1
         hz = maps["hz"]
         ctx = omni.usd.get_context()
         ctx.open_stage(str(stage_path))
@@ -2182,7 +2244,7 @@ def isaac():
         def loose(i, yes):
             UsdPhysics.RigidBodyAPI(stage.GetPrimAtPath(ipath[i])).CreateKinematicEnabledAttr().Set(not yes)
 
-        held_dep = float({**GRASP, **((entry.get("arm") or {}).get("grasp") or {})}["max_depenetration_m_s"])
+        held_dep = float({**GRASP, **((arms_of(entry) or [{}])[0].get("grasp") or {})}["max_depenetration_m_s"])
         windows, eased = hold_windows(entry), {}
         dep = {i: stage.GetPrimAtPath(p).GetAttribute("physxRigidBody:maxDepenetrationVelocity") for i, p in ipath.items()}
         dep = {i: a for i, a in dep.items() if a and a.IsValid()}
@@ -2199,7 +2261,7 @@ def isaac():
 
         filt = {i: list(v) for i, v in (maps.get("carried") or {}).items()}
         left, kinds = {}, {x["id"]: x for x in entry.get("items") or []}
-        hand, passed = hand_bodies(grip), set(maps.get("locked") or [])
+        hand, passed = [b for g in grips for b in hand_bodies(g)], set(maps.get("locked") or [])
 
         def hand_off(tp):
             for i in ipath if hand else ():
@@ -2241,10 +2303,10 @@ def isaac():
 
             def where(to):
                 if to.get("arm"):
-                    ln = to["arm"]
-                    if arm_go and ln in grip["links"]:
-                        return mat(px.get_rigidbody_transformation(grip["links"][ln]))
-                    return arm_at(A, tp, g, base_now())[ln] if grip and ln in arm_at(A, 0.0) else None
+                    ln, gr = to["arm"], grip_of(grips, to)
+                    if gr and gr["go"] and ln in gr["links"]:
+                        return mat(px.get_rigidbody_transformation(gr["links"][ln]))
+                    return arm_at(gr["A"], tp, gr["g"], base_now(gr))[ln] if gr and ln in arm_at(gr["A"], 0.0) else None
                 if to.get("item"):
                     return now.get(to["item"]) if to["item"] in now else mat(px.get_rigidbody_transformation(ipath[to["item"]])) if to["item"] in ipath else None
                 pth = maps["links"].get((to["urdf"], key(to["link"])))
@@ -2271,8 +2333,9 @@ def isaac():
                             to = None
                     if to:
                         held, drawn, raised = was, 0.0, 0.0
-                        if to.get("arm") and grip and row_.get("at") is not None:
-                            held, drawn = cup_pull(was, np.asarray(row_["at"], float), arm_at(A, tp, g, base_now())["tcp"][:3, 2])
+                        if to.get("arm") and grip_of(grips, to) and row_.get("at") is not None:
+                            gr = grip_of(grips, to)
+                            held, drawn = cup_pull(was, np.asarray(row_["at"], float), arm_at(gr["A"], tp, gr["g"], base_now(gr))["tcp"][:3, 2])
                         elif to.get("item") and row_.get("at") is not None:
                             under = plan_place(put_at, to["item"], row_["t0"])
                             if under is not None:
@@ -2303,24 +2366,28 @@ def isaac():
                     M[2, 3] += 0.0002
                     place(x["item"], M, still=True)
 
-        if grip:
-            A, holds = grip["A"], entry.get("holds") or []
+        def base_now(gr):
+            A = gr["A"]
+            return mounted_base(A, mat(px.get_rigidbody_transformation(A["mount_path"]))) if A.get("mount_path") else None
 
-            def base_now():
-                return mounted_base(A, mat(px.get_rigidbody_transformation(A["mount_path"]))) if A.get("mount_path") else None
+        for gr in grips:  # each arm drawn along its own frames, its gripper closing on its own holds
+            A = gr["A"]
+            gr["ops"] = {f: tuple(UsdGeom.Xformable(stage.GetPrimAtPath(p)).GetOrderedXformOps()[:2]) for f, p in gr["jaws"].items()}
+            gr.update(g=drive_at(A, 0.0), g0=drive_at(A, 0.0), last={}, dg=A["grasp"]["finger_speed_m_s"] / hz * abs(A["closed"] - A["open"]) / A["stroke"],
+                      grip=[], pad_mm=[], go={}, vel={}, track={}, base0={})
+        if grips:
+            plan, t_end = [], REST + run_end(entry, [g["A"] for g in grips]) + END_REST
+            rec.update(grip={g["name"]: g["grip"] for g in grips} if many else grips[0]["grip"],
+                       pad_mm={g["name"]: g["pad_mm"] for g in grips} if many else grips[0]["pad_mm"],
+                       hand={g["tag"] + h["link"]: [] for g in grips for h in g["holds"]})
 
-            plan, t_end = [], REST + run_end(entry, [A]) + END_REST
-            ops = {f: tuple(UsdGeom.Xformable(stage.GetPrimAtPath(p)).GetOrderedXformOps()[:2]) for f, p in grip["jaws"].items()}
-            g, last, dg = drive_at(A, 0.0), {}, A["grasp"]["finger_speed_m_s"] / hz * abs(A["closed"] - A["open"]) / A["stroke"]
-            rec.update(grip=[], pad_mm=[], hand={h["link"]: [] for h in holds})
-
-            def pad_offset(f):
-                J, D = (mat(px.get_rigidbody_transformation(grip[k][f])) for k in ("jaws", "pads"))
-                return float((D[:3, 3] - J[:3, 3]) @ J[:3, 0])
+        def pad_offset(gr, f):
+            J, D = (mat(px.get_rigidbody_transformation(gr[k][f])) for k in ("jaws", "pads"))
+            return float((D[:3, 3] - J[:3, 3]) @ J[:3, 0])
         every = max(1, hz // args.fps)
         n = int(round(t_end * hz))
         stepped = 0
-        quiet = np.asarray([] if args.no_skip_idle or JOB.get("skip_idle") is False else quiet_spans(entry, [A] if grip else [], t_end), float).reshape(-1, 2)
+        quiet = np.asarray([] if args.no_skip_idle or JOB.get("skip_idle") is False else quiet_spans(entry, [g["A"] for g in grips], t_end), float).reshape(-1, 2)
         skipped, unrested = [], {}
 
         def idle_to(k):
@@ -2342,8 +2409,8 @@ def isaac():
         label = {"/World/Floor": "floor", **{pth: f"{u}/{pth.rsplit('/', 1)[-1]}" for (u, _), pth in maps["links"].items()},
                  **{solid_path(s_): f"space:{s_['name']}" for s_ in entry.get("solids") or []}}
         label.update({pth: nm for nm, pth in bodies.items() if nm.startswith(("item:", "pad:", "jaw:"))})
-        if grip:
-            label.update({pth: "arm:" + ln for ln, pth in grip["links"].items()})
+        for gr in grips:
+            label.update({pth: "arm:" + gr["tag"] + ln for ln, pth in gr["links"].items()})
         cont = {"pairs": {}, "steps": 0, "error": None, "labels": sorted(set(label.values())), "tunnel": maps.get("tunnel"),
                 "kept_apart": {i: [p_.removeprefix("/World/") for p_ in v] for i, v in (maps.get("carried") or {}).items()}}
         if maps.get("locked"):
@@ -2421,36 +2488,38 @@ def isaac():
             cont["pairs"][(lo_, hi_)] = {"a": lo_, "b": hi_, "first": 0.0, "last": 0.0, "steps": 1, "min_sep": sep, "min_sep_t": 0.0, "max_force_n": 0.0,
                                          "rest": True, "rest_min_sep": sep}
         cont["filtered"] = len(filtered)
-        arm_go = {n: (stage.GetPrimAtPath(pth).GetAttribute("drive:angular:physics:targetPosition"), k) for n, (pth, k) in (grip or {}).get("drive_paths", {}).items()} \
-            if grip and grip.get("drive_paths") else {}
-        arm_vel = {n: stage.GetPrimAtPath(pth).GetAttribute("drive:angular:physics:targetVelocity") for n, (pth, k) in (grip or {}).get("drive_paths", {}).items()} \
-            if arm_go else {}
-        track, base0 = {}, {}
-        if grip:
-            cont["arm"] = {"status": grip["asset"].get("physics") or "not used: " + (str(grip["asset"].get("error") or "").strip().splitlines()
-                                                                                    or ["the USD of the arm was not taken in"])[-1][:200], "links": track}
+        for gr in grips:
+            gr["go"] = {n: (stage.GetPrimAtPath(pth).GetAttribute("drive:angular:physics:targetPosition"), k) for n, (pth, k) in (gr.get("drive_paths") or {}).items()}
+            gr["vel"] = {n: stage.GetPrimAtPath(pth).GetAttribute("drive:angular:physics:targetVelocity") for n, (pth, k) in (gr.get("drive_paths") or {}).items()}
+            ran_ = {"status": gr["asset"].get("physics") or "not used: " + (str(gr["asset"].get("error") or "").strip().splitlines()
+                                                                           or ["the USD of the arm was not taken in"])[-1][:200], "links": gr["track"]}
+            if many:
+                cont.setdefault("arms", {})[gr["tag"][:-1]] = ran_
+            else:
+                cont["arm"] = ran_
         blow, stopped = REPORT.setdefault("blowup", []), None
         named, last_raw, lost = {p: nm for nm, p in bodies.items()}, {}, set()
         k = 0
         while k <= n:
             t = k / hz
-            if grip:
-                want = A["closed"] if any(h["t0"] <= t - REST < h["t1"] for h in holds) else drive_at(A, t - REST)
-                g0, g = g, grip_step(A, g, want, -sum(pad_offset(f) for f in ops) / len(ops), dg) if ops else g
-                P = arm_at(A, t - REST, g, base_now())
+            for gr in grips:
+                A, ops = gr["A"], gr["ops"]
+                want = A["closed"] if any(h["t0"] <= t - REST < h["t1"] for h in gr["holds"]) else drive_at(A, t - REST)
+                gr["g0"], gr["g"] = gr["g"], grip_step(A, gr["g"], want, -sum(pad_offset(gr, f) for f in ops) / len(ops), gr["dg"]) if ops else gr["g"]
+                gr["P"] = P = arm_at(A, t - REST, gr["g"], base_now(gr))
                 for f, (move, turn) in ops.items():
                     M = P[f] @ A["pads"][f]
                     q = quat(M[:3, :3])
-                    last[f] = q = -q if f in last and q @ last[f] < 0 else q
+                    gr["last"][f] = q = -q if f in gr["last"] and q @ gr["last"][f] < 0 else q
                     move.Set(Gf.Vec3d(*M[:3, 3]))
                     turn.Set(Gf.Quatd(*q))
-            for n_, (attr_, k_) in arm_go.items():
-                attr_.Set(math.degrees(g if n_ == A["drive"] else float(np.interp(t - REST, A["t"], A["q"][:, k_]))))
-                if n_ == A["drive"]:
-                    arm_vel[n_].Set(math.degrees((g - g0) * hz))
-                else:
-                    h_ = 0.5 / hz
-                    arm_vel[n_].Set(math.degrees(float(np.interp(t - REST + h_, A["t"], A["q"][:, k_]) - np.interp(t - REST - h_, A["t"], A["q"][:, k_])) * hz))
+                for n_, (attr_, k_) in gr["go"].items():
+                    attr_.Set(math.degrees(gr["g"] if n_ == A["drive"] else float(np.interp(t - REST, A["t"], A["q"][:, k_]))))
+                    if n_ == A["drive"]:
+                        gr["vel"][n_].Set(math.degrees((gr["g"] - gr["g0"]) * hz))
+                    else:
+                        h_ = 0.5 / hz
+                        gr["vel"][n_].Set(math.degrees(float(np.interp(t - REST + h_, A["t"], A["q"][:, k_]) - np.interp(t - REST - h_, A["t"], A["q"][:, k_])) * hz))
             turning, h = dict.fromkeys(spin, 0.0), 0.5 / hz
             for start, group in plan:
                 if start <= t < start + SEG:
@@ -2528,12 +2597,13 @@ def isaac():
                     stopped = {"entry": name, "t": round(t - REST, 4), "why": f"{len(flown)} bodies flew off", "bodies": sorted(flown)}
                 if k % (60 * every) == 0 and top[1]:
                     print(f"MOT fastest {name}: t {t - REST:.2f} s, {top[1]} {top[0]:.3f} m/s", flush=True)
-                if grip:
-                    rec["grip"].append(round(g, 5))
-                    rec["pad_mm"].append([round(pad_offset(f) * 1000, 3) for f in ops])
-                    for ln, M in P.items():
-                        if arm_go and ln in grip["links"]:
-                            W = mat(px.get_rigidbody_transformation(grip["links"][ln]))
+                for gr in grips:
+                    gr["grip"].append(round(gr["g"], 5))
+                    gr["pad_mm"].append([round(pad_offset(gr, f) * 1000, 3) for f in gr["ops"]])
+                    base0, track = gr["base0"], gr["track"]
+                    for ln, M in gr["P"].items():
+                        if gr["go"] and ln in gr["links"]:
+                            W = mat(px.get_rigidbody_transformation(gr["links"][ln]))
                             if ln not in base0:
                                 base0[ln] = M[:3, :3].T @ (W[:3, 3] - M[:3, 3])
                             e = float(np.linalg.norm((W[:3, 3] - M[:3, 3]) - M[:3, :3] @ base0[ln])) * 1000
@@ -2546,12 +2616,12 @@ def isaac():
                             else:
                                 tr_["since"] = None
                             tr_["end_mm"] = round(e, 2)
-                            if ln in rec["hand"]:
-                                rec["hand"][ln].append(M.round(5).tolist())
+                            if gr["tag"] + ln in rec["hand"]:
+                                rec["hand"][gr["tag"] + ln].append(M.round(5).tolist())
                             M = W
-                        rec["poses"].setdefault("arm:" + ln, []).append(M.round(5).tolist())
-                    if k % (60 * every) == 0:
-                        save(entry=name, phase=f"physics {t:.0f}/{t_end:.0f} s")
+                        rec["poses"].setdefault("arm:" + gr["tag"] + ln, []).append(M.round(5).tolist())
+                if grips and k % (60 * every) == 0:
+                    save(entry=name, phase=f"physics {t:.0f}/{t_end:.0f} s")
                 if stopped:
                     break
             if k < n:
@@ -2597,13 +2667,14 @@ def isaac():
                    swings={str(pr["n"]): {"t0": round(pr["t0"] - REST, 5), "dt": pr["every"] / hz, "x": np.round(pr["x"], 7).tolist()} for pr in probes if pr["x"]})
         (OUT / f"{name}_timeline.json").write_text(json.dumps({**rec, "bodies": bodies, "view": view, "plan": plan_out, "seg_s": SEG, "gains": GAINS}),
                                                    encoding="utf-8")
-        if grip:
-            res["transfer"] = {"rest_s": REST, "hz": hz, "grasp": A["grasp"], "fingers": list(A["pads"]), "asset": grip["asset"],
-                               "pad_offset_mm": [float(np.min(rec["pad_mm"])), float(np.max(rec["pad_mm"]))] if ops else None}
+        for gr in grips:
+            one = {"grasp": gr["A"]["grasp"], "fingers": list(gr["A"]["pads"]), "asset": gr["asset"],
+                   "pad_offset_mm": [float(np.min(gr["pad_mm"])), float(np.max(gr["pad_mm"]))] if gr["ops"] else None}
+            res["transfer"] = {**res.get("transfer", {}), "rest_s": REST, "hz": hz, **({"arms": {**res.get("transfer", {}).get("arms", {}), gr["name"]: one}} if many else one)}
         for part, rows in judge(entry, {**rec, "bodies": bodies}).items():
             res[part] = {**res.get(part, {}), **rows} if isinstance(rows, dict) else rows
         res.update(tally(res))
-        if grip:
+        if grips:
             save(entry=name, phase="physics done")
         if not args.no_video:
             import omni.replicator.core as rep
@@ -2611,11 +2682,12 @@ def isaac():
 
             stage.GetPrimAtPath("/World/PhysicsScene").SetActive(False)
             drawn = dict(bodies)
-            if grip and grip["prim"]:
-                stage.GetPrimAtPath(grip["prim"]).SetActive(True)
-                for _ in range(20):
-                    app.update()
-                drawn.update({"arm:" + ln: p for ln, p in grip["links"].items()})
+            for gr in grips:
+                if gr["prim"]:
+                    stage.GetPrimAtPath(gr["prim"]).SetActive(True)
+                    for _ in range(20):
+                        app.update()
+                    drawn.update({"arm:" + gr["tag"] + ln: p for ln, p in gr["links"].items()})
             product = rep.create.render_product("/World/Camera", resolution=(args.width, args.height))
             rgb = rep.AnnotatorRegistry.get_annotator("rgb")
             rgb.attach(product)
