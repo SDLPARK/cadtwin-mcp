@@ -1396,6 +1396,8 @@ def selftest(entry):
         one.update(holds=holds, items_end_m=ends)
         one["problems"] += late
         return one
+    for n, v in outs.items():
+        v["holds"] = [h for h in holds if h.get("arm") == n]
     return {"arms": outs, "holds": holds, "items_end_m": ends, **({"items_not_followed": sorted(unknown)} if unknown else {}),
             "problems": [f"{n}: {x}" for n, v in outs.items() for x in v["problems"]] + late}
 
