@@ -70,7 +70,7 @@ PASSIVE = {"angular_stiffness": 0.005, "angular_damping": 0.0001, "angular_max_f
 G = 9.81
 GRASP = {"hz": 960, "solver": "TGS", "position_iterations": 16, "velocity_iterations": 2, "pad_position_iterations": 32,
          "contact_offset_m": 0.001, "rest_offset_m": 0.0, "static_friction": 0.5, "dynamic_friction": 0.4,
-         "max_depenetration_m_s": 0.05, "min_mass_kg": 0.01, "pad_mass_kg": 0.02, "pad_size_m": [0.004, 0.02, 0.03],
+         "max_depenetration_m_s": 0.05, "min_mass_kg": 0.01, "weights": 10, "pad_mass_kg": 0.02, "pad_size_m": [0.004, 0.02, 0.03],
          "stiffness_n_m": 20000.0, "damping_n_s_m": 40.0, "max_force_n": 5.0, "travel_m": 0.008, "stall_m": 0.0008,
          "finger_speed_m_s": 0.1}
 REAL = {"hz_min": 240, "hz_max": 960,
@@ -206,6 +206,26 @@ def holds_of(entry, arm):
 
 def hold_label(entry, h):
     return "arm:" + arm_tag(entry, next((a for a in arms_of(entry) if a.get("name") == h.get("arm")), None)) + h["link"]
+
+
+def pad_stiffness(gp, mass_kg):
+    """Each pad presses with `weights` times the weight of the item it takes, `max_force_n` at least."""
+    return min(gp["stiffness_n_m"], max(gp["max_force_n"], gp["weights"] * 9.81 * (mass_kg or 0.0)) / gp["stall_m"])
+
+
+def pad_plan(gp, holds, masses):
+    """When the pads of an arm change their stiffness: halfway between two holds, while they touch nothing."""
+    hs = sorted(holds, key=lambda h: h["t0"])
+    return [(-1e9 if not k else (hs[k - 1]["t1"] + h["t0"]) / 2, pad_stiffness(gp, masses.get(h["item"]))) for k, h in enumerate(hs)]
+
+
+CLOSE_S = 0.05
+
+
+def until_gripped(attach, holds):
+    """What lies loose on another item stays with it until the fingers that take it have closed."""
+    return [{**x, "t1": x["t1"] + CLOSE_S} if x.get("t1") is not None and x["to"].get("item") and not locked_on(x["to"])
+            and any(h["item"] == x["item"] and abs(h["t0"] - x["t1"]) < 0.02 for h in holds) else x for x in attach]
 
 
 HOLD_MARGIN_S = 1.0
@@ -1772,7 +1792,7 @@ def isaac():
             A["mount_path"], A["mount_off"] = str(mp.GetPath()), np.linalg.inv(npm(UsdGeom.XformCache().GetLocalToWorldTransform(mp))) @ A["pose"]
         gp, P0 = A["grasp"], arm_at(A, 0.0)
         UsdGeom.Xform.Define(stage, "/World/Grip")
-        (th, pw, pl), jaws, pads, groups = gp["pad_size_m"], {}, {}, {}
+        (th, pw, pl), jaws, pads, groups, slides = gp["pad_size_m"], {}, {}, {}, {}
         for f, T in A["pads"].items():
             jaws[f], pads[f] = (f"/World/Grip/{prim_name(tag + f)}_{k}" for k in ("jaw", "pad"))
             body(jaws[f], P0[f] @ T, True, 0.01, 0)
@@ -1787,8 +1807,8 @@ def isaac():
                 rot(Gf.Quatf(1, 0, 0, 0))
             pj.CreateLowerLimitAttr(-gp["travel_m"])
             pj.CreateUpperLimitAttr(gp["travel_m"])
-            stiff = min(gp["stiffness_n_m"], gp["max_force_n"] / gp["stall_m"])
-            dr = UsdPhysics.DriveAPI.Apply(pj.GetPrim(), "linear")
+            stiff = pad_stiffness(gp, 0.0)
+            dr = slides[f] = UsdPhysics.DriveAPI.Apply(pj.GetPrim(), "linear")
             dr.CreateTypeAttr("force")
             dr.CreateStiffnessAttr(stiff)
             dr.CreateDampingAttr(gp["damping_n_s_m"])
@@ -1867,7 +1887,7 @@ def isaac():
                        + [np.asarray(m, float)[:3, 3] for m in [i["pose_m"] for i in entry.get("items") or []]
                           + [h["pose"] for h in holds_of(entry, arm)]])
         return {"name": arm.get("name"), "tag": tag, "holds": holds_of(entry, arm),
-                "A": A, "jaws": jaws, "pads": pads, "links": links, "prim": path if links else None, "asset": asset, "drive_paths": drive_paths,
+                "A": A, "jaws": jaws, "pads": pads, "slides": slides, "links": links, "prim": path if links else None, "asset": asset, "drive_paths": drive_paths,
                 "lo": pts.min(0) - 0.06, "hi": pts.max(0) + 0.06}
 
     def grip_of(grips, to):
@@ -2246,7 +2266,7 @@ def isaac():
                  for v in entry.get("moves") or [] if (v["urdf"], v["joint"]) in by and v["seconds"] > 0]
         waves = [(REST + w["start_s"], w, by[(w["urdf"], w["joint"])]) for w in entry.get("waves") or []
                  if (w["urdf"], w["joint"]) in by and w["seconds"] > 0]
-        attach, sets, items = entry.get("attach") or [], sorted(entry.get("sets") or [], key=lambda x: x["t"]), [i["id"] for i in entry.get("items") or []]
+        attach, sets, items = until_gripped(entry.get("attach") or [], entry.get("holds") or []), sorted(entry.get("sets") or [], key=lambda x: x["t"]), [i["id"] for i in entry.get("items") or []]
         played = bool(moves or waves or attach or sets or entry.get("expect"))
         if played:
             plan, t_end = [], REST + plan_end(entry) + END_REST
@@ -2414,7 +2434,8 @@ def isaac():
             A = gr["A"]
             gr["ops"] = {f: tuple(UsdGeom.Xformable(stage.GetPrimAtPath(p)).GetOrderedXformOps()[:2]) for f, p in gr["jaws"].items()}
             gr.update(g=drive_at(A, 0.0), g0=drive_at(A, 0.0), last={}, dg=A["grasp"]["finger_speed_m_s"] / hz * abs(A["closed"] - A["open"]) / A["stroke"],
-                      grip=[], pad_mm=[], go={}, vel={}, track={}, base0={})
+                      grip=[], pad_mm=[], go={}, vel={}, track={}, base0={},
+                      stiff=pad_plan(A["grasp"], gr["holds"], {i["id"]: i.get("mass_kg") for i in entry.get("items") or []}))
         if grips:
             plan, t_end = [], REST + run_end(entry, [g["A"] for g in grips]) + END_REST
             rec.update(grip={g["name"]: g["grip"] for g in grips} if many else grips[0]["grip"],
@@ -2544,6 +2565,11 @@ def isaac():
             t = k / hz
             for gr in grips:
                 A, ops = gr["A"], gr["ops"]
+                while gr["stiff"] and t - REST >= gr["stiff"][0][0]:
+                    k_ = gr["stiff"].pop(0)[1]
+                    for dr in gr["slides"].values():
+                        dr.GetStiffnessAttr().Set(k_)
+                        dr.GetMaxForceAttr().Set(k_ * A["grasp"]["travel_m"])
                 want = A["closed"] if any(h["t0"] <= t - REST < h["t1"] for h in gr["holds"]) else drive_at(A, t - REST)
                 gr["g0"], gr["g"] = gr["g"], grip_step(A, gr["g"], want, -sum(pad_offset(gr, f) for f in ops) / len(ops), gr["dg"]) if ops else gr["g"]
                 gr["P"] = P = arm_at(A, t - REST, gr["g"], base_now(gr))
