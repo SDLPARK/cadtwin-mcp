@@ -70,7 +70,7 @@ PASSIVE = {"angular_stiffness": 0.005, "angular_damping": 0.0001, "angular_max_f
 G = 9.81
 GRASP = {"hz": 960, "solver": "TGS", "position_iterations": 16, "velocity_iterations": 2, "pad_position_iterations": 32,
          "contact_offset_m": 0.001, "rest_offset_m": 0.0, "static_friction": 0.5, "dynamic_friction": 0.4,
-         "max_depenetration_m_s": 0.05, "min_mass_kg": 0.002, "pad_mass_kg": 0.02, "pad_size_m": [0.004, 0.02, 0.03],
+         "max_depenetration_m_s": 0.05, "min_mass_kg": 0.01, "pad_mass_kg": 0.02, "pad_size_m": [0.004, 0.02, 0.03],
          "stiffness_n_m": 20000.0, "damping_n_s_m": 40.0, "max_force_n": 5.0, "travel_m": 0.008, "stall_m": 0.0008,
          "finger_speed_m_s": 0.1}
 REAL = {"hz_min": 240, "hz_max": 960,
@@ -348,6 +348,14 @@ def circle(tau, x, y, w):
     d = (np.diff(np.arctan2(y, x)) + np.pi) % (2 * np.pi) - np.pi
     on = (np.minimum(r[1:], r[:-1]) >= 0.1 * w["amplitude"]) & (np.abs(d) < np.pi / 2)
     return float(r[full].mean()), float(np.abs(r[full] - r[full].mean()).max()), float(d[on].sum()) / 2 / math.pi
+
+
+def apart_links(lims):
+    """The links of a module that do not push on each other, as two that a joint connects do not: a follower and its leader, and what an orbit carries
+    and what stands round it (`__orbit`, the link between its two slides, is no part of the device)."""
+    lead = [(v["child"], (lims.get((v.get("mimic") or {}).get("joint") or "") or {}).get("child")) for v in lims.values()]
+    return [(a, b) for a, b in lead if b and a != b] \
+        + [(v["parent"], w["child"]) for v in lims.values() if v["child"].endswith("__orbit") for w in lims.values() if w["parent"] == v["child"]]
 
 
 def orbits(waves, J, rel):
@@ -2081,12 +2089,11 @@ def isaac():
             joints = {key(n): jp[i] for n, i in at.items()}
             maps["links"].update({(item["name"], key(p.GetName())): str(p.GetPath()) for p in Usd.PrimRange(root) if p.HasAPI(UsdPhysics.RigidBodyAPI)})
             maps["joints"].update({(item["name"], n): {**v, "urdf": item["name"]} for n, v in lims.items()})
-            for v_ in lims.values():
-                lead_ = lims.get((v_.get("mimic") or {}).get("joint") or "") or {}
-                pa_, pb_ = (maps["links"].get((item["name"], key(c_))) for c_ in (v_["child"], lead_.get("child", "")))
+            for a_, b_ in apart_links(lims):
+                pa_, pb_ = (maps["links"].get((item["name"], key(c_))) for c_ in (a_, b_))
                 if pa_ and pb_ and pa_ != pb_:
                     UsdPhysics.FilteredPairsAPI.Apply(stage.GetPrimAtPath(pa_)).CreateFilteredPairsRel().AddTarget(Sdf.Path(pb_))
-                    maps.setdefault("mimic_apart", []).append(f"{item['name']}/{v_['child']} | {lead_['child']}")
+                    maps.setdefault("mimic_apart", []).append(f"{item['name']}/{a_} | {b_}")
             for hold in item.get("drive_hold_targets") or []:
                 prim, lim = joints.get(key(hold["name"])), lims.get(hold["name"]) or {}
                 if prim is None:
