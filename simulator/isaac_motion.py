@@ -1377,7 +1377,7 @@ def selftest(entry):
         if A["mount"]:
             out["grips_not_checked"] = f"the arm rides on {A['mount'].get('urdf')}/{A['mount'].get('link')}, whose path is known only in the run"
     taken = [(x["item"], x["t0"] if "t0" in x else x["t"]) for x in (entry.get("attach") or []) + (entry.get("sets") or [])] if many else []
-    unknown = set()
+    unknown, put = set(), {}
     for h in sorted(entry.get("holds") or [], key=lambda h: h["t0"]):
         n = h.get("arm") if h.get("arm") in run else next(iter(run))
         (A, tag), out, label = run[n], outs[n], f"arm:{run[n][1]}{h['link']}"
@@ -1389,8 +1389,13 @@ def selftest(entry):
             continue
         bad, (_, pw, pl) = out["problems"], A["grasp"]["pad_size_m"]
         it, link, was = items[h["item"]], poses[label], poses[f"item:{h['item']}"]
-        i0, i1 = (int(np.argmin(np.abs(t - h[k]))) for k in ("t0", "t1"))
+        i0, i1 = since(t, h["t0"]), int(np.argmin(np.abs(t - h["t1"])))
         start = was[i0].copy()
+        if h["item"] in put and np.linalg.norm(start[:3, 3] - put[h["item"]]) * 1000 <= REPLAY_MM:
+            start[:3, 3] = put[h["item"]]  # nothing falls here: let go a little above its place, it stands in it when it is taken again
+        put.pop(h["item"], None)
+        if h.get("pose"):
+            put[h["item"]] = np.asarray(h["pose"], float)[:3, 3]
         now_at = was if was.flags.writeable else was.copy()
         now_at[i0:i1 + 1] = link[i0:i1 + 1] @ np.linalg.inv(link[i0]) @ start
         now_at[max(i0, i1 + 1):] = link[i1] @ np.linalg.inv(link[i0]) @ start
