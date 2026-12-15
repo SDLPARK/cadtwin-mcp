@@ -208,15 +208,31 @@ def hold_label(entry, h):
     return "arm:" + arm_tag(entry, next((a for a in arms_of(entry) if a.get("name") == h.get("arm")), None)) + h["link"]
 
 
-def pad_stiffness(gp, mass_kg):
-    """Each pad presses with `weights` times the weight of the item it takes, `max_force_n` at least."""
-    return min(gp["stiffness_n_m"], max(gp["max_force_n"], gp["weights"] * 9.81 * (mass_kg or 0.0)) / gp["stall_m"])
+def pad_stiffness(gp, mass_kg, beside_m=0.0):
+    """Each pad presses with `weights` times the weight of what it takes, `max_force_n` at least, and with more when it takes it beside its middle."""
+    return min(gp["stiffness_n_m"], max(gp["max_force_n"], gp["weights"] * 9.81 * (mass_kg or 0.0) * (1 + beside_m / (gp["pad_size_m"][2] / 2))) / gp["stall_m"])
 
 
-def pad_plan(gp, holds, masses):
-    """When the pads of an arm change their stiffness: halfway between two holds, while they touch nothing."""
+def pad_plan(gp, holds, masses, attach=(), beside=None):
+    """When the pads of an arm change their stiffness: halfway between two holds, while they touch nothing. The weight is that of the item and of
+    what rides on it."""
     hs = sorted(holds, key=lambda h: h["t0"])
-    return [(-1e9 if not k else (hs[k - 1]["t1"] + h["t0"]) / 2, pad_stiffness(gp, masses.get(h["item"]))) for k, h in enumerate(hs)]
+    return [(-1e9 if not k else (hs[k - 1]["t1"] + h["t0"]) / 2,
+             pad_stiffness(gp, sum(masses.get(i) or 0.0 for i in riders(attach, h["item"], h["t0"])), beside(h) if beside else 0.0)) for k, h in enumerate(hs)]
+
+
+def riders(attach, item, t):
+    """The item and everything fixed to it, or to what is fixed to it, at a time."""
+    out = [item]
+    for i in out:
+        out += [j for j in dict.fromkeys(x["item"] for x in attach) if j not in out and (fixed_to(attach, j, t) or {}).get("item") == i]
+    return out
+
+
+def beside_grip(A, h):
+    """How far level from the fingers the middle of a held item is, at its set-down in the plan (m); 0 for an arm on a base that drives."""
+    tcp = None if h.get("pose") is None or A.get("mount_off") is not None else arm_at(A, h["t1"]).get("tcp")
+    return 0.0 if tcp is None else float(np.linalg.norm(tcp[:2, 3] - np.asarray(h["pose"], float)[:2, 3]))
 
 
 CLOSE_S = 0.05
@@ -226,6 +242,22 @@ def until_gripped(attach, holds):
     """What lies loose on another item stays with it until the fingers that take it have closed."""
     return [{**x, "t1": x["t1"] + CLOSE_S} if x.get("t1") is not None and x["to"].get("item") and not locked_on(x["to"])
             and any(h["item"] == x["item"] and abs(h["t0"] - x["t1"]) < 0.02 for h in holds) else x for x in attach]
+
+
+CREEP = {"speed_m_s": 0.001, "back_m": 2e-5, "arm_m": 0.05}
+
+
+def shifted(a, b):
+    """How far a body went from one pose to another (m), a turn taken at `arm_m` from its middle."""
+    return float(np.linalg.norm(b[:3, 3] - a[:3, 3]) + CREEP["arm_m"] * np.linalg.norm(b[:3, :3] - a[:3, :3]) / math.sqrt(2))
+
+
+def stays(ref, was, now, dt, on_still):
+    """An item that touches nothing but pieces that stand still, while another joint of their module moves, stays where it came to rest: the solver
+    lets it creep there by some 0.1 mm/s, friction would not. Returns the pose it rests at and whether it is set back to it."""
+    if ref is None or was is None or not on_still or dt <= 0 or shifted(was, now) / dt > CREEP["speed_m_s"]:
+        return now, False
+    return ref, shifted(ref, now) > CREEP["back_m"]
 
 
 HOLD_MARGIN_S = 1.0
@@ -2162,9 +2194,12 @@ def isaac():
         for x in entry.get("apart") or []:
             link, item = maps["links"].get((x["urdf"], key(x["link"]))), bodies.get(f"item:{x['item']}")
             if link and item:
-                UsdPhysics.FilteredPairsAPI.Apply(stage.GetPrimAtPath(item)).CreateFilteredPairsRel().AddTarget(Sdf.Path(link))
-                maps["apart"].append({"urdf": x["urdf"], "link": x["link"], "item": x["item"]})
+                maps["apart"].append({"urdf": x["urdf"], "link": x["link"], "item": x["item"], "path": link})
         maps["carried"] = kept_apart(entry, bodies, maps["links"], grips)
+        for x in maps["apart"]:  # kept apart for the whole run: what carries the item, set and taken off as it goes, never takes these off
+            off_ = maps["carried"].setdefault(x["item"], [])
+            off_ += [] if x["path"] in off_ else [x["path"]]
+        maps["apart"] = [{k: v for k, v in x.items() if k != "path"} for x in maps["apart"]]
         for i, off_ in maps["carried"].items():
             rel = UsdPhysics.FilteredPairsAPI.Apply(stage.GetPrimAtPath(bodies[f"item:{i}"])).CreateFilteredPairsRel()
             for c_ in off_:
@@ -2435,7 +2470,8 @@ def isaac():
             gr["ops"] = {f: tuple(UsdGeom.Xformable(stage.GetPrimAtPath(p)).GetOrderedXformOps()[:2]) for f, p in gr["jaws"].items()}
             gr.update(g=drive_at(A, 0.0), g0=drive_at(A, 0.0), last={}, dg=A["grasp"]["finger_speed_m_s"] / hz * abs(A["closed"] - A["open"]) / A["stroke"],
                       grip=[], pad_mm=[], go={}, vel={}, track={}, base0={},
-                      stiff=pad_plan(A["grasp"], gr["holds"], {i["id"]: i.get("mass_kg") for i in entry.get("items") or []}))
+                      stiff=pad_plan(A["grasp"], gr["holds"], {i["id"]: i.get("mass_kg") for i in entry.get("items") or []}, attach,
+                                     lambda h, A=A: beside_grip(A, h)))
         if grips:
             plan, t_end = [], REST + run_end(entry, [g["A"] for g in grips]) + END_REST
             rec.update(grip={g["name"]: g["grip"] for g in grips} if many else grips[0]["grip"],
@@ -2559,7 +2595,10 @@ def isaac():
             else:
                 cont["arm"] = ran_
         blow, stopped = REPORT.setdefault("blowup", []), None
-        named, last_raw, lost = {p: nm for nm, p in bodies.items()}, {}, set()
+        named, last_raw, lost, rests, crept = {p: nm for nm, p in bodies.items()}, {}, set(), {}, {}
+        links_of = {}
+        for (u, _), pth in maps["links"].items():
+            links_of.setdefault(u, []).append(pth)
         k = 0
         while k <= n:
             t = k / hz
@@ -2641,6 +2680,23 @@ def isaac():
                     break
                 for p in lost:
                     raw[p] = last_raw[p] if p in last_raw else raw[p]
+                busy_u = {}
+
+                def stirs(u):
+                    if u not in busy_u:
+                        busy_u[u] = any(q_ in raw and q_ in last_raw and shifted(mat(last_raw[q_]), mat(raw[q_])) >= 1e-6 for q_ in links_of.get(u, ()))
+                    return busy_u[u]
+                for i, pth in ipath.items():
+                    nm, now_, was_ = f"item:{i}", mat(raw[pth]), last_raw.get(pth)
+                    on = [b if a == nm else a for (a, b), pr_ in cont["pairs"].items() if nm in (a, b) and pr_["last"] >= t - (every_c + 1) / hz]
+                    still_ = bool(on) and not goes[i] and pth not in lost and not in_hand(windows, i, t - REST) and all(
+                        (q_ := where_.get(x)) not in raw or (q_ in last_raw and shifted(mat(last_raw[q_]), mat(raw[q_])) < 1e-6) for x in on) \
+                        and any(body_kind(x) == "link" and stirs(x.partition("/")[0]) for x in on)
+                    rests[i], back = stays(rests.get(i), was_ and mat(was_), now_, t - rec["t"][-1] if rec["t"] else 0.0, still_)
+                    if back:
+                        place(i, rests[i], still=True)
+                        c_ = crept.setdefault(i, {"times": 0, "mm": 0.0})
+                        c_.update(times=c_["times"] + 1, mm=round(c_["mm"] + shifted(rests[i], now_) * 1000, 3))
                 last_raw.update((p, v) for p, v in raw.items() if p not in lost)
                 rec["t"].append(round(t, 4))
                 for (u, j), pc in watch.items():
@@ -2720,6 +2776,8 @@ def isaac():
                    **({"not_skipped": [{**x, "rested_by_s": next((round(a, 4) for a, b in skipped if x["from_s"] <= a < x["to_s"]), None)}
                                        for x in unrested.values()]} if unrested else {}))
         rec["skipped"] = skipped
+        if crept:
+            res["creep_taken_back"] = crept
         if stopped:
             res["stopped"] = stopped
             print(f"MOT stopped {name}: t {stopped['t']:.3f} s, {stopped['why']}", flush=True)
