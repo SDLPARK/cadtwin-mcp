@@ -1882,7 +1882,7 @@ def isaac():
             x = UsdGeom.Xformable(prim)
             x.ClearXformOpOrder()
             x.AddTransformOp().Set(gfm(A["pose"]))
-            names = arm["kinematics"].get("usd") or {}
+            names = {} if arm.get("urdf") else arm["kinematics"].get("usd") or {}  # the names of Isaac's own asset; a URDF keeps its own
             found = {p.GetName(): p for p in Usd.PrimRange(prim) if p.HasAPI(UsdPhysics.RigidBodyAPI)}
             joints = sorted({p.GetName() for p in Usd.PrimRange(prim) if p.IsA(UsdPhysics.Joint)})
             xc, off = UsdGeom.XformCache(), {}
