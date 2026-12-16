@@ -2224,6 +2224,16 @@ def isaac():
             off_ = maps["carried"].setdefault(x["item"], [])
             off_ += [] if x["path"] in off_ else [x["path"]]
         maps["apart"] = [{k: v for k, v in x.items() if k != "path"} for x in maps["apart"]]
+        maps["tool_ghosts"] = []
+        for x in entry.get("tool_ghosts") or []:  # parts of the arm's tool drawn on their module: the tool carries them (tool_part)
+            link = maps["links"].get((x["urdf"], key(x["link"])))
+            for q_ in Usd.PrimRange(stage.GetPrimAtPath(link)) if link else ():
+                if q_.HasAPI(UsdPhysics.CollisionAPI):
+                    UsdPhysics.CollisionAPI(q_).CreateCollisionEnabledAttr(False)
+                if q_.IsA(UsdGeom.Imageable):
+                    UsdGeom.Imageable(q_).MakeInvisible()
+            if link:
+                maps["tool_ghosts"].append(f"{x['urdf']}/{x['link']}")
         for i, off_ in maps["carried"].items():
             rel = UsdPhysics.FilteredPairsAPI.Apply(stage.GetPrimAtPath(bodies[f"item:{i}"])).CreateFilteredPairsRel()
             for c_ in off_:
@@ -2793,6 +2803,8 @@ def isaac():
             res["owners"] = entry["owners"]
         if maps.get("apart"):
             res["apart"] = maps["apart"]
+        if maps.get("tool_ghosts"):
+            res["tool_ghosts"] = maps["tool_ghosts"]
         if maps.get("mimic_apart"):
             res["mimic_apart"] = maps["mimic_apart"]
         res.update(status="physics_done", bodies=bodies, moving=moving, view=view, steps=stepped, steps_planned=n, plan=plan_out, hz=hz,
