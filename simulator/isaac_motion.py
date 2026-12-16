@@ -1770,6 +1770,28 @@ def isaac():
                         UsdGeom.Imageable(q).MakeInvisible()
         return len(boxes)
 
+    def finger_parts(stage, arm, links, collide):
+        """The parts the design fixes to the fingers (`kinematics.tool.finger_boxes`: {link: [[low, high] in the link's frame]}) as boxes under the
+        finger links, so they move with the fingers and collide with what the fingers meet. Returns how many."""
+        n = 0
+        for ln, bs in ((arm["kinematics"].get("tool") or {}).get("finger_boxes") or {}).items():
+            base = links.get(ln)
+            for lo, hi in bs if base else ():
+                lo, hi = np.asarray(lo, float), np.asarray(hi, float)
+                c = UsdGeom.Cube.Define(stage, f"{base}/tool_part_{n}")
+                c.CreateSizeAttr(1.0)
+                c.CreateDisplayColorAttr([Gf.Vec3f(0.55, 0.30, 0.18)])
+                x = UsdGeom.Xformable(c)
+                x.AddTranslateOp().Set(Gf.Vec3d(*((lo + hi) / 2)))
+                x.AddScaleOp().Set(Gf.Vec3f(*(hi - lo)))
+                if collide:
+                    UsdPhysics.CollisionAPI.Apply(c.GetPrim()).CreateCollisionEnabledAttr(True)
+                    pc = PhysxSchema.PhysxCollisionAPI.Apply(c.GetPrim())
+                    pc.CreateContactOffsetAttr(REAL["contact_offset_m"])
+                    pc.CreateRestOffsetAttr(REAL["rest_offset_m"])
+                n += 1
+        return n
+
     def draw_tool(stage, entry, arm, A, links, root):
         tool = arm.get("tool") or {}
         mnt, M0 = tool.get("mount") or {}, arm_fk(A["chain"], A["base"], {})
@@ -1897,6 +1919,8 @@ def isaac():
                          joints_not_found=[n for n in A["names"] if ((names.get("joints") or {}).get(n) or n) not in joints])
             on = not args.no_arm_physics
             asset["lab_tool_boxes"] = lab_tool(stage, arm, links, on, list(A["pads"]))
+            if n_parts := finger_parts(stage, arm, links, on):
+                asset["tool_part_boxes"] = n_parts
             try:
                 asset["tool"] = draw_tool(stage, entry, arm, A, links, root)
             except Exception as e:  # noqa: BLE001
