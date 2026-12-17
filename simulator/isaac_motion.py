@@ -1319,6 +1319,19 @@ def held_until(attach, item, t):
     return at >= t
 
 
+def fast_links(moved, per_s, flown):
+    """(name, speed, place) of the arm links that moved faster than a blow-up since the last read; a pose that is no number counts too."""
+    out = []
+    for nm, (was, now) in moved.items():
+        if nm in flown or was is None:
+            continue
+        now = np.asarray(now, float)
+        v = float(np.linalg.norm(now[:3, 3] - np.asarray(was, float)[:3, 3])) * per_s
+        if not v <= REAL["blowup_m_s"]:
+            out.append((nm, round(v, 3) if math.isfinite(v) else None, [round(float(x), 4) for x in now[:3, 3]]))
+    return out
+
+
 def blowup_rows(rec, entry=None):
     t, rest, rows = np.asarray(rec.get("t") or [], float), rec.get("rest", REST), []
     jumps = {}
@@ -2753,6 +2766,7 @@ def isaac():
                     stopped = {"entry": name, "t": round(t - REST, 4), "why": f"{len(flown)} bodies flew off", "bodies": sorted(flown)}
                 if k % (60 * every) == 0 and top[1]:
                     print(f"MOT fastest {name}: t {t - REST:.2f} s, {top[1]} {top[0]:.3f} m/s", flush=True)
+                moved = {}
                 for gr in grips:
                     gr["grip"].append(round(gr["g"], 5))
                     gr["pad_mm"].append([round(pad_offset(gr, f) * 1000, 3) for f in gr["ops"]])
@@ -2774,8 +2788,18 @@ def isaac():
                             tr_["end_mm"] = round(e, 2)
                             if gr["tag"] + ln in rec["hand"]:
                                 rec["hand"][gr["tag"] + ln].append(M.round(5).tolist())
+                            seen_ = rec["poses"].get("arm:" + gr["tag"] + ln)
+                            moved["arm:" + gr["tag"] + ln] = (seen_[-1] if seen_ else None, W)
                             M = W
                         rec["poses"].setdefault("arm:" + gr["tag"] + ln, []).append(M.round(5).tolist())
+                for nm, v_, at_ in fast_links(moved, hz / every, flown):
+                    if len(flown) < 50:
+                        flown.add(nm)
+                        blow.append({"entry": name, "t": round(t - REST, 4), "body": nm, "speed_m_s": v_, "at_m": at_})
+                        print(f"MOT blowup {name}: t {t - REST:.3f} s, {nm} {v_} m/s at {at_}", flush=True)
+                        (OUT / "motion_report.json").write_text(json.dumps(REPORT, indent=1, default=str), encoding="utf-8")
+                if not stopped and len(flown) >= REAL["blowup_bodies"]:
+                    stopped = {"entry": name, "t": round(t - REST, 4), "why": f"{len(flown)} bodies flew off", "bodies": sorted(flown)}
                 if grips and k % (60 * every) == 0:
                     save(entry=name, phase=f"physics {t:.0f}/{t_end:.0f} s")
                 if stopped:

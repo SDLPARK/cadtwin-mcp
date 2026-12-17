@@ -29,3 +29,12 @@ def test_a_job_cut_to_windows_ends_with_them_although_the_arm_frames_go_on():
     arm = {"t": [0.0, 100.0, 26966.0]}
     assert M.run_end({"seconds": 1310.0, "windows": [[0.0, 1310.0]]}, [arm]) == 1310.0
     assert M.run_end({"seconds": 50.0}, [arm]) == 26966.0
+
+
+def test_an_arm_link_that_flies_off_is_seen_while_the_run_goes():
+    nan = np.full((4, 4), np.nan)
+    moved = {"arm:link4": (at(0.0), at(0.02)), "arm:link3": (at(0.0), at(0.001)), "arm:link5": (None, at(5.0)), "arm:link6": (at(0.0), nan)}
+    got = {nm: v for nm, v, _ in M.fast_links(moved, 960 / 2, set())}
+    assert set(got) == {"arm:link4", "arm:link6"}
+    assert abs(got["arm:link4"] - 9.6) < 1e-9 and got["arm:link6"] is None
+    assert M.fast_links(moved, 960 / 2, {"arm:link4", "arm:link6"}) == []
