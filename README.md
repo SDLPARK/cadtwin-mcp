@@ -85,4 +85,4 @@ S. Park, H.-G. Lee, Y. Oh, J. Han and D.-H. Seo, SHAPE: An Agentic Framework for
 
 ## License
 
-MIT ([LICENSE](LICENSE)). Third-party software keeps its own licence.
+PolyForm Noncommercial 1.0.0 ([LICENSE](LICENSE)): free for research, teaching and other noncommercial use. Commercial use needs a separate licence from the authors. Releases up to the tag `paper-submission` stay under the MIT licence they came with. Third-party software keeps its own licence.
