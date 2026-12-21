@@ -14,7 +14,7 @@ import trimesh
 
 from ..jsonio import empty_dir, read_json, sha256_file, write_json
 from ..provenance import count_values, provenance
-from . import collision, couple, marks, spaces, sweep
+from . import collision, couple, flexible, marks, spaces, sweep
 from . import seats as seating
 from .contract import (
     DEFAULT_DENSITY,
@@ -139,6 +139,8 @@ def build_package(inventory_path: Path, doc: dict, output_dir: Path, *, cache: G
     inventory = read_json(inventory_path)
     plan = resolved(doc, inventory, Index(inventory))
     cache = cache or geometry_cache(inventory_path, plan.visual)
+    if plan.flexible:
+        flexible.read_parts(plan, Index(inventory), {p["part_id"]: p for p in inventory["parts"]}, cache, doc.get("default_body"))
     found = findings(inventory, plan, cache)
     return build_plan(inventory_path, plan, output_dir,
                       inventory=inventory,
@@ -484,6 +486,13 @@ def build_plan(inventory_path: Path, plan: Plan, output_dir: Path, *, inventory:
             "open_shell_leaves": len(shell_leaves), "mass_note": estimate_note, "rgba": list(colors[number]),
             "values": marks.body_values(masses[body.name])}
 
+    bending = None
+    if flexible.enabled():
+        progress("flexible parts")
+        bending = flexible.write(plan, index, output_dir, up, shape)
+        issues += bending["notes"]
+        pending += [f"flexible part {r['name']}: material unknown" for r in bending["parts"] if r["material"] is None]
+        assumptions += [f"flexible part {r['name']} stays rigid in body {r['body']}: {r['reason']}" for r in plan.kept_rigid]
     progress("functional_space_checks")
     space_results = spaces.check_all(plan.spaces, pieces_all)
     seat_results = seating.check(seated, pieces_all, plan.leaf_body(), carved, touches)
@@ -661,7 +670,7 @@ def build_plan(inventory_path: Path, plan: Plan, output_dir: Path, *, inventory:
         **({"orbits": orbits} if orbits else {}), "dynamics": dynamics,
         "functional_spaces": space_results, "seats": seat_results, "pending": pending, "assumptions": assumptions,
         "issues": issues[:200], "issue_count": len(issues), "questions": questions,
-        "stability": stability,
+        "stability": stability, **({"flexible": bending} if bending else {}),
         **({"splits": inventory["splits"], "split_from": inventory.get("split_from")}
            if inventory.get("splits") else {}),
         "contract": {**plan_summary(base_plan), "history": history},

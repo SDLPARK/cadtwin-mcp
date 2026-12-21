@@ -1,0 +1,165 @@
+{
+ "schema": "rigid_contract.v2",
+ "step_sha256": "ed040088879a45b687347b9eb2f2142c9ea214fdf2c0fc32de812d0d780996cd",
+ "up_axis": {
+  "axis": "+Z",
+  "status": "inferred",
+  "evidence": [
+   {
+    "kind": "geometry",
+    "ref": "BASE_PLATE",
+    "text": "the plate lies flat at the bottom"
+   }
+  ]
+ },
+ "default_body": "base",
+ "bodies": [
+  {
+   "name": "head",
+   "select": [
+    {
+     "name": "HEAD"
+    }
+   ],
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "part_name",
+     "ref": "HEAD",
+     "text": "the head slides on the post"
+    }
+   ]
+  }
+ ],
+ "excluded": [],
+ "joints": [
+  {
+   "name": "head_slide",
+   "type": "prismatic",
+   "parent": "base",
+   "child": "head",
+   "origin_m": [
+    0.02,
+    0.05,
+    0.07
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "limits": {
+    "lower": -0.03,
+    "upper": 0.02,
+    "effort": 20.0,
+    "velocity": 0.05
+   },
+   "home": 0.0,
+   "actuated": true,
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "geometry",
+     "ref": "POST",
+     "text": "the post is upright"
+    }
+   ]
+  }
+ ],
+ "motions": {
+  "steps": [
+   {
+    "joint": "head_slide",
+    "to": -0.03,
+    "start_s": 0.0
+   },
+   {
+    "joint": "head_slide",
+    "to": 0.02,
+    "after": 0
+   },
+   {
+    "joint": "head_slide",
+    "to": 0.0,
+    "after": 1
+   }
+  ],
+  "status": "inferred",
+  "evidence": [
+   {
+    "kind": "design",
+    "ref": "head_slide",
+    "text": "one stroke down, up and back"
+   }
+  ]
+ },
+ "functional_spaces": [],
+ "flexible": [
+  {
+   "name": "cable",
+   "kind": "wire",
+   "parts": [
+    {
+     "name": "CABLE_CORE"
+    },
+    {
+     "name": "CABLE_INSULATION"
+    }
+   ],
+   "material": "pvc_wire",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "part_name",
+     "ref": "CABLE_INSULATION",
+     "text": "an insulated cable from the terminal to the moving head"
+    }
+   ]
+  },
+  {
+   "name": "al_foil",
+   "kind": "sheet",
+   "parts": [
+    {
+     "name": "AL_FOIL"
+    }
+   ],
+   "material": "aluminium_foil",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "part_name",
+     "ref": "AL_FOIL",
+     "text": "an aluminium foil clamped along one edge"
+    }
+   ]
+  },
+  {
+   "name": "cu_arch",
+   "kind": "sheet",
+   "parts": [
+    {
+     "name": "CU_ARCH"
+    }
+   ],
+   "material": "copper_foil",
+   "status": "inferred",
+   "evidence": [
+    {
+     "kind": "part_name",
+     "ref": "CU_ARCH",
+     "text": "a copper foil standing on the plate as an arch"
+    }
+   ]
+  }
+ ],
+ "collision": {
+  "default": "convex_decomposition",
+  "omit_select": [],
+  "omit_below_extent_m": null,
+  "max_hull_vertices": 64
+ },
+ "defaults": {
+  "density_kg_m3": null
+ }
+}

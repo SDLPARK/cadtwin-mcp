@@ -13,6 +13,7 @@ import trimesh
 
 from ..jsonio import read_json
 from .collision import corners
+from .flexible import describe
 from .removal import TOLERANCE, collision_files, removal_plans
 
 ASSETS = Path(__file__).with_name("review_assets")
@@ -243,6 +244,13 @@ def review_data(package: Path, report: dict, extras: dict | None = None) -> dict
                 "leaves": 0, "leaf_names": [], "mass_kg": 0.0, "evidence": [], "support": None, "stability": [],
                 "visual": None, "collision": None}
                for j in joints if (j.get("orbit") or {}).get("part") == "u" and j["child"] not in bodies_in]
+    for row in (report.get("flexible") or {}).get("parts") or []:
+        mesh = _load_mesh(package / row["mesh"], np.zeros(3))
+        bodies.append({"name": row["name"], "flexible": row["kind"], "default": False, "detachable": False,
+                       "status": row["status"], "leaves": len(row["leaves"]),
+                       "leaf_names": sorted({leaf.rsplit("/", 1)[-1] for leaf in row["leaves"]})[:12], "mass_kg": None,
+                       "evidence": _evidence(row["evidence"]), "support": None, "stability": [describe(row)],
+                       "visual": mesh and _mesh(*_decimate(*mesh, 20_000)), "collision": None})
     extras = extras or {}
     rotation = np.asarray((report.get("up_axis") or {}).get("rotation") or np.eye(4), float)[:3, :3]
     interview = _interview(Path(extras["interview_dir"]), joints, set(bodies_in)) \

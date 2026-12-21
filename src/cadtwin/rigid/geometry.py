@@ -279,6 +279,13 @@ class GeometryCache:
             self._parts[part["part_id"]] = self._compute(part)
         return self._parts[part["part_id"]]
 
+    def flexible(self, part: dict, kind: str) -> dict:
+        try:
+            got, stopped = self._request((kind, str(self.shapes_dir / part["brep_path"])), self.part_timeout, kind)
+        except ValueError as exc:
+            return {"problem": f"its shape cannot be read ({str(exc).splitlines()[0]})"}
+        return {"problem": f"reading its shape stopped ({stopped})"} if stopped else got[kind][0]
+
     def decomposition(self, part: dict) -> Decomposition:
         if part["part_id"] not in self._pieces:
             self.decompose([part])

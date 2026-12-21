@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 
 from ..jsonio import canonical, read_json, write_json
-from . import collision, spaces
+from . import collision, flexible, spaces
 from .geometry import VISUAL_DEFAULTS
 from .select import CENTER_TOLERANCE_M, Index, identifier_for
 from .split import definition, method_errors
@@ -84,6 +84,18 @@ class Split:
 
 
 @dataclass
+class Flexible:
+    name: str
+    kind: str
+    leaves: list[str]
+    material: str | None
+    attached: list | None
+    status: str
+    evidence: list
+    shape: dict | None = None
+
+
+@dataclass
 class Plan:
     source: str
     bodies: dict[str, Body] = field(default_factory=dict)
@@ -91,6 +103,8 @@ class Plan:
     spaces: list[dict] = field(default_factory=list)
     motions: list[dict] = field(default_factory=list)
     splits: list[Split] = field(default_factory=list)
+    flexible: list[Flexible] = field(default_factory=list)
+    kept_rigid: list[dict] = field(default_factory=list)
     excluded: set = field(default_factory=set)
     unusable: set = field(default_factory=set)
     unassigned: set = field(default_factory=set)
@@ -447,6 +461,45 @@ def _splits(plan: Plan, index: Index, rows: list) -> None:
                                    "rigid_split writes the cut inventory")
 
 
+def _flexible(plan: Plan, index: Index, rows: list, taken: dict) -> set:
+    found = set()
+    for row in rows or []:
+        name, kind, status = row.get("name"), row.get("kind"), row.get("status", "inferred")
+        errors = [] if isinstance(name, str) and NAME.match(name) and name not in plan.bodies \
+            and name not in {p.name for p in plan.flexible} else [f"name must be unique and match {NAME.pattern}"]
+        if kind not in ("wire", "sheet"):
+            errors.append("kind must be wire or sheet")
+        if not (row.get("material") is None or (isinstance(row["material"], str) and row["material"].strip())):
+            errors.append("material must be a name or null")
+        key, other = ("held_by", "ends") if kind == "sheet" else ("ends", "held_by")
+        attached = row.get(key)
+        if row.get(other) is not None:
+            errors.append(f"a {kind} has {key}, not {other}")
+        if attached is not None and not (isinstance(attached, list) and all(
+                isinstance(b, str) or (b is None and key == "ends") for b in attached)
+                and (key == "held_by" or len(attached) == 2)):
+            errors.append("ends must be two body names, null for a free end" if key == "ends" else
+                          "held_by must be a list of body names")
+            attached = None
+        if status not in STATUSES:
+            errors.append(f"status must be one of {STATUSES}")
+        errors += _evidence_errors(row.get("evidence"))
+        leaves = _select(plan, index, row.get("parts"), f"flexible part {name}", strict=True)
+        for leaf in sorted(leaves):
+            if leaf in taken:
+                plan.overlapping.add(leaf)
+                errors.append(f"leaf {leaf} is {taken[leaf]} too")
+            taken[leaf] = f"in flexible part {name!r}"
+        found |= leaves
+        if not leaves - plan.unusable:
+            errors.append("selects no usable leaf")
+        plan.errors += [f"flexible part {name}: {e}" for e in errors]
+        if not errors:
+            plan.flexible.append(Flexible(name, kind, sorted(leaves - plan.unusable), row.get("material"), attached, status,
+                                          row["evidence"]))
+    return found
+
+
 def _voxel_errors(index: Index, leaves, pitch) -> list[str]:
     if not isinstance(pitch, (int, float)) or pitch <= 0:
         return ["voxel_cuboids needs a positive collision.pitch_m"]
@@ -501,6 +554,9 @@ def resolve_contract(doc: dict, index: Index, step_sha256: str | None = None) ->
             taken = {leaf: name for leaf, name in taken.items() if leaf not in leaves}
         plan.excluded |= leaves
     rest = set(index.leaves) - set(taken) - plan.excluded
+    if flexible.enabled():
+        owners = {leaf: f"in body {name!r}" for leaf, name in taken.items()} | dict.fromkeys(plan.excluded, "excluded")
+        rest -= _flexible(plan, index, doc.get("flexible"), owners)
     if default_name:
         if default_name not in plan.bodies:
             if not NAME.match(default_name):
@@ -523,6 +579,8 @@ def resolve_contract(doc: dict, index: Index, step_sha256: str | None = None) ->
             del plan.bodies[body.name]
         elif not body.leaves:
             plan.errors.append(f"body {body.name} selects no usable leaf")
+    plan.errors += [f"flexible part {part.name}: {body!r} is not a body" for part in plan.flexible
+                    for body in part.attached or [] if body is not None and body not in plan.bodies]
     _joints(plan, doc.get("joints"), 1.0, require_evidence=True)
     _motions(plan, doc.get("motions"))
     _spaces(plan, doc.get("functional_spaces"))
@@ -571,7 +629,7 @@ def draft_contract(inventory: dict) -> dict:
         "collision": {"default": "convex_decomposition", "omit_select": [], "omit_below_extent_m": None,
                       "max_hull_vertices": 64},
         "defaults": {"density_kg_m3": None}, "visual": dict(VISUAL_DEFAULTS),
-        "budget": {"max_collision_elements": None},
+        "budget": {"max_collision_elements": None}, **({"flexible": []} if flexible.enabled() else {}),
         "draft_notes": {
             "leaf_occurrences": len(index.leaves), "structure": inventory["summary"]["structure"],
             "top_level": [{"id": o["occurrence_id"], "name": o["name"],
@@ -637,6 +695,7 @@ def history_summary(contract_path: Path) -> dict:
 def plan_summary(plan: Plan) -> dict:
     statuses = Counter(b.status for b in plan.bodies.values() if not b.default)
     statuses.update(j.status for j in plan.joints)
+    statuses.update(p.status for p in plan.flexible)
     evidence = Counter(e.get("kind") for b in plan.bodies.values() for e in b.evidence)
     evidence.update(e.get("kind") for j in plan.joints for e in j.evidence)
     pending = ["up_axis"] if plan.up_axis is None else []
@@ -644,8 +703,10 @@ def plan_summary(plan: Plan) -> dict:
     pending += [f"joint {j.name}: home" for j in plan.joints if j.type in MOVING and j.home is None]
     pending += [f"split {s.name}: not cut (no yes from the user)" for s in plan.splits
                 if not s.cut and s.status != "confirmed"]
+    pending += [f"flexible part {p.name}: material" for p in plan.flexible if p.material is None]
     return {"bodies": len(plan.bodies), "joints": len(plan.joints), "spaces": len(plan.spaces),
             **({"splits": len(plan.splits), "cut": sum(s.cut for s in plan.splits)} if plan.splits else {}),
+            **({"flexible": len(plan.flexible)} if plan.flexible else {}),
             "leaves_in_bodies": sum(len(b.leaves) for b in plan.bodies.values()),
             "default_body_leaves": sum(len(b.leaves) for b in plan.bodies.values() if b.default),
             "excluded": len(plan.excluded), "unassigned": len(plan.unassigned),
@@ -653,4 +714,5 @@ def plan_summary(plan: Plan) -> dict:
             "status_counts": dict(statuses), "evidence_counts": dict(evidence), "up_axis": plan.up_axis,
             "pending": pending,
             "confirmed": all(b.status == "confirmed" for b in plan.bodies.values() if not b.default)
-            and all(j.status == "confirmed" for j in plan.joints)}
+            and all(j.status == "confirmed" for j in plan.joints)
+            and all(p.status == "confirmed" for p in plan.flexible)}

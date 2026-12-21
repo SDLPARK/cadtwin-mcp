@@ -37,6 +37,10 @@ def main() -> None:
                     send(("faces", len(faces[request[1]])))
                 else:
                     send(("face", *geometry.mesh_face(faces[request[1]][request[2]], *request[3:])))
+            elif kind in ("wire", "sheet"):
+                from . import flexible
+
+                send((kind, flexible.read_shape(kind, request[1])))
             elif kind == "decompose":
                 wall, cpu = time.perf_counter(), time.process_time()
                 pieces = geometry.decompose(*request[1:])

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import logging
 import sys
 from pathlib import Path
@@ -10,6 +11,7 @@ from fastmcp import FastMCP
 from .. import jobs
 from ..jsonio import read_json, write_json
 from . import contract as _contract  # noqa: F401
+from . import flexible
 from . import questions as _questions  # noqa: F401
 
 INSTRUCTIONS = """
@@ -42,7 +44,7 @@ cuts are enough. No CAD program is used. Never cut without the user's yes: rigid
 a new inventory; then select the pieces in bodies and joints and use that inventory.
 """.strip()
 
-mcp = FastMCP("cadtwin-rigid", instructions=INSTRUCTIONS)
+mcp = FastMCP("cadtwin-rigid", instructions=f"{INSTRUCTIONS}\n{flexible.NOTE}" if flexible.enabled() else INSTRUCTIONS)
 
 
 def _fail(exc: Exception) -> dict[str, Any]:
@@ -102,6 +104,8 @@ def rigid_contract(inventory_path: str, contract_path: str, actor: str = "agent"
                 "summary": plan_summary(plan),
                 "bodies": {b.name: {"leaves": len(b.leaves), "status": b.status, "default": b.default,
                                     "detachable": b.detachable} for b in plan.bodies.values()},
+                **({"flexible": {p.name: {"kind": p.kind, "leaves": len(p.leaves), "material": p.material,
+                                          "status": p.status} for p in plan.flexible}} if plan.flexible else {}),
                 "unmatched_selectors": plan.unmatched[:20], "history": history_summary(contract)}
     except (OSError, ValueError, KeyError) as exc:
         return _fail(exc)
@@ -234,7 +238,13 @@ def job_status(job_id: str) -> dict[str, Any]:
 @mcp.resource("rigid://contract")
 def contract_schema() -> str:
     """The rigid_contract.v2 format, its rules and a small example."""
-    return Path(__file__).with_name("contract_schema.json").read_text(encoding="utf-8")
+    text = Path(__file__).with_name("contract_schema.json").read_text(encoding="utf-8")
+    if not flexible.enabled():
+        return text
+    schema = json.loads(text)
+    schema["fields"]["flexible[]"] = flexible.FIELDS
+    schema["rules"].append(flexible.RULE)
+    return json.dumps(schema, ensure_ascii=False, indent=1)
 
 
 def main() -> None:
