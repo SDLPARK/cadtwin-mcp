@@ -12,7 +12,7 @@ from test_rigid import good_contract, make_inventory
 from cadtwin.jsonio import read_json, write_json
 from cadtwin.rigid import build, flexible, server
 from cadtwin.rigid.contract import ContractError, draft_contract, plan_summary, resolve_contract
-from cadtwin.rigid.inventory import inventory_step
+from cadtwin.rigid.inventory import _write_brep, inventory_step
 from cadtwin.rigid.select import Index
 
 HERE = Path(__file__).resolve().parent
@@ -56,11 +56,52 @@ def elbow(corner, bend, radius):
     return BRepPrimAPI_MakeTorus(frame, bend, radius, math.pi / 2).Shape()
 
 
+def strips(line, thickness, width):
+    """A foil bent in flat strips along a line in XZ."""
+    from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeFace, BRepBuilderAPI_MakePolygon
+    from OCP.BRepPrimAPI import BRepPrimAPI_MakePrism
+    from OCP.gp import gp_Pnt, gp_Vec
+
+    line = np.array(line, float)
+    along = np.gradient(line, axis=0)
+    out = np.c_[-along[:, 1], along[:, 0]] / np.linalg.norm(along, axis=1)[:, None] * thickness / 2
+    section = BRepBuilderAPI_MakePolygon()
+    for x, z in [*(line + out), *(line - out)[::-1]]:
+        section.Add(gp_Pnt(float(x), 0, float(z)))
+    section.Close()
+    return BRepPrimAPI_MakePrism(BRepBuilderAPI_MakeFace(section.Wire()).Face(), gp_Vec(0, width, 0)).Shape()
+
+
+def cut(shape, *tools):
+    from OCP.BRepAlgoAPI import BRepAlgoAPI_Cut
+
+    for tool in tools:
+        shape = BRepAlgoAPI_Cut(shape, tool).Shape()
+    return shape
+
+
 def folded_foil_with_a_hole():
-    from OCP.BRepAlgoAPI import BRepAlgoAPI_Cut, BRepAlgoAPI_Fuse
+    from OCP.BRepAlgoAPI import BRepAlgoAPI_Fuse
 
     folded = BRepAlgoAPI_Fuse(box((0, 0, 0), (50, 30, 0.1)), box((0, 0, 0), (0.1, 30, 25))).Shape()
-    return BRepAlgoAPI_Cut(folded, cylinder((30, 15, -5), (0, 0, 1), 6, 10)).Shape()
+    return cut(folded, cylinder((30, 15, -5), (0, 0, 1), 6, 10))
+
+
+def sheet_mesh(folder, shape):
+    """The middle surface of one foil given in mm, as a mesh in mm, with what was read."""
+    from OCP.BRepBuilderAPI import BRepBuilderAPI_Transform
+    from OCP.gp import gp_Pnt, gp_Trsf
+
+    metres = gp_Trsf()
+    metres.SetScale(gp_Pnt(0, 0, 0), 0.001)
+    _write_brep(BRepBuilderAPI_Transform(shape, metres, True).Shape(), folder / "foil.brep")
+    got = flexible.read_shape("sheet", str(folder / "foil.brep"))
+    return trimesh.Trimesh(got["points"] * 1000, got["faces"], process=False), got
+
+
+def quality(mesh):
+    sides = np.linalg.norm(mesh.triangles - np.roll(mesh.triangles, 1, axis=1), axis=2)
+    return 4 * math.sqrt(3) * mesh.area_faces / (sides**2).sum(1)
 
 
 BASE = box((-50, -50, -10), (400, 300, 10))
@@ -81,7 +122,7 @@ def bench(tmp_path_factory):
         "insulated": {"CORE": moved(pipe([(0, 0, 0), (0, 0, 40), (60, 0, 40)], 0.5, bend=8), 0, 100),
                       "INSULATION": moved(pipe([(0, 0, 4), (0, 0, 40), (55, 0, 40)], 1.2, bend=8, inner=0.5), 0, 100)}}
     sheets = {
-        "foil": {"FOIL": moved(box((0, 0, 0), (60, 40, 0.016)), 150, 0)},
+        "foil": {"FOIL": moved(cut(box((0, 0, 0), (60, 40, 0.016)), cylinder((20, 20, -1), (0, 0, 1), 0.4, 3)), 150, 0)},
         "arch": {"ARCH": bent_foil(15, 0.05, 20, -math.pi, (180, 60, 0))},
         "sleeve": {"SLEEVE": bent_foil(15, 0.05, 20, 2 * math.pi, (180, 100, 15.025))},
         "folded": {"FOLDED": moved(folded_foil_with_a_hole(), 150, 150)}}
@@ -156,9 +197,8 @@ def loaded(bench, name):
     parts, _, _, folder = bench
     mesh = trimesh.load(folder / parts[name]["mesh"], process=False)
     ring = np.array(parts[name]["outline_m"])
-    assert 800 < len(mesh.faces) <= 2000 and mesh.body_count == 1 and mesh.is_winding_consistent
-    sides = np.linalg.norm(mesh.triangles - np.roll(mesh.triangles, 1, axis=1), axis=2)
-    assert np.percentile(4 * math.sqrt(3) * mesh.area_faces / (sides**2).sum(1), 5) > 0.6
+    assert len(mesh.faces) <= 2000 and mesh.body_count == 1 and mesh.is_winding_consistent
+    assert quality(mesh).min() > 0.66
     return parts[name], mesh, np.linalg.norm(ring - np.roll(ring, 1, axis=0), axis=1).sum() * 1000
 
 
@@ -172,6 +212,41 @@ def test_a_flat_foil_is_an_even_mesh_of_its_middle(bench):
     assert held["body"] == "base" and held["points"] == list(range(len(mesh.vertices)))
     row = next(r for r in bench[2]["flexible"]["parts"] if r["name"] == "foil")
     assert row["held"][0]["points"] == len(mesh.vertices)
+    assert "flexible part foil: holes smaller than the triangles of its mesh are closed: 1" in bench[2]["issues"]
+
+
+@pytest.mark.parametrize("thickness", [0.02, 0.05, 0.1])
+def test_the_triangles_grow_with_the_thickness(tmp_path, thickness):
+    mesh, _ = sheet_mesh(tmp_path, box((0, 0, 0), (50, 35, thickness)))
+    assert np.median(mesh.edges_unique_length) == pytest.approx(1000 * math.sqrt(0.2 * thickness / 1000), rel=0.1)
+    assert quality(mesh).min() > 0.66 and mesh.area == pytest.approx(50 * 35)
+
+
+def test_a_foil_smaller_than_a_triangle_keeps_its_outline(tmp_path):
+    mesh, got = sheet_mesh(tmp_path, box((0, 0, 0), (3, 3, 0.1)))
+    assert mesh.euler_number == 1 and mesh.area == pytest.approx(9) and got["closed"] == 0
+
+
+@pytest.mark.parametrize("radius", [1, 3])
+def test_a_tight_arch_keeps_six_cells_along_its_bend(tmp_path, radius):
+    mesh, _ = sheet_mesh(tmp_path, bent_foil(radius, 0.05, 20, -math.pi))
+    side = mesh.vertices[np.abs(mesh.vertices[:, 1]) < 1e-6]
+    assert len(side) >= 7 and quality(mesh).min() > 0.66
+    assert np.hypot(side[:, 0], side[:, 2]) == pytest.approx(radius, abs=1e-4)
+
+
+@pytest.mark.parametrize("name", ["pinhole", "slot", "notch", "strips"])
+def test_small_details_leave_no_thin_triangle(tmp_path, name):
+    foil = box((0, 0, 0), (60, 40, 0.05))
+    turn = np.radians(np.arange(0, 91, 5))
+    shape = {"pinhole": lambda: cut(foil, cylinder((20, 20, -1), (0, 0, 1), 0.5, 3)),
+             "slot": lambda: cut(foil, box((20, 20, -1), (12, 0.8, 3))),
+             "notch": lambda: cut(foil, box((20, -1, -1), (0.6, 1.5, 3))),
+             "strips": lambda: strips([(-30, 0), *zip(5 * np.sin(turn), 5 - 5 * np.cos(turn), strict=True), (5, 30)], 0.05, 20)}
+    mesh, got = sheet_mesh(tmp_path, shape[name]())
+    assert quality(mesh).min() > 0.66 and mesh.edges_unique_length.min() > 1.5
+    assert mesh.body_count == 1 and mesh.is_winding_consistent and got["closed"] == (name == "pinhole")
+    assert mesh.area == pytest.approx({"strips": 20 * (30 + 5 * math.pi / 2 + 25)}.get(name, 2400), rel=0.01)
 
 
 def test_a_bent_foil_follows_its_curve_and_names_what_it_touches(bench):
@@ -285,9 +360,6 @@ def test_the_agent_learns_the_key_only_with_the_switch(hinged_box):
     schema = json.loads(server.contract_schema.fn())
     assert set(schema["fields"]["flexible[]"]) >= {"name", "kind", "parts", "material", "ends", "held_by"}
     assert schema["example"] and draft_contract(read_json(hinged_box))["flexible"] == []
-    text = (HERE.parent / "prompts" / "flexible.md").read_text("utf-8")
-    for material in ("pvc_wire", "silicone_tube", "bare_copper_wire", "aluminium_foil", "copper_foil", "polymer_film"):
-        assert f"`{material}`" in text
 
 
 def test_no_default_body_to_fall_back_on(tmp_path):

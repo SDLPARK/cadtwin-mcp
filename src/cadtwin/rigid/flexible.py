@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import math
 import os
+from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
@@ -24,6 +25,12 @@ SLENDER = 3.0
 THIN = 10.0
 TRIANGLES = 1600
 MOST_TRIANGLES = 2000
+SIDE2_PER_THICKNESS = 0.2
+BEND_CELLS = 6
+BEND = 0.1
+SHORT = 0.6
+EVEN = 0.66
+GOOD = 0.8
 
 FIELDS = {
     "name": "Letters, digits, underscore; starts with a letter; not the name of a body.",
@@ -333,8 +340,30 @@ def _normal(surface, face, u: float, v: float) -> tuple[np.ndarray, np.ndarray |
     return np.array(_xyz(point)), normal / (-size if face.Orientation() == TopAbs_REVERSED else size)
 
 
-def _side_mesh(faces: list, number, target: float) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Even triangles over a side: nodes on the edges are shared by the faces that meet there."""
+def _bends(face) -> list[float]:
+    """The lengths of the stretches of a face that bend one way; none for a flat one."""
+    from OCP.BRepAdaptor import BRepAdaptor_Surface
+    from OCP.BRepTools import BRepTools
+
+    surface, (u0, u1, v0, v1) = BRepAdaptor_Surface(face), BRepTools.UVBounds_s(face)
+    grid = np.array([[_xyz(surface.Value(u, v)) for v in np.linspace(v0, v1, 65)] for u in np.linspace(u0, u1, 65)])
+    found = []
+    for lines in (grid[:, ::8], grid.transpose(1, 0, 2)[:, ::8]):
+        steps = np.diff(lines, axis=0)
+        size = np.linalg.norm(steps, axis=2)
+        heading = steps / np.maximum(size, 1e-30)[..., None]
+        normal = np.cross(heading[1:], np.gradient(lines, axis=1)[1:-1])
+        normal /= np.maximum(np.linalg.norm(normal, axis=2), 1e-30)[..., None]
+        turn, size = (np.diff(heading, axis=0) * normal).sum(2).mean(1), size.mean(1)
+        for part in np.split(np.arange(len(turn)), np.flatnonzero(np.diff(np.sign(turn))) + 1):
+            if abs(turn[part].sum()) > BEND:
+                found.append(float(size[part[0]:part[-1] + 2].sum()))
+    return found
+
+
+def _side_mesh(faces: list, number, target: float) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Triangles over a side, with the normals of the nodes and which of them lie on a crease. Nodes on the edges are shared
+    by the faces that meet there."""
     from OCP.BRep import BRep_Tool
     from OCP.BRepAdaptor import BRepAdaptor_Curve, BRepAdaptor_Curve2d, BRepAdaptor_Surface
     from OCP.BRepTools import BRepTools
@@ -342,13 +371,14 @@ def _side_mesh(faces: list, number, target: float) -> tuple[np.ndarray, np.ndarr
     from OCP.TopExp import TopExp, TopExp_Explorer
     from OCP.TopoDS import TopoDS
 
-    nodes, points, normals, triangles, edges = {}, [], [], [], {}
+    nodes, points, normals, times, triangles, edges = {}, [], [], [], [], {}
 
     def node(key, point) -> int:
         if key not in nodes:
             nodes[key] = len(points)
             points.append(point)
             normals.append(np.zeros(3))
+            times.append(0)
         return nodes[key]
 
     def edge_nodes(shape) -> tuple[np.ndarray, list[int]]:
@@ -407,6 +437,7 @@ def _side_mesh(faces: list, number, target: float) -> tuple[np.ndarray, np.ndarr
             normal = _normal(surface, face, *p)[1]
             if normal is not None:
                 normals[k] += normal
+                times[k] += 1
         found = Delaunay(st).simplices
         a, b, c = (st[found[:, k]] for k in range(3))
         area = np.cross(np.c_[b - a, np.zeros(len(a))], np.c_[c - a, np.zeros(len(a))])[:, 2] / 2
@@ -420,7 +451,171 @@ def _side_mesh(faces: list, number, target: float) -> tuple[np.ndarray, np.ndarr
                           & (faces_out[:, 0] != faces_out[:, 2])]
     used, faces_out = np.unique(faces_out, return_inverse=True)
     normals = np.array(normals)[used]
-    return np.array(points)[used], faces_out.reshape(-1, 3), normals / np.linalg.norm(normals, axis=1)[:, None]
+    size = np.linalg.norm(normals, axis=1)
+    return (np.array(points)[used], faces_out.reshape(-1, 3), normals / size[:, None],
+            size < 0.97 * np.array(times)[used])
+
+
+def _quality(corners: np.ndarray) -> np.ndarray:
+    """1 for an equilateral triangle, 0 for a flat one."""
+    a, b, c = corners[..., 0, :], corners[..., 1, :], corners[..., 2, :]
+    twice = np.linalg.norm(np.cross(b - a, c - a), axis=-1)
+    return 2 * math.sqrt(3) * twice / np.maximum(((b - a)**2 + (c - b)**2 + (a - c)**2).sum(-1), 1e-30)
+
+
+class _Evened:
+    """A side mesh without short edges and slivers: details smaller than its triangles go, the rest is smoothed."""
+
+    def __init__(self, points, faces, normals, crease, target):
+        self.points, self.normals, self.crease = list(points), list(normals), list(crease)
+        self.target, self.moved, self.faces, self.count, self.closed = target, set(), {}, 0, 0
+        self.around = defaultdict(set)
+        for face in faces.tolist():
+            self.add(face)
+        self.close_holes()
+        self.collapse()
+        for _ in range(20):
+            if not self.flip(self.poor()) + self.relax(self.poor()):
+                break
+
+    def add(self, face) -> None:
+        self.count += 1
+        self.faces[self.count] = tuple(face)
+        for v in face:
+            self.around[v].add(self.count)
+
+    def drop(self, key) -> None:
+        for v in self.faces.pop(key):
+            self.around[v].discard(key)
+
+    def ring(self, v) -> set:
+        return {w for key in self.around[v] for w in self.faces[key]} - {v}
+
+    def rim(self, v) -> list:
+        """The neighbours of a node along the outline; none inside the sheet."""
+        return [w for w in self.ring(v) if len(self.around[v] & self.around[w]) == 1]
+
+    def poor(self) -> list:
+        return [key for key, q in zip(self.faces, _quality(self.corners(self.faces.values())), strict=True) if q < GOOD]
+
+    def corners(self, faces) -> np.ndarray:
+        return np.array([[self.points[v] for v in face] for face in faces]).reshape(-1, 3, 3)
+
+    def close_holes(self) -> None:
+        loops = [(loop, np.array([self.points[v] for v in loop])) for loop in _loops(np.array(list(self.faces.values())))]
+        loops.sort(key=lambda row: _length(np.vstack([row[1], row[1][:1]])))
+        for loop, ring in loops[:-1]:
+            normal = np.mean([self.normals[v] for v in loop], axis=0)
+            if _length(np.vstack([ring, ring[:1]])) < 3 * self.target and np.linalg.norm(normal) > 0.7:
+                self.closed += 1
+                centre = len(self.points)
+                self.points.append(ring.mean(0))
+                self.normals.append(normal / np.linalg.norm(normal))
+                self.crease.append(False)
+                self.moved.add(centre)
+                for a, b in zip(loop, [*loop[1:], loop[0]], strict=True):
+                    self.add((b, a, centre))
+
+    def rank(self, v) -> float:
+        """How much of the shape hangs on a node: the inside, a crease, the outline, its corners."""
+        rim = self.rim(v)
+        if not rim:
+            return float(self.crease[v])
+        if len(rim) != 2:
+            return math.inf
+        a, b = self.points[v] - self.points[rim[0]], self.points[rim[1]] - self.points[v]
+        return 3 - float(a @ b / np.linalg.norm(a) / np.linalg.norm(b)) + 5 * self.crease[v]
+
+    def collapse(self) -> None:
+        done = True
+        while done:
+            edges = {tuple(sorted((f[k], f[k - 1]))) for f in self.faces.values() for k in range(3)}
+            sizes = sorted((float(np.linalg.norm(self.points[a] - self.points[b])), a, b) for a, b in edges)
+            done = any([self.merge(a, b) for size, a, b in sizes if size < SHORT * self.target])
+
+    def merge(self, a, b) -> bool:
+        shared = self.around[a] & self.around[b]
+        if not shared or len(self.ring(a) & self.ring(b)) != len(shared):
+            return False
+        for keep, gone in sorted(((a, b), (b, a)), key=lambda pair: -self.rank(pair[0])):
+            if (self.rim(gone) and len(shared) != 1) or (self.crease[gone] and not self.crease[keep]):
+                continue
+            old = [self.faces[key] for key in self.around[gone] - shared]
+            new = [tuple(keep if v == gone else v for v in face) for face in old]
+            if self.same_way(old, new):
+                for key in list(self.around[gone]):
+                    self.drop(key)
+                for face in new:
+                    self.add(face)
+                return True
+        return False
+
+    def same_way(self, old, new) -> bool:
+        a, b = (np.cross(c[:, 1] - c[:, 0], c[:, 2] - c[:, 0]) for c in (self.corners(old), self.corners(new)))
+        return bool(np.all((a * b).sum(1) > 0.5 * np.linalg.norm(a, axis=1) * np.linalg.norm(b, axis=1)))
+
+    def flip(self, poor) -> int:
+        count = self.count
+        for key in poor:
+            for k in range(3):
+                if key not in self.faces:
+                    break
+                a, b, c = (self.faces[key][(k + n) % 3] for n in range(3))
+                other = (self.around[a] & self.around[b]) - {key}
+                if not other or (self.crease[a] and self.crease[b]):
+                    continue
+                d, = set(self.faces[min(other)]) - {a, b}
+                old, new = [(a, b, c), (b, a, d)], [(a, d, c), (d, b, c)]
+                if not self.around[c] & self.around[d] and self.same_way(old, new) \
+                        and _quality(self.corners(new)).min() > _quality(self.corners(old)).min() + 1e-6:
+                    for gone in (key, min(other)):
+                        self.drop(gone)
+                    for face in new:
+                        self.add(face)
+        return self.count - count
+
+    def relax(self, poor) -> int:
+        moves = 0
+        for v in {v for key in poor for w in self.faces[key] for v in (w, *self.ring(w))}:
+            if self.crease[v] or self.rim(v):
+                continue
+            faces = [self.faces[key] for key in self.around[v]]
+            here, before = self.points[v], _quality(self.corners(faces)).min()
+            step = np.mean([self.points[w] for w in self.ring(v)], axis=0) - here
+            step -= step @ self.normals[v] * self.normals[v]
+            for part in (1, 0.5, 0.25):
+                self.points[v] = here + part * step
+                if _quality(self.corners(faces)).min() > before + 1e-3:
+                    self.moved.add(v)
+                    moves += 1
+                    break
+            else:
+                self.points[v] = here
+        return moves
+
+    def result(self, sides: list) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        """The nodes, those that moved put back on the CAD faces, the triangles and the normals of the nodes."""
+        from OCP.BRep import BRep_Builder
+        from OCP.BRepAdaptor import BRepAdaptor_Surface
+        from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeVertex
+        from OCP.BRepExtrema import BRepExtrema_DistShapeShape, BRepExtrema_IsInFace
+        from OCP.gp import gp_Pnt
+        from OCP.TopoDS import TopoDS, TopoDS_Compound
+
+        side, make = TopoDS_Compound(), BRep_Builder()
+        make.MakeCompound(side)
+        for face in sides:
+            make.Add(side, face)
+        for v in self.moved:
+            if self.around[v]:
+                near = BRepExtrema_DistShapeShape(BRepBuilderAPI_MakeVertex(gp_Pnt(*self.points[v])).Vertex(), side)
+                self.points[v] = np.array(_xyz(near.PointOnShape2(1)))
+                if near.SupportTypeShape2(1) == BRepExtrema_IsInFace:
+                    face = TopoDS.Face_s(near.SupportOnShape2(1))
+                    normal = _normal(BRepAdaptor_Surface(face), face, *near.ParOnFaceS2(1))[1]
+                    self.normals[v] = self.normals[v] if normal is None else normal
+        used, faces = np.unique(np.array(list(self.faces.values())), return_inverse=True)
+        return np.array(self.points)[used], faces.reshape(-1, 3), np.array(self.normals)[used]
 
 
 def middle_surface(path: str) -> dict:
@@ -443,17 +638,31 @@ def middle_surface(path: str) -> dict:
     props = GProp_GProps()
     for face in faces:
         BRepGProp.SurfaceProperties_s(face, props)
-    target = math.sqrt(props.Mass() / (math.sqrt(3) / 4 * TRIANGLES))
+    finest = math.sqrt(props.Mass() / (math.sqrt(3) / 4 * TRIANGLES))
+    bends = [bend / BEND_CELLS for face in faces for bend in _bends(face) if bend > finest]
+    target = max(finest, min([math.sqrt(SIDE2_PER_THICKNESS * thickness), *bends]))
+    best, lowest = None, 0.0
     while True:
-        points, triangles, normals = _side_mesh(faces, number, target)
-        if len(triangles) <= MOST_TRIANGLES:
-            break
-        target *= 1.15
-    return {"points": points - normals * thickness / 2, "faces": triangles, "thickness": thickness}
+        mesh = _Evened(*_side_mesh(faces, number, target), target)
+        points, triangles, normals = mesh.result(faces)
+        if len(triangles) > MOST_TRIANGLES:
+            finest = target = 1.15 * target
+            continue
+        corners = points[triangles]
+        even = float(_quality(corners).min())
+        a, b, c = corners[:, 0], corners[:, 1], corners[:, 2]
+        height = float((np.linalg.norm(np.cross(b - a, c - a), axis=1)
+                        / np.linalg.norm([b - a, c - b, a - c], axis=2).max(0)).min())
+        if even >= EVEN or best is None or height > lowest:
+            best, lowest = {"points": points - normals * thickness / 2, "faces": triangles, "thickness": thickness,
+                            "closed": mesh.closed, "even": even}, height
+        if even >= EVEN or target == finest:
+            return best
+        target = max(finest, 0.85 * target)
 
 
-def outline(points: np.ndarray, faces: np.ndarray) -> np.ndarray:
-    """The longest closed edge of a sheet, in order."""
+def _loops(faces: np.ndarray) -> list[list[int]]:
+    """The closed edges of a mesh, each as its nodes in order."""
     sides = np.vstack([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]])
     _, first, times = np.unique(np.sort(sides, axis=1), axis=0, return_index=True, return_counts=True)
     after = dict(sides[first[times == 1]].tolist())
@@ -464,8 +673,13 @@ def outline(points: np.ndarray, faces: np.ndarray) -> np.ndarray:
         while here != start and here in after:
             loop.append(here)
             here = after.pop(here)
-        loops.append(points[loop])
-    return max(loops, key=lambda p: _length(np.vstack([p, p[:1]])), default=points[:0])
+        loops.append(loop)
+    return loops
+
+
+def outline(points: np.ndarray, faces: np.ndarray) -> np.ndarray:
+    """The longest closed edge of a sheet, in order."""
+    return max((points[loop] for loop in _loops(faces)), key=lambda p: _length(np.vstack([p, p[:1]])), default=points[:0])
 
 
 def read_parts(plan, index, parts: dict, cache, default_body: str | None) -> None:
@@ -509,7 +723,10 @@ def _read(part, index, parts: dict, cache) -> dict:
     if len(sheets) > 1:
         raise Unreadable(f"it holds {len(sheets)} CAD parts; a sheet is one")
     got, matrix = sheets[0]
-    return {"thickness": got["thickness"], "mesh": trimesh.Trimesh(
+    notes = [f"holes smaller than the triangles of its mesh are closed: {got['closed']}"] if got["closed"] else []
+    if got["even"] < EVEN:
+        notes.append(f"its mesh has a thin triangle (quality {got['even']:.2f}, 1 is equilateral)")
+    return {"thickness": got["thickness"], "notes": notes, "mesh": trimesh.Trimesh(
         trimesh.transform_points(got["points"], matrix), got["faces"], process=False)}
 
 
@@ -587,6 +804,7 @@ def write(plan, index, output_dir: Path, up: np.ndarray, shape_of) -> dict:
             mesh.export(output_dir / row["mesh"])
         else:
             held, found = _held(part, mesh, part.shape["thickness"], shapes)
+            found += [f"flexible part {part.name}: {note}" for note in part.shape["notes"]]
             row.update(thickness_m=round(part.shape["thickness"], 9), area_m2=float(mesh.area),
                        outline_m=(outline(mesh.vertices, mesh.faces).round(9) + 0.0).tolist(), held=held,
                        mesh=f"flexible/{part.name}.obj")
