@@ -9,8 +9,20 @@ from pathlib import Path
 from typing import Any
 
 
+def patient(act: Any) -> Any:
+    """Windows refuses a file for the moment another process replaces or reads it."""
+    deadline = time.monotonic() + 1.0
+    while True:
+        try:
+            return act()
+        except PermissionError:
+            if time.monotonic() >= deadline:
+                raise
+            time.sleep(0.02)
+
+
 def read_json(path: str | Path) -> Any:
-    return json.loads(Path(path).read_text(encoding="utf-8"))
+    return json.loads(patient(lambda: Path(path).read_text(encoding="utf-8")))
 
 
 def write_json(path: str | Path, value: Any, indent: int | None = 1) -> Path:
@@ -22,15 +34,8 @@ def write_json(path: str | Path, value: Any, indent: int | None = 1) -> Path:
             json.dump(value, stream, ensure_ascii=False, indent=indent, allow_nan=False)
             stream.flush()
             os.fsync(stream.fileno())
-        deadline = time.monotonic() + 1.0
-        while True:
-            try:
-                os.replace(temporary, path)
-                return path
-            except PermissionError:
-                if time.monotonic() >= deadline:
-                    raise
-                time.sleep(0.02)
+        patient(lambda: os.replace(temporary, path))
+        return path
     finally:
         temporary.unlink(missing_ok=True)
 

@@ -1,6 +1,7 @@
 import os
 import threading
 import time
+from pathlib import Path
 
 import pytest
 
@@ -27,6 +28,19 @@ def test_replace_waits_for_a_briefly_open_reader(tmp_path):
     threading.Thread(target=lambda: (time.sleep(0.3), stream.close())).start()
     write_json(path, {"v": 2})
     assert read_json(path) == {"v": 2}
+
+
+def test_read_waits_for_a_file_being_replaced(tmp_path, monkeypatch):
+    path, read, tries = write_json(tmp_path / "s.json", {"v": 1}), Path.read_text, []
+
+    def busy(self, *args, **kwargs):
+        tries.append(self)
+        if len(tries) < 4:
+            raise PermissionError(13, "Permission denied", str(self))
+        return read(self, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "read_text", busy)
+    assert read_json(path) == {"v": 1} and len(tries) == 4
 
 
 def test_canonical_ignores_key_order():
