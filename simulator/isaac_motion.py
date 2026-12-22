@@ -1875,12 +1875,13 @@ def isaac():
             pj.CreateLowerLimitAttr(-gp["travel_m"])
             pj.CreateUpperLimitAttr(gp["travel_m"])
             stiff = pad_stiffness(gp, 0.0)
-            dr = slides[f] = UsdPhysics.DriveAPI.Apply(pj.GetPrim(), "linear")
+            dr = UsdPhysics.DriveAPI.Apply(pj.GetPrim(), "linear")
             dr.CreateTypeAttr("force")
             dr.CreateStiffnessAttr(stiff)
             dr.CreateDampingAttr(gp["damping_n_s_m"])
             dr.CreateMaxForceAttr(stiff * gp["travel_m"])
             dr.CreateTargetPositionAttr(0.0)
+            slides[f] = str(pj.GetPath())
             bodies[f"jaw:{tag}{f}"], bodies[f"pad:{tag}{f}"] = jaws[f], pads[f]
             if not holds_of(entry, arm):
                 UsdPhysics.CollisionAPI.Apply(stage.GetPrimAtPath(f"{pads[f]}/shape")).CreateCollisionEnabledAttr(False)
@@ -2653,7 +2654,8 @@ def isaac():
                 A, ops = gr["A"], gr["ops"]
                 while gr["stiff"] and t - REST >= gr["stiff"][0][0]:
                     k_ = gr["stiff"].pop(0)[1]
-                    for dr in gr["slides"].values():
+                    for pth in gr["slides"].values():
+                        dr = UsdPhysics.DriveAPI(stage.GetPrimAtPath(pth), "linear")
                         dr.GetStiffnessAttr().Set(k_)
                         dr.GetMaxForceAttr().Set(k_ * A["grasp"]["travel_m"])
                 want = A["closed"] if any(h["t0"] <= t - REST < h["t1"] for h in gr["holds"]) else drive_at(A, t - REST)
