@@ -86,6 +86,7 @@ REAL = {"hz_min": 240, "hz_max": 960,
 GPU_BUFFERS = {"gpuFoundLostAggregatePairsCapacity": 1 << 25, "gpuTotalAggregatePairsCapacity": 1 << 20, "gpuFoundLostPairsCapacity": 1 << 26,
                "gpuMaxRigidContactCount": 1 << 21, "gpuMaxRigidPatchCount": 1 << 19, "gpuCollisionStackSize": 1 << 29}
 NOISE_M = 0.001
+STILL_M = 0.0001
 MOVE_SETTLE_S = 0.3
 UNWRAP_RAD = 2.5
 SPEED_OVER = 1.01
@@ -704,6 +705,9 @@ def hold_metrics(t, link, item, hold, t_end, kind=None, mm=None):
     i0 = since(t, hold["t0"])
     i1 = max(upto(t, hold["t1"]), i0)
     T = np.linalg.inv(link[i0:i1 + 1]) @ item[i0:i1 + 1]
+    # until the link leaves its place the jaws are still closing and may centre the item: a slip counts from there on
+    still = np.array([shifted(link[i0], M) < STILL_M for M in link[i0:i1 + 1]])
+    T, closing = T[int(np.argmin(still)) - 1 if not still.all() else 0:], T[0]
     slip = float(np.linalg.norm(T[:, :3, 3] - T[0, :3, 3], axis=1).max()) * 1000
     turn = max(angle(T[0, :3, :3].T @ X[:3, :3]) for X in T)
     far = [float(np.linalg.norm(M[i0:i1 + 1, :3, 3] - M[i0, :3, 3], axis=1).max()) * 1000 for M in (link, item)]
@@ -714,7 +718,7 @@ def hold_metrics(t, link, item, hold, t_end, kind=None, mm=None):
     found += ["set down " + down["why"]] if gripped and not down["ok"] else []
     return mark({"item": hold["item"], "link": hold["link"], "t0": hold["t0"], "t1": hold["t1"], "gripped": bool(gripped),
                  "link_moved_mm": round(far[0], 2), "item_moved_mm": round(far[1], 2),
-                 "rise_mm": round(float(item[i0:i1 + 1, 2, 3].max() - item[i0, 2, 3]) * 1000, 2), "slip_mm": round(slip, 2), "turn_deg": round(turn, 3),
+                 "rise_mm": round(float(item[i0:i1 + 1, 2, 3].max() - item[i0, 2, 3]) * 1000, 2), "slip_mm": round(slip, 2), "centred_mm": round(shifted(closing, T[0]) * 1000, 2), "turn_deg": round(turn, 3),
                  "set_down_error_mm": down["error_mm"], "tilt_deg": down["tilt_deg"], "at_rest": down["at_rest"], "set_down_ok": down["ok"],
                  "result": "not gripped" if not gripped else "slipped" if not firm else "carried" if down["ok"] else "not set down in its place"}, found)
 
@@ -2795,12 +2799,15 @@ def isaac():
                     gr["grip"].append(round(gr["g"], 5))
                     gr["pad_mm"].append([round(pad_offset(gr, f) * 1000, 3) for f in gr["ops"]])
                     base0, track = gr["base0"], gr["track"]
+                    # the poses read here answer the targets of the step before
+                    due = arm_at(gr["A"], t - REST - 1 / hz, gr["g0"], base_now(gr))
                     for ln, M in gr["P"].items():
                         if gr["go"] and ln in gr["links"]:
                             W = mat(px.get_rigidbody_transformation(gr["links"][ln]))
                             if ln not in base0:
-                                base0[ln] = M[:3, :3].T @ (W[:3, 3] - M[:3, 3])
-                            e = float(np.linalg.norm((W[:3, 3] - M[:3, 3]) - M[:3, :3] @ base0[ln])) * 1000
+                                base0[ln] = due[ln][:3, :3].T @ (W[:3, 3] - due[ln][:3, 3])
+                            D = due[ln]
+                            e = float(np.linalg.norm((W[:3, 3] - D[:3, 3]) - D[:3, :3] @ base0[ln])) * 1000
                             tr_ = track.setdefault(ln, {"max_mm": -1.0, "t": round(t, 3)})
                             if e > tr_["max_mm"]:
                                 tr_.update(max_mm=round(e, 2), t=round(t, 3))

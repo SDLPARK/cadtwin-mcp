@@ -48,3 +48,16 @@ def test_a_move_is_judged_before_the_next_one_of_its_joint_begins():
     entry = {"moves": [{**move, "start_s": 0.0, "seconds": 1.001, "from": 0.0, "to": 0.3},  # the plan rounds the start of the next one down
                        {**move, "start_s": 1.0, "seconds": 0.999, "from": 0.3, "to": 0.6}]}
     assert [r["ok"] for r in M.drive_rows(entry, rec, tp, M.joint_table(entry, rec))["moves"]] == [True, True]
+
+
+def test_a_slip_counts_from_where_the_hand_leaves_its_place():
+    t = np.arange(0, 4.0, 0.05)
+    link = [at(x) for x in np.interp(t, [2.0, 3.0], [0.0, 0.3])]
+    entry = {"item": "i", "link": "hand", "t0": 1.0, "t1": 3.2, "pose": at(0.3).tolist()}
+
+    def held(slides_from):
+        off = np.interp(t, [slides_from, slides_from + 0.2], [0.002, 0.0])
+        return M.hold_metrics(t, np.array(link), np.array([at(L[0, 3] + d) for L, d in zip(link, off, strict=True)]), entry, 4.0)
+    closing, carried = held(1.2), held(2.3)
+    assert (closing["slip_mm"], closing["centred_mm"], closing["result"]) == (0.0, 2.0, "carried")
+    assert (carried["slip_mm"], carried["centred_mm"], carried["result"]) == (2.0, 0.0, "slipped")
