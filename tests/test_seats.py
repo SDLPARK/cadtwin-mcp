@@ -140,6 +140,21 @@ def test_a_box_item_with_a_rider_in_a_turned_frame(up):
     assert result["carved"] == [{"body": "wall"}] and result["at_m"] == [0.0, 0.0, 0.0]
 
 
+@pytest.mark.parametrize("axis", ["x", "y"])
+def test_a_box_that_is_round_about_its_lying_axis_is_a_lying_cylinder(axis):
+    size = [250, 100, 100] if axis == "x" else [100, 250, 100]
+    solid = seats.resolve([{"id": "S3", "item": "roll", "shape": "box", "size_mm": size, "round": axis, "at_mm": [10, 20, 30]}], np.eye(3))[0]["solids"][0]
+    half = np.array(size) / 2000
+    assert solid.low == pytest.approx([0.010 - half[0], 0.020 - half[1], 0.030], abs=2e-3)
+    assert solid.high == pytest.approx([0.010 + half[0], 0.020 + half[1], 0.130], abs=2e-3)
+
+    def depth(at):
+        low = np.array([0.010, 0.020, 0.080]) + at
+        return seats.reach(collision.hull(collision.box(low - 0.001, low + 0.001).vertices), solid)
+    across, along = (np.array([0, 0.045, 0.045]), np.array([0.12, 0, 0])) if axis == "x" else (np.array([0.045, 0, 0.045]), np.array([0, 0.12, 0]))
+    assert depth(across) < 0 < depth(along)
+
+
 @pytest.mark.parametrize("change,message", [
     ({"shape": "sphere"}, "shape must be one of"), ({"size_mm": [28]}, "size_mm must be 2 numbers above 0"),
     ({"size_mm": [28, 0]}, "size_mm must be 2 numbers above 0"), ({"at_mm": [0, 0]}, "at_mm must be three numbers"),

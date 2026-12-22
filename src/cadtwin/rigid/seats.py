@@ -71,6 +71,13 @@ def _solid(row: dict, at_mm, rotation: np.ndarray, where: str, room: float | Non
         raise ValueError(f"{where}: size_mm must be {count} numbers above 0")
     if not _numbers(at_mm, 3):
         raise ValueError(f"{where}: at_mm must be three numbers")
+    if row.get("round"):  # a box that is round about its lying axis: a cylinder that starts at the middle of one of its ends
+        k = "xy".index(row["round"])
+        length, across = row["size_mm"][k], row["size_mm"][2]
+        turn = np.array([[0, 0, 1], [1, 0, 0], [0, 1, 0]] if k == 0 else [[0, 1, 0], [0, 0, 1], [1, 0, 0]], float)
+        start = np.asarray(at_mm, float) + [-length / 2 if k == 0 else 0, -length / 2 if k == 1 else 0, across / 2]
+        row = {**{n: v for n, v in row.items() if n != "round"}, "shape": "cylinder", "size_mm": [across, length]}
+        at_mm, rotation, count = (turn.T @ start).tolist(), rotation @ turn, 2
     size, at = np.asarray(row["size_mm"], float) / 1000, np.asarray(at_mm, float) / 1000
     height = size[-1]
 

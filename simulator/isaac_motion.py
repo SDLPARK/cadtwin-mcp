@@ -491,6 +491,10 @@ def at_rest(poses, frames_per_s, idle=IDLE):
 def off(P, goal, kind=None):
     P, goal = np.asarray(P, float), np.asarray(goal, float)
     R, turn = goal[:3, :3].T @ P[:3, :3], None
+    if kind and kind.get("round"):  # turned about its own axis it lies as before
+        k, up = "xy".index(kind["round"]), np.array([0, 0, kind["size_m"][2] / 2])
+        far = (P[:3, 3] + P[:3, :3] @ up) - (goal[:3, 3] + goal[:3, :3] @ up)
+        return float(np.linalg.norm(far)) * 1000, math.degrees(math.acos(min(abs(float(R[k, k])), 1.0))), None
     if kind and kind.get("shape") != "cylinder":
         s = kind.get("size_m") or [0.0, 1.0]
         whole = 90.0 if abs(s[0] - s[1]) < 1e-9 else 180.0
@@ -1624,10 +1628,10 @@ def isaac():
             prb.CreateMaxDepenetrationVelocityAttr(float(gp["max_depenetration_m_s"]))
             return prb
 
-        def shape(path, kind, size, centre, rgb, turn_deg=0.0):
+        def shape(path, kind, size, centre, rgb, turn_deg=0.0, axis="Z"):
             if kind == "cylinder":
                 g = UsdGeom.Cylinder.Define(stage, path)
-                g.CreateAxisAttr("Z")
+                g.CreateAxisAttr(axis)
                 g.CreateRadiusAttr(size[0] / 2)
                 g.CreateHeightAttr(size[1])
                 UsdGeom.Xformable(g).AddTranslateOp().Set(Gf.Vec3d(*centre))
@@ -1663,6 +1667,8 @@ def isaac():
                     a = 2 * math.pi * j / n_wall
                     shape(f"{path}/wall{j}", "wall", (wall, chord, s[-1] - floor), (rim * math.cos(a), rim * math.sin(a), floor + (s[-1] - floor) / 2),
                           (0.85, 0.55, 0.2), turn_deg=math.degrees(a))
+            elif it.get("round"):
+                shape(f"{path}/shape", "cylinder", (s[2], s["xy".index(it["round"])]), (0.0, 0.0, s[2] / 2), (0.85, 0.55, 0.2), axis=it["round"].upper())
             else:
                 shape(f"{path}/shape", it["shape"], s, (0.0, 0.0, s[-1] / 2), (0.85, 0.55, 0.2))
             bodies[f"item:{it['id']}"] = path

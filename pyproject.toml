@@ -62,3 +62,6 @@ src = [".", "src", "eval"]
 [tool.ruff.lint]
 select = ["E4", "E501", "E7", "E9", "F", "B", "I"]
 
+
+[tool.uv]
+link-mode = "copy"  # files linked from the cache keep its permissions, and the sandbox of Codex may not read them
