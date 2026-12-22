@@ -38,3 +38,13 @@ def test_an_arm_link_that_flies_off_is_seen_while_the_run_goes():
     assert set(got) == {"arm:link4", "arm:link6"}
     assert abs(got["arm:link4"] - 9.6) < 1e-9 and got["arm:link6"] is None
     assert M.fast_links(moved, 960 / 2, {"arm:link4", "arm:link6"}) == []
+
+
+def test_a_move_is_judged_before_the_next_one_of_its_joint_begins():
+    tp = np.arange(0, 3.0, 0.05)
+    rec = {"rel": {"u/x": [at(v) for v in np.interp(tp, [0.0, 1.001, 2.0], [0.0, 0.3, 0.6])]}, "moving": [{"urdf": "u", "name": "x", "limit": "model"}],
+           "joints": {"u/x": {"type": "prismatic", "axis": [1, 0, 0]}}}
+    move = {"urdf": "u", "joint": "x"}
+    entry = {"moves": [{**move, "start_s": 0.0, "seconds": 1.001, "from": 0.0, "to": 0.3},  # the plan rounds the start of the next one down
+                       {**move, "start_s": 1.0, "seconds": 0.999, "from": 0.3, "to": 0.6}]}
+    assert [r["ok"] for r in M.drive_rows(entry, rec, tp, M.joint_table(entry, rec))["moves"]] == [True, True]

@@ -859,7 +859,7 @@ def drive_rows(entry, rec, tp, J):
         if not mine:
             return
         lim = (J.get(k) or {}).get("velocity")
-        went_ = went(k, t0, t1, want)[0] if rel.get(k) else None
+        went_, _, blind = went(k, t0, t1, want) if rel.get(k) else (None, None, None)
         over = went_ is None and test_s and lim and lead.get("limit") == "model" and math.pi / 2 * abs(want) / test_s > SPEED_OVER * lim
         for f in mine:
             exp = f["multiplier"] * (want if went_ is None else went_)
@@ -867,6 +867,8 @@ def drive_rows(entry, rec, tp, J):
             if over:
                 ok, why = None, (f"not judged: the joint test asks its leader for {math.pi / 2 * abs(want) / test_s:.4g} at its peak, the velocity limit of the "
                                  f"leader is {lim:.4g}, and the leader was not recorded: the follower cannot be judged against the travel asked")
+            elif (blind or "").startswith("not judged"):
+                ok, why = None, "not judged: the turns of its leader cannot be counted"
             elif went_ is not None and abs(went_) <= (noise_rad() if turning(k) else NOISE_M):
                 ok, why = None, "not judged: its leader did not move: the coupling was not tested"
             D["mimic"].append({"urdf": f["urdf"], "joint": f["joint"], "leader": f["leader"], "by": f["by"], "start_s": start, "level": level[lead["limit"]],
@@ -884,8 +886,7 @@ def drive_rows(entry, rec, tp, J):
         if no:
             D["moves"].append({**row, "ran": False, "error": None, "reached": False, "ok": False, "why": "not run: " + no})
             continue
-        t1 = min([v["start_s"] + v["seconds"] + MOVE_SETTLE_S, *(x["start_s"] for x in mv if x is not v and f"{x['urdf']}/{x['joint']}" == k
-                                                                   and x["start_s"] >= v["start_s"] + v["seconds"] - 1e-9)])
+        t1 = min([v["start_s"] + v["seconds"] + MOVE_SETTLE_S, *(x["start_s"] for x in mv if f"{x['urdf']}/{x['joint']}" == k and x["start_s"] > v["start_s"])])
         want = v["to"] - v["from"]
         g, ok, why = went(k, v["start_s"], t1, want)
         on = touched(rec, k, J, v["start_s"], t1) if ok is None and why and not why.startswith("not judged") else []
@@ -2193,7 +2194,8 @@ def isaac():
                 home, mim = float(hold["target"]), lim.get("mimic") or hold.get("mimic")
                 if mim:
                     lead, by = joints.get(key(mim["joint"])), "importer"
-                    if not any(str(a).startswith("PhysxMimicJointAPI") for a in prim.GetAppliedSchemas()) and lead is not None:
+                    endless = lead is not None and (lim.get("type") or hold["type"]) == "continuous"  # PhysX couples joints with limits only
+                    if not endless and not any(str(a).startswith("PhysxMimicJointAPI") for a in prim.GetAppliedSchemas()) and lead is not None:
                         tok = [f"rot{str(x.GetAttribute('physics:axis').Get() or 'X')}" for x in (prim, lead)]
                         api, by = PhysxSchema.PhysxMimicJointAPI.Apply(prim, tok[0]), "job"
                         api.CreateReferenceJointRel().SetTargets([lead.GetPath()])
@@ -2204,8 +2206,13 @@ def isaac():
                         if prim.HasAPI(UsdPhysics.DriveAPI, a):
                             UsdPhysics.DriveAPI(prim, a).CreateStiffnessAttr(0.0)
                             UsdPhysics.DriveAPI(prim, a).CreateDampingAttr(0.0)
+                    if endless:
+                        by, own = "drive", UsdPhysics.DriveAPI.Apply(prim, axis)
+                        own.CreateTypeAttr("force")
+                        own.CreateDampingAttr(float(GAINS["angular_damping"]))
+                        own.CreateMaxForceAttr(float(hold.get("effort") or 0) or float(GAINS["max_force"]))
                     maps["followers"].append({"urdf": item["name"], "joint": hold["name"], "leader": mim["joint"], "multiplier": float(mim["multiplier"]),
-                                              "by": by if lead is not None else "no leader found"})
+                                              "by": by if lead is not None else "no leader found", **({"drive": str(prim.GetPath())} if endless else {})})
                     continue
                 real = isinstance(hold.get("effort"), (int, float)) and hold["effort"] > 0
                 typ = lim.get("type") or hold["type"]
@@ -2322,6 +2329,7 @@ def isaac():
         stage = ctx.get_stage()
         settings = carb.settings.get_settings()
         settings.set("/physics/updateToUsd", True)
+        settings.set("/physics/collisionApproximateCylinders", True)  # a true cylinder in a pocket gets contacts as deep as the rim is high
         settings.set("/rtx/post/aa/op", 3)
         from isaacsim.core.experimental.utils import app as app_utils
         from isaacsim.core.simulation_manager import SimulationManager
@@ -2356,7 +2364,12 @@ def isaac():
         attr = {m["path"]: stage.GetPrimAtPath(m["path"]).GetAttribute(f"drive:{m['axis']}:physics:targetPosition") for m in moving}
         rate_attr = {m["path"]: UsdPhysics.DriveAPI(stage.GetPrimAtPath(m["path"]), m["axis"]).CreateTargetVelocityAttr() for _, _, m in waves}
         spin = {m["path"]: UsdPhysics.DriveAPI(stage.GetPrimAtPath(m["path"]), m["axis"]).CreateTargetVelocityAttr()
-                for m in moving if m["type"] == "continuous"}
+                for m in moving}
+        led, told = {}, {}
+        for f in maps["followers"]:
+            if f.get("drive") and (f["urdf"], f["leader"]) in by:
+                led.setdefault(by[(f["urdf"], f["leader"])]["path"], []).append(
+                    (UsdPhysics.DriveAPI(stage.GetPrimAtPath(f["drive"]), "angular").CreateTargetVelocityAttr(), f["multiplier"]))
         base = {m["path"]: m["home"] for m in moving}
         swung = {m["path"] for _, _, m in waves}
         rec = {"t": [], "poses": {n: [] for n in bodies}, "rel": {}}
@@ -2690,8 +2703,11 @@ def isaac():
                     if m["path"] not in swung:
                         attr[m["path"]].Set(q if m["axis"] == "linear" else math.degrees(q))
             for pth, dq in turning.items():
-                if pth not in swung:
-                    spin[pth].Set(math.degrees(dq))
+                if pth not in swung and dq != told.get(pth, 0.0):
+                    told[pth] = dq
+                    spin[pth].Set(dq if spin[pth].GetName().startswith("drive:linear") else math.degrees(dq))
+                    for a_, k_ in led.get(pth, ()):
+                        a_.Set(math.degrees(k_ * dq))
             for pth in swung:
                 m = next(m for _, _, m in waves if m["path"] == pth)
                 q = base[pth] + sum(wave_at(w, t - start) for start, w, mm in waves if mm["path"] == pth)
