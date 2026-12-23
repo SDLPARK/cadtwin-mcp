@@ -39,6 +39,17 @@ ORBIT_ROOM = 1.05
 CARRIER = "__orbit"
 
 
+def driver_of(joint, plan: Plan, index, turn) -> dict | None:
+    """The part that drives a joint (its motor): its name, its box in the frame of the package and the body it is fixed to."""
+    leaves = index.leaves_below(joint.driver) if joint.driver else ()
+    ends = [b[end] for b in (index.occurrences[leaf]["bbox_world_m"] for leaf in leaves) if b for end in ("min", "max")]
+    if not ends:
+        return None
+    ends = np.array(ends) @ np.asarray(turn).T
+    return {"part": index.occurrences[joint.driver]["name"], "body": next((n for n, b in plan.bodies.items() if set(leaves) & set(b.leaves)), None),
+            "box_m": [ends.min(0).tolist(), ends.max(0).tolist()]}
+
+
 def orbit_axes(normal) -> tuple[np.ndarray, np.ndarray]:
     n = np.asarray(normal, float) / np.linalg.norm(normal)
     e = next(v for v in np.eye(3) if abs(float(v @ n)) < 0.9)
@@ -527,7 +538,8 @@ def build_plan(inventory_path: Path, plan: Plan, output_dir: Path, *, inventory:
         joints, carriers = [], []
         for joint in (j for j in plan.joints if j.child in art["bodies"]):
             xyz = links[joint.child]["origin_world"] - links[joint.parent]["origin_world"]
-            shared = {"status": joint.status, "evidence": joint.evidence, "origin": joint.origin, **({"spring": joint.spring} if joint.spring else {})}
+            shared = {"status": joint.status, "evidence": joint.evidence, "origin": joint.origin, **({"spring": joint.spring} if joint.spring else {}),
+                      "driver": driver_of(joint, plan, index, up[:3, :3])}
             if joint.type == "orbit":
                 mid, light = joint.child + CARRIER, max(0.001, 0.01 * links[joint.child]["mass"])
                 links[mid] = {"name": mid, "mass": light, "com": np.zeros(3), "visual": None, "collisions": [],
@@ -630,7 +642,7 @@ def build_plan(inventory_path: Path, plan: Plan, output_dir: Path, *, inventory:
                    "home": values[j["name"]]["home"]["value"] if "home" in values[j["name"]] else j["home"],
                    "actuated": j["actuated"], "status": j["status"], "evidence": j["evidence"],
                    "urdf_type": j["type"], "values": values[j["name"]],
-                   **{k: j[k] for k in ("mimic", "orbit", "spring") if j.get(k)}}
+                   **{k: j[k] for k in ("mimic", "orbit", "spring", "driver") if j.get(k)}}
                   for j in written]
     counts = {
         "leaf_occurrences": len(index.leaves),

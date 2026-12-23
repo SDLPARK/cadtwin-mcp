@@ -71,6 +71,7 @@ class Joint:
     mimic: dict | None = None
     orbit: dict | None = None
     spring: dict | None = None
+    driver: str | None = None
 
 
 @dataclass
@@ -216,7 +217,7 @@ def _joints(plan: Plan, rows: list, unit: float, require_evidence: bool) -> None
         plan.errors += [f"joint {name}: {e}" for e in errors]
         if not errors:
             plan.joints.append(Joint(name, kind, row["parent"], row["child"], origin, axis, limits,
-                                     row.get("home"), status, evidence, row.get("actuated"), mimic, orbit, spring))
+                                     row.get("home"), status, evidence, row.get("actuated"), mimic, orbit, spring, row.get("driver")))
     _followers(plan, names)
     for joint in plan.joints:
         seen, node = {joint.child}, joint.parent
@@ -582,6 +583,8 @@ def resolve_contract(doc: dict, index: Index, step_sha256: str | None = None) ->
     plan.errors += [f"flexible part {part.name}: {body!r} is not a body" for part in plan.flexible
                     for body in part.attached or [] if body is not None and body not in plan.bodies]
     _joints(plan, doc.get("joints"), 1.0, require_evidence=True)
+    plan.errors += [f"joint {j.name}: driver {j.driver!r} is not an occurrence_id of the inventory" for j in plan.joints
+                    if j.driver is not None and j.driver not in index.occurrences]
     _motions(plan, doc.get("motions"))
     _spaces(plan, doc.get("functional_spaces"))
     _splits(plan, index, doc.get("splits"))

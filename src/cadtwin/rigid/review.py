@@ -100,7 +100,7 @@ def _joint(joint: dict, bodies: dict) -> dict:
             "range_basis": "; ".join(e["basis"] for e in ends) or None, "actuated": joint.get("actuated"),
             "status": joint.get("status"),
             "evidence": _evidence(joint.get("evidence")),
-            **{k: joint[k] for k in ("mimic", "orbit") if joint.get(k)}}
+            **{k: joint[k] for k in ("mimic", "orbit", "driver") if joint.get(k)}}
 
 
 def _space_points(space: dict) -> tuple[list, list]:

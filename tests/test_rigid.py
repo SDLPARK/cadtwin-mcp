@@ -386,8 +386,11 @@ def numbers(path: Path) -> np.ndarray:
 
 def test_a_y_up_model_gives_the_same_z_up_package(inventory_path, tmp_path):
     turned = make_inventory(tmp_path / "y_up", up="+Y")
-    build.build_package(inventory_path, good_contract(inventory_path), tmp_path / "z")
-    build.build_package(turned, turned_contract(good_contract(turned), "+Y"), tmp_path / "y")
+    drives = [good_contract(path) for path in (inventory_path, turned)]
+    for doc, path in zip(drives, (inventory_path, turned), strict=True):  # a joint names the part that drives it
+        doc["joints"][0]["driver"] = next(o["occurrence_id"] for o in read_json(path)["occurrences"] if not o["is_assembly"])
+    build.build_package(inventory_path, drives[0], tmp_path / "z")
+    build.build_package(turned, turned_contract(drives[1], "+Y"), tmp_path / "y")
     files = sorted(p.relative_to(tmp_path / "z").as_posix() for p in (tmp_path / "z").rglob("*.*"))
     assert files == sorted(p.relative_to(tmp_path / "y").as_posix() for p in (tmp_path / "y").rglob("*.*"))
     for name in files:
@@ -399,6 +402,10 @@ def test_a_y_up_model_gives_the_same_z_up_package(inventory_path, tmp_path):
         return json.loads(json.dumps(value), parse_float=lambda v: round(float(v), 9))
 
     reports = [read_json(tmp_path / side / "report.json") for side in ("z", "y")]
+    driver = reports[0]["joints"][0]["driver"]
+    assert driver["part"] and driver["body"] in reports[0]["bodies"] and np.subtract(*driver["box_m"][::-1]).min() > 0
+    drives[0]["joints"][0]["driver"] = "nobody"
+    assert "joint lid_hinge: driver 'nobody' is not an occurrence_id of the inventory" in plan_for(drives[0], inventory_path).errors
     assert reports[1]["up_axis"]["axis"] == "+Y" and reports[1]["up_axis"]["rotation"][1] == [0, 0, -1, 0]
     for key in ("counts", "functional_spaces", "bodies", "joints", "pending", "assumptions"):
         assert rounded(reports[0][key]) == rounded(reports[1][key]), key
