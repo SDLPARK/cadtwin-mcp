@@ -361,6 +361,45 @@ def holds(drawn: trimesh.Trimesh | None, solid: Solid) -> bool:
     return bool(len(points)) and float(_inside(points, solid).max()) >= -NEAR_M
 
 
+def _together(a: Solid, b: Solid) -> bool:
+    """Whether two items would be in each other, so they are never at their places at the same time."""
+    if np.any(np.minimum(a.high, b.high) - np.maximum(a.low, b.low) <= TOLERANCE_M):
+        return False
+    if len(a.spec[0]["size_mm"]) == len(b.spec[0]["size_mm"]) == 2 and np.allclose(a.spec[2][:, 2], b.spec[2][:, 2]):
+        off = b.centre - a.centre
+        return bool(np.linalg.norm(off - (off @ a.spec[2][:, 2]) * a.spec[2][:, 2]) < a.half[0] + b.half[0] - TOLERANCE_M)
+    return True
+
+
+def _under(drawn: trimesh.Trimesh, solid: Solid) -> bool:
+    """Whether the drawn shape touches the item from below."""
+    points, _ = _points(drawn, solid.low - NEAR_M, solid.high + NEAR_M)
+    local = (points - solid.centre) @ solid.spec[2]
+    side = solid.half[0] - np.linalg.norm(local[:, :2], axis=1) if len(solid.spec[0]["size_mm"]) == 2 else \
+        (solid.half - np.abs(local[:, :2])).min(axis=1)
+    return bool(np.any((side >= -TOLERANCE_M) & (np.abs(local[:, 2]) <= MARGIN_M)))
+
+
+def away(drawn: dict, joints: list[dict], seats: list[dict]) -> dict[str, set]:
+    """The bodies that are not where they are drawn when a seat is taken: such a body carries an item at another seat, the two items would be in each
+    other, and one of its joints takes it out of the way."""
+    out: dict[str, set] = {}
+    for seat in seats:
+        solid = seat["solids"][0]
+        rivals = [other["solids"][0] for other in seats if other is not seat and _together(solid, other["solids"][0])]
+        for body in {b for joint in joints for b in joint["bodies"]} if rivals else ():
+            shape = drawn.get(body)
+            if shape is None or _under(shape, solid) or not any(_under(shape, rival) for rival in rivals):
+                continue
+            for back in (np.linalg.inv(_matrix(joint, end)) for joint in joints if body in joint["bodies"] for end in joint["ends"] if end):
+                gone = _moved(solid, back)
+                points, _ = _points(shape, gone.low, gone.high)
+                if not len(points) or _inside(points, gone).max() < 0:
+                    out.setdefault(seat["id"], set()).add(body)
+                    break
+    return out
+
+
 def travel(drawn: dict, joints: list[dict], seats: list[dict]) -> dict[str, list]:
     found: dict[str, list] = {}
     held = {seat["id"]: {body for body, shape in drawn.items() if holds(shape, seat["solids"][0])} for seat in seats}
@@ -380,14 +419,14 @@ def travel(drawn: dict, joints: list[dict], seats: list[dict]) -> dict[str, list
 
 
 def check(seats: list[dict], pieces: list[tuple[set, trimesh.Trimesh]], body_of: dict, carved: dict,
-          met: dict | None = None) -> list[dict]:
+          met: dict | None = None, gone: dict | None = None) -> list[dict]:
     rows = []
     for seat in seats:
         depth: dict[str, float] = {}
+        left = (gone or {}).get(seat["id"], set())
         for leaves, mesh in pieces:
             for solid in seat["solids"]:
-                if _near(mesh, solid):
-                    body = body_of[next(iter(leaves))]
+                if (body := body_of[next(iter(leaves))]) not in left and _near(mesh, solid):
                     depth[body] = max(depth.get(body, -math.inf), reach(mesh, solid))
         worst = max(depth, key=depth.get) if depth else None
         reached: dict[tuple, float] = {}
@@ -404,6 +443,7 @@ def check(seats: list[dict], pieces: list[tuple[set, trimesh.Trimesh]], body_of:
                      "touching": sorted(b for b, d in depth.items() if abs(d) <= TOLERANCE_M),
                      "body": worst, "depth_m": None if worst is None else round(depth[worst], 9) + 0.0,
                      "passed": (worst is None or depth[worst] <= TOLERANCE_M) and all(d <= TOLERANCE_M for d in reached.values()),
+                     **({"away": sorted(left)} if left else {}),
                      **({"met": [{"joint": joint, "at": at, "body": body, "depth_m": round(d, 9) + 0.0}
                                  for (joint, at, body), d in sorted(reached.items())]} if reached else {})})
     return rows

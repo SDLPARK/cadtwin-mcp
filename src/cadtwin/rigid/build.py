@@ -326,7 +326,7 @@ def build_plan(inventory_path: Path, plan: Plan, output_dir: Path, *, inventory:
                  if (mesh := cache.part(part_of(leaf)).mesh) is not None]
         return trimesh.util.concatenate(found) if found else None
 
-    touches = {}
+    touches, gone = {}, {}
     if seated:
         progress("seats: where the joints bring a body to an item")
         below: dict[str, list] = {}
@@ -346,7 +346,10 @@ def build_plan(inventory_path: Path, plan: Plan, output_dir: Path, *, inventory:
             if min(reached) < max(reached):
                 sliding.append({"name": joint.name, "type": joint.type, "axis": joint.axis, "origin": joint.origin,
                                 "ends": (min(reached), max(reached)), "bodies": moved_by(joint.child)})
-        touches = seating.travel({name: shape(name) for name in plan.bodies}, sliding, seated) if sliding else {}
+        if sliding:
+            shapes_drawn = {name: shape(name) for name in plan.bodies}
+            gone = seating.away(shapes_drawn, sliding, seated)
+            touches = seating.travel(shapes_drawn, sliding, seated)
 
     if any(method_of(body) == "convex_decomposition" for body in plan.bodies.values()):
         progress("meshing parts for convex decomposition")
@@ -417,7 +420,7 @@ def build_plan(inventory_path: Path, plan: Plan, output_dir: Path, *, inventory:
         if seated and visual is not None:
             drawn = visual.copy()
             drawn.apply_translation(origin)
-        pieces, cut = seating.carve(pieces, seated, drawn)
+        pieces, cut = seating.carve(pieces, [seat for seat in seated if body.name not in gone.get(seat["id"], ())], drawn)
         for key, row in cut.items():
             carved.setdefault(key, []).append({"body": body.name, **row})
         for met in touches.get(body.name, ()):
@@ -506,7 +509,7 @@ def build_plan(inventory_path: Path, plan: Plan, output_dir: Path, *, inventory:
         assumptions += [f"flexible part {r['name']} stays rigid in body {r['body']}: {r['reason']}" for r in plan.kept_rigid]
     progress("functional_space_checks")
     space_results = spaces.check_all(plan.spaces, pieces_all)
-    seat_results = seating.check(seated, pieces_all, plan.leaf_body(), carved, touches)
+    seat_results = seating.check(seated, pieces_all, plan.leaf_body(), carved, touches, gone)
     cut = [row for rows in carved.values() for row in rows if "joint" not in row]
     if cut:
         assumptions.append(

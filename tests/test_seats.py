@@ -121,6 +121,20 @@ def test_a_jaw_keeps_its_face_and_closes_on_the_item():
     assert sum(mesh.volume for _, mesh in cut) > 0.9 * arc.volume
 
 
+def test_a_landing_that_moves_away_is_kept_for_the_item_that_stands_on_it():
+    rows = [{"id": key, "item": "slide", "shape": "box", "size_mm": [1, 25, 75], "at_mm": [0, 0, z]} for key, z in (("top", 70), ("low", 0))]
+    found = seats.resolve(rows, np.eye(3))
+    ramp = collision.hull(np.array([[x, y, z] for x, z in ((0.45, 60), (0.45, 69.96), (1.7, 70.96), (1.7, 60)) for y in (-12.5, 12.5)]) / 1000)
+    slide = {"name": "shutter", "type": "prismatic", "axis": [1.0, 0.0, 0.0], "origin": None, "ends": (0.0, 0.09), "bodies": ["cover"]}
+    assert seats.away({"cover": ramp}, [slide], found) == {"low": {"cover"}}
+    assert seats.away({"cover": ramp}, [{**slide, "ends": (0.0, 0.00001)}], found) == {} == seats.away({"cover": ramp}, [slide], found[:1])
+    cut, _ = seats.carve([({"r"}, ramp)], found[:1])
+    kept = seats.check(found, cut, {"r": "cover"}, {}, {}, {"low": {"cover"}})
+    assert kept[0]["touching"] == ["cover"] and kept[1]["away"] == ["cover"] and all(row["passed"] for row in kept)
+    lost, _ = seats.carve([({"r"}, ramp)], found)
+    assert seats.check(found, lost, {"r": "cover"}, {})[0]["touching"] == []
+
+
 def test_a_part_in_the_place_of_the_item_stays_and_fails():
     found, _ = tube()
     part = collision.box(AT + [-0.005, -0.005, 0.01], AT + [0.005, 0.005, 0.02])
