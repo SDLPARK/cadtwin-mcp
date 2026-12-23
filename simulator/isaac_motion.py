@@ -1,5 +1,6 @@
 import argparse
 import hashlib
+import itertools
 import json
 import math
 import os
@@ -273,6 +274,22 @@ def fine_hull(prim, UsdGeom, Gf):
         if at.Get():
             at.Set(type(at.Get()).FromNumpy((np.asarray(at.Get(), dtype=float) / HULL_UNIT).astype(np.float32)))
     UsdGeom.Xformable(prim).AddScaleOp(opSuffix="hull").Set(Gf.Vec3f(HULL_UNIT))
+
+
+def sheet_hull(size):
+    """The corners (m) and faces of a sheet thinner than the contact offset, its edges broken by a tenth of its
+    thickness as those of a cut sheet are: with sharp
+    edges PhysX now and then pushes it out of the wrong side of what an edge touches. None for a thicker box."""
+    if min(size) >= REAL["contact_offset_m"]:
+        return None
+    half, cut = np.asarray(size, float) / 2, min(size) / 10
+    V, faces = np.array([np.array(sign) * (half - cut * (1 - np.eye(3)[k])) for sign in itertools.product((-1, 1), repeat=3) for k in range(3)]), []
+    for n in np.array([n for n in itertools.product((-1, 0, 1), repeat=3) if any(n)], float):
+        on = np.flatnonzero(V @ n > (V @ n).max() - cut / 100)
+        u = np.cross(n, np.eye(3)[np.argmin(np.abs(n))])
+        off = V[on] - V[on].mean(axis=0)
+        faces.append(on[np.argsort(np.arctan2(off @ np.cross(n, u) / np.linalg.norm(n), off @ u))].tolist())
+    return V, faces
 
 
 def shifted(a, b):
@@ -1737,6 +1754,17 @@ def isaac():
                 g.CreateRadiusAttr(size[0] / 2)
                 g.CreateHeightAttr(size[1])
                 UsdGeom.Xformable(g).AddTranslateOp().Set(Gf.Vec3d(*centre))
+            elif kind == "box" and sheet_hull(size) is not None:
+                V, F = sheet_hull(size)
+                g = UsdGeom.Mesh.Define(stage, path)
+                g.CreatePointsAttr([Gf.Vec3f(*map(float, v)) for v in V / HULL_UNIT])
+                g.CreateFaceVertexCountsAttr([len(f) for f in F])
+                g.CreateFaceVertexIndicesAttr([i for f in F for i in f])
+                g.CreateSubdivisionSchemeAttr(UsdGeom.Tokens.none)
+                UsdPhysics.MeshCollisionAPI.Apply(g.GetPrim()).CreateApproximationAttr(UsdPhysics.Tokens.convexHull)
+                x = UsdGeom.Xformable(g)
+                x.AddTranslateOp().Set(Gf.Vec3d(*centre))
+                x.AddScaleOp().Set(Gf.Vec3f(HULL_UNIT))
             else:
                 g = UsdGeom.Cube.Define(stage, path)
                 g.CreateSizeAttr(1.0)

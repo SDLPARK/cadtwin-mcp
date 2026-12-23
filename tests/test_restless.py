@@ -2,6 +2,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import trimesh
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "simulator"))
 import isaac_motion as M  # noqa: E402
@@ -99,3 +100,11 @@ def test_two_bodies_that_cannot_move_are_listed_and_not_judged():
     got = M.collision_rows({}, {"contacts": {"pairs": pairs, "still": ["M02/base", "arm:link_base"]}})
     assert got["fixed"] == [{"a": "M02/base", "b": "arm:link_base", "penetration_mm": 18.6}]
     assert [(r["a"], r["b"]) for r in got["rows"]] == [("M02/base", "arm:link3")]
+
+
+def test_a_thin_sheet_has_broken_edges_and_a_thick_box_does_not():
+    V, faces = M.sheet_hull([0.001, 0.025, 0.075])
+    assert M.sheet_hull([0.05, 0.04, 0.01]) is None and len(V) == 24 and sorted(len(f) for f in faces) == [3] * 8 + [4] * 18
+    assert np.allclose(np.ptp(V, axis=0), [0.001, 0.025, 0.075])
+    mesh = trimesh.Trimesh(V, [[f[0], f[k], f[k + 1]] for f in faces for k in range(1, len(f) - 1)])
+    assert mesh.is_watertight and mesh.is_winding_consistent and 0.98 * 1.875e-6 < mesh.volume < 1.875e-6
