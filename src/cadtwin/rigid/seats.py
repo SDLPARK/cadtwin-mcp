@@ -101,7 +101,7 @@ def _solid(row: dict, at_mm, rotation: np.ndarray, where: str, room: float | Non
                         for v, sign in ((ahead - ring, [1, -1]), (ring, [1, -1]), (ahead, [-1, 1])))
     fans = np.stack([planes(out, np.einsum("ij,ij->i", out, ring)), planes(first, 0.0), planes(last, 0.0)], axis=1)
     ends = np.array([[*-rotation[:, 2], -at[2]], [*rotation[:, 2], at[2] + height + MARGIN_M]])
-    faces, wide = (np.vstack([side, ends - [[0, 0, 0, 0], [0, 0, 0, MARGIN_M]]]) for side in (faces, wide))
+    faces, wide = (np.vstack([side, ends - [[0, 0, 0, low], [0, 0, 0, MARGIN_M]]]) for side, low in ((faces, 0), (wide, MARGIN_M)))  # as in `room`
     box = np.array(collision.corners(at - [*half, 0.0], at + [*half, height])) @ rotation.T
     return Solid(row.get("item"), rotation @ at, faces[:, :3], faces[:, 3], box.min(0), box.max(0), ends, fans,
                  (row, at_mm, rotation, where), half, float(height), margin, None if room is None else wide)

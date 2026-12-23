@@ -419,3 +419,13 @@ def test_the_cut_goes_out_to_the_room_the_drawn_shape_leaves():
     assert seats.room(collision.box(AT + [0.1, 0.1, 0.0], AT + [0.2, 0.2, 0.05]), item) is None
     through = collision.box(AT - [0.002, 0.002, -0.01], AT + [0.002, 0.002, 0.02])
     assert seats.room(through, item) is None
+
+
+def test_a_ramp_that_starts_at_the_edge_of_the_item_is_not_cut():
+    found = seats.resolve([{"id": "S1", "item": "slide", "shape": "box", "size_mm": [1, 25, 75], "at_mm": [0, 0, 0]}], np.eye(3))
+    ramps = [collision.hull(np.array([[sign * x, y, z] for x, z in ((0.45, -4), (0.45, -0.04), (1.7, 0.96), (1.7, -4)) for y in (-12.5, 12.5)]) / 1000)
+             for sign in (1, -1)]
+    leaves = [collision.box(np.array([x, -12.5, 0.8]) / 1000, np.array([x + 2, 12.5, 23]) / 1000) for x in (0.75, -2.75)]
+    pieces = [({"rack"}, mesh) for mesh in (*ramps, *leaves)]
+    cut, record = seats.carve(pieces, found, trimesh.util.concatenate([*ramps, *leaves]))
+    assert record == {} and [mesh for _, mesh in cut] == [mesh for _, mesh in pieces]
