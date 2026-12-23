@@ -88,3 +88,14 @@ def test_the_turns_of_a_spin_faster_than_half_a_turn_per_sample_are_counted():
     assert judged(-1)["why"].startswith("it went the wrong way")
     assert judged(0)["why"].startswith("it did not move")
     assert judged(1, 0.01)["why"].startswith("not judged")
+
+
+def test_two_bodies_that_cannot_move_are_listed_and_not_judged():
+    def j(kind, parent, child):
+        return {"type": kind, "parent": parent, "child": child}
+    assert M.still_links({"a": j("fixed", "base", "plate"), "b": j("continuous", "plate", "fan"), "c": j("fixed", "fan", "cap")}) == {"base", "plate"}
+    pair = {"min_sep": -0.0186, "min_sep_t": 0.0, "first": 0.0, "last": 0.0, "max_force_n": 0.0, "steps": 1, "rest": True, "rest_min_sep": -0.0186}
+    pairs = [{**pair, "a": "M02/base", "b": "arm:link_base"}, {**pair, "a": "M02/base", "b": "arm:link3"}]
+    got = M.collision_rows({}, {"contacts": {"pairs": pairs, "still": ["M02/base", "arm:link_base"]}})
+    assert got["fixed"] == [{"a": "M02/base", "b": "arm:link_base", "penetration_mm": 18.6}]
+    assert [(r["a"], r["b"]) for r in got["rows"]] == [("M02/base", "arm:link3")]
