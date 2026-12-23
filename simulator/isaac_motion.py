@@ -2194,6 +2194,13 @@ def isaac():
             joints = {key(n): jp[i] for n, i in at.items()}
             maps["links"].update({(item["name"], key(p.GetName())): str(p.GetPath()) for p in Usd.PrimRange(root) if p.HasAPI(UsdPhysics.RigidBodyAPI)})
             maps["joints"].update({(item["name"], n): {**v, "urdf": item["name"]} for n, v in lims.items()})
+            one = [x for x in (maps["links"].get((item["name"], key(n))) for n in item.get("one_body") or []) if x]
+            for i_, pa_ in enumerate(one[:-1]):  # links of one maker's model, fixed to each other: they cannot run into each other
+                rel_ = UsdPhysics.FilteredPairsAPI.Apply(stage.GetPrimAtPath(pa_)).CreateFilteredPairsRel()
+                for pb_ in one[i_ + 1:]:
+                    rel_.AddTarget(Sdf.Path(pb_))
+            if one:
+                maps.setdefault("one_body", {})[item["name"]] = len(one)
             for a_, b_ in apart_links(lims):
                 pa_, pb_ = (maps["links"].get((item["name"], key(c_))) for c_ in (a_, b_))
                 if pa_ and pb_ and pa_ != pb_:
@@ -2864,6 +2871,8 @@ def isaac():
             res["apart"] = maps["apart"]
         if maps.get("tool_ghosts"):
             res["tool_ghosts"] = maps["tool_ghosts"]
+        if maps.get("one_body"):
+            res["one_body"] = maps["one_body"]
         if maps.get("mimic_apart"):
             res["mimic_apart"] = maps["mimic_apart"]
         res.update(status="physics_done", bodies=bodies, moving=moving, view=view, steps=stepped, steps_planned=n, plan=plan_out, hz=hz,
