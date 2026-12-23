@@ -209,6 +209,13 @@ def hold_label(entry, h):
     return "arm:" + arm_tag(entry, next((a for a in arms_of(entry) if a.get("name") == h.get("arm")), None)) + h["link"]
 
 
+def cup_wall(size, hollow, n=32):
+    """The wall of a cup as n boxes round it, their outer edges on its circle: (size, centre, turn in degrees)."""
+    r, wall, floor = size[0] / 2, hollow["wall_mm"] / 1000, hollow["floor_mm"] / 1000
+    mid, chord, high = r * math.cos(math.pi / n) - wall / 2, 2 * r * math.sin(math.pi / n), size[-1] - floor
+    return [((wall, chord, high), (mid * math.cos(a), mid * math.sin(a), floor + high / 2), math.degrees(a)) for a in (2 * math.pi * j / n for j in range(n))]
+
+
 def pad_stiffness(gp, mass_kg, beside_m=0.0):
     """Each pad presses with `weights` times the weight of what it takes, `max_force_n` at least, and with more when it takes it beside its middle."""
     return min(gp["stiffness_n_m"], max(gp["max_force_n"], gp["weights"] * 9.81 * (mass_kg or 0.0) * (1 + beside_m / (gp["pad_size_m"][2] / 2))) / gp["stall_m"])
@@ -1664,13 +1671,10 @@ def isaac():
             rb.CreateVelocityAttr(Gf.Vec3f(0, 0, 0))
             rb.CreateAngularVelocityAttr(Gf.Vec3f(0, 0, 0))
             if it.get("hollow") and it["shape"] == "cylinder":
-                wall, floor, n_wall = it["hollow"]["wall_mm"] / 1000, it["hollow"]["floor_mm"] / 1000, 16
+                floor = it["hollow"]["floor_mm"] / 1000
                 shape(f"{path}/floor", "cylinder", (s[0], floor), (0.0, 0.0, floor / 2), (0.85, 0.55, 0.2))
-                rim, chord = s[0] / 2 - wall / 2, 2 * (s[0] / 2) * math.tan(math.pi / n_wall) * 1.02
-                for j in range(n_wall):
-                    a = 2 * math.pi * j / n_wall
-                    shape(f"{path}/wall{j}", "wall", (wall, chord, s[-1] - floor), (rim * math.cos(a), rim * math.sin(a), floor + (s[-1] - floor) / 2),
-                          (0.85, 0.55, 0.2), turn_deg=math.degrees(a))
+                for j, (size, centre, turn) in enumerate(cup_wall(s, it["hollow"])):
+                    shape(f"{path}/wall{j}", "wall", size, centre, (0.85, 0.55, 0.2), turn_deg=turn)
             elif it.get("round"):
                 shape(f"{path}/shape", "cylinder", (s[2], s["xy".index(it["round"])]), (0.0, 0.0, s[2] / 2), (0.85, 0.55, 0.2), axis=it["round"].upper())
             else:

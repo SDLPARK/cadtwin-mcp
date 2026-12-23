@@ -61,3 +61,11 @@ def test_a_slip_counts_from_where_the_hand_leaves_its_place():
     closing, carried = held(1.2), held(2.3)
     assert (closing["slip_mm"], closing["centred_mm"], closing["result"]) == (0.0, 2.0, "carried")
     assert (carried["slip_mm"], carried["centred_mm"], carried["result"]) == (2.0, 0.0, "slipped")
+
+
+def test_the_wall_of_a_cup_stays_on_its_circle_and_leaves_its_bore_free():
+    for (wall, chord, high), (x, y, z), turn in M.cup_wall([0.046, 0.075], {"wall_mm": 2.5, "floor_mm": 4}):
+        r = np.hypot(x, y)
+        assert abs(np.hypot(r + wall / 2, chord / 2) - 0.023) < 1e-9 and r - wall / 2 > 0.0203
+        assert abs(z - high / 2 - 0.004) < 1e-9 and abs(z + high / 2 - 0.075) < 1e-9
+        assert abs(np.cos(np.radians(turn)) * r - x) < 1e-9
