@@ -63,7 +63,7 @@ REPORT = {"schema": "motion_isaac.v1", "job": JOB.get("name"), "of": JOB.get("of
                        **({} if args.no_video else {"video": video_plan(0, args.fps, JOB.get("video"))[3]}),
                        "contacts": {"every": contacts_every(JOB.get("contacts"))}}}
 KEEP = ("row", "operation", "module", "turn_of")
-REST, SEG, END_REST, GROUP = 1.0, 3.6, 0.5, 6
+REST, SEG, END_REST = 1.0, 3.6, 0.5
 GAINS = JOB["drive_hold_gains"] if args.job else None
 PASSIVE = {"angular_stiffness": 0.005, "angular_damping": 0.0001, "angular_max_force": 5.0,
            "linear_stiffness": 200.0, "linear_damping": 20.0, "linear_max_force": 50.0}
@@ -283,9 +283,9 @@ def in_hand(windows, item, t):
     return any(a <= t <= b for a, b in windows.get(item) or ())
 
 
-def plan_place(put_at, item, t0):
-    put = [x for x in put_at if x["item"] == item and x["t"] <= t0 + 1e-6]
-    return np.asarray(put[-1]["pose"], float) if put else None
+def under_plan(row):
+    """Where the plan has the item that carries this one, when this one goes on it."""
+    return np.asarray(row["at"], float) @ np.linalg.inv(np.asarray(row["rel"], float)) if row.get("at") and row.get("rel") else None
 
 
 def touch_reach(*kinds):
@@ -293,7 +293,7 @@ def touch_reach(*kinds):
     return float(sum(np.linalg.norm(x) for x in s)) if all(x.size for x in s) else None
 
 
-def attach_gap(to, row, was, T, put_at, reach=None):
+def attach_gap(to, row, was, T, reach=None):
     at = (row or {}).get("at")
     if at is None:
         return None
@@ -302,7 +302,7 @@ def attach_gap(to, row, was, T, put_at, reach=None):
         d = float(np.linalg.norm(was[:3, 3] - at[:3, 3]))
         said = "where the plan has the cup take it" if to.get("arm") else f"where the plan has {to['urdf']}/{to.get('link')} take it"
     elif to.get("item") and T is not None:
-        P = plan_place(put_at, to["item"], row["t0"])
+        P = under_plan(row)
         if P is None:
             d = float(np.linalg.norm(was[:3, 3] - T[:3, 3]))
             return (round(d * 1000, 2), f"{to['item']}, too far to touch it") if reach is not None and d > reach + REAL["attach_m"] else None
@@ -456,10 +456,10 @@ def run_end(entry, arms):
 IDLE = {"min_s": 5.0, "before_s": 0.5, "after_s": 2.0, "rest_m_s": 0.002, "lever_m": 0.1}
 
 
-def quiet_spans(entry, arms=(), t_end=None, rest=REST, idle=IDLE):
+def quiet_spans(entry, arms=(), t_end=None, rest=REST, idle=IDLE, plan=()):
     def num(v):
         return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
-    busy = [(0.0, rest)]
+    busy = [(0.0, rest), *((start, start + SEG) for start, _ in plan)]
     for xs in entry.values():
         for x in xs if isinstance(xs, list) else ():
             if not isinstance(x, dict):
@@ -536,7 +536,8 @@ def set_down(t, poses, x, later, attach=(), kind=None):
 
 
 def schedule(moving):
-    groups = [[m] for m in moving] if len(moving) <= 8 else [moving[i:i + GROUP] for i in range(0, len(moving), GROUP)]
+    """The test of the joints that no other entry of the job moves: one by one, as two that go at once can meet where the device never brings them."""
+    groups = [[m] for m in moving if not m.get("played")]
     return [(REST + k * SEG, g) for k, g in enumerate(groups)], REST + len(groups) * SEG + END_REST
 
 
@@ -2254,7 +2255,8 @@ def isaac():
                     PhysxSchema.JointStateAPI.Apply(prim, axis).CreatePositionAttr(home if axis == "linear" else math.degrees(home))
                 if typ == "continuous" or (lim.get("lower") is not None and lim["upper"] - lim["lower"] > 1e-6):
                     moving.append({"name": hold["name"], "urdf": item["name"], "path": str(prim.GetPath()), "axis": axis, "type": typ, "home": home,
-                                   "lower": lim.get("lower"), "upper": lim.get("upper"), "limit": "model" if real else "test"})
+                                   "lower": lim.get("lower"), "upper": lim.get("upper"), "limit": "model" if real else "test",
+                                   **({"played": True} if hold["name"] in (entry.get("played") or []) else {})})
         if maps["passive"]:
             print(f"MOT passive {entry.get('name')}: {len(maps['passive'])} joints without an actuator are not held, they yield and return "
                   f"({', '.join(maps['passive'][:4])}{' ..' if len(maps['passive']) > 4 else ''}); drive {PASSIVE}", flush=True)
@@ -2409,7 +2411,6 @@ def isaac():
         ipath = {i: bodies[f"item:{i}"] for i in items if f"item:{i}" in bodies}
         iops = {i: tuple(UsdGeom.Xformable(stage.GetPrimAtPath(pth)).GetOrderedXformOps()[:2]) for i, pth in ipath.items()}
         goes, rel, fixed_log, missed = dict.fromkeys(ipath), {}, [], set()
-        put_at = sorted(entry.get("expect") or [], key=lambda x: x["t"])
 
         def place(i, M, still=False):
             move, turn = iops[i]
@@ -2503,7 +2504,7 @@ def isaac():
                         to = None
                     if to:
                         was = mat(px.get_rigidbody_transformation(ipath[i]))
-                        far = attach_gap(to, row_, was, T, put_at, touch_reach(kinds.get(i), kinds.get(to.get("item"))) if to.get("item") else None)
+                        far = attach_gap(to, row_, was, T, touch_reach(kinds.get(i), kinds.get(to.get("item"))) if to.get("item") else None)
                         if far:
                             missed.add((i, row_["t0"]))
                             fixed_log.append({"item": i, "to": to, "t0": round(tp, 3), "t1": None, "result": "missed", "at": row_.get("at"), "pose": was.round(6).tolist(),
@@ -2516,7 +2517,7 @@ def isaac():
                             gr = grip_of(grips, to)
                             held, drawn = cup_pull(was, np.asarray(row_["at"], float), arm_at(gr["A"], tp, gr["g"], base_now(gr))["tcp"][:3, 2])
                         elif to.get("item") and row_.get("at") is not None:
-                            under = plan_place(put_at, to["item"], row_["t0"])
+                            under = under_plan(row_)
                             if under is not None:
                                 held, raised = stack_rest(was, T, np.asarray(row_["at"], float), under)
                         rel[i] = np.linalg.inv(T) @ held
@@ -2568,7 +2569,7 @@ def isaac():
         every = max(1, hz // args.fps)
         n = int(round(t_end * hz))
         stepped = 0
-        quiet = np.asarray([] if args.no_skip_idle or JOB.get("skip_idle") is False else quiet_spans(entry, [g["A"] for g in grips], t_end), float).reshape(-1, 2)
+        quiet = np.asarray([] if args.no_skip_idle or JOB.get("skip_idle") is False else quiet_spans(entry, [g["A"] for g in grips], t_end, plan=plan), float).reshape(-1, 2)
         skipped, unrested = [], {}
 
         def idle_to(k):

@@ -21,14 +21,20 @@ def row():
 
 
 def test_item_far_from_a_carrier_without_a_planned_place_is_not_taken():
-    far = M.attach_gap({"item": "V", "locked": True}, row(), at(0.9, 0.3, 0.0), at(0.0, 0.0, 0.0), [], M.touch_reach(CAP, VIAL))
+    far = M.attach_gap({"item": "V", "locked": True}, row(), at(0.9, 0.3, 0.0), at(0.0, 0.0, 0.0), M.touch_reach(CAP, VIAL))
     assert far is not None and far[0] > 900 and "too far to touch" in far[1]
 
 
 def test_item_on_its_carrier_is_taken():
-    assert M.attach_gap({"item": "V", "locked": True}, row(), at(0.001, 0.0, 0.036), at(0.0, 0.0, 0.0), [], M.touch_reach(CAP, VIAL)) is None
+    assert M.attach_gap({"item": "V", "locked": True}, row(), at(0.001, 0.0, 0.036), at(0.0, 0.0, 0.0), M.touch_reach(CAP, VIAL)) is None
 
 
 def test_without_sizes_nothing_changes():
     assert M.touch_reach(CAP, {"id": "X"}) is None
-    assert M.attach_gap({"item": "V"}, row(), at(0.9, 0.3, 0.0), at(0.0, 0.0, 0.0), [], None) is None
+    assert M.attach_gap({"item": "V"}, row(), at(0.9, 0.3, 0.0), at(0.0, 0.0, 0.0), None) is None
+
+
+def test_the_plan_of_an_item_on_another_follows_what_carries_the_other():
+    there = {**row(), "at": at(0.11, 0.0, 0.036).tolist(), "rel": at(0.0, 0.0, 0.036).tolist()}
+    assert M.attach_gap({"item": "V"}, there, at(0.11, 0.0, 0.037), at(0.11, 0.0, 0.0), None) is None
+    assert M.attach_gap({"item": "V"}, there, at(0.11, 0.0, 0.037), at(0.0, 0.0, 0.0), None)[0] == 110.0
