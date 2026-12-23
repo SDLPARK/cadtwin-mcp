@@ -262,7 +262,17 @@ def until_gripped(attach, holds):
             and any(h["item"] == x["item"] and abs(h["t0"] - x["t1"]) < 0.02 for h in holds) else x for x in attach]
 
 
+HULL_UNIT = 0.001  # m: PhysX drops the points of a hull that are nearer to it than 0.0007 of the unit of its mesh (planeTolerance)
 CREEP = {"speed_m_s": 0.001, "back_m": 2e-5, "arm_m": 0.05}
+
+
+def fine_hull(prim, UsdGeom, Gf):
+    """Writes the points of a collision mesh in millimetres under a scale of 0.001, so its hull is made to 0.0007 mm."""
+    mesh = UsdGeom.Mesh(prim)
+    for at in (mesh.GetPointsAttr(), mesh.GetExtentAttr()):
+        if at.Get():
+            at.Set(type(at.Get()).FromNumpy((np.asarray(at.Get(), dtype=float) / HULL_UNIT).astype(np.float32)))
+    UsdGeom.Xformable(prim).AddScaleOp(opSuffix="hull").Set(Gf.Vec3f(HULL_UNIT))
 
 
 def shifted(a, b):
@@ -2172,7 +2182,7 @@ def isaac():
         return out
 
     def realism(stage, arm=None, loose=()):
-        n = {"bodies": 0, "colliders": 0, "articulations": 0, "opened_instances": 0}
+        n = {"bodies": 0, "colliders": 0, "articulations": 0, "opened_instances": 0, "fine_hulls": 0}
         for _ in range(4):
             inst = [q for q in Usd.PrimRange(stage.GetPrimAtPath("/World")) if q.IsInstance()]
             for q in inst:
@@ -2197,6 +2207,9 @@ def isaac():
                 pc = PhysxSchema.PhysxCollisionAPI.Apply(p)
                 pc.CreateContactOffsetAttr(REAL["contact_offset_m"])
                 pc.CreateRestOffsetAttr(REAL["rest_offset_m"])
+                if p.IsA(UsdGeom.Mesh) and UsdPhysics.MeshCollisionAPI(p).GetApproximationAttr().Get() == UsdPhysics.Tokens.convexHull:
+                    fine_hull(p, UsdGeom, Gf)
+                    n["fine_hulls"] += 1
             if p.HasAPI(UsdPhysics.ArticulationRootAPI):
                 n["articulations"] += 1
                 if not (arm and path.startswith(arm)):
