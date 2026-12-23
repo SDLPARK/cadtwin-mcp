@@ -567,6 +567,70 @@ def target(j, t, start):
     return dn + (h - dn) * smooth((s - 2.8) / 0.8)
 
 
+def framing(lo, hi, aspect, wide=0.6):
+    """Where the camera stands and what it looks at, so that the whole box is in the picture with some room round it. `wide`: half the picture at 1 m."""
+    out = np.array([0.60, -0.84, 0.50]) / np.linalg.norm([0.60, -0.84, 0.50])
+    side = np.cross([0.0, 0.0, 1.0], out) / np.linalg.norm(out[:2])
+    P = np.array([[i, j, k] for i in (-0.5, 0.5) for j in (-0.5, 0.5) for k in (-0.5, 0.5)]) * (hi - lo)
+    half = np.maximum(np.abs(P @ side), np.abs(P @ np.cross(out, side)) * aspect)
+    c = (lo + hi) / 2
+    return c + out * float((half / (0.85 * wide) + P @ out).max()), c
+
+
+def mesh_pieces(V, F):
+    """The faces of a mesh, by the connected pieces they make."""
+    E = np.unique(np.round(V, 5), axis=0, return_inverse=True)[1].reshape(-1)[F]
+    up, a, b = np.arange(E.max() + 1), E[:, [0, 0]].ravel(), E[:, 1:].ravel()
+    while (up[a] != up[b]).any():
+        low = np.minimum(up[a], up[b])
+        np.minimum.at(up, up[a], low)
+        np.minimum.at(up, up[b], low)
+        while (up != up[up]).any():
+            up = up[up]
+    return alike(up[E[:, 0]])
+
+
+def alike(of):
+    """The places of the rows of a list that are the same."""
+    of = np.unique(of, axis=0, return_inverse=True)[1].reshape(-1)
+    order = np.argsort(of, kind="stable")
+    return np.split(order, np.flatnonzero(np.diff(of[order])) + 1)
+
+
+def hidden(T, P, eye):
+    """How many of the points P the triangles T hide from the eye."""
+    n, (u, v) = 0, (T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])
+    for p in P:
+        d, w = eye - p, p - T[:, 0]
+        h, q = np.cross(d, v), np.cross(w, u)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            k = 1 / np.einsum("ij,ij->i", u, h)
+            a, b, s = np.einsum("ij,ij->i", w, h) * k, q @ d * k, np.einsum("ij,ij->i", v, q) * k
+        n += bool(((a >= 0) & (b >= 0) & (a + b <= 1) & (s > 1e-6) & (s < 1)).any())
+    return n
+
+
+def covers(V, F, movers, eye, size):
+    """The faces that are covers: the wide pieces (a panel, a hood; not a beam or a motor) that hide half of something that moves from the camera.
+    Of a piece with panels in it (a housing in one) those panels, else all of it. `movers` are boxes, `size` is that of the whole device."""
+    def face(s):
+        return float(np.prod(np.sort(s)[1:]))
+    wide, out, T = face(size) / 10, np.zeros(len(F), bool), V[F]
+    corners = np.array([[i, j, k] for i in (0.25, 0.75) for j in (0.25, 0.75) for k in (0.25, 0.75)])
+    points = [lo + corners * (hi - lo) for lo, hi in movers if np.linalg.norm(hi - lo) > np.linalg.norm(size) / 10]
+
+    def covering(rows):
+        return face(np.ptp(T[rows].reshape(-1, 3), axis=0)) > wide and any(hidden(T[rows], P, eye) >= 4 for P in points)
+    for piece in mesh_pieces(V, F) if face(np.ptp(V, axis=0)) > wide else ():
+        if covering(piece):
+            n = np.cross(T[piece, 1] - T[piece, 0], T[piece, 2] - T[piece, 0])
+            n /= np.maximum(np.linalg.norm(n, axis=1), 1e-12)[:, None]
+            flat = [piece[k] for k in alike(np.round(np.c_[n * 0.1, np.einsum("ij,ij->i", n, T[piece, 0])], 3))]
+            for rows in [r for r in flat if covering(r)] or [piece]:
+                out[rows] = True
+    return out
+
+
 def prim_name(s):
     return "".join(c if c.isalnum() else "_" for c in s)
 
@@ -2025,6 +2089,57 @@ def isaac():
                 off(x["item"], *urdf_bodies(links.get((x["to"]["urdf"], key(x["to"]["link"]))), bodies))
         return out
 
+    def open_covers(stage, entry, moving, joints, links, eye):
+        """A device with its covers on shows nothing of what moves in it: the covers between that and the camera are not drawn."""
+        at = [{}]  # where the joints are, after each move
+        for v in sorted(entry.get("moves") or [], key=lambda v: v["start_s"]):
+            at.append({**at[-1], (v["urdf"], v["joint"]): v["to"]})
+        at += [{(w["urdf"], w["joint"]): 0.0} for w in entry.get("waves") or []]
+        at = at if len(at) > 1 else [{(m["urdf"], m["name"]): m[k]} for m in moving if not m.get("played") for k in ("lower", "upper")]
+        boxes, places = UsdGeom.BBoxCache(Usd.TimeCode.Default(), [UsdGeom.Tokens.default_]), UsdGeom.XformCache()
+        up, still, movers, out, driven = {}, [], [], {}, {k for x in at for k in x}
+
+        def turned(prim):
+            return np.array(places.GetLocalToWorldTransform(prim))
+
+        def box(prim):
+            r = boxes.ComputeWorldBound(prim).ComputeAlignedRange()
+            return np.array(r.GetMin()), np.array(r.GetMax())
+        for (u, n), v in joints.items():
+            child, mim = links.get((u, key(v["child"]))), v.get("mimic") or {}
+            along = np.asarray(v["axis"], float) @ turned(stage.GetPrimAtPath(child))[:3, :3] if child and v["type"] == "prismatic" else np.zeros(3)
+            up[(u, key(v["child"]))] = (u, key(v["parent"])), (u, mim.get("joint") or n), along * (mim.get("multiplier") or 1.0)
+        for u in sorted({u for u, _ in joints}):
+            top = stage.GetPrimAtPath(f"/World/{u}")
+            for q in Usd.PrimRange(top):
+                if not q.IsA(UsdGeom.Mesh) or q.HasAPI(UsdPhysics.CollisionAPI):
+                    continue
+                body_, by = q, []
+                while body_ != top and not body_.HasAPI(UsdPhysics.RigidBodyAPI):
+                    body_ = body_.GetParent()
+                link = (u, key(body_.GetName()))
+                while link in up:
+                    link, lead, along = up[link]
+                    by += [(lead, along)] if lead in driven else []
+                if by:
+                    movers += [tuple(x + d for x in box(q)) for d in {tuple(np.round(sum(x.get(k, 0.0) * a_ for k, a_ in by), 2)) for x in at}]
+                else:
+                    still.append((q, np.subtract(*box(top)[::-1]), f"{u}/{body_.GetName()}"))
+        for q, size, name in still:
+            m = UsdGeom.Mesh(q)
+            n, F = np.asarray(m.GetFaceVertexCountsAttr().Get()), np.asarray(m.GetFaceVertexIndicesAttr().Get())
+            if len(n) and (n == 3).all():
+                M, F = turned(q), F.reshape(-1, 3)
+                off_ = covers(np.asarray(m.GetPointsAttr().Get(), float) @ M[:3, :3] + M[3, :3], F, movers, eye, size)
+                if off_.any():
+                    per = {"uniform": ~off_, "faceVarying": np.repeat(~off_, 3)}
+                    rows = [(v.GetIndicesAttr() if v.IsIndexed() else v.GetAttr(), per[v.GetInterpolation()])
+                            for v in UsdGeom.PrimvarsAPI(q).GetPrimvars() if v.GetInterpolation() in per]
+                    for a_, kept_ in [*rows, (m.GetFaceVertexIndicesAttr(), per["faceVarying"]), (m.GetFaceVertexCountsAttr(), ~off_)]:
+                        a_.Set(type(a_.Get()).FromNumpy(np.asarray(a_.Get())[kept_]))
+                    out[name] = int(off_.sum())
+        return out
+
     def urdf_bodies(path, bodies):
         root = "/".join(str(path).split("/")[:3]) + "/" if path else None
         return sorted(p for n_, p in bodies.items() if root and p.startswith(root) and not n_.startswith(("item:", "pad:", "jaw:")))
@@ -2181,10 +2296,7 @@ def isaac():
         cam.CreateClippingRangeAttr(Gf.Vec2f(0.01, 50.0))
         for grip in grips:
             lo, hi = np.minimum(lo, grip["lo"]), np.maximum(hi, grip["hi"])
-        c, e = (lo + hi) / 2, float(max(hi - lo))
-        s = e / 0.55
-        eye = c + np.array([0.60, -0.84, 0.50]) * s
-        tgt = c + np.array([-0.02, -0.16, -0.06]) * s
+        eye, tgt = framing(lo, hi, args.width / args.height)
         fixed, up = JOB.get("view") or {}, np.array([0.0, 0.0, 1.0])
         if fixed.get("eye") and fixed.get("target"):
             eye, tgt = np.asarray(fixed["eye"], float), np.asarray(fixed["target"], float)
@@ -2317,6 +2429,8 @@ def isaac():
         print(f"MOT fixed roots: {maps['fixed_roots']['moved']} moved to the joint to the world, kept {maps['fixed_roots']['kept']}", flush=True)
         maps["real"] = realism(stage, tuple(g["prim"] for g in grips if g["prim"]), tuple(f"/World/{u}/" for u in maps["loose"]))
         maps["real"]["fixed_roots"] = maps["fixed_roots"]
+        shown = {} if fixed.get("eye") else open_covers(stage, entry, moving, maps["joints"], maps["links"], eye)
+        print(f"MOT covers not drawn, for what moves behind them: {shown}", flush=True)
         v = peak_speed(entry, moving, 0.25, [g["A"] for g in grips])
         hz = realistic_hz(rate(entry, grips), v, args.fps)
         maps["tunnel"] = {"vmax_m_s": round(v, 4), "hz": hz, "step_mm": round(v / hz * 1000, 3), "contact_offset_mm": REAL["contact_offset_m"] * 1000,
@@ -2337,6 +2451,7 @@ def isaac():
         stage.GetRootLayer().Save()
         return stage_path, bodies, moving, {"bbox_min": lo.round(4).tolist(), "bbox_max": hi.round(4).tolist(),
                                              "eye": eye.round(4).tolist(), "target": tgt.round(4).tolist(),
+                                             **({"covers_not_drawn": shown} if shown else {}),
                                              **({"assets": placed} if placed else {}), **({"assets_missing": missing} if missing else {})}, grips, maps
 
     def rate(entry, grips):
