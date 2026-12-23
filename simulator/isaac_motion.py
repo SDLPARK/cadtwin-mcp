@@ -73,7 +73,7 @@ GRASP = {"hz": 960, "solver": "TGS", "position_iterations": 16, "velocity_iterat
          "contact_offset_m": 0.001, "rest_offset_m": 0.0, "static_friction": 0.5, "dynamic_friction": 0.4,
          "max_depenetration_m_s": 0.05, "min_mass_kg": 0.01, "weights": 10, "pad_mass_kg": 0.02, "pad_size_m": [0.004, 0.02, 0.03],
          "stiffness_n_m": 20000.0, "damping_n_s_m": 40.0, "max_force_n": 5.0, "travel_m": 0.008, "stall_m": 0.0008,
-         "finger_speed_m_s": 0.1}
+         "finger_speed_m_s": 0.1, "return_m_s": 0.05}  # a gripper that comes back to its plan at 0.1 m/s shook its arm loose
 REAL = {"hz_min": 240, "hz_max": 960,
         "step_m": 0.002,
         "contact_offset_m": 0.002, "rest_offset_m": 0.0, "max_depenetration_m_s": 0.5,
@@ -1881,13 +1881,16 @@ def isaac():
         armg.GetCollidersCollectionAPI().CreateIncludesRel().AddTarget(Sdf.Path(path))
         for f in A["pads"]:
             UsdPhysics.CollisionGroup(stage.GetPrimAtPath(f"/World/Groups/{prim_name(tag + f)}")).CreateFilteredGroupsRel().AddTarget(armg.GetPath())
-        for f in A["pads"]:
-            for q_ in Usd.PrimRange(stage.GetPrimAtPath(links[f])) if f in links else ():
-                if q_.HasAPI(UsdPhysics.CollisionAPI):
-                    UsdPhysics.CollisionAPI(q_).CreateCollisionEnabledAttr(False)
         prim.SetActive(True)
         how = f", mounted on {A['mount_path']} in its articulation" if A.get("mount_path") else "" if anchored else ", base anchored to the world by this runner"
         return "on" + how, paths
+
+    def opened(prim):
+        """The prim with nothing instanced under it: a walk over a prim does not enter an instance, and importers put the shapes of a link in one."""
+        while inst := [q for q in Usd.PrimRange(prim) if q.IsInstance()]:
+            for q in inst:
+                q.SetInstanceable(False)
+        return prim
 
     def lab_tool(stage, arm, links, collide, fingers=()):
         boxes = arm.get("tool_boxes")
@@ -1910,7 +1913,7 @@ def isaac():
         for ln in fingers:
             pth = links.get(ln)
             if pth:
-                for q in Usd.PrimRange(stage.GetPrimAtPath(pth)):
+                for q in Usd.PrimRange(opened(stage.GetPrimAtPath(pth))):
                     if q.HasAPI(UsdPhysics.CollisionAPI):
                         UsdPhysics.CollisionAPI(q).CreateCollisionEnabledAttr(False)
                     if q.IsA(UsdGeom.Imageable):
@@ -1963,10 +1966,7 @@ def isaac():
             raise FileNotFoundError(src)
         if "Physics" in tp.GetVariantSets().GetNames() and "none" in tp.GetVariantSets().GetVariantSet("Physics").GetVariantNames():
             tp.GetVariantSets().GetVariantSet("Physics").SetVariantSelection("none")
-        while inst := [q for q in Usd.PrimRange(tp) if q.IsInstance()]:
-            for q in inst:
-                q.SetInstanceable(False)
-        for q in list(Usd.PrimRange(tp)):
+        for q in list(Usd.PrimRange(opened(tp))):
             if q.IsA(UsdPhysics.Joint):
                 q.SetActive(False)
                 continue
@@ -2118,12 +2118,15 @@ def isaac():
         for i, g in group.items():
             for j in g:
                 off(i, bodies.get(f"item:{j}"))
+        for g in grips:  # the pads touch what an arm takes; the faces of the fingers behind them do not
+            for h in g["holds"]:
+                off(h["item"], *(g["links"].get(f) for f in g["pads"]))
         for x in att:
             if x["to"].get("arm"):
                 arm = sorted(((grip_of(grips, x["to"]) or {}).get("links") or {}).values())
                 for i in {x["item"], *(i for i in group.get(x["item"], ()) if rides(i, x["item"], x["t0"]))}:
                     off(i, *arm)
-            elif x["to"].get("urdf") and held_until(att, x["item"], x["t0"]):
+            elif x["to"].get("urdf") and held_until(att, x["item"], math.inf):  # what is let go of stands on that module
                 off(x["item"], *urdf_bodies(links.get((x["to"]["urdf"], key(x["to"]["link"]))), bodies))
         return out
 
@@ -2448,7 +2451,7 @@ def isaac():
         maps["tool_ghosts"] = []
         for x in entry.get("tool_ghosts") or []:  # parts of the arm's tool drawn on their module: the tool carries them (tool_part)
             link = maps["links"].get((x["urdf"], key(x["link"])))
-            for q_ in Usd.PrimRange(stage.GetPrimAtPath(link)) if link else ():
+            for q_ in Usd.PrimRange(opened(stage.GetPrimAtPath(link))) if link else ():
                 if q_.HasAPI(UsdPhysics.CollisionAPI):
                     UsdPhysics.CollisionAPI(q_).CreateCollisionEnabledAttr(False)
                 if q_.IsA(UsdGeom.Imageable):
@@ -2731,7 +2734,7 @@ def isaac():
         for gr in grips:  # each arm drawn along its own frames, its gripper closing on its own holds
             A = gr["A"]
             gr["ops"] = {f: tuple(UsdGeom.Xformable(stage.GetPrimAtPath(p)).GetOrderedXformOps()[:2]) for f, p in gr["jaws"].items()}
-            gr.update(g=drive_at(A, 0.0), g0=drive_at(A, 0.0), last={}, dg=A["grasp"]["finger_speed_m_s"] / hz * abs(A["closed"] - A["open"]) / A["stroke"],
+            gr.update(g=drive_at(A, 0.0), g0=drive_at(A, 0.0), last={}, dg=A["grasp"]["return_m_s"] / hz * abs(A["closed"] - A["open"]) / A["stroke"],
                       grip=[], pad_mm=[], go={}, vel={}, track={}, base0={},
                       stiff=pad_plan(A["grasp"], gr["holds"], {i["id"]: i.get("mass_kg") for i in entry.get("items") or []}, attach,
                                      lambda h, A=A: beside_grip(A, h)))
@@ -2875,7 +2878,8 @@ def isaac():
                         dr.GetStiffnessAttr().Set(k_)
                         dr.GetMaxForceAttr().Set(k_ * A["grasp"]["travel_m"])
                 want = A["closed"] if any(h["t0"] <= t - REST < h["t1"] for h in gr["holds"]) else drive_at(A, t - REST)
-                gr["g0"], gr["g"] = gr["g"], grip_step(A, gr["g"], want, -sum(pad_offset(gr, f) for f in ops) / len(ops), gr["dg"]) if ops else gr["g"]
+                dg = max(gr["dg"], abs(drive_at(A, t - REST) - drive_at(A, t - REST - 1 / hz)))
+                gr["g0"], gr["g"] = gr["g"], grip_step(A, gr["g"], want, -sum(pad_offset(gr, f) for f in ops) / len(ops), dg) if ops else gr["g"]
                 gr["P"] = P = arm_at(A, t - REST, gr["g"], base_now(gr))
                 for f, (move, turn) in ops.items():
                     M = P[f] @ A["pads"][f]
