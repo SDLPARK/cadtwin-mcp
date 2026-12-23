@@ -179,6 +179,9 @@ def reach(mesh: trimesh.Trimesh, solid: Solid, wide: bool = False) -> float:
 
 
 def _cut(stock: trimesh.Trimesh, solid: Solid) -> list:
+    planes = np.vstack([solid.ends, solid.fans[:, 0]])
+    if np.any((stock.vertices @ planes[:, :3].T - planes[:, 3]).min(axis=0) >= -TOLERANCE_M):  # it lies beside the item
+        return [stock]
     size = collision._diagonal(np.vstack((stock.bounds, solid.low, solid.high)))
     pieces = []
     for plane in solid.ends:

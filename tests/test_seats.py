@@ -29,6 +29,21 @@ def pocket(sectors):
     return [({"block"}, piece) for piece in (floor, *walls)]
 
 
+def test_only_the_pieces_an_item_reaches_are_cut():
+    plate = collision.box([0.0, 0.0, 0.0], [0.30, 0.06, 0.02])
+    rows = [{"id": f"S{i}", "item": "V", "shape": "cylinder", "size_mm": [20, 40], "at_mm": [30 + 60 * i, 30, 5]} for i in range(5)]
+    found = seats.resolve(rows, np.eye(3))
+    left, count = [({"p"}, plate)], []
+    for row in found:
+        left, record = seats.carve(left, [row])
+        count.append(len(left))
+    assert np.ptp(np.diff(count)) <= 2 and sum(mesh.volume for _, mesh in left) < plate.volume
+    beside = [mesh for _, mesh in left if mesh.bounds[0][0] > 0.10]
+    again = seats.carve([({"p"}, mesh) for mesh in beside], [found[0]])[0]
+    assert all(a is b for (_, a), b in zip(again, beside, strict=True))
+    assert seats._cut(plate, seats.resolve([{**rows[0], "at_mm": [30, 90, 5]}], np.eye(3))[0]["solids"][0]) == [plate]
+
+
 def surface(top=HEIGHT):
     turn = np.linspace(0, 2 * math.pi, 3600, endpoint=False)
     ring = np.column_stack([np.cos(turn), np.sin(turn)])
