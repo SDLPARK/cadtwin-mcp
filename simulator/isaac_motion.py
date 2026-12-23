@@ -89,6 +89,7 @@ NOISE_M = 0.001
 STILL_M = 0.0001
 MOVE_SETTLE_S = 0.3
 UNWRAP_RAD = 2.5
+PHYSX_SPIN = 100.0  # rad/s, the speed at which PhysX stops a body that says nothing of it
 SPEED_OVER = 1.01
 WAVE_PROBE, WAVE_MIN = 16, 8
 SET_WAIT_S = 0.5
@@ -165,6 +166,15 @@ def urdf_limits(urdf):
                               "mimic": None if mim is None else {"joint": mim.get("joint"), "multiplier": float(mim.get("multiplier", 1)),
                                                                  "offset": float(mim.get("offset", 0))}}
     return out
+
+
+def still_links(joints):
+    """The links of a model that is fixed to the world which no joint moves."""
+    kids = {j["child"]: j for j in joints.values()}
+
+    def still(n):
+        return n not in kids or kids[n]["type"] == "fixed" and still(kids[n]["parent"])
+    return {n for j in joints.values() for n in (j["parent"], j["child"]) if still(n)}
 
 
 def wave_at(w, tau):
@@ -1170,9 +1180,13 @@ def collision_rows(entry, rec):
 
     def name(who):
         return who[1] if who[0] in ("item", "arm", "pad") else f"{who[0]}/{who[1]}"
-    rows, touches, untold = [], 0, 0
+    rows, touches, untold, still, fixed = [], 0, 0, set(c.get("still") or []), []
     for p in c.get("pairs") or []:
         a, b = p["a"], p["b"]
+        if a in still and b in still:
+            if p["min_sep"] < -NOISE_M:
+                fixed.append({"a": a, "b": b, "penetration_mm": round(-p["min_sep"] * 1000, 3)})
+            continue
         ka, kb = body_kind(a), body_kind(b)
         mine = [w for lbl in (a, b) for w in carried.get(lbl, []) if carrier(b if lbl == a else a, w[2])]
         if mine:
@@ -1211,7 +1225,7 @@ def collision_rows(entry, rec):
     if c.get("carrier_leaks"):
         rows.append({"kind": "carrier_filter", "a": None, "b": None, "first_s": None, "last_s": None, "ok": False, "penetration_mm": None,
                      "why": f"an item still made contacts with what carries it in {c['carrier_leaks']} steps: the filter set during the run was not taken"})
-    return {"pairs_seen": len(c.get("pairs") or []), "rest_pairs_filtered": c.get("filtered"), "touches": touches, **({"carried_untold": untold} if untold else {}), "rows": rows, "steps_read": c.get("steps"), "error": c.get("error"),
+    return {"pairs_seen": len(c.get("pairs") or []), "rest_pairs_filtered": c.get("filtered"), "touches": touches, **({"carried_untold": untold} if untold else {}), **({"fixed": fixed} if fixed else {}), "rows": rows, "steps_read": c.get("steps"), "error": c.get("error"),
             "carrier_filter": {"changes": c.get("carrier_changes", 0), "leaks": c.get("carrier_leaks", 0), "kept_apart": c.get("kept_apart"),
                                **({"locked": c["locked"]} if c.get("locked") else {})},
             "noise_mm": NOISE_M * 1000, **({"tunnel": c["tunnel"]} if c.get("tunnel") else {}), **({"arm_physics": ran[0][2].get("status")} if c.get("arm") else {"arm_physics": {t[:-1]: A.get("status") for t, _, A in ran}} if ran else {})}
@@ -2197,6 +2211,14 @@ def isaac():
             joints = {key(n): jp[i] for n, i in at.items()}
             maps["links"].update({(item["name"], key(p.GetName())): str(p.GetPath()) for p in Usd.PrimRange(root) if p.HasAPI(UsdPhysics.RigidBodyAPI)})
             maps["joints"].update({(item["name"], n): {**v, "urdf": item["name"]} for n, v in lims.items()})
+            mine = [p for p in Usd.PrimRange(root) if p.HasAPI(UsdPhysics.RigidBodyAPI)]
+            if item.get("fixed_base"):
+                still_ = {key(n) for n in still_links(lims)}
+                maps.setdefault("still", []).extend(f"{item['name']}/{p.GetName()}" for p in mine if len(mine) == 1 or key(p.GetName()) in still_)
+            fast = 2 * max((v["velocity"] or 0.0 for v in lims.values() if v["type"] in ("revolute", "continuous")), default=0.0)
+            if fast > PHYSX_SPIN:
+                for p in mine:
+                    PhysxSchema.PhysxRigidBodyAPI.Apply(p).CreateMaxAngularVelocityAttr(math.degrees(fast))
             one = [x for x in (maps["links"].get((item["name"], key(n))) for n in item.get("one_body") or []) if x]
             for i_, pa_ in enumerate(one[:-1]):  # links of one maker's model, fixed to each other: they cannot run into each other
                 rel_ = UsdPhysics.FilteredPairsAPI.Apply(stage.GetPrimAtPath(pa_)).CreateFilteredPairsRel()
@@ -2595,6 +2617,7 @@ def isaac():
             label.update({pth: "arm:" + gr["tag"] + ln for ln, pth in gr["links"].items()})
         cont = {"pairs": {}, "steps": 0, "error": None, "labels": sorted(set(label.values())), "tunnel": maps.get("tunnel"),
                 "kept_apart": {i: [p_.removeprefix("/World/") for p_ in v] for i, v in (maps.get("carried") or {}).items()}}
+        cont["still"] = (maps.get("still") or []) + ["arm:" + gr["tag"] + gr["A"]["base"] for gr in grips if gr["A"].get("mount_off") is None]
         if maps.get("locked"):
             cont["locked"] = {i: [[0.0, True]] for i in maps["locked"]}
         ids, where_ = {}, {}
