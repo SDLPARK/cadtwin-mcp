@@ -208,7 +208,7 @@ def test_a_slide_that_moves_with_a_rotation_stands_on_its_own(inventory_path):
     doc = cranked(inventory_path)
     doc["joints"][0]["axis"] = CRANK["motions"][0]["axis"] = doc["joints"][0].get("axis") or [0, 1, 0]
     assert couple.missing(doc, CRANK) == ["sequence: joint jaws (b) moves with lid_hinge in the CAD record and cannot follow it in the model "
-                                          "(a slide and a rotation): give it a step of its own after each step of lid_hinge"]
+                                          "(a slide and a rotation): give it a step of its own that starts with each step of lid_hinge"]
     notes = couple.apply(doc, CRANK)
     row = doc["joints"][2]
     assert "mimic" not in row and row["actuated"] is True and len(notes) == 1 and "is not of its kind" in notes[0]
@@ -216,10 +216,10 @@ def test_a_slide_that_moves_with_a_rotation_stands_on_its_own(inventory_path):
     assert "does not follow" in row["evidence"][-1]["text"] and "(0.004 m for 1 rad)" in row["evidence"][-1]["text"] and row["evidence"][-1]["ref"] == "jaws (b)"
     assert doc["motions"]["steps"] == [
         {"joint": "lid_hinge", "to": 1.0, "operation": "O1", "start_s": 0.0, "speed": 1.5},
-        {"joint": "jaws (b)", "to": 0.004, "operation": "O1", "after": 0, "speed": pytest.approx(0.006)},
-        {"joint": "jaws", "to": 0.004, "operation": "O2", "after": 1},
+        {"joint": "jaws (b)", "to": 0.004, "operation": "O1", "start_s": 0, "speed": pytest.approx(0.006)},
+        {"joint": "jaws", "to": 0.004, "operation": "O2", "after": 0},
         {"joint": "lid_hinge", "to": 0.0, "operation": "O3", "after": 2},
-        {"joint": "jaws (b)", "to": 0.0, "operation": "O3", "after": 3}]
+        {"joint": "jaws (b)", "to": 0.0, "operation": "O3", "after": 2}]
     assert couple.missing(doc, CRANK) == [] and couple.apply(doc, CRANK) == [] and not plan_for(doc, inventory_path).errors
     written = cranked(inventory_path)
     written["joints"][2]["mimic"] = {"joint": "lid_hinge", "multiplier": 0.004, "offset": 0.0}
@@ -233,7 +233,7 @@ def test_a_slide_that_moves_with_a_rotation_stands_on_its_own(inventory_path):
     own["motions"]["steps"].insert(1, {"joint": "jaws (b)", "to": 0.003, "operation": "O1", "after": 0})
     own["motions"]["steps"][2]["after"], own["motions"]["steps"][3]["after"] = 1, 2
     couple.apply(own, CRANK)
-    assert [(s["joint"], s["to"], s["after"]) for s in own["motions"]["steps"] if s["joint"] == "jaws (b)"] == [("jaws (b)", 0.003, 0), ("jaws (b)", 0.0, 3)]
+    assert [(s["joint"], s["to"], s["after"]) for s in own["motions"]["steps"] if s["joint"] == "jaws (b)"] == [("jaws (b)", 0.003, 0), ("jaws (b)", 0.0, 2)]
 
 
 def test_the_tools_write_the_coupling_and_the_build_checks_it(inventory_path, tmp_path):

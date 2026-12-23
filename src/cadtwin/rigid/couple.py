@@ -100,6 +100,7 @@ def _number(v) -> bool:
 
 
 def own_steps(doc: dict, lead: str, name: str, k: float, o: float, limits: dict) -> int:
+    """A step of its own for each step of the leader: it starts with it and takes as long."""
     seq = doc.get("motions")
     steps = seq.get("steps") if isinstance(seq, dict) else None
     if not isinstance(steps, list):
@@ -113,10 +114,10 @@ def own_steps(doc: dict, lead: str, name: str, k: float, o: float, limits: dict)
             to = k * s["to"] + o
             to = to if lo is None or hi is None else min(max(to, lo), hi)
             for t in steps[i + 1:]:
-                if isinstance(t, dict) and _number(t.get("after")) and t["after"] >= i:
+                if isinstance(t, dict) and _number(t.get("after")) and t["after"] > i:
                     t["after"] += 1
             steps.insert(i + 1, {"joint": name, "to": round(to, 9) + 0.0, **({"operation": s["operation"]} if s.get("operation") is not None else {}),
-                                 "after": i, **({"speed": round(abs(k) * s["speed"], 9)} if _number(s.get("speed")) and s["speed"] > 0 else {})})
+                                 **{x: s[x] for x in ("start_s", "after", "wait_s") if s.get(x) is not None}, **({"speed": round(abs(k) * s["speed"], 9)} if _number(s.get("speed")) and s["speed"] > 0 else {})})
             added += 1
             i += 1
         i += 1
@@ -204,7 +205,7 @@ def missing(doc: dict, documents: dict) -> list[str]:
                 mine, theirs = ({s.get("operation") for s in steps if s.get("joint") == joint_name(r)} for r in (row, rows[lead]))
                 if row.get("mimic") is not False and theirs - mine:
                     out.append(_plain(f"sequence: joint {joint_name(row)} moves with {joint_name(rows[lead])} in the CAD record and cannot follow it "
-                                      f"in the model (a slide and a rotation): give it a step of its own after each step of {joint_name(rows[lead])}"))
+                                      f"in the model (a slide and a rotation): give it a step of its own that starts with each step of {joint_name(rows[lead])}"))
             elif row.get("mimic") is not False and (row.get("mimic") or {}).get("joint") != joint_name(rows[lead]):
                 out.append(_plain(f"coupling: joint {joint_name(row)} must follow {joint_name(rows[lead])} (mimic)"))
         if motion.get("type") == "orbit" and (row is None or row.get("type") != "orbit"):
