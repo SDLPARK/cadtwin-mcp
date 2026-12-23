@@ -69,3 +69,22 @@ def test_the_wall_of_a_cup_stays_on_its_circle_and_leaves_its_bore_free():
         assert abs(np.hypot(r + wall / 2, chord / 2) - 0.023) < 1e-9 and r - wall / 2 > 0.0203
         assert abs(z - high / 2 - 0.004) < 1e-9 and abs(z + high / 2 - 0.075) < 1e-9
         assert abs(np.cos(np.radians(turn)) * r - x) < 1e-9
+
+
+def test_the_turns_of_a_spin_faster_than_half_a_turn_per_sample_are_counted():
+    tp = np.arange(0, 12.0, 1 / 15)
+    move = {"urdf": "u", "joint": "x", "start_s": 0.0, "seconds": 11.0, "from": 0.0, "to": 450.0}
+
+    def judged(way, ramp=2.0):
+        speed = way * np.interp(tp, [0.0, ramp, 11.0 - ramp, 11.0], [0.0, 50.0, 50.0, 0.0])
+        a = np.concatenate([[0.0], np.cumsum(speed[1:] / 15)])
+        R = np.tile(np.eye(4), (len(a), 1, 1))
+        R[:, 0, 0] = R[:, 1, 1] = np.cos(a)
+        R[:, 1, 0], R[:, 0, 1] = np.sin(a), -np.sin(a)
+        rec = {"rel": {"u/x": R.tolist()}, "moving": [{"urdf": "u", "name": "x", "limit": "model"}], "joints": {"u/x": {"type": "continuous", "axis": [0, 0, 1]}}}
+        entry = {"moves": [{**move, "to": abs(float(a[-1]))}] if way else [move]}
+        return M.drive_rows(entry, rec, tp, M.joint_table(entry, rec))["moves"][0]
+    assert judged(1)["ok"] is True
+    assert judged(-1)["why"].startswith("it went the wrong way")
+    assert judged(0)["why"].startswith("it did not move")
+    assert judged(1, 0.01)["why"].startswith("not judged")

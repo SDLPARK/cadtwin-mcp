@@ -349,13 +349,15 @@ def joint_path(R, axis, turning):
         return (R[:, :3, 3] - R[0, :3, 3]) @ (R[0, :3, :3] @ a)
     D = np.einsum("ji,njk->nik", R[0, :3, :3], R[:, :3, :3])
     s = np.stack([D[:, 2, 1] - D[:, 1, 2], D[:, 0, 2] - D[:, 2, 0], D[:, 1, 0] - D[:, 0, 1]], axis=1) @ a / 2
-    return np.unwrap(np.arctan2(s, (np.trace(D, axis1=1, axis2=2) - 1) / 2))
+    step = np.diff(np.arctan2(s, (np.trace(D, axis1=1, axis2=2) - 1) / 2))
+    step = np.unwrap(step) - 2 * math.pi * np.round(step[:1] / 2 / math.pi).sum()  # a fast spin is followed by its speed
+    return np.concatenate([[0.0], np.cumsum(step)])
 
 
-def arrived(got, step, want, turning):
-    floor, unit = (noise_rad(), "rad") if turning else (NOISE_M, "m")
-    if turning and step > UNWRAP_RAD:
-        return None, f"not judged: it turned {step:.2f} rad between two samples: its turns cannot be counted"
+def arrived(got, change, want, turning):
+    floor, unit = (noise_rad() * max(1.0, abs(want) / 2 / math.pi), "rad") if turning else (NOISE_M, "m")
+    if turning and change > UNWRAP_RAD:
+        return None, f"not judged: its step from sample to sample changed by {change:.2f} rad: its turns cannot be counted"
     if abs(got - want) <= floor:
         return True, None
     said = f"{got:+.5g} {unit} for {want:+.5g}" + (f" ({got / 2 / math.pi:+.2f} turns for {want / 2 / math.pi:+.2f})" if turning and abs(want) > math.pi else "")
@@ -867,7 +869,7 @@ def drive_rows(entry, rec, tp, J):
                 (None, False, "nothing was recorded of this joint: the stage does not have both of its bodies")
         i0, i1 = upto(tp, t0), upto(tp, t1)
         got = float(path[k][i1] - path[k][i0])
-        return (got, *arrived(got, float(np.abs(np.diff(path[k][i0:i1 + 1])).max()) if i1 > i0 else 0.0, want, turning(k)))
+        return (got, *arrived(got, float(np.abs(np.diff(path[k][max(i0 - 1, 0):i1 + 1], n=2)).max(initial=0.0)), want, turning(k)))
 
     def follow(k, t0, t1, want, start, lead, src=None, test_s=None):
         mine = [f for f in led if f"{f['urdf']}/{f['leader']}" == k]
