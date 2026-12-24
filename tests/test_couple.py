@@ -302,6 +302,16 @@ def test_masses_and_drive_values_say_where_they_come_from(inventory_path, tmp_pa
     assert dyn["joints"]["jaws (b)"]["effort"]["from"].startswith("follows jaws: ")
 
 
+def test_what_travels_with_an_item_is_a_body_of_its_own_without_collision(inventory_path, tmp_path):
+    doc = good_contract(inventory_path)
+    rides = {"goes_with": {"S01.2": ["ISO 4762 M3x8"]}}
+    notes = couple.apply(doc, rides)
+    plan = plan_for(doc, inventory_path)
+    assert notes == ["with_S01_2: 1 parts that travel with the item of seat S01.2"] and not plan.errors
+    assert len(plan.bodies["with_S01_2"].leaves) == 4 and set(plan.bodies["with_S01_2"].leaves) == plan.omit
+    assert [(j.name, j.type) for j in plan.joints if j.child == "with_S01_2"] == [("with_S01_2", "fixed")] and couple.apply(doc, rides) == []
+
+
 def test_densities_by_material():
     assert [couple.density_of(m) for m in ("stainless steel A2", "aluminium 6061", "POM-C", "PA66", "NBR 70", "PETG", "PUR cable",
                                            "steel", "polypropylene", "unobtainium", None)] == [

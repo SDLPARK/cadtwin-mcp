@@ -3203,6 +3203,10 @@ def isaac():
                 x.AddTransformOp().Set(gfm(m) * parent.GetInverse())
 
             named, stood = {p: nm for nm, p in bodies.items()}, {}
+            for x in entry.get("goes_with") or []:  # what is fastened to an item goes where the item goes, in the picture
+                nm, it = named.get(maps["links"].get((x["urdf"], key(x["link"])))), np.asarray(rec["poses"].get(f"item:{x['item']}") or [], float)
+                if nm and len(it):
+                    rec["poses"][nm] = list(it @ np.linalg.inv(it[0]) @ np.asarray(rec["poses"][nm][0], float))
 
             def bend(fi):
                 """The lines as they lie between what holds them in this frame."""

@@ -160,8 +160,25 @@ def _cite(motion: dict, what: str) -> dict:
             **({"url": page} if page else {})}
 
 
+def riding(doc: dict, documents: dict) -> list[str]:
+    """What is fastened to an item and travels with it: a body of its own on a fixed joint, without a collision shape, that later stages move with the item."""
+    notes, bodies = [], {b.get("name") for b in doc.get("bodies") or []}
+    for seat, parts in (documents.get("goes_with") or {}).items():
+        name = "with_" + re.sub(r"\W", "_", seat)
+        if name in bodies or not doc.get("default_body"):
+            continue
+        why = [{"kind": "document", "ref": seat, "basis": "estimate", "text": f"fastened to the item that starts at seat {seat} and travels with it"}]
+        select = [{"name": part} for part in parts]
+        doc["bodies"].append({"name": name, "select": select, "status": "inferred", "evidence": why})
+        doc.setdefault("joints", []).append({"name": name, "type": "fixed", "parent": doc["default_body"], "child": name, "status": "inferred", "evidence": why})
+        rules = doc.setdefault("collision", {})
+        rules["omit_select"] = [*(rules.get("omit_select") or []), *select]
+        notes.append(f"{name}: {len(parts)} parts that travel with the item of seat {seat}")
+    return notes
+
+
 def apply(doc: dict, documents: dict) -> list[str]:
-    named, notes = motions(documents), []
+    named, notes = motions(documents), riding(doc, documents)
     rows = joints_of(doc.get("joints"), named)
     for name, motion in named.items():
         row = rows.get(name)
