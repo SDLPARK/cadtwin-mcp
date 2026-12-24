@@ -1819,11 +1819,12 @@ if args.selftest:
 if args.rejudge:
     rec = json.loads(Path(args.rejudge[0]).read_text(encoding="utf-8"))
     name = rec.get("entry") or Path(args.rejudge[0]).name.removesuffix("_timeline.json")
-    entry = next((e for e in JOB["entries"] if e["name"] == name), None)
+    ran = Path(args.rejudge[0]).with_name("job.json")  # the job as it ran, beside the recording when only a part of it was run
+    entry = next((e for e in (json.loads(ran.read_text(encoding="utf-8")) if ran.is_file() else JOB)["entries"] if e["name"] == name), None)
     if entry is None:
         raise SystemExit(f"the job has no entry {name}")
     found = judge(entry, rec)
-    found = {"entry": name, **tally(found), **found}
+    found = {"entry": name, "windows": entry.get("windows"), **tally(found), **found}
     print(json.dumps(found, indent=1))
     raise SystemExit(1 if found["failed_rows"] else 0)
 
