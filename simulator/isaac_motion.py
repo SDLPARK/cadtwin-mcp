@@ -680,19 +680,98 @@ def between(holds, s):
     return B if b <= a or np.allclose(A, B, atol=1e-9) else A @ share(np.linalg.inv(A) @ B, (s - a) / (b - a))
 
 
-def length_at(path, P):
-    """The length of a line at which it passes nearest to each of the points P."""
-    a, d = path[:-1], np.diff(path, axis=0)
-    long = np.linalg.norm(d, axis=1)
-    k = np.clip(np.einsum("pij,ij->pi", P[:, None] - a, d) / np.maximum(long, 1e-12) ** 2, 0, 1)
-    near = np.linalg.norm(a + k[..., None] * d - P[:, None], axis=2).argmin(axis=1)
-    return (np.r_[0, np.cumsum(long)][:-1] + k * long)[np.arange(len(P)), near]
+def measured(path):
+    """A line: the length of each of its points on it, and the points."""
+    return np.r_[0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))], path
+
+
+def along(line, s):
+    """The point of a line at length s of it."""
+    return np.stack([np.interp(s, line[0], line[1][:, k]) for k in range(3)], axis=-1)
+
+
+def length_at(line, P):
+    """The length of a line at which it passes nearest to each of the points P, and how near."""
+    a, d, rows = line[1][:-1], np.diff(line[1], axis=0), np.arange(len(P))
+    k = np.clip(np.einsum("pij,ij->pi", P[:, None] - a, d) / np.maximum((d * d).sum(1), 1e-18), 0, 1)
+    far = np.linalg.norm(a + k[..., None] * d - P[:, None], axis=2)
+    i = far.argmin(axis=1)
+    return line[0][i] + k[rows, i] * np.diff(line[0])[i], far[rows, i]
+
+
+def rounded(line, P):
+    """The line with its corners as round as they are drawn: the one of these that keeps nearest to all of the points P."""
+    end, some = line[0][-1], P[::math.ceil(len(P) / 80)]
+    s = np.linspace(0, end, math.ceil(end / 0.004) + 1)
+    tries = [(s, np.mean([along(line, s + np.minimum(reach, np.minimum(s, end - s)) * k / 4) for k in range(-4, 5)], axis=0))
+             for reach in (0, 0.01, 0.02, 0.03, 0.045, 0.06, 0.08)]
+    return min(tries, key=lambda t: length_at(t, some)[1].max())
+
+
+def eased(X, size, soft):
+    """The points of a free stretch in a bow that keeps its lengths and bends as little as it can. The two at each end are held."""
+    n, free = len(X) - 1, np.r_[0, 0, np.ones(len(X) - 4), 0, 0]
+    for _ in range(300):
+        for k in (np.arange(c, n - 1, 3) for c in (2, 3, 4)):
+            X[k] += soft * ((4 * (X[k - 1] + X[k + 1]) - X[k - 2] - X[k + 2]) / 6 - X[k])
+        for k in (np.arange(c, n + 1, 2) for c in (1, 2)):
+            v = X[k] - X[k - 1]
+            d = np.maximum(np.sqrt((v * v).sum(1)), 1e-12)
+            v *= ((d - size[k - 1]) / d / np.maximum(free[k - 1] + free[k], 1))[:, None]
+            X[k - 1] += free[k - 1, None] * v
+            X[k] -= free[k, None] * v
+    return X
+
+
+def lies(line, holds):
+    """Where each length of a line goes, as a function: with its hold, and between two that move apart its share of the way, eased into a bow of the length
+    of the line. One that lies mostly along the way it is pulled (a cable carrier in its trough) rolls and needs no easing."""
+    N, e, end, free = 24, 0.008, line[0][-1], {}
+
+    def to(s):
+        M = between(holds, s)
+        return M[:3, :3] @ along(line, s) + M[:3, 3]
+
+    def way(at, s):
+        d = at(min(s + e, end)) - at(max(s - e, 0))
+        return d / max(np.linalg.norm(d), 1e-12)
+    for i, ((a, A), (b, B)) in enumerate(zip(holds, holds[1:]), 1):
+        if b - a <= 1e-6 or np.allclose(A, B, atol=1e-9):
+            continue
+        S = np.linspace(a, b, N + 1)
+        P, q = along(line, S), np.r_[along(line, b), 1]
+        step, far = np.diff(P, axis=0), ((B - A) @ q)[:3]
+        size = np.linalg.norm(step, axis=1)
+        led = np.abs(step @ A[:3, :3].T @ far) > 0.95 * size * np.linalg.norm(far)
+        if led.sum() > N / 2:
+            continue
+        was = np.array([to(s) for s in S])
+        X = was.copy()
+        X[:2], X[-2:] = P[:2] @ A[:3, :3].T + A[:3, 3], P[-2:] @ B[:3, :3].T + B[:3, 3]
+        free[i] = S, eased(X, size, min(1, np.linalg.norm(far) / (0.2 * (b - a))) / 2) - was
+
+    def part(s):
+        return free.get(next((i for i, h in enumerate(holds) if h[0] >= s), len(holds) - 1))
+
+    def now(s):
+        return to(s) + (along(part(s), s) if part(s) else 0)
+
+    def go(s):
+        M = between(holds, s)
+        if not part(s):
+            return M
+        u, v, R, out = M[:3, :3] @ way(lambda x: along(line, x), s), way(now, s), M[:3, :3], np.eye(4)
+        K = np.cross(np.eye(3), np.cross(u, v))
+        out[:3, :3] = (np.eye(3) + K + K @ K / (1 + max(u @ v, -0.999))) @ R
+        out[:3, 3] = now(s) - out[:3, :3] @ along(line, s)
+        return out
+    return go
 
 
 def line_points(V, F, line, taken):
-    """The points of a mesh that belong to a line, and the length of the line each goes with: of the faces in the box of its solid, the piece that
+    """The points of a mesh that belong to a line, the length of the line each goes with, and the line as round as it is drawn there: of the faces in the box of its solid, the piece that
     fills it (a line that touches the next one is one piece with it in the mesh)."""
-    path, out = np.asarray(line["path_m"], float), []
+    path, out = measured(np.asarray(line["path_m"], float)), []
     for s, (lo, hi) in line["with"]:
         room, near = np.prod(np.maximum(np.subtract(hi, lo), 1e-4)), ((V >= np.subtract(lo, 2e-4)) & (V <= np.add(hi, 2e-4))).all(axis=1)
         rows, corner = np.unique(F[near[F].all(axis=1)], return_inverse=True)
@@ -701,15 +780,16 @@ def line_points(V, F, line, taken):
             free = own[~taken[own]]
             if np.prod(np.maximum(np.ptp(V[own], axis=0), 1e-4)) > room / 2 and len(free):
                 taken[free] = True
-                out.append((free, length_at(path, V[free]) if s is None else np.full(len(free), float(s))))
+                way = rounded(path, V[free]) if s is None else path
+                out.append((free, length_at(way, V[free])[0] if s is None else np.full(len(free), float(s)), way))
     return out
 
 
-def bent(P, at, holds):
+def bent(P, at, holds, line):
     """The points P of a line, each moved with the length of the line it goes with."""
-    out, at = np.empty_like(P), np.round(at, 3)
+    out, at, go = np.empty_like(P), np.round(at, 3), lies(line, holds)
     for s in np.unique(at):
-        M, on = between(holds, s), at == s
+        M, on = go(s), at == s
         out[on] = P[on] @ M[:3, :3].T + M[:3, 3]
     return out
 
@@ -2263,7 +2343,8 @@ def isaac():
                                           "rel": np.linalg.inv(npm(places.GetLocalToWorldTransform(body_))) @ M})
                 for m in meshes[u]:
                     V = (m["world"] - W[:3, 3]) @ W[:3, :3]
-                    out += [{**m, "rows": rows, "at": at, "holds": holds} for rows, at in line_points(V, m["faces"], line, m["taken"])]
+                    out += [{**m, "rows": rows, "at": at, "holds": holds, "line": (way[0], way[1] @ W[:3, :3].T + W[:3, 3])}
+                            for rows, at, way in line_points(V, m["faces"], line, m["taken"])]
         return out
 
     def urdf_bodies(path, bodies):
@@ -3216,7 +3297,7 @@ def isaac():
                     if i not in stood or not np.array_equal(stood[i], [own, *by]):
                         stood[i] = np.array([own, *by])
                         B = np.linalg.inv(own @ x["rel"])
-                        P = bent(x["world"][x["rows"]], x["at"], [(h[0], M @ h[2] if h[1] else M) for h, M in zip(x["holds"], by, strict=True)])
+                        P = bent(x["world"][x["rows"]], x["at"], [(h[0], M @ h[2] if h[1] else M) for h, M in zip(x["holds"], by, strict=True)], x["line"])
                         x["points"][x["rows"]] = P @ B[:3, :3].T + B[:3, 3]
                         anew[x["mesh"]] = x["points"]
                 for p, P in anew.items():
