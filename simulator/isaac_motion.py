@@ -658,6 +658,62 @@ def covers(V, F, movers, eye, size):
     return out
 
 
+def share(M, w):
+    """The part w of a motion: that part of its turn about its own axis and of its way along it."""
+    q, t, out = np.asarray(quat(M[:3, :3]), float), M[:3, 3], np.eye(4)
+    half = math.acos(min(abs(q[0]), 1.0))
+    if half < 1e-5:
+        out[:3, 3] = w * t
+        return out
+    n = q[1:] * (-1 if q[0] < 0 else 1) / np.linalg.norm(q[1:])
+    along, K = n * (t @ n), np.cross(np.eye(3), n)
+    c = (t - along + np.cross(n, t - along) / math.tan(half)) / 2
+    out[:3, :3] = np.eye(3) + math.sin(2 * half * w) * K + (1 - math.cos(2 * half * w)) * K @ K
+    out[:3, 3] = w * along + c - out[:3, :3] @ c
+    return out
+
+
+def between(holds, s):
+    """Where a line goes at length s of it: with the hold before and the hold after, the nearer the more. `holds` are [length, motion]."""
+    i = next((i for i, h in enumerate(holds) if h[0] >= s), len(holds) - 1)
+    (a, A), (b, B) = holds[max(i - 1, 0)], holds[i]
+    return B if b <= a or np.allclose(A, B, atol=1e-9) else A @ share(np.linalg.inv(A) @ B, (s - a) / (b - a))
+
+
+def length_at(path, P):
+    """The length of a line at which it passes nearest to each of the points P."""
+    a, d = path[:-1], np.diff(path, axis=0)
+    long = np.linalg.norm(d, axis=1)
+    k = np.clip(np.einsum("pij,ij->pi", P[:, None] - a, d) / np.maximum(long, 1e-12) ** 2, 0, 1)
+    near = np.linalg.norm(a + k[..., None] * d - P[:, None], axis=2).argmin(axis=1)
+    return (np.r_[0, np.cumsum(long)][:-1] + k * long)[np.arange(len(P)), near]
+
+
+def line_points(V, F, line, taken):
+    """The points of a mesh that belong to a line, and the length of the line each goes with: of the faces in the box of its solid, the piece that
+    fills it (a line that touches the next one is one piece with it in the mesh)."""
+    path, out = np.asarray(line["path_m"], float), []
+    for s, (lo, hi) in line["with"]:
+        room, near = np.prod(np.maximum(np.subtract(hi, lo), 1e-4)), ((V >= np.subtract(lo, 2e-4)) & (V <= np.add(hi, 2e-4))).all(axis=1)
+        rows, corner = np.unique(F[near[F].all(axis=1)], return_inverse=True)
+        for piece in mesh_pieces(V[rows], corner.reshape(-1, 3)) if len(rows) else ():
+            own = rows[np.unique(corner.reshape(-1, 3)[piece])]
+            free = own[~taken[own]]
+            if np.prod(np.maximum(np.ptp(V[own], axis=0), 1e-4)) > room / 2 and len(free):
+                taken[free] = True
+                out.append((free, length_at(path, V[free]) if s is None else np.full(len(free), float(s))))
+    return out
+
+
+def bent(P, at, holds):
+    """The points P of a line, each moved with the length of the line it goes with."""
+    out, at = np.empty_like(P), np.round(at, 3)
+    for s in np.unique(at):
+        M, on = between(holds, s), at == s
+        out[on] = P[on] @ M[:3, :3].T + M[:3, 3]
+    return out
+
+
 def prim_name(s):
     return "".join(c if c.isalnum() else "_" for c in s)
 
@@ -1703,7 +1759,7 @@ def isaac():
     import omni.physx
     import omni.timeline
     import omni.usd
-    from pxr import Gf, PhysxSchema, Sdf, Usd, UsdGeom, UsdLux, UsdPhysics, UsdShade
+    from pxr import Gf, PhysxSchema, Sdf, Usd, UsdGeom, UsdLux, UsdPhysics, UsdShade, Vt
     save(status="app_started", startup_s=round(time.monotonic() - T0, 1))
 
     def gfm(m):
@@ -2181,6 +2237,35 @@ def isaac():
                     out[name] = int(off_.sum())
         return out
 
+    def lines_on(stage, entry, links):
+        """The drawn points of the lines whose ends move apart, to bend them with what holds them. Only the picture: the physics keeps its bodies."""
+        places, meshes, out = UsdGeom.XformCache(), {}, []
+        for line in entry.get("lines") or []:
+            W = np.asarray(line["pose_m"], float)
+            holds = [(s, links.get((u, key(n)))) for s, u, n in line["holds"]]
+            holds = [(s, p, np.linalg.inv(npm(places.GetLocalToWorldTransform(stage.GetPrimAtPath(p)))) if p else None) for s, p in holds]
+            for u in line["urdfs"]:
+                top = stage.GetPrimAtPath(f"/World/{u}")
+                if u not in meshes:
+                    meshes[u] = []
+                    for q in Usd.PrimRange(top):
+                        if not q.IsA(UsdGeom.Mesh) or q.HasAPI(UsdPhysics.CollisionAPI):
+                            continue
+                        m, body_ = UsdGeom.Mesh(q), q
+                        n = np.asarray(m.GetFaceVertexCountsAttr().Get())
+                        if not len(n) or (n != 3).any():
+                            continue
+                        while body_ != top and not body_.HasAPI(UsdPhysics.RigidBodyAPI):
+                            body_ = body_.GetParent()
+                        M, P, F = npm(places.GetLocalToWorldTransform(q)), np.asarray(m.GetPointsAttr().Get(), float), np.asarray(m.GetFaceVertexIndicesAttr().Get()).reshape(-1, 3)
+                        meshes[u].append({"mesh": str(q.GetPath()), "link": str(body_.GetPath()), "points": P, "world": P @ M[:3, :3].T + M[:3, 3], "taken": np.zeros(len(P), bool),
+                                          "faces": F,
+                                          "rel": np.linalg.inv(npm(places.GetLocalToWorldTransform(body_))) @ M})
+                for m in meshes[u]:
+                    V = (m["world"] - W[:3, 3]) @ W[:3, :3]
+                    out += [{**m, "rows": rows, "at": at, "holds": holds} for rows, at in line_points(V, m["faces"], line, m["taken"])]
+        return out
+
     def urdf_bodies(path, bodies):
         root = "/".join(str(path).split("/")[:3]) + "/" if path else None
         return sorted(p for n_, p in bodies.items() if root and p.startswith(root) and not n_.startswith(("item:", "pad:", "jaw:")))
@@ -2475,6 +2560,7 @@ def isaac():
         maps["real"]["fixed_roots"] = maps["fixed_roots"]
         shown = {} if fixed.get("eye") else open_covers(stage, entry, moving, maps["joints"], maps["links"], eye)
         print(f"MOT covers not drawn, for what moves behind them: {shown}", flush=True)
+        maps["lines"] = lines_on(stage, entry, maps["links"])
         v = peak_speed(entry, moving, 0.25, [g["A"] for g in grips])
         hz = realistic_hz(rate(entry, grips), v, args.fps)
         maps["tunnel"] = {"vmax_m_s": round(v, 4), "hz": hz, "step_mm": round(v / hz * 1000, 3), "contact_offset_mm": REAL["contact_offset_m"] * 1000,
@@ -3116,10 +3202,26 @@ def isaac():
                 x.ClearXformOpOrder()
                 x.AddTransformOp().Set(gfm(m) * parent.GetInverse())
 
+            named, stood = {p: nm for nm, p in bodies.items()}, {}
+
+            def bend(fi):
+                """The lines as they lie between what holds them in this frame."""
+                anew = {}
+                for i, x in enumerate(maps["lines"]):
+                    own, *by = [np.asarray(rec["poses"][named[p]][fi], float) if p else np.eye(4) for p in (x["link"], *(h[1] for h in x["holds"]))]
+                    if i not in stood or not np.array_equal(stood[i], [own, *by]):
+                        stood[i] = np.array([own, *by])
+                        B = np.linalg.inv(own @ x["rel"])
+                        P = bent(x["world"][x["rows"]], x["at"], [(h[0], M @ h[2] if h[1] else M) for h, M in zip(x["holds"], by, strict=True)])
+                        x["points"][x["rows"]] = P @ B[:3, :3].T + B[:3, 3]
+                        anew[x["mesh"]] = x["points"]
+                for p, P in anew.items():
+                    UsdGeom.Mesh(stage.GetPrimAtPath(p)).GetPointsAttr().Set(Vt.Vec3fArray.FromNumpy(P.astype(np.float32)))
             shown, play, sub, _ = video_plan(len(rec["t"]), args.fps, JOB.get("video"))
             for k, fi in enumerate(shown):
                 for nm in order:
                     set_world(prims[nm], np.asarray(rec["poses"][nm][fi]))
+                bend(fi)
                 rep.orchestrator.step(rt_subframes=sub if k else max(24, sub), delta_time=0, pause_timeline=True)
                 Image.fromarray(np.asarray(rgb.get_data())[:, :, :3]).save(frames / f"{k:05d}.jpg", quality=92)
             rgb.detach()
@@ -3133,7 +3235,7 @@ def isaac():
                 if mp4.exists():
                     shutil.rmtree(frames, ignore_errors=True)
             res["video"] = mp4.name if mp4.exists() else None
-            res["video_frames"] = {"shown": len(shown), "recorded": len(rec["t"]), "fps": round(play, 6)}
+            res["video_frames"] = {"shown": len(shown), "recorded": len(rec["t"]), "fps": round(play, 6), "lines_bent": len(maps["lines"])}
         res["status"] = "incomplete" if maps["not_found"] or not ran_through else "complete"
         return res
 
